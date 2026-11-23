@@ -1,0 +1,510 @@
+\documentclass[a4paper,12pt,fontset=fandol]{ctexart}
+\input{preamble.tex}
+
+\fancyhead[L]{Investments (CQU)}
+\fancyhead[R]{Mock Exam C Solutions}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries 重庆大学《投资学》期末考试模拟试卷（C 卷 $\cdot$ 综合卷）}\\[4pt]
+  {\large\bfseries 参考答案、逐项解析与评分标准}\\[6pt]
+  {\small 全卷数值经 Python 精确验算 \quad 核验状态：已验算 2026-11-23 \quad 满分：100 分}
+\end{center}
+
+\medskip
+\begin{notebox}{一、单项选择题答案速查表（共 20 题，每题 2 分，共 40 分）}
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|}
+\hline
+\textbf{题号} & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\
+\hline
+\textbf{答案} & \textbf{B} & \textbf{B} & \textbf{C} & \textbf{C} & \textbf{B} & \textbf{C} & \textbf{A} & \textbf{B} & \textbf{C} & \textbf{B} \\
+\hline
+\textbf{题号} & 11 & 12 & 13 & 14 & 15 & 16 & 17 & 18 & 19 & 20 \\
+\hline
+\textbf{答案} & \textbf{B} & \textbf{A} & \textbf{B} & \textbf{B} & \textbf{B} & \textbf{C} & \textbf{C} & \textbf{B} & \textbf{C} & \textbf{A} \\
+\hline
+\end{tabular}
+\end{center}
+\end{notebox}
+
+% ==============================================================================
+\section*{一、单项选择题逐题详细解析（共 20 题，每题 2 分，共 40 分）}
+% ==============================================================================
+
+\begin{enumerate}[label=\arabic*., leftmargin=2em, itemsep=6pt]
+
+\item \textbf{答案：B} \quad \tagkey\ 国际债券分类（第 2 章）
+  \begin{itemize}[leftmargin=1.5em]
+    \item \textbf{B 正确}：欧洲债券（Eurobond）是指发行人在本国境外金融市场发行的、以\textbf{非发行地所在国货币}计价的债券。中国企业在英国伦敦发行以美元（非英镑）计价的债券，完全符合欧洲债券定义。
+    \item \textbf{A 错误}：扬基债券（Yankee Bond）是外国发行人在\textbf{美国境内}发行的美元计价债券，属于外国债券。
+    \item \textbf{C 错误}：猛犬债券（Bulldog Bond）是外国发行人在\textbf{英国境内}发行的\textbf{英镑}计价外国债券，而本题以美元计价。
+    \item \textbf{D 错误}：可转换公司债券是附带转股期权的债券品种，与发行地和计价币种分类维度无关。
+  \end{itemize}
+
+\item \textbf{答案：B} \quad \tagkey\ 做市商市场与买卖价差（第 3 章）
+  \begin{itemize}[leftmargin=1.5em]
+    \item \textbf{B 正确}：做市商报出的卖出价（Ask = $48.35$ 美元）是做市商愿意向投资者出售股票的价格，故投资者下达市价买单须按 $48.35$ 美元成交；买卖价差（$48.35 - 48.20 = 0.15$ 美元/股）是做市商提供即时流动性并承担库存风险的收益来源。
+    \item \textbf{A 错误}：$48.20$ 美元（Bid）是做市商的买入价，即投资者立即\textbf{卖出}股票的成交价；且做市商主要赚取买卖价差而非经纪佣金。
+    \item \textbf{C 错误}：市价单按对手方最优报价成交而非中点价；做市商必须持有证券库存以随时满足买卖需求，因此承担显著的库存价格波动风险。
+    \item \textbf{D 错误}：买卖价差越大，意味着投资者隐性交易成本越高、市场流动性越差。
+  \end{itemize}
+
+\item \textbf{答案：C} \quad \tagkey\ 等权组合方差与分散化极限（第 6 章）
+  \begin{itemize}[leftmargin=1.5em]
+    \item \textbf{C 正确}：由等权投资组合方差分解公式：
+    \[
+      \sigma_p^2 = \frac{1}{n}\bar{\sigma}^2 + \frac{n-1}{n}\overline{\mathrm{Cov}} = \frac{1}{10} \times 0.09 + \frac{9}{10} \times 0.04 = 0.009 + 0.036 = 0.0450
+    \]
+    \item \textbf{A 错误}：$0.0090$ 仅计算了非系统性残余方差项 $\frac{1}{n}\bar{\sigma}^2$，漏加了股票间的协方差项。
+    \item \textbf{B 错误}：$0.0400$ 是 $n \to \infty$ 时的不可分散方差极限（$\overline{\mathrm{Cov}}$），而本题 $n=10$ 尚未完全消除非系统性风险。
+    \item \textbf{D 错误}：$0.0900$ 是单只股票的方差，未体现任何分散化降险效果。
+  \end{itemize}
+
+\item \textbf{答案：C} \quad \tagkey\ 单指数模型风险分解与决定系数 $R^2$（第 8 章）
+  \begin{itemize}[leftmargin=1.5em]
+    \item \textbf{C 正确}：单指数模型总方差分解为 $\sigma_i^2 = \beta_i^2 \sigma_M^2 + \sigma^2(e_i)$。代入得：系统性方差 $= 1.2^2 \times 0.20^2 = 1.44 \times 0.04 = 0.0576$，非系统性方差 $= 0.18^2 = 0.0324$，总方差 $= 0.0576 + 0.0324 = 0.0900$。因此系统性风险占比 $R^2 = \frac{0.0576}{0.0900} = 64.00\%$。
+    \item \textbf{A 错误}：$36.00\% = 1 - R^2 = \frac{0.0324}{0.0900}$ 是非系统性风险（可分散风险）占比，与题意相反。
+    \item \textbf{B 错误}：$57.14\% = \frac{1.2 \times 0.20}{1.2 \times 0.20 + 0.18}$ 是错误地将标准差直接相加求比例，风险分解必须在\textbf{方差}层面进行。
+    \item \textbf{D 错误}：$80.00\% = \sqrt{0.64}$ 是相关系数 $\rho_{i,M}$ 而非方差占比 $R^2$。
+  \end{itemize}
+
+\item \textbf{答案：B} \quad \tagkey\ 单指数模型下的组合分散化性质（第 8 章）
+  \begin{itemize}[leftmargin=1.5em]
+    \item \textbf{B 正确}：在等权组合中，$\beta_P = \frac{1}{n}\sum_{i=1}^n \beta_i$ 保持为各股贝塔的简单平均值，不会因分散化而消失；而组合残差方差 $\sigma^2(e_P) = \frac{1}{n^2}\sum_{i=1}^n \sigma^2(e_i) = \frac{1}{n}\overline{\sigma^2(e_i)}$，当 $n \to \infty$ 时趋近于 $0$。
+    \item \textbf{A 错误}：把 $\beta_P$ 与 $\sigma^2(e_P)$ 的变化规律完全颠倒。
+    \item \textbf{C 错误}：分散化只能消除非系统性风险 $\sigma^2(e_P)$，无法消除由共同市场因子驱动的系统性风险 $\beta_P^2 \sigma_M^2$。
+    \item \textbf{D 错误}：只有当所选股票覆盖全市场且按市值加权时组合贝塔才等于 $1$；等权抽取高贝塔或低贝塔股票池时，$\beta_P$ 并不必然趋近于 $1$。
+  \end{itemize}
+
+\item \textbf{答案：C} \quad \tagkey\ CAPM 基本假设（第 9 章）
+  \begin{itemize}[leftmargin=1.5em]
+    \item \textbf{C 正确（即不属于 CAPM 假设）}：标准 CAPM 假设所有投资者具有\textbf{同质预期（Homogeneous Expectations）}，即对所有证券的期望收益率、方差和协方差做出完全一致的估计，由此导出所有人持有相同的切点市场组合。若存在异质预期，标准 CAPM 不再直接成立。
+    \item \textbf{A 错误}：理性均值—方差优化与相同单期投资期限是 CAPM 的经典核心假设。
+    \item \textbf{B 错误}：无交易费用、无税收、可按无风险利率自由借贷属于 CAPM 的完美无摩擦市场假设。
+    \item \textbf{D 错误}：资产公开交易、无限可分及投资者为价格接受者均为标准 CAPM 基本假设。
+  \end{itemize}
+
+\item \textbf{答案：A} \quad \tagkey\ CAPM、SML 与 $\alpha$ 市场纠偏机制（第 9 章）
+  \begin{itemize}[leftmargin=1.5em]
+    \item \textbf{A 正确}：由 CAPM 算得均衡必要收益率 $k_X = r_f + \beta_X [E(r_M) - r_f] = 4\% + 1.0 \times (12\% - 4\%) = 12\%$。由于实际预期收益率 $14\% > 12\%$，故 $\alpha_X = 14\% - 12\% = +2\% > 0$，位于 SML 上方，说明当前股价被\textbf{低估}；投资者纷纷买入推高当前价格 $P_0$，导致未来预期收益率逐步回落至 $12\%$ 重新落在 SML 上。
+    \item \textbf{B 错误}：$\alpha_X > 0$ 应位于 SML 上方而非下方，且属于低估而非高估。
+    \item \textbf{C 错误}：将 $\alpha_X$ 符号算反（错用均衡收益率减去实际预期收益率）。
+    \item \textbf{D 错误}：SML 上方代表当前收益率偏高、价格偏低（低估），而非高估。
+  \end{itemize}
+
+\item \textbf{答案：B} \quad \tagkey\ 套利的定义（第 10 章）
+  \begin{itemize}[leftmargin=1.5em]
+    \item \textbf{B 正确}：金融学中严格意义上的套利（Arbitrage）满足三大特征：零净投资（自融资）、无风险（所有因子暴露与特质风险均为零）、确定获得正收益，其理论依据为一价定律。
+    \item \textbf{A 错误}：承担更高系统性风险换取高预期收益属于正常的风险溢价补偿，并非无风险套利。
+    \item \textbf{C 错误}：宏观择时与满仓高贝塔股票承担巨大市场方向性风险且需要自有本金投入，属于投机而非套利。
+    \item \textbf{D 错误}：长期持有蓝筹股需要投入资金并承担股价波动风险，属于价值投资而非套利。
+  \end{itemize}
+
+\item \textbf{答案：C} \quad \tagkey\ 单因素 APT 均衡定价计算（第 10 章）
+  \begin{itemize}[leftmargin=1.5em]
+    \item \textbf{C 正确}：由组合 A 可求得单因素风险溢价 $RP_F = \frac{E(r_A) - r_f}{\beta_A} = \frac{11\% - 4\%}{1.0} = 7\%$（代入组合 B 校验：$4\% + 0.5 \times 7\% = 7.5\%$，无套利一致）。故组合 C 的均衡期望收益率为 $E(r_C) = 4\% + 1.5 \times 7\% = 14.50\%$。
+    \item \textbf{A 错误}：$12.50\%$ 是错误地漏算了一部分因子风险溢价。
+    \item \textbf{B 错误}：$13.50\%$ 是误将 $r_f$ 取作 $3\%$ 计算所致。
+    \item \textbf{D 错误}：$16.50\%$ 是误将组合 A 的总收益率 $11\%$ 当作因子风险溢价直接乘以 $1.5$ 计算（$1.5 \times 11\% = 16.5\%$），忘记先减去无风险利率 $r_f$。
+  \end{itemize}
+
+\item \textbf{答案：B} \quad \tagkey\ APT 对充分分散化组合与单个证券的适用差异（第 10 章）
+  \begin{itemize}[leftmargin=1.5em]
+    \item \textbf{B 正确}：APT 依靠无套利原理推导，只有在充分分散化组合中残差项 $e_P \approx 0$，才能构造精确的无风险套利组合，因此 APT 对充分分散化组合严格成立；对于单个证券，由于存在不可忽视的特质风险，APT 仅近似成立（允许极少数单个证券偏离定价线而不引发无风险套利）。
+    \item \textbf{A 错误}：要求每一只单个证券都严格落在定价线上的是 CAPM（依托均值—方差均衡优化），而非 APT。
+    \item \textbf{C 错误}：不依赖不可观测的“全市场组合”恰恰是 APT 相对于 CAPM 的最大优势。
+    \item \textbf{D 错误}：充分分散化组合的核心特征就是非系统性残差风险已基本消除（$\sigma^2(e_P) \approx 0$）。
+  \end{itemize}
+
+\item \textbf{答案：B} \quad \tagkey\ Fama-French 三因子模型（第 10 章）
+  \begin{itemize}[leftmargin=1.5em]
+    \item \textbf{B 正确}：Fama-French（1993）三因子模型在市场超额收益因子（$R_M - r_f$）基础上，加入了反映公司市值特征的规模因子（SMB，Small Minus Big）和反映价值特征的账面市值比因子（HML，High Minus Low）。
+    \item \textbf{A 错误}：GDP 增速与通货膨胀属于陈—罗尔—罗斯（Chen-Roll-Ross）宏观经济多因子模型的因子，而非 Fama-French 三因子。
+    \item \textbf{C 错误}：动量因子（UMD）是 Carhart（1997）在 Fama-French 三因子基础上扩展的四因子模型内容。
+    \item \textbf{D 错误}：利率期限结构、信用利差与工业产出均属于宏观经济因子集合，而非 Fama-French 三因子。
+  \end{itemize}
+
+\item \textbf{答案：A} \quad \tagkey\ EMH 弱式有效情境判断（第 11 章）
+  \begin{itemize}[leftmargin=1.5em]
+    \item \textbf{A 正确}：弱式有效市场假说认为当前股价已经充分反映了所有历史价格与成交量等交易数据信息，任何基于历史价量形态的策略（如动量策略）都无法持续跑赢市场。该团队仅凭历史 30 日价量数据即可持续获超额收益，直接违背弱式有效市场假说（同时也必然违背半强式和强式有效）。
+    \item \textbf{B 错误}：三种有效形态呈嵌套包含关系，若连弱式有效都不满足，绝不可能“不违背弱式有效”。
+    \item \textbf{C 错误}：历史价量信息属于最基础的弱式信息集，并非仅属于内幕信息。
+    \item \textbf{D 错误}：利用历史交易信息获得风险调整后持续超额收益，正是检验弱式有效市场的核心实证判据。
+  \end{itemize}
+
+\item \textbf{答案：B} \quad \tagkey\ EMH 半强式有效情境判断（第 11 章）
+  \begin{itemize}[leftmargin=1.5em]
+    \item \textbf{B 正确}：半强式有效市场假说要求所有\textbf{公开可得信息}（包括已发布的财务报告与业绩公告）必须迅速、无偏地一次性反映在股价中。盈余公告后漂移（PEAD）表明市场对公开财报信息反应迟缓，投资者在公告公开后买入仍能获超额收益，直接违背半强式有效。
+    \item \textbf{A 错误}：年度财务报告属于公开基本面信息，而非历史成交价格信息。
+    \item \textbf{C 错误}：该现象明确说明市场未达到半强式有效（更不可能达到强式有效）。
+    \item \textbf{D 错误}：股价对公开公告信息的反应速度与充分性直接衡量市场的信息效率。
+  \end{itemize}
+
+\item \textbf{答案：B} \quad \tagkey\ EMH 强式有效与半强式有效边界判断（第 11 章）
+  \begin{itemize}[leftmargin=1.5em]
+    \item \textbf{B 正确}：公开财报和历史 K 线均无法获取超额收益，说明所有历史信息与公开信息已被股价充分吸收，市场满足\textbf{半强式有效}；但高管凭借未公开内幕消息仍能获得超额收益，说明内幕信息尚未反映在股价中，因此\textbf{不满足强式有效}。
+    \item \textbf{A 错误}：若市场为强式有效，连内幕知情者也无法凭借未公开信息赚取超额收益。
+    \item \textbf{C 错误}：历史 K 线无法获超额收益说明市场已至少满足弱式有效。
+    \item \textbf{D 错误}：市场已充分消化历史与公开信息，并非完全无效市场。
+  \end{itemize}
+
+\item \textbf{答案：B} \quad \tagkey\ 行为金融信息处理误差辨析（第 11 章）
+  \begin{itemize}[leftmargin=1.5em]
+    \item \textbf{B 正确}：样本规模忽视（Sample Size Neglect）与代表性偏差（Representativeness Bias）是指投资者错误地把极小样本（仅两个季度高增长）当作总体长期规律的代表，忽视大样本基率与均值回归，从而过度外推趋势。
+    \item \textbf{A 错误}：保守主义偏差（Conservatism Bias）恰恰相反，表现为投资者对新信息更新信念过慢、反应不足，而非本题中的过度外推。
+    \item \textbf{C 错误}：心理账户属于\textbf{行为偏误}（将不同来源或用途的资金分账处理），而非信息处理误差。
+    \item \textbf{D 错误}：后悔厌恶同样属于\textbf{行为偏误}（因害怕决策失误后产生后悔而偏好常规或随大流选择）。
+  \end{itemize}
+
+\item \textbf{答案：C} \quad \tagkey\ 前景理论价值函数特征（第 11 章）
+  \begin{itemize}[leftmargin=1.5em]
+    \item \textbf{C 正确}：前景理论（Prospect Theory）的 S 型价值函数以某一\textbf{参考点}划分盈利与亏损：在盈利区呈凹形（边际效用递减，表现为风险厌恶），在亏损区呈凸形（为避免确定性损失愿意孤注一掷，表现为风险偏好），且亏损区斜率比盈利区更陡峭（等额损失带来的痛苦远大于等额盈利带来的快乐，即损失厌恶）。
+    \item \textbf{A 错误}：按最终总财富绝对水平评估效用的是传统期望效用理论，前景理论强调相对于参考点的盈亏变化。
+    \item \textbf{B 错误}：将盈利区与亏损区的凹凸性及风险态度完全写反。
+    \item \textbf{D 错误}：直线代表风险中性且盈亏对称，与前景理论的 S 型非对称特征完全相悖。
+  \end{itemize}
+
+\item \textbf{答案：C} \quad \tagkey\ 不变增长股利贴现模型与 $D_1$ 辨析（第 12 章）
+  \begin{itemize}[leftmargin=1.5em]
+    \item \textbf{C 正确}：不变增长 DDM 公式分子必须使用下一期预期股利 $D_1 = D_0(1+g) = 2.00 \times (1 + 5\%) = 2.10$ 元，故 $V_0 = \frac{D_1}{k - g} = \frac{2.10}{10\% - 5\%} = 42.00$ 元。
+    \item \textbf{A 错误}：$20.00 = \frac{2.00}{10\%}$ 是零增长模型结果，忽略了 $5\%$ 的股利增长率。
+    \item \textbf{B 错误}：$40.00 = \frac{2.00}{10\% - 5\%}$ 是典型的考试高频陷阱，误将当期刚发放的 $D_0$ 直接代入分子。
+    \item \textbf{D 错误}：$44.10 = \frac{2.00 \times 1.05^2}{0.05}$ 是误乘了两次 $(1+g)$（使用了 $D_2$）。
+  \end{itemize}
+
+\item \textbf{答案：B} \quad \tagkey\ $ROE$、$k$ 与 $PVGO$ 符号关系（第 12 章）
+  \begin{itemize}[leftmargin=1.5em]
+    \item \textbf{B 正确}：留存收益再投资能否创造价值取决于净资产收益率 $ROE$ 与股权必要收益率 $k$ 的大小比较。本题中 $ROE = 12\% < k = 14\%$，说明公司内部再投资收益率低于资本成本（投资于净现值 $NPV < 0$ 的项目），故增长机会现值 $PVGO < 0$；此时若进一步提高利润留存比率 $b$，将把更多资金锁在摧毁价值的低效项目中，反而导致股票内在价值 $V_0$ 下降。
+    \item \textbf{A 错误}：仅当 $ROE > k$ 时才有 $PVGO > 0$ 且提高 $b$ 提升股价。
+    \item \textbf{C 错误}：仅当 $ROE = k$ 时 $PVGO = 0$ 且留存比率变动不影响股价。
+    \item \textbf{D 错误}：当 $PVGO < 0$ 时，增加留存比率只会扩大负 NPV 投资规模，使股价进一步下跌而非上升。
+  \end{itemize}
+
+\item \textbf{答案：C} \quad \tagkey\ 相对估值法指标适用性（第 12 章）
+  \begin{itemize}[leftmargin=1.5em]
+    \item \textbf{C 正确（最不适用）}：传统市盈率 $P/E = \text{股价} / EPS$ 要求每股收益 $EPS > 0$ 才具有正常的经济可比性。当企业尚未盈利（$EPS < 0$）时，市盈率为负值，失去估值参考意义。
+    \item \textbf{A 错误}：市销率（P/S）以营业收入为分母，即使初创科技企业尚未盈利，只要有高成长的营业收入，P/S 仍非常适用。
+    \item \textbf{B 错误}：市净率（P/B）以账面净资产为分母，只要净资产为正，即使当期亏损仍可计算。
+    \item \textbf{D 错误}：企业价值与营业收入之比（EV/Sales）同样以营业收入为基准，是高成长未盈利科技公司常用的相对估值乘数。
+  \end{itemize}
+
+\item \textbf{答案：A} \quad \tagkey\ FCFF 与 FCFE 的核心区别与折现率匹配（第 12 章）
+  \begin{itemize}[leftmargin=1.5em]
+    \item \textbf{A 正确}：FCFF 是支付给所有资本提供者（债权人和股东）的共同自由现金流，因此必须采用反映整体资本成本的加权平均资本成本（WACC）折现，求得企业总价值 $V_{\text{firm}}$，再减去债务市场价值即得股权价值 $V_{\text{equity}} = V_{\text{firm}} - D$。
+    \item \textbf{B 错误}：扣除税后利息并用 $k_E$ 折现的是股权自由现金流（FCFE），而非 FCFF。
+    \item \textbf{C 错误}：FCFE 仅归属于普通股股东，应使用股权必要收益率 $k_E$ 折现，直接得到股权价值 $V_{\text{equity}}$，而非用 WACC 折现。
+    \item \textbf{D 错误}：虽然折旧是非现金费用，但折旧具有税盾效应！因此计算 EBIT 时必须先减去折旧，乘以 $(1-t_c)$ 算出税后经营利润 NOPAT 后，再将折旧加回。
+  \end{itemize}
+
+\end{enumerate}
+
+% ==============================================================================
+\newpage
+\section*{二、简答与分析题参考答案与评分标准（共 4 题，每题 5 分，共 20 分）}
+% ==============================================================================
+
+\begin{enumerate}[label=\arabic*., start=21, leftmargin=2em, itemsep=10pt]
+
+\item \textbf{（第 10 章，5 分）APT 三大假设、一价定律及 APT 与 CAPM 对比}
+\begin{mybox}{标准答案与采分点}
+  \begin{enumerate}[label=\arabic*., leftmargin=1.8em]
+    \item \textbf{APT 三大基本假设（1.5 分，每条 0.5 分）}：
+    \begin{itemize}[leftmargin=1.2em]
+      \item 证券收益率可以用单因素或多因素线性因子模型描述；
+      \item 市场上有足够多的证券，可以通过充分分散化消除非系统性风险（特质残差风险）；
+      \item 运转良好的证券市场不存在持续的无风险套利机会。
+    \end{itemize}
+    \item \textbf{一价定律（Law of One Price，1 分）}：两个在未来各种状态下具有完全相同现金流（或相同风险特征）的资产或资产组合，在无套利均衡市场中必须具有相同的价格（或相同的期望收益率），否则投资者将通过“买低卖高”进行无风险套利直至价差消失。
+    \item \textbf{APT 与 CAPM 的主要异同（2.5 分）}：
+    \begin{itemize}[leftmargin=1.2em]
+      \item \textbf{相同点（0.5 分）}：两者均得出期望收益率与系统性风险敏感度（$\beta$）呈线性正相关关系，且非系统性风险均不获得风险溢价补偿。
+      \item \textbf{不同点（2 分，答出任意 2--3 点即可得满分）}：
+      （a）\textbf{理论基础不同}：CAPM 依赖均值—方差效用最大化与市场整体均衡；APT 仅依赖无套利与一价定律，不要求投资者具有二次效用或收益率服从正态分布；
+      （b）\textbf{市场组合依赖性不同}：CAPM 严格依赖不可观测的“全市场组合”；APT 无需识别市场组合，且天然支持多因素定价；
+      （c）\textbf{适用范围精确度不同}：CAPM 对每一只单个证券都严格成立；APT 仅对充分分散化组合严格成立，对单个证券近似成立；
+      （d）\textbf{实证缺陷}：APT 未从理论上指明具体应包含哪些因子及因子个数，需借助实证确定。
+    \end{itemize}
+  \end{enumerate}
+\end{mybox}
+
+\item \textbf{（第 11 章，5 分）随机漫步与市场有效性的关系及行为金融两大非理性来源}
+\begin{mybox}{标准答案与采分点}
+  \begin{enumerate}[label=\arabic*., leftmargin=1.8em]
+    \item \textbf{为什么“随机漫步”恰恰是市场有效的表现（3 分）}：
+    \begin{itemize}[leftmargin=1.2em]
+      \item 在信息有效的市场中，当前股价已经充分、无偏地反映了所有已公开或历史可得的信息（1 分）；
+      \item 因此，推动未来股价变动的唯一因素是\textbf{尚未到来、无法事先预知的新信息（意外冲击）}；因为“新信息”按定义必须是随机且不可预测的，所以股价对新信息的即时调整必然表现为不可预测的“随机漫步”（1 分）；
+      \item 反证逻辑：如果股价走势是可预测的（例如能准确预知明日大涨），理性套利者会立刻在今天争相买入，瞬间把明天的预期涨幅提前消化到今天的价格中，从而消除可预测性（1 分）。
+    \end{itemize}
+    \item \textbf{行为金融学提出的两大投资者非理性来源（2 分，每类 1 分）}：
+    \begin{itemize}[leftmargin=1.2em]
+      \item \textbf{信息处理误差（Information Processing Errors）}：投资者在预测概率分布时无法正确处理新信息，导致预期出现系统性偏差（典型表现：预测误差、过度自信、保守主义偏差、样本规模忽视与代表性偏差）；
+      \item \textbf{行为偏误（Behavioral Biases）}：即使投资者对概率分布的判断完全正确，在做出投资决策时仍受心理与情绪因素影响而偏离理性选择（典型表现：框架效应、心理账户、后悔厌恶、前景理论与处置效应）。
+    \end{itemize}
+  \end{enumerate}
+\end{mybox}
+
+\item \textbf{（第 12 章，5 分）领先市盈率推导、与 PVGO 关系及高增长与高 P/E 辨析}
+\begin{mybox}{标准答案与采分点}
+  \begin{enumerate}[label=\arabic*., leftmargin=1.8em]
+    \item \textbf{领先市盈率公式推导（1.5 分）}：
+    由不变增长股利贴现模型 $P_0 = \dfrac{D_1}{k - g}$，将下一期股利写为 $D_1 = E_1(1 - b)$（$b$ 为利润留存比率），可持续增长率写为 $g = ROE \cdot b$，代入得：
+    \[
+      P_0 = \frac{E_1(1 - b)}{k - ROE \cdot b} \implies \frac{P_0}{E_1} = \frac{1 - b}{k - ROE \cdot b}
+    \]
+    \item \textbf{市盈率与增长机会现值（$PVGO$）的关系（1.5 分）}：
+    将股票内在价值分解为零增长价值与增长机会现值之和：$P_0 = \dfrac{E_1}{k} + PVGO$。两边同除以 $E_1$ 得：
+    \[
+      \frac{P_0}{E_1} = \frac{1}{k}\left(1 + \frac{PVGO}{E_1 / k}\right)
+    \]
+    可见，当且仅当 $PVGO > 0$（即 $ROE > k$）时，市盈率才高于无增长基准 $1/k$。
+    \item \textbf{为什么“高增长公司不一定具有高市盈率”（2 分）}：
+    \begin{itemize}[leftmargin=1.2em]
+      \item \textbf{核心条件是 $ROE$ 与 $k$ 的相对大小}：增长率 $g = ROE \cdot b$ 高，若仅靠高留存比率 $b$ 堆砌而公司实际再投资收益率 $ROE < k$，则再投资项目的 $NPV < 0$，导致 $PVGO < 0$，反而拉低市盈率（1 分）；
+      \item \textbf{风险贴现率 $k$ 的影响}：高增长企业往往伴随更高的经营风险与贝塔系数，从而推高股权必要收益率 $k$；由分母 $(k - g)$ 或基准 $1/k$ 可知，较高的 $k$ 会直接压低市盈率（1 分）。
+    \end{itemize}
+  \end{enumerate}
+\end{mybox}
+
+\item \textbf{（第 8/9 章跨章，5 分）单指数模型估计量痛点解决及 SCL 截距 $\alpha$ 双重含义}
+\begin{mybox}{标准答案与采分点}
+  \begin{enumerate}[label=\arabic*., leftmargin=1.8em]
+    \item \textbf{如何解决马科维茨模型的估计量痛点（2 分）}：
+    \begin{itemize}[leftmargin=1.2em]
+      \item 完整的马科维茨模型对 $n$ 只证券需估计 $n$ 个期望收益、$n$ 个方差以及 $\dfrac{n(n-1)}{2}$ 个两两协方差，总计 $\dfrac{n^2 + 3n}{2}$ 个参数（如 $n=100$ 时需 $5150$ 个），存在严重维度灾难与估计误差累积（1 分）；
+      \item 单指数模型 $R_i = \alpha_i + \beta_i R_M + e_i$ 假设所有证券之间的相关性均通过单一共同市场指数传导（$\mathrm{Cov}(e_i, e_j) = 0$，故 $\mathrm{Cov}(r_i, r_j) = \beta_i \beta_j \sigma_M^2$），只需估计每只证券的 $\alpha_i, \beta_i, \sigma^2(e_i)$ 共 $3n$ 个参数外加市场的 $E(R_M)$ 与 $\sigma_M^2$，总参数量骤降至 $3n + 2$（$n=100$ 时仅需 $302$ 个），大幅降低计算与估计成本（1 分）。
+    \end{itemize}
+    \item \textbf{SCL 截距 $\alpha$ 的两种不同含义（3 分）}：
+    \begin{itemize}[leftmargin=1.2em]
+      \item \textbf{单指数模型积极选股视角（1.5 分）}：$\alpha_i$ 表示市场超额收益为零时证券的预期超额收益，即剔除市场系统性风险补偿后的\textbf{异常超额收益率}。$\alpha_i > 0$ 表示证券被低估，是积极基金经理追求的选股目标（买入信号）；$\alpha_i < 0$ 表示被高估（卖出信号）。
+      \item \textbf{CAPM 市场均衡视角（1.5 分）}：CAPM 认为在完全竞争均衡状态下，所有证券均严格落在证券市场线（SML）上，预期超额收益率 $E(R_i) = \beta_i E(R_M)$，因此均衡时每一只证券的期望 $\alpha_i$ 必须严格等于 $0$；任何非零 $\alpha$ 都只是暂时的定价偏离，将迅速被套利买卖盘消除。
+    \end{itemize}
+  \end{enumerate}
+
+  \medskip
+  \begin{center}
+  \begin{tikzpicture}[scale=0.82, >=Latex]
+    \draw[->] (-2.2,0) -- (3.8,0) node[right] {\small $R_M = r_M - r_f$};
+    \draw[->] (0,-1.8) -- (0,3.2) node[above] {\small $R_i = r_i - r_f$};
+    % CAPM equilibrium SCL (alpha = 0)
+    \draw[thick, inkGray, dashed] (-1.8,-1.35) -- (3.2,2.4) node[right, inkGray] {\footnotesize CAPM 均衡 SCL ($\alpha=0$)};
+    % Active stock SCL (alpha > 0)
+    \draw[very thick, inkDark] (-1.8,-0.55) -- (3.2,3.2) node[right, inkDark] {\footnotesize 积极选股 SCL ($\alpha_i > 0$，低估)};
+    % Intercept highlight
+    \fill[inkAccent] (0,0.8) circle (2.2pt);
+    \draw[<->, inkAccent, thick] (-0.25,0) -- (-0.25,0.8) node[midway, left] {\footnotesize $\alpha_i > 0$};
+    \node[below left] at (0,0) {\footnotesize $O$};
+  \end{tikzpicture}
+  \end{center}
+\end{mybox}
+
+\end{enumerate}
+
+% ==============================================================================
+\newpage
+\section*{三、计算题标准解答与评分标准（共 4 题，每题 10 分，共 40 分）}
+% ==============================================================================
+
+\begin{enumerate}[label=\arabic*., start=25, leftmargin=2em, itemsep=12pt]
+
+\item \textbf{（第 3 章，10 分）融券卖空全流程、保证金追加与沪市交易费用测算} \quad \tagnote\ 已验算 2026-11-23
+\begin{mybox}{分步解答与采分点}
+  \begin{enumerate}[label=（\arabic*）, leftmargin=2.4em]
+    \item \textbf{初始保证金现金与账户总资产（2 分）}：
+    \begin{itemize}[leftmargin=1.2em]
+      \item 卖空股票所得资金 $= 1000 \times 50.00 = 50000.00$ 元；
+      \item 投资者需自备存入的初始保证金现金 $= 50000.00 \times 50\% = \mathbf{25000.00\text{ 元}}$；（1 分）
+      \item 融券账户总资产 $= \text{卖空所得资金} + \text{初始保证金} = 50000.00 + 25000.00 = \mathbf{75000.00\text{ 元}}$。（1 分）
+    \end{itemize}
+
+    \item \textbf{触发追加保证金通知的价格 $P^*$（3 分）}：
+    融券卖空在股价\textbf{上涨}时产生亏损。设触发价格为 $P^*$，当前股票市值（负债）为 $1000 P^*$，投资者自有权益为 $75000 - 1000 P^*$。当实际保证金比例降至维持保证金比例 $m = 30\%$ 时触发追保：（1 分）
+    \[
+      \frac{75000 - 1000 P^*}{1000 P^*} = 30\% \implies 75000 = 1300 P^* \implies P^* = \frac{75000}{1300} \approx \mathbf{57.69\text{ 元/股}}
+    \]
+    （公式列对给 1 分，代入求解正确给 1 分；当股价上涨至 $57.69$ 元以上时触发追加保证金通知。）
+
+    \item \textbf{不计交易费用的两种情景盈亏与收益率（2 分）}：
+    \begin{itemize}[leftmargin=1.2em]
+      \item \textbf{情景一（股价跌至 $40.00$ 元）}：
+      净盈利 $= 1000 \times (50.00 - 40.00) = \mathbf{+10000.00\text{ 元}}$；
+      自有资金实际收益率 $= \dfrac{10000.00}{25000.00} = \mathbf{+40.00\%}$。（1 分）
+      \item \textbf{情景二（股价涨至 $56.00$ 元）}：
+      净亏损 $= 1000 \times (50.00 - 56.00) = \mathbf{-6000.00\text{ 元}}$；
+      自有资金实际收益率 $= \dfrac{-6000.00}{25000.00} = \mathbf{-24.00\%}$。（1 分）
+    \end{itemize}
+
+    \item \textbf{沪市交易费用测算与扣除费用后的净收益（3 分）}：
+    \begin{itemize}[leftmargin=1.2em]
+      \item \textbf{卖空开仓阶段}（成交额 $50000.00$ 元）：
+      佣金 $= 50000 \times 0.03\% = 15.00$ 元（$>5$ 元，按实收取）；
+      印花税（卖出单边）$= 50000 \times 0.05\% = 25.00$ 元；
+      过户费 $= 50000 \times 0.001\% = 0.50$ 元。
+      卖出费用小计 $= 15.00 + 25.00 + 0.50 = 40.50$ 元。（1 分）
+      \item \textbf{买入平仓阶段}（成交额 $40000.00$ 元）：
+      佣金 $= 40000 \times 0.03\% = 12.00$ 元（$>5$ 元，按实收取）；
+      印花税（买入免收）$= 0.00$ 元；
+      过户费 $= 40000 \times 0.001\% = 0.40$ 元。
+      买入费用小计 $= 12.00 + 0.00 + 0.40 = 12.40$ 元。（1 分）
+      \item \textbf{总费用与净收益率}：
+      交易费用总额 $= 40.50 + 12.40 = \mathbf{52.90\text{ 元}}$；
+      扣除费用后净盈利 $= 10000.00 - 52.90 = \mathbf{9947.10\text{ 元}}$；
+      实际净收益率 $= \dfrac{9947.10}{25000.00} = 39.7884\% \approx \mathbf{39.79\%}$。（1 分）
+    \end{itemize}
+  \end{enumerate}
+\end{mybox}
+
+\item \textbf{（第 10 章，10 分）双因素 APT 均衡定价与零投资无风险套利策略设计} \quad \tagnote\ 已验算 2026-11-23
+\begin{mybox}{分步解答与采分点}
+  \begin{enumerate}[label=（\arabic*）, leftmargin=2.4em]
+    \item \textbf{股票 A 与股票 B 的无套利均衡期望收益率（3 分）}：
+    双因素 APT 均衡定价公式为 $E(r_i) = r_f + \beta_{i1} RP_1 + \beta_{i2} RP_2$。（1 分）
+    \begin{itemize}[leftmargin=1.2em]
+      \item $E(r_A) = 4\% + 1.2 \times 6\% + 0.5 \times 4\% = 4\% + 7.2\% + 2.0\% = \mathbf{13.20\%}$；（1 分）
+      \item $E(r_B) = 4\% + 0.6 \times 6\% + 1.5 \times 4\% = 4\% + 3.6\% + 6.0\% = \mathbf{13.60\%}$。（1 分）
+    \end{itemize}
+
+    \item \textbf{组合 $P$ 的因子敏感度与均衡期望收益率（3 分）}：
+    \begin{itemize}[leftmargin=1.2em]
+      \item $\beta_{P1} = 0.4 \times 1.2 + 0.6 \times 0.6 = 0.48 + 0.36 = \mathbf{0.84}$；（1 分）
+      \item $\beta_{P2} = 0.4 \times 0.5 + 0.6 \times 1.5 = 0.20 + 0.90 = \mathbf{1.10}$；（1 分）
+      \item $E(r_P) = 4\% + 0.84 \times 6\% + 1.10 \times 4\% = 4\% + 5.04\% + 4.40\% = \mathbf{13.44\%}$\\
+      （也可按加权平均校验：$0.4 \times 13.20\% + 0.6 \times 13.60\% = 5.28\% + 8.16\% = 13.44\%$）。（1 分）
+    \end{itemize}
+
+    \item \textbf{组合 $Q$ 的套利判定、零投资套利策略与套利收益（4 分）}：
+    \begin{itemize}[leftmargin=1.2em]
+      \item \textbf{套利机会判定（1 分）}：组合 $Q$ 的无套利均衡期望收益率应为
+      \[
+        E(r_Q^{\text{eq}}) = 4\% + 0.8 \times 6\% + 1.2 \times 4\% = 4\% + 4.8\% + 4.8\% = 13.60\%
+      \]
+      由于市场实际期望收益率 $15.60\% > 13.60\%$（高出 $+2.00\%$），说明组合 $Q$ 当前\textbf{被低估，存在无风险套利机会}。
+      \item \textbf{零投资、零因子暴露套利策略构建（2 分）}：
+      用纯因子组合 $F_1^*$、$F_2^*$ 与无风险资产构造与 $Q$ 因子敏感度完全相同的复制组合 $Q^*$：权重为 $w_1 = 0.8$、$w_2 = 1.2$、$w_f = 1 - 0.8 - 1.2 = -1.0$（即借入 $100\%$ 无风险资产）。
+      套利策略为\textbf{买入低估的 $Q$，同时卖空复制组合 $Q^*$}，以 $100$ 万元为基准的具体头寸如下：
+      \begin{itemize}[leftmargin=1.2em]
+        \item 买入 $100$ 万元组合 $Q$（现金流 $-100$ 万元）；
+        \item 卖空 $80$ 万元纯因子组合 $F_1^*$（现金流 $+80$ 万元）；
+        \item 卖空 $120$ 万元纯因子组合 $F_2^*$（现金流 $+120$ 万元）；
+        \item 将多余的 $100$ 万元按无风险利率 $4\%$ 贷出（现金流 $-100$ 万元）。
+      \end{itemize}
+      \textbf{严格验证}：净投资 $= 100 - 80 - 120 + 100 = 0$ 万元；
+      因子 1 净暴露 $= 100 \times 0.8 - 80 \times 1.0 - 120 \times 0 = 0$；
+      因子 2 净暴露 $= 100 \times 1.2 - 80 \times 0 - 120 \times 1.0 = 0$；且均为充分分散化组合，残差风险为 $0$。
+      \item \textbf{无风险套利收益（1 分）}：
+      \[
+        \text{无风险收益} = 100 \times 15.60\% - 80 \times 10\% - 120 \times 8\% + 100 \times 4\% = 15.6 - 8.0 - 9.6 + 4.0 = \mathbf{+2.00\text{ 万元}}
+      \]
+    \end{itemize}
+  \end{enumerate}
+\end{mybox}
+
+\item \textbf{（第 12 章，10 分）CAPM 与两阶段股利贴现模型（Two-Stage DDM）综合估值} \quad \tagnote\ 已验算 2026-11-23
+\begin{mybox}{分步解答与采分点}
+  \begin{enumerate}[label=（\arabic*）, leftmargin=2.4em]
+    \item \textbf{由 CAPM 求股权必要收益率 $k$（2 分）}：
+    \[
+      k = r_f + \beta \big[E(r_M) - r_f\big] = 3\% + 1.2 \times (10.50\% - 3\%) = 3\% + 1.2 \times 7.50\% = \mathbf{12.00\%}
+    \]
+    （公式正确给 1 分，计算正确给 1 分。）
+
+    \item \textbf{逐年计算未来预期股利 $D_1, D_2, D_3, D_4$（2 分，每项 0.5 分）}：
+    \begin{align*}
+      D_1 &= D_0(1 + g_1) = 2.00 \times 1.20 = \mathbf{2.4000\text{ 元}} \\
+      D_2 &= D_1(1 + g_1) = 2.40 \times 1.20 = \mathbf{2.8800\text{ 元}} \\
+      D_3 &= D_2(1 + g_1) = 2.88 \times 1.20 = \mathbf{3.4560\text{ 元}} \\
+      D_4 &= D_3(1 + g_2) = 3.4560 \times 1.06 = \mathbf{3.6634\text{ 元}} \quad (\text{精确值 } 3.66336)
+    \end{align*}
+
+    \item \textbf{计算第 3 年末终值 $P_3$（2 分）}：
+    从第 4 年起股利以 $g_2 = 6\%$ 永续增长，应用戈登增长模型求 $t=3$ 时刻的终值：
+    \[
+      P_3 = \frac{D_4}{k - g_2} = \frac{3.66336}{12\% - 6\%} = \frac{3.66336}{0.06} = \mathbf{61.0560\text{ 元}} \quad (\text{保留两位小数为 } 61.06\text{ 元})
+    \]
+    （公式正确给 1 分，代入计算正确给 1 分；若用 $D_4=3.6634$ 算得 $61.0567$ 同样给满分。）
+
+    \item \textbf{计算当前内在价值 $V_0$ 并给出投资建议（4 分）}：
+    将 $D_1, D_2, D_3$ 及终值 $P_3$ 折现至 $t=0$ 时刻（\textbf{注意：$P_3$ 发生在第 3 年末，必须按 $(1+k)^3$ 折现，切勿误按 $(1+k)^4$ 折现！}）：
+    \begin{align*}
+      PV(D_1) &= \frac{2.4000}{1.12^1} = 2.1429\text{ 元} \\
+      PV(D_2) &= \frac{2.8800}{1.12^2} = \frac{2.8800}{1.2544} = 2.2959\text{ 元} \\
+      PV(D_3) &= \frac{3.4560}{1.12^3} = \frac{3.4560}{1.404928} = 2.4599\text{ 元} \\
+      PV(P_3) &= \frac{61.0560}{1.12^3} = \frac{61.0560}{1.404928} = 43.4585\text{ 元}
+    \end{align*}
+    合计当前内在价值：
+    \[
+      V_0 = 2.1429 + 2.2959 + 2.4599 + 43.4585 = 50.3571 \approx \mathbf{50.36\text{ 元/股}}
+    \]
+    （折现公式与 $(1+k)^3$ 正确给 2 分，求和结果 $50.36$ 元给 1 分。）\\
+    \textbf{投资建议（1 分）}：该股票内在价值 $V_0 = 50.36$ 元高于当前市场价格 $46.00$ 元（差额 $+4.36$ 元），表明当前股价\textbf{被市场低估}，建议\textbf{买入（或增持）}。
+  \end{enumerate}
+
+  \medskip
+  \begin{center}
+  \begin{tikzpicture}[scale=0.95, >=Latex]
+    \draw[thick, ->] (0,0) -- (10.5,0) node[right] {\small 时间 $t$};
+    \foreach \x/\lbl in {0/$t=0$, 2.2/$t=1$, 4.4/$t=2$, 6.6/$t=3$, 9.2/$t=4\cdots\infty$} {
+      \draw[thick] (\x,0.12) -- (\x,-0.12) node[below] {\footnotesize \lbl};
+    }
+    \node[above, inkDark] at (2.2,0.15) {\footnotesize $D_1=2.40$};
+    \node[above, inkDark] at (4.4,0.15) {\footnotesize $D_2=2.88$};
+    \node[above, inkDark] at (6.6,0.15) {\footnotesize $D_3=3.456$};
+    \node[above, inkAccent] at (6.6,0.65) {\footnotesize $\mathbf{+ P_3=61.056}$};
+    \node[above, inkGray] at (9.2,0.15) {\footnotesize $D_4=3.6634\;(g_2=6\%)$};
+    \draw[->, dashed, inkAccent] (9.2,0.6) to[bend right=25] node[above] {\footnotesize $P_3 = D_4/(k-g_2)$} (7.3,0.85);
+    \draw[->, inkDark] (6.6,-0.55) to[bend left=22] node[below] {\footnotesize \textbf{除以 $(1+k)^3$ 折现至 $t=0$}} (0.1,-0.55);
+  \end{tikzpicture}
+  \end{center}
+\end{mybox}
+
+\item \textbf{（第 12 章，10 分）公司自由现金流折现模型（FCFF）企业与股权估值} \quad \tagnote\ 已验算 2026-11-23
+\begin{mybox}{分步解答与采分点}
+  \begin{enumerate}[label=（\arabic*）, leftmargin=2.4em]
+    \item \textbf{计算第 1 年与第 2 年的 EBIT 及 FCFF（4 分）}：
+    核心公式：$\mathrm{EBIT} = \mathrm{EBITDA} - \mathrm{Depreciation}$；
+    $\mathrm{FCFF} = \mathrm{EBIT}(1 - t_c) + \mathrm{Depreciation} - \mathrm{CapEx} - \Delta NWC$。
+    \begin{itemize}[leftmargin=1.2em]
+      \item \textbf{第 1 年（2 分）}：
+      \begin{align*}
+        \mathrm{EBIT}_1 &= 2000 - 400 = \mathbf{1600.00\text{ 万元}} \\
+        \mathrm{FCFF}_1 &= 1600 \times (1 - 25\%) + 400 - 500 - 100 = 1200 + 400 - 500 - 100 = \mathbf{1000.00\text{ 万元}}
+      \end{align*}
+      \item \textbf{第 2 年（2 分）}：
+      \begin{align*}
+        \mathrm{EBIT}_2 &= 2400 - 480 = \mathbf{1920.00\text{ 万元}} \\
+        \mathrm{FCFF}_2 &= 1920 \times (1 - 25\%) + 480 - 600 - 120 = 1440 + 480 - 600 - 120 = \mathbf{1200.00\text{ 万元}}
+      \end{align*}
+    \end{itemize}
+
+    \item \textbf{计算第 3 年预期 $\mathrm{FCFF}_3$ 与第 2 年末终值 $TV_2$（2 分）}：
+    \begin{itemize}[leftmargin=1.2em]
+      \item $\mathrm{FCFF}_3 = \mathrm{FCFF}_2 \times (1 + g) = 1200 \times (1 + 4\%) = \mathbf{1248.00\text{ 万元}}$；（1 分）
+      \item $TV_2 = \dfrac{\mathrm{FCFF}_3}{\mathrm{WACC} - g} = \dfrac{1248.00}{10\% - 4\%} = \dfrac{1248.00}{0.06} = \mathbf{20800.00\text{ 万元}}$。（1 分）
+    \end{itemize}
+
+    \item \textbf{计算企业总价值 $V_{\text{firm}}$、股权总价值 $V_{\text{equity}}$ 与每股内在价值（4 分）}：
+    按 $\mathrm{WACC} = 10\%$ 折现至 $t=0$ 时刻：
+    \begin{align*}
+      PV(\mathrm{FCFF}_1) &= \frac{1000.00}{1.10^1} = 909.0909\text{ 万元} \\
+      PV(\mathrm{FCFF}_2) &= \frac{1200.00}{1.10^2} = \frac{1200.00}{1.21} = 991.7355\text{ 万元} \\
+      PV(TV_2) &= \frac{20800.00}{1.10^2} = \frac{20800.00}{1.21} = 17190.0826\text{ 万元}
+    \end{align*}
+    \begin{itemize}[leftmargin=1.2em]
+      \item \textbf{企业总价值（2 分）}：$V_{\text{firm}} = 909.0909 + 991.7355 + 17190.0826 = 19090.9091 \approx \mathbf{19090.91\text{ 万元}}$；
+      \item \textbf{股权总价值（1 分）}：$V_{\text{equity}} = V_{\text{firm}} - D = 19090.9091 - 6000.00 = \mathbf{13090.91\text{ 万元}}$；
+      \item \textbf{每股内在价值（1 分）}：$P_0 = \dfrac{V_{\text{equity}}}{N} = \dfrac{13090.9091\text{ 万元}}{500\text{ 万股}} = 26.1818 \approx \mathbf{26.18\text{ 元/股}}$。
+    \end{itemize}
+  \end{enumerate}
+\end{mybox}
+
+\begin{warnbox}{高频易错点警示}
+  \tagexam\ 本题对应课堂重点强调的\textbf{“折旧先减后加”铁律}：
+  （1）若直接拿 $\mathrm{EBITDA}(1-t_c)$ 而不加回折旧税盾 $t_c \cdot \mathrm{Dep}$，会严重低估自由现金流（如第 1 年会误算成 $2000 \times 0.75 - 500 - 100 = 900$ 万元，少算了 $400 \times 25\% = 100$ 万元的折旧税盾）；
+  （2）切记 FCFF 折现得到的是\textbf{企业总价值 $V_{\text{firm}}$}，求每股股票价值前必须先减去有息债务市场价值 $D$！
+\end{warnbox}
+
+\end{enumerate}
+
+\end{document}

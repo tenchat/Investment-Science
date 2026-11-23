@@ -1,0 +1,65 @@
+% Common preamble for Investments Review Materials (Ink-saving & Exam ready)
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array,longtable,multirow}
+\usepackage[margin=1.5cm,headheight=14pt,footskip=0.8cm]{geometry}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage[normalem]{ulem}
+\usepackage{fancyhdr}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc}
+\usepackage{multicol}
+
+\definecolor{inkDark}{RGB}{20,45,60}
+\definecolor{inkGray}{RGB}{90,90,90}
+\definecolor{inkAccent}{RGB}{150,40,40}
+\definecolor{inkLight}{RGB}{246,247,248}
+
+\linespread{1.2}
+\setlist{nosep}
+\raggedbottom
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% Ink-saving tcolorbox environments (no heavy fills, thin rules, breakable)
+\newtcolorbox{mybox}[1]{
+  enhanced, breakable,
+  colback=white, colframe=inkDark,
+  colbacktitle=white, coltitle=inkDark,
+  boxrule=0.35pt, leftrule=2pt, arc=0mm,
+  fonttitle=\bfseries\small, title={#1},
+  left=5pt, right=5pt, top=3pt, bottom=3pt,
+  before skip=5pt, after skip=5pt
+}
+
+\newtcolorbox{notebox}[1]{
+  enhanced, breakable,
+  colback=inkLight, colframe=inkGray,
+  colbacktitle=inkLight, coltitle=inkDark,
+  boxrule=0.3pt, leftrule=1.5pt, arc=0mm,
+  fonttitle=\bfseries\small, title={#1},
+  left=5pt, right=5pt, top=3pt, bottom=3pt,
+  before skip=4pt, after skip=6pt
+}
+
+\newtcolorbox{warnbox}[1]{
+  enhanced, breakable,
+  colback=white, colframe=inkAccent,
+  colbacktitle=white, coltitle=inkAccent,
+  boxrule=0.35pt, leftrule=2pt, arc=0mm,
+  fonttitle=\bfseries\small, title={#1},
+  left=5pt, right=5pt, top=3pt, bottom=3pt,
+  before skip=4pt, after skip=5pt
+}
+
+\newcommand{\tagcore}{\textbf{[CORE]}}
+\newcommand{\tagkey}{\textbf{[KEY]}}
+\newcommand{\tagexam}{\textbf{[EXAM]}}
+\newcommand{\tagnote}{\textbf{[NOTE]}}
+\newcommand{\tagtip}{\textbf{[TIP]}}

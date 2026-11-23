@@ -1,0 +1,123 @@
+\documentclass[a4paper,9pt,fontset=fandol]{ctexart}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,array}
+\usepackage[margin=1.1cm]{geometry}
+\usepackage{multicol}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[normalem]{ulem}
+\usepackage{fancyhdr}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins}
+
+\definecolor{inkDark}{RGB}{20,45,60}
+\definecolor{inkAccent}{RGB}{150,40,40}
+\pagestyle{empty}
+\linespread{1.08}
+\setlist{nosep,leftmargin=1.2em}
+\setlength{\columnsep}{0.45cm}
+\setlength{\parindent}{0pt}
+
+\newtcolorbox{cardbox}[1]{
+  enhanced, colback=white, colframe=inkDark,
+  colbacktitle=white, coltitle=inkDark,
+  boxrule=0.35pt, leftrule=1.8pt, arc=0mm,
+  fonttitle=\bfseries\footnotesize, title={#1},
+  left=3pt, right=3pt, top=2pt, bottom=2pt,
+  before skip=3pt, after skip=3pt
+}
+
+\begin{document}
+\begin{center}
+  {\large\bfseries 《投资学》考前终极一页速查卡}\quad{\footnotesize 重庆大学经管学院 · 张昱老师 · 闭卷可带计算器 · 不考基本面与技术分析}
+\end{center}
+\vspace{-4pt}
+
+\begin{multicols}{2}
+\footnotesize
+
+\begin{cardbox}{1. 核心公式速查（Ch2--Ch4 金融工具、交易与基金）}
+\begin{itemize}
+  \item \textbf{国库券收益率}：$r_{BD}=\frac{F-P}{F}\frac{360}{n} < r_{BEY}=\frac{F-P}{P}\frac{365}{n} < EAR=(1+\frac{F-P}{P})^{365/n}-1$
+  \item \textbf{市政债免税等价}：$r_{\text{税后}}=r_t(1-t)$；$r_t^*=\frac{r_m}{1-t}$；临界税率 $t^*=1-\frac{r_m}{r_t}$
+  \item \textbf{除权除息基准价}：$P_{\text{除}}=\frac{P_{\text{收}}+k_{\text{配}}P_{\text{配}}-D}{1+k_{\text{送}}+k_{\text{转}}+k_{\text{配}}}$（注意“10派X送Y配Z”先除以10）
+  \item \textbf{价格加权除数调整}：$d_{\text{新}}=\frac{\sum P_{\text{调整后}}}{I_{\text{旧}}}$；\textbf{市值加权}：$I_t=\frac{\sum P_{it}Q_{it}}{\sum P_{i0}Q_{i0}}I_0$
+  \item \textbf{可转债}：转换比率$=$面值$/$转换价；转换价值$=$转换比率$\times S$
+  \item \textbf{融资买入保证金}：$\text{比例}=\frac{N P - \text{借款}}{N P}$；触发价 $P^*=\frac{\text{借款}}{N(1-m)}$
+  \item \textbf{融券卖空保证金}：$\text{比例}=\frac{\text{总现金}-N P}{N P}$；触发价 $P^*=\frac{\text{总现金}}{N(1+m)}$
+  \item \textbf{基金净值}：$NAV=\frac{\text{总资产}-\text{总负债}}{\text{总份额}}$；双边交易成本拖累 $=2\times c\times\text{换手率}$
+  \item \textbf{外扣法认/申购}：$\text{净额}=\frac{\text{总额}}{1+f}$，$\text{费用}=\text{总额}-\text{净额}$，$\text{份额}=\frac{\text{净额}}{NAV_0}$
+  \item \textbf{赎回净额}：$\text{份额}\times NAV_1\times(1-f_{\text{赎}})$
+\end{itemize}
+\end{cardbox}
+
+\begin{cardbox}{2. 核心公式速查（Ch5--Ch10 组合、指数与定价）}
+\begin{itemize}
+  \item \textbf{二次效用函数}：$U=E(r)-\frac{1}{2}A\sigma^2$（$E(r),\sigma$ 必须用\textbf{小数}代入！）
+  \item \textbf{资本配置线 CAL}：$E(r_C)=r_f+S_P\sigma_C$，$S_P=\frac{E(r_P)-r_f}{\sigma_P}$；最优比例 $y^*=\frac{E(r_P)-r_f}{A\sigma_P^2}$
+  \item \textbf{两资产最小方差 MVP}：$w_D(\min)=\frac{\sigma_E^2-\text{Cov}_{DE}}{\sigma_D^2+\sigma_E^2-2\text{Cov}_{DE}}$
+  \item \textbf{两资产最优风险组合 $P^*$（必考！）}：
+  $$w_D^*=\frac{E(R_D)\sigma_E^2-E(R_E)\text{Cov}_{DE}}{E(R_D)\sigma_E^2+E(R_E)\sigma_D^2-[E(R_D)+E(R_E)]\text{Cov}_{DE}}$$
+  其中 $E(R_i)=E(r_i)-r_f$；总配置：无风险 $1-y^*$，资产 $D$ 为 $y^*w_D^*$，资产 $E$ 为 $y^*w_E^*$。
+  \item \textbf{单指数模型}：$R_i=\alpha_i+\beta_i R_M+e_i$；风险分解 $\sigma_i^2=\beta_i^2\sigma_M^2+\sigma^2(e_i)$；$\text{Cov}_{ij}=\beta_i\beta_j\sigma_M^2$；$R^2=\frac{\beta_i^2\sigma_M^2}{\sigma_i^2}$；信息比率 $IR=\frac{\alpha_A}{\sigma(e_A)}$
+  \item \textbf{CAPM 与 SML}：$E(r_i)=r_f+\beta_i[E(r_M)-r_f]$，$\beta_i=\frac{\text{Cov}(r_i,r_M)}{\sigma_M^2}$；均衡 $\alpha=0$；$\alpha>0$ 低估买入，$\alpha<0$ 高估卖出。
+  \item \textbf{APT 多因素}：$E(r_i)=r_f+\sum_{k=1}^K \beta_{ik}RP_k$；Fama-French 三因素：$R_M-r_f$、SMB、HML（五因素加 RMW、CMA）。
+\end{itemize}
+\end{cardbox}
+
+\begin{cardbox}{3. 核心公式速查（Ch12 股权估值——必考大题！）}
+\begin{itemize}
+  \item \textbf{不变增长 DDM}：$V_0=\frac{D_1}{k-g}=\frac{D_0(1+g)}{k-g}$（$k>g$），$g=ROE\times b$
+  \item \textbf{两阶段 DDM}：$V_0=\sum_{t=1}^T\frac{D_t}{(1+k)^t}+\frac{P_T}{(1+k)^T}$，$P_T=\frac{D_{T+1}}{k-g_2}$
+  \item \textbf{领先市盈率与 PVGO}：$\frac{P_0}{E_1}=\frac{1-b}{k-ROE\cdot b}$；$P_0=\frac{E_1}{k}+PVGO$（$ROE>k\Rightarrow PVGO>0$）
+  \item \textbf{自由现金流 FCFF}：$FCFF=EBIT(1-t_c)+\text{折旧}-CapEx-\Delta NWC$
+  \item \textbf{股权自由现金流 FCFE}：$FCFE=FCFF-\text{利息}(1-t_c)+\text{净新增债务}$
+  \item \textbf{股权价值}：$V_{\text{equity}}=V_{\text{firm}}-V_{\text{debt}}$（FCFF 用 $WACC$ 折现，FCFE 用 $k_E$ 折现）
+\end{itemize}
+\end{cardbox}
+
+\begin{cardbox}{4. 四条关键直线终极对比（高频简答/画图）}
+\centering
+\scriptsize
+\begin{tabular}{@{}lllll@{}}
+\toprule
+直线 & 横/纵轴 & 截距 & 斜率 & 适用对象 \\
+\midrule
+CAL & $\sigma_C / E(r_C)$ & $r_f$ & $S_P$ & 任意风险组合+无风险 \\
+CML & $\sigma_C / E(r_C)$ & $r_f$ & $S_M$ & 仅有效组合(含$M$) \\
+SML & $\beta_i / E(r_i)$ & $r_f$ & $E(r_M)-r_f$ & 任意单资产与组合 \\
+SCL & $R_M / R_i$ & $\alpha_i$ & $\beta_i$ & 单证券超额收益回归 \\
+\bottomrule
+\end{tabular}
+\end{cardbox}
+
+\begin{cardbox}{5. 高频简答题采分点速背}
+\begin{enumerate}
+  \item \textbf{期权 vs 期货}：权利义务对称性（非对称 vs 对称）、初始费用（期权费 vs 零成本交保证金）、损益结构（非线性 vs 线性）、履约方式（可放弃 vs 必须履约或平仓）。
+  \item \textbf{开放式 vs 封闭式基金}：份额可变 vs 固定；按 NAV 申赎 vs 交易所按市价买卖（常折价）；无固定存续期 vs 有期限；需留现金备赎回 vs 可全仓长期投资。
+  \item \textbf{ETF 套利}：市价$>NAV$（溢价）$\to$买一篮子股票$\to$一级市场申购 ETF$\to$二级市场卖出 ETF；市价$<NAV$（折价）$\to$反向操作。
+  \item \textbf{分离定理}：Step 1 找唯一最优风险组合 $P^*$（技术任务，与个人风险厌恶无关）；Step 2 按个人 $A$ 配置 $P^*$ 与无风险资产（个人偏好）。
+  \item \textbf{CAPM vs 单指数模型}：CAPM 是均衡定价模型（$\alpha=0$，理论全市场组合 $M$ 不可观测）；单指数是统计回归模型（允许 $\alpha\neq 0$ 选股，用可观测市场指数代理）。
+  \item \textbf{APT vs CAPM}：APT 基于一价定律与无套利（仅3条宽松假设，允许多因子，对充分分散化组合严格成立）；CAPM 基于均值-方差均衡优化（假设严苛，单因子，对所有单资产成立）。
+  \item \textbf{有效市场三种形态}：弱式（历史价量$\to$技术分析无效）$\supset$ 半强式（公开信息$\to$基本面也无效）$\supset$ 强式（含内幕$\to$均无效）。
+  \item \textbf{行为金融（约2分选择）}：信息处理误差（预测错误、过度自信、保守偏差、样本忽视/代表性）；行为偏误（框定、心理账户、后悔规避、前景理论）。
+\end{enumerate}
+\end{cardbox}
+
+\begin{cardbox}{6. 考场十大高频避坑清单}
+\begin{enumerate}
+  \item \textbf{DDM 分子必用 $D_1$}：题干给“刚刚发放股利 $D_0$”必须先乘 $(1+g)$，严禁直接用 $D_0/(k-g)$！
+  \item \textbf{市盈率分母用 $E_1$}：理论领先市盈率为 $P_0/E_1$，切勿误用 $E_0$。
+  \item \textbf{FCFF 折旧“先减后加”}：算应税利润 EBIT 先减折旧，算现金流再加回折旧！
+  \item \textbf{实物 vs 金融资产}：专利/商誉/教育是\textbf{实物资产}，纸币/合约是\textbf{金融资产}。
+  \item \textbf{我国现行 IPO 制度}：审批制 $\to$ 核准制 $\to$ \textbf{注册制}（现行）。
+  \item \textbf{集合竞价 vs 连续竞价}：开盘前集合竞价，开盘后连续竞价。
+  \item \textbf{基金申购必用外扣法}：净额 $=$ 总额$/(1+f)$，切勿用总额$\times(1-f)$。
+  \item \textbf{效用与 $y^*$ 小数代入}：$E(r),\sigma$ 必须化成小数（如 $0.12, 0.20$）。
+  \item \textbf{两资产 $P^*$ 代入超额收益}：公式中必须是 $E(R_i)=E(r_i)-r_f$，非 $E(r_i)$。
+  \item \textbf{两阶段 DDM 终值折现期}：$P_T=D_{T+1}/(k-g_2)$ 位于第 $T$ 年末，折现用 $(1+k)^T$ 非 $T+1$！
+\end{enumerate}
+\end{cardbox}
+
+\end{multicols}
+\end{document}

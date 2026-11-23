@@ -1,0 +1,959 @@
+\documentclass[a4paper,oneside,zihao=5,fontset=fandol]{ctexbook}
+\input{preamble.tex}
+
+% 星级版覆盖定义：使用 amssymb 矢量实心星 \bigstar，黑白打印清晰无缺字
+\renewcommand{\tagexam}{\textbf{$\bigstar\bigstar\bigstar\bigstar\bigstar$}\,}
+\renewcommand{\tagcore}{\textbf{$\bigstar\bigstar\bigstar\bigstar$}\,}
+\renewcommand{\tagkey}{\textbf{$\bigstar\bigstar\bigstar$}\,}
+\renewcommand{\tagnote}{\textbf{$\bigstar\bigstar$}\,}
+\renewcommand{\tagtip}{\textbf{$\bigstar$}\,}
+
+\ctexset{
+  chapter/break=\par,
+  chapter/beforeskip=10pt,
+  chapter/afterskip=6pt,
+  chapter/format=\Large\bfseries\color{inkDark},
+  section/format=\large\bfseries\color{inkDark},
+  subsection/format=\normalsize\bfseries\color{inkDark}
+}
+\fancyhead[L]{Investments (CQU)}
+\fancyhead[R]{Chapter Summary}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries\color{inkDark} 《投资学》期末复习全量知识点汇总（省墨讲义版）}\\[4pt]
+  {\small\color{inkGray} 重庆大学经济与工商管理学院 \quad 主讲：张昱 \quad 教材：博迪《投资学》}
+\end{center}
+
+\begin{mybox}{考情简报与备考总纲}
+\begin{itemize}
+  \item \tagexam\ \textbf{考核形式与题型结构}：闭卷笔试（120分钟，\textbf{可带计算器}），满分 100 分。题型为：\textbf{单项选择题}（15--20题，约30--40分）+\textbf{简答与分析题}（3--5题，约20分）+\textbf{计算题}（4题左右，约40分）。
+  \item \tagcore\ \textbf{必考 11 章范围}：第1章 投资环境、第2章 资产类别和金融工具、第3章 证券如何交易、第4章 共同基金与投资公司、第5章 风险厌恶与资本配置、第6章 最优风险资产组合、第8章 指数模型、第9章 资本资产定价模型（CAPM）、第10章 套利定价理论（APT）与多因素模型、第11章 有效市场假说与行为金融、第12章 股权估值模型。
+  \item \tagkey\ \textbf{严格排除范围}：\textbf{第7章（基本面分析：宏观经济、行业与财务报表分析）}与\textbf{《技术分析》}均不在期末试卷考查范围内，请勿在考前耗费时间。
+  \item \tagnote\ \textbf{必考计算大题四主线}：（1）市政债免税等价 / 股票除权除息 / 股价指数调整 / 融资融券保证金追加 / 基金外扣法申赎；（2）CAL 与效用最大化 $y^*$ / 马科维茨最优风险组合 $P^*$ 与分离定理；（3）单指数模型风险分解、SCL 与 CAPM/SML $\alpha$ 判断；（4）DDM 两阶段估值、领先市盈率 $P_0/E_1$ 与 PVGO、FCFF/FCFE（折旧先减后加）。
+  \item \tagtip\ \textbf{高频术语勘误}：（1）DDM 股利贴现模型分子为下一期预期股利 $D_1$（切勿误写为当期股利 $D_0$ 或听写误字 $B_1$）；（2）APT 无套利定价推导依据为\textbf{一价定律（Law of One Price）}（切勿误写为“比价定律”）。
+\end{itemize}
+\end{mybox}
+
+% ============================================================
+\chapter{投资环境}
+% ============================================================
+
+\section{实物资产与金融资产}
+
+\tagcore\ \textbf{核心区分（选择题高频考点）}：全社会的真实财富最终取决于\textbf{实物资产}的生产能力，而\textbf{金融资产}只是对实物资产所产生收益的索取权。
+
+\medskip
+\begin{center}
+\begin{tabular}{p{2.2cm}p{5.5cm}p{5.5cm}p{2.4cm}}
+\toprule
+\textbf{对比维度} & \textbf{实物资产（Real Assets）} & \textbf{金融资产（Financial Assets）} & \textbf{典型示例} \\
+\midrule
+本质属性 & 直接用于生产商品和提供服务的物质或无形资源 & 对实物资产所产生未来现金流或收入的索取权（合约凭证） & 实物：土地、厂房、机器、专利、人力资本 \\
+财富创造 & \textbf{直接创造}社会净财富（决定经济体总产出） & \textbf{不直接创造}社会财富，但实现财富与风险的跨期、跨主体分配 & 金融：股票、债券、银行存款、期货、期权 \\
+资产负债表 & 仅作为资产出现在持有者的资产端，无对应负债 & 一方的金融资产必然是另一方的金融负债，\textbf{全社会汇总时相互抵消} & 金融资产分三类：固定收益、权益、衍生品 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\medskip
+
+\begin{warnbox}{易错辨析：专利权与知识资本属于哪类资产}
+专利权、商誉、技术专长与人力资本虽然没有物理形态，但它们\textbf{直接参与产品与服务生产并创造价值}，因此在投资学中属于\textbf{实物资产}，而非金融资产。
+\end{warnbox}
+
+\section{投资三要素、金融市场功能与投资过程}
+
+\begin{enumerate}
+  \item \textbf{投资的定义与三要素}：投资是为了获取未来的不确定收益而牺牲当前确定消费的行为。三大核心要素为：\textbf{时间}（当前投入换取未来回报）、\textbf{收益}（补偿延迟消费与通货膨胀）、\textbf{风险}（未来收益的不确定性，风险与预期收益正相关）。
+  \item \tagkey\ \textbf{金融市场的四大经济功能}：
+  \begin{itemize}
+    \item \textbf{信息作用}：通过市场价格引导资本流向高效率企业（资源配置）。
+    \item \textbf{消费时机选择}：通过储蓄与借贷实现跨期消费平滑。
+    \item \textbf{风险分配}：将风险转移给最愿意且最有能力承担风险的投资者。
+    \item \textbf{所有权与经营权分离}：现代股份公司通过股权市场实现大规模筹资与专业化管理（由此产生\textbf{代理问题}，可通过绩效薪酬、董事会监督、敌意收购等机制缓解）。
+  \end{itemize}
+  \item \textbf{投资过程与决策层次}：
+  \begin{itemize}
+    \item \textbf{资产配置（Asset Allocation）}：在大类资产（股票、债券、货币工具等）之间分配资金比例，是决定组合长期收益与风险的最主要因素（自上而下法的第一步）。
+    \item \textbf{证券选择（Security Selection）}：在既定大类资产内部挑选具体证券（依靠证券分析识别被低估资产）。
+    \item \textbf{风险--收益权衡与市场有效性}：若市场高度有效，\textbf{消极管理}（持有分散化指数基金）优于试图战胜市场的\textbf{积极管理}（择时与选股）。
+  \end{itemize}
+\end{enumerate}
+
+% ============================================================
+\chapter{资产类别和金融工具}
+% ============================================================
+
+\section{货币市场工具（期限 $\le 1$ 年、高流动性、低风险）}
+
+\begin{itemize}
+  \item \textbf{国库券（T-bills）}：政府发行的短期贴现债券，以低于面值价格发行、到期按面值兑付，近似无风险。
+  \item \textbf{大额可转让定期存单（CDs）}、\textbf{商业票据（CP，大型高信用企业发行的无担保短期票据）}、\textbf{银行承兑汇票（BA，常用于国际贸易）}、\textbf{联邦基金与同业拆借利率（LIBOR/SOFR/SHIBOR）}。
+  \item \tagcore\ \textbf{回购协议（Repo）与逆回购（Reverse Repo）}：
+  \begin{itemize}
+    \item \textbf{回购（正回购）}：证券持有人（融资方）将国债等高信用证券卖给资金方，同时约定在未来某日以略高价格买回，本质是\textbf{以证券为质押的短期抵押借款}。
+    \item \textbf{逆回购}：从资金出借方视角看，先买入证券并约定未来卖回，本质是\textbf{短期抵押贷款}。
+  \end{itemize}
+  \item \tagkey\ \textbf{欧洲美元（Eurodollars）}：存放在\textbf{美国境外银行}或美国银行境外分支机构的\textbf{美元存款}（与地理位置是否在欧洲无关，只要在美国境外且以美元计价即称为欧洲美元，不受美联储存款准备金管制）。
+\end{itemize}
+
+\section{资本市场固定收益工具：国际债券与市政债券}
+
+\begin{enumerate}
+  \item \tagcore\ \textbf{外国债券 vs 欧洲债券（选择题常考区分）}：
+  \medskip
+  \begin{center}
+  \begin{tabular}{p{2.4cm}p{5.5cm}p{5.5cm}}
+  \toprule
+  \textbf{类型} & \textbf{定义（发行人、发行地与计价货币）} & \textbf{典型案例} \\
+  \midrule
+  \textbf{外国债券} & 外国发行人在东道国市场发行、以\textbf{东道国货币}计价的债券 & 扬基债券（美国美元）、武士债券（日本日元）、熊猫债券（中国人民币） \\
+  \textbf{欧洲债券} & 发行人在某货币发行国之外的市场发行、以\textbf{非东道国货币}计价的债券 & 中国企业在伦敦发行美元债；美国企业在东京发行欧元债 \\
+  \bottomrule
+  \end{tabular}
+  \end{center}
+  \medskip
+
+  \item \tagexam\ \textbf{市政债券（Municipal Bonds）免税等价计算}：地方政府发行的市政债券利息免征联邦所得税。设投资者边际税率为 $t$，免税市政债收益率为 $r_m$，应税债券收益率为 $r$：
+  \[
+    r(1 - t) = r_m \quad \Longrightarrow \quad \text{等价应税收益率 } r = \frac{r_m}{1 - t}, \qquad \text{无差异临界税率 } t^* = 1 - \frac{r_m}{r}
+  \]
+  \textbf{决策规则}：若投资者实际边际税率 $t > t^*$，选择免税市政债更合算；若 $t < t^*$，选择应税债更合算。
+\end{enumerate}
+
+\section{权益证券、除权除息与股票市场指数}
+
+\begin{enumerate}
+  \item \textbf{普通股 vs 优先股}：
+  \begin{itemize}
+    \item \textbf{普通股}：享有\textbf{剩余索取权}（清偿顺序最后）与\textbf{有限责任}（最大损失限于出资额），拥有投票权，股利不固定。
+    \item \textbf{优先股}：股利通常固定，派息与清算顺序优先于普通股但次于债权人，一般\textbf{无投票权}，常具累积性与可赎回性，兼具债券与股票双重特征（公司不付优先股股利不构成法律破产）。
+  \end{itemize}
+  \item \tagexam\ \textbf{股票除权除息参考价计算（高频计算点）}：设股权登记日收盘价为 $P_0$，每股现金红利为 $D$，每股送股（或转增股）比例为 $S$，每股配股比例为 $R$，配股价为 $P_R$，则次日除权除息参考价为：
+  \[
+    P_{\text{XR/XD}} = \frac{P_0 - D + R \cdot P_R}{1 + S + R}
+  \]
+  \begin{notebox}{特例记忆}
+  纯派现（除息）：$P_{\text{XD}} = P_0 - D$；纯送股/转增（除权）：$P_{\text{XR}} = \frac{P_0}{1+S}$；既派现又送股：$P = \frac{P_0 - D}{1+S}$。除权除息后投资者持股市值加现金红利总额理论上不变。
+  \end{notebox}
+  \item \tagexam\ \textbf{股票市场指数的三种加权方式与道琼斯除数调整}：
+  \begin{itemize}
+    \item \textbf{价格加权指数（如道琼斯工业平均指数 DJIA、日经225）}：以成分股股价算术平均为基础，高价股权重高。当某成分股发生\textbf{拆股或除权}时，为保证指数连续不跳水，必须调整除数 $d_{\text{new}}$：
+    \[
+      \frac{\sum P_{\text{拆股前}}}{d_{\text{old}}} = \frac{\sum P_{\text{拆股后}}}{d_{\text{new}}} \quad \Longrightarrow \quad d_{\text{new}} = d_{\text{old}} \cdot \frac{\sum P_{\text{拆股后}}}{\sum P_{\text{拆股前}}}
+    \]
+    \item \textbf{市值加权指数（如 S\&P 500、沪深300、上证综指）}：按成分股总市值（或流通市值）加权，大盘股影响大，\textbf{拆股时市值不变，无需调整除数}。计算公式：$\text{指数}_t = \text{基期指数} \times \frac{\sum P_{i,t} Q_{i,t}}{\sum P_{i,0} Q_{i,0}}$。
+    \item \textbf{等权重指数}：对每只成分股投入相同金额（相当于每期组合收益率取算术平均），需定期再平衡。
+  \end{itemize}
+\end{enumerate}
+
+\section{衍生金融工具与含权债券}
+
+\begin{enumerate}
+  \item \tagcore\ \textbf{期权（Options）}：赋予买方在约定时间以约定行权价 $X$ 买入（\textbf{看涨期权 Call}）或卖出（\textbf{看跌期权 Put}）标的资产的\textbf{权利而非义务}。\textbf{欧式期权}仅能在到期日行权；\textbf{美式期权}可在到期日及之前任意交易日行权（故同等条件下美式期权价格 $\ge$ 欧式期权）。设到期标的价为 $S_T$，期权费为 $c$（看涨）或 $p$（看跌）：
+  \begin{itemize}
+    \item 看涨期权买方（Long Call）：到期价值 $\max(S_T - X, 0)$，净损益 $\max(S_T - X, 0) - c$（盈亏平衡点 $X + c$）。
+    \item 看跌期权买方（Long Put）：到期价值 $\max(X - S_T, 0)$，净损益 $\max(X - S_T, 0) - p$（盈亏平衡点 $X - p$）。
+    \item 期权卖方（Short Call / Short Put）的损益与买方\textbf{完全互为相反数}（零和博弈），卖方最大收益仅为所收期权费，承担履约义务。
+  \end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.85, >=Stealth]
+  % Left: Long Call
+  \begin{scope}
+    \draw[->, thick] (0,0) -- (5.5,0) node[right] {$S_T$};
+    \draw[->, thick] (0,-1.8) -- (0,2.8) node[above] {净损益};
+    \draw[dashed, inkGray] (0,-0.8) -- (2.2,-0.8);
+    \node[left] at (0,-0.8) {$-c$};
+    \draw[very thick, inkDark] (0,-0.8) -- (2.2,-0.8) -- (4.8,1.8);
+    \fill[inkDark] (2.2,0) circle (1.5pt) node[above] {$X$};
+    \fill[inkAccent] (3.0,0) circle (2pt) node[below right] {$X+c$};
+    \draw[dotted, inkGray] (2.2,0) -- (2.2,-0.8);
+    \node[above, font=\small\bfseries] at (2.7,2.4) {看涨期权买方（Long Call）};
+    \node[right, font=\scriptsize, inkDark] at (3.6,1.3) {斜率 $+1$};
+  \end{scope}
+  % Right: Long Put
+  \begin{scope}[xshift=7.5cm]
+    \draw[->, thick] (0,0) -- (5.5,0) node[right] {$S_T$};
+    \draw[->, thick] (0,-1.8) -- (0,2.8) node[above] {净损益};
+    \draw[dashed, inkGray] (0,-0.8) -- (3.0,-0.8);
+    \node[left] at (0,-0.8) {$-p$};
+    \draw[very thick, inkDark] (0,2.2) -- (3.0,-0.8) -- (5.0,-0.8);
+    \fill[inkDark] (3.0,0) circle (1.5pt) node[above] {$X$};
+    \fill[inkAccent] (2.2,0) circle (2pt) node[below left] {$X-p$};
+    \draw[dotted, inkGray] (3.0,0) -- (3.0,-0.8);
+    \node[left, font=\scriptsize] at (0,2.2) {$X-p$};
+    \node[above, font=\small\bfseries] at (2.7,2.4) {看跌期权买方（Long Put）};
+    \node[right, font=\scriptsize, inkDark] at (0.7,1.4) {斜率 $-1$};
+  \end{scope}
+\end{tikzpicture}
+\caption{看涨期权与看跌期权买方到期净损益图}
+\end{figure}
+
+  \item \tagcore\ \textbf{期货（Futures）}：在交易所交易的标准化远期合约，约定未来以期货价 $F_0$ 买入（\textbf{多头 Long}）或卖出（\textbf{空头 Short}）标的资产。多头到期损益为 $S_T - F_0$，空头到期损益为 $F_0 - S_T$，损益完全对称。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.85, >=Stealth]
+  \draw[->, thick] (0,0) -- (6.5,0) node[right] {$S_T$};
+  \draw[->, thick] (0,-2.3) -- (0,2.5) node[above] {到期损益};
+  \draw[very thick, inkDark] (0.8,-2.0) -- (5.2,2.0) node[right, font=\small] {多头 Long: $S_T - F_0$};
+  \draw[very thick, inkAccent, dashed] (0.8,2.0) -- (5.2,-2.0) node[right, font=\small] {空头 Short: $F_0 - S_T$};
+  \fill[black] (3.0,0) circle (2pt) node[below=4pt] {$F_0$};
+\end{tikzpicture}
+\caption{期货多头与空头到期损益线图}
+\end{figure}
+
+  \item \tagexam\ \textbf{期权与期货的相同点与核心区别（简答题必背）}：
+  \medskip
+  \begin{center}
+  \begin{tabular}{p{2.3cm}p{6.0cm}p{6.0cm}}
+  \toprule
+  \textbf{比较维度} & \textbf{期货（Futures）} & \textbf{期权（Options）} \\
+  \midrule
+  相同点 & \multicolumn{2}{p{12.4cm}}{均为标准化衍生金融合约，均用于套期保值与投机，均具有高杠杆效应，价值均衍生自标的资产价格。} \\
+  权利与义务 & 买卖双方均负有\textbf{对等的履约义务} & \textbf{不对称}：买方只有权利无义务，卖方只有义务无权利 \\
+  初期费用 & 签约时无需支付权利金，双方均需缴纳保证金 & 买方须向卖方支付不可退还的\textbf{期权费}，仅卖方交保证金 \\
+  损益结构 & 线性对称（收益无限、潜在亏损也极大） & 非线性不对称（买方亏损有限、收益无限；卖方反之） \\
+  \bottomrule
+  \end{tabular}
+  \end{center}
+  \medskip
+
+  \item \textbf{含权债券（可赎回债券与可转换债券）}：
+  \begin{itemize}
+    \item \textbf{可赎回债券（Callable Bond）}：发行人拥有在利率下降时按约定赎回价提前购回债券的权利（等价于普通债券\textbf{减去}一份发行人持有的看涨期权），故其票面利率通常\textbf{高于}同条件不可赎回债券，价格存在上升封顶效应。
+    \item \textbf{可转换债券（Convertible Bond）}：持有人有权按约定\textbf{转换比例}将债券转换为发行人普通股（等价于普通债券\textbf{加上}一份看涨期权），故其票面利率通常\textbf{低于}同条件普通债券。转换价值 $= \text{转换比例} \times \text{当前股价}$，转换平价 $= \text{债券市价} / \text{转换比例}$。
+  \end{itemize}
+\end{enumerate}
+
+% ============================================================
+\chapter{证券如何交易}
+% ============================================================
+
+\section{一级市场、二级市场与我国发行制度演变}
+
+\begin{enumerate}
+  \item \textbf{一级市场（发行市场）vs 二级市场（流通市场）}：一级市场是企业通过投资银行（承销商）首次公开发行（IPO）或增发新证券筹集资金的场所，\textbf{发行人直接获得资金}；二级市场是已发行证券在投资者之间流通交易的场所，\textbf{发行人不获取资金}，但其为一级市场提供流动性与价格发现功能。
+  \item \textbf{承销方式}：包销（Firm Commitment，投行承担销售失败风险）与代销（Best Efforts，投行仅尽力推销、不承担包销风险）。IPO 常见\textbf{抑价现象（Underpricing）}，即上市首日收盘价显著高于发行价。
+  \item \tagcore\ \textbf{我国股票发行制度的三阶段演变（选择题必考）}：
+  \begin{itemize}
+    \item \textbf{审批制}（1999年7月1日前）：计划额度管理、行政实质审批与行政定价。
+    \item \textbf{核准制}（1999年7月1日起）：有指标无额度，证监会发审委与保荐机构共同进行实质性盈利审核。
+    \item \textbf{注册制}（2023年3月起全面落地主板、科创板、创业板、北交所）：\textbf{以信息披露为核心}，交易所审核信息披露完整性与合规性，证监会负责最终注册，市场化程度最高（注册制不等于“随便上市”，信息造假仍会被否决与退市）。
+  \end{itemize}
+\end{enumerate}
+
+\section{市场结构、委托指令、竞价机制与交易费用}
+
+\begin{enumerate}
+  \item \textbf{四类交易市场}：直接搜寻市场（买卖双方自行寻找对手，流动性最差）、经纪人市场（经纪人撮合赚佣金，如房产/大宗交易）、做市商市场（Dealer Market，如 NASDAQ，做市商报出买入价 Bid 与卖出价 Ask，赚取\textbf{买卖价差 Bid-Ask Spread}）、拍卖市场（Auction Market，如上交所/深交所/NYSE，所有订单集中竞价）。
+  \item \tagkey\ \textbf{四类委托指令}：
+  \begin{itemize}
+    \item \textbf{市价委托（Market Order）}：按当前市场最优价格立即成交，成交快但价格不确定（A股受涨跌停限制）。
+    \item \textbf{限价委托（Limit Order）}：限定最高买入价或最低卖出价，保证成交价格但不保证立即成交。
+    \item \textbf{止损卖出指令（Stop-Loss Order）}：当市价跌至或低于设定止损价时，自动转为市价卖单，用于限制多头亏损。
+    \item \textbf{止损买入指令（Stop-Buy Order）}：当市价涨至或高于设定止损价时，自动转为市价买单，常用于\textbf{卖空者防范股价暴涨风险}。
+  \end{itemize}
+  \item \tagcore\ \textbf{A股竞价原则与时间划分}：
+  \begin{itemize}
+    \item \textbf{竞价原则}：价格优先、时间优先（同等条件下数量优先）。
+    \item \textbf{集合竞价（9:15--9:25）}：9:25 集中一次撮合，确定成交价的三原则为：（1）可实现\textbf{最大成交量}；（2）高于该价的买单与低于该价的卖单全部成交；（3）与该价相同的买方或卖方至少一方全部成交。
+    \item \textbf{连续竞价（9:30--11:30，13:00--15:00）}：对买卖申报逐笔连续撮合（注：深交所及上交所收盘前 14:57--15:00 亦设收盘集合竞价）。
+  \end{itemize}
+  \item \textbf{A股交易费用构成}：
+  \begin{itemize}
+    \item \textbf{佣金}：买卖双向收取，不超过成交金额的 $0.3\%$（千分之三），单笔不足 5 元按 5 元收。
+    \item \textbf{过户费}：买卖双向收取（课件口径：上交所按成交面额 $0.1\%$（千分之一）、起点 1 元，深交所免收；现行实务为沪深统一按成交金额 $0.001\%$，具体以题干给定费率为准）。
+    \item \textbf{印花税}：\textbf{仅向卖出方单边征收}（按成交金额乘以给定税率，买入不收）。
+  \end{itemize}
+\end{enumerate}
+
+\section{保证金交易：融资买入与融券卖空}
+
+\tagexam\ \textbf{必考计算大题核心}：无论融资还是融券，核心逻辑均为\textbf{当前保证金比例 $=$ 投资者自有权益 $/$ 股票当前市值}，当实际保证金比例跌破\textbf{维持保证金比例 $m$} 时触发\textbf{追加保证金通知（Margin Call）}。
+
+\begin{enumerate}
+  \item \textbf{融资买入（Buying on Margin，看涨加杠杆）}：设初始买入 $N$ 股，每股价格 $P_0$，初始保证金比例 $IM$，借款总额 $L = N P_0 (1 - IM)$（若计借款年利率 $r_b$，期末需还本付息 $L(1+r_b)$）。当股价变为 $P$ 时：
+  \[
+    \text{自有权益} = N P - L, \qquad \text{实际保证金比例} = \frac{N P - L}{N P}
+  \]
+  令 $\frac{N P^* - L}{N P^*} = m$，解得\textbf{融资追加保证金触发价}（股价跌破 $P^*$ 时触发）：
+  \[
+    P^* = \frac{L}{N(1 - m)} = P_0 \cdot \frac{1 - IM}{1 - m}
+  \]
+  \item \textbf{融券卖空（Short Sale，看跌借股卖出）}：借入 $N$ 股按 $P_0$ 卖出得卖空收入 $N P_0$，再存入初始保证金 $N P_0 \cdot IM$，券商账户抵押总资金为 $C = N P_0 (1 + IM)$。当股价涨至 $P$ 时，负债（须买回股票市值）为 $N P$：
+  \[
+    \text{自有权益} = C - N P, \qquad \text{实际保证金比例} = \frac{C - N P}{N P}
+  \]
+  令 $\frac{C - N P^*}{N P^*} = m$，解得\textbf{融券追加保证金触发价}（股价涨破 $P^*$ 时触发）：
+  \[
+    P^* = \frac{C}{N(1 + m)} = P_0 \cdot \frac{1 + IM}{1 + m}
+  \]
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  node distance=0.6cm and 0.9cm,
+  box/.style={rectangle, draw=inkDark, thick, rounded corners=2pt, align=center, font=\scriptsize, minimum height=0.8cm, inner sep=4pt},
+  warn/.style={rectangle, draw=inkAccent, thick, fill=inkLight, rounded corners=2pt, align=center, font=\scriptsize, minimum height=0.8cm, inner sep=4pt},
+  >=Stealth
+]
+  % Top row: Margin Buying
+  \node[box] (m1) {\textbf{融资买入（看涨）}\\自有资金 $N P_0 \cdot IM$\\借入资金 $L=N P_0(1-IM)$};
+  \node[box, right=of m1] (m2) {股价\textbf{下跌}至 $P$\\权益 $=NP-L$\\保证金率 $=\dfrac{NP-L}{NP}$};
+  \node[warn, right=of m2] (m3) {若 $P \le P^* = \dfrac{L}{N(1-m)}$\\触发 \textbf{Margin Call}\\须补足保证金或强平};
+  \draw[->, thick, inkDark] (m1) -- (m2);
+  \draw[->, thick, inkAccent] (m2) -- (m3);
+
+  % Bottom row: Short Sale
+  \node[box, below=0.7cm of m1] (s1) {\textbf{融券卖空（看跌）}\\卖空收入 $N P_0$\\总抵押金 $C=N P_0(1+IM)$};
+  \node[box, right=of s1] (s2) {股价\textbf{上涨}至 $P$\\权益 $=C-NP$\\保证金率 $=\dfrac{C-NP}{NP}$};
+  \node[warn, right=of s2] (s3) {若 $P \ge P^* = \dfrac{C}{N(1+m)}$\\触发 \textbf{Margin Call}\\须补足保证金或强平};
+  \draw[->, thick, inkDark] (s1) -- (s2);
+  \draw[->, thick, inkAccent] (s2) -- (s3);
+\end{tikzpicture}
+\caption{融资买入与融券卖空保证金追加机制流程图}
+\end{figure}
+
+\begin{warnbox}{融券卖空收益率与股利易错点}
+若卖空期间标的股票派发现金股利 $D$，\textbf{卖空者必须自掏腰包向出借股票的券商/贷方补偿股利 $D$}；此外，融资买入收益率为 $\frac{N(P_1-P_0) + ND - L r_b}{\text{初始自有资金}}$，融券卖空收益率为 $\frac{N(P_0-P_1) - ND}{\text{初始保证金}}$。
+\end{warnbox}
+
+% ============================================================
+\chapter{共同基金与投资公司}
+% ============================================================
+
+\section{资产净值（NAV）与开放式/封闭式基金对比}
+
+\begin{enumerate}
+  \item \tagcore\ \textbf{单位资产净值（NAV）计算公式}：
+  \[
+    \text{NAV} = \frac{\text{基金资产总市值} - \text{基金负债总额}}{\text{发行在外的基金总份额}}
+  \]
+  \item \tagexam\ \textbf{开放式基金 vs 封闭式基金（简答题必背）}：
+  \medskip
+  \begin{center}
+  \begin{tabular}{p{2.2cm}p{6.1cm}p{6.1cm}}
+  \toprule
+  \textbf{比较维度} & \textbf{开放式基金（Open-End）} & \textbf{封闭式基金（Closed-End）} \\
+  \midrule
+  基金规模 & 不固定，随投资者日常申购与赎回动态增减 & 封闭期内份额固定，一般不接受申购与赎回 \\
+  交易方式 & 通过基金公司或代销机构直接申购/赎回 & 在二级市场（交易所）投资者之间挂牌买卖 \\
+  定价机制 & 严格按每日收盘后计算的 \textbf{NAV}（未知价法）成交 & 由二级市场供求决定，常出现\textbf{折价（多见）或溢价} \\
+  流动性管理 & 须保留一定比例现金应对赎回压力 & 无需应对日常赎回，资金可充分进行长期投资 \\
+  \bottomrule
+  \end{tabular}
+  \end{center}
+  \medskip
+\end{enumerate}
+
+\section{ETF、LOF 对比与 ETF 套利闭环}
+
+\begin{enumerate}
+  \item \textbf{ETF（交易型开放式指数基金）vs LOF（上市型开放式基金）}：两者均可在一级市场申赎、二级市场买卖；区别在于：ETF 通常为被动指数基金，\textbf{一级市场以“一篮子股票”实物申赎}且门槛极高（机构为主），二级市场实时跟踪净值；LOF 可主动也可被动，\textbf{一级市场以现金申赎}、门槛低（散户可参与）。
+  \item \tagcore\ \textbf{ETF 一二级市场套利机制（简答与选择高频）}：由于 ETF 同时存在二级市场交易价格 $P_{\text{市价}}$ 与一级市场参考净值 $\text{IOPV}$（$\approx \text{NAV}$），一旦偏离即触发瞬时套利，从而使 ETF 几乎不出现长期大幅折溢价：
+  \begin{itemize}
+    \item \textbf{溢价套利（$P_{\text{市价}} > \text{NAV}$）}：买入一篮子成分股 $\rightarrow$ 一级市场申购换取 ETF 份额 $\rightarrow$ 二级市场高价卖出 ETF 份额，赚取差价并压低市价。
+    \item \textbf{折价套利（$P_{\text{市价}} < \text{NAV}$）}：二级市场低价买入 ETF 份额 $\rightarrow$ 一级市场赎回换取一篮子成分股 $\rightarrow$ 二级市场卖出成分股，赚取差价并推高市价。
+  \end{itemize}
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  node distance=0.55cm and 0.7cm,
+  stepbox/.style={rectangle, draw=inkDark, thick, rounded corners=2pt, align=center, font=\scriptsize, inner sep=4pt, minimum height=0.75cm},
+  cond/.style={rectangle, draw=inkAccent, thick, fill=inkLight, rounded corners=2pt, align=center, font=\scriptsize\bfseries, inner sep=4pt, minimum height=0.75cm},
+  >=Stealth
+]
+  % Premium arbitrage
+  \node[cond] (p0) {溢价情形\\$P_{\text{市价}} > \text{NAV}$};
+  \node[stepbox, right=of p0] (p1) {二级市场买入\\一篮子成分股};
+  \node[stepbox, right=of p1] (p2) {一级市场实物\\申购 ETF 份额};
+  \node[stepbox, right=of p2] (p3) {二级市场高价\\卖出 ETF 份额};
+  \node[stepbox, right=of p3, draw=inkGray] (p4) {获利并压低 $P_{\text{市价}}$\\价差收敛至 0};
+  \draw[->, thick, inkDark] (p0)--(p1);
+  \draw[->, thick, inkDark] (p1)--(p2);
+  \draw[->, thick, inkDark] (p2)--(p3);
+  \draw[->, thick, inkAccent] (p3)--(p4);
+
+  % Discount arbitrage
+  \node[cond, below=0.6cm of p0] (d0) {折价情形\\$P_{\text{市价}} < \text{NAV}$};
+  \node[stepbox, right=of d0] (d1) {二级市场低价\\买入 ETF 份额};
+  \node[stepbox, right=of d1] (d2) {一级市场申请\\赎回一篮子股票};
+  \node[stepbox, right=of d2] (d3) {二级市场卖出\\一篮子成分股};
+  \node[stepbox, right=of d3, draw=inkGray] (d4) {获利并推高 $P_{\text{市价}}$\\价差收敛至 0};
+  \draw[->, thick, inkDark] (d0)--(d1);
+  \draw[->, thick, inkDark] (d1)--(d2);
+  \draw[->, thick, inkDark] (d2)--(d3);
+  \draw[->, thick, inkAccent] (d3)--(d4);
+\end{tikzpicture}
+\caption{ETF 一二级市场溢价与折价套利闭环流程图}
+\end{figure}
+
+\section{基金分类、外扣法认购份额与赎回净收益}
+
+\begin{enumerate}
+  \item \textbf{常见基金分类}：按投资标的分为\textbf{货币市场基金}（低风险高流动性）、\textbf{股票基金}（高风险高弹性）、\textbf{债券基金}、\textbf{混合/平衡基金}、\textbf{指数基金}；另类投资公司包括\textbf{单位投资信托（UIT，固定组合无主动管理）}、\textbf{房地产投资信托（REITs）}与\textbf{对冲基金（面向合格机构/高净值，收费常含管理费+业绩提成）}。
+  \item \tagexam\ \textbf{外扣法申购/认购份额与赎回净金额（计算题必考）}：设投资人投入总金额为 $M$，前端申购费率为 $f_{\text{in}}$，申购当日净值为 $\text{NAV}_0$；赎回时净值为 $\text{NAV}_1$，后端赎回费率为 $f_{\text{out}}$：
+  \[
+    \text{净申购金额} = \frac{M}{1 + f_{\text{in}}}, \qquad \text{申购费} = M - \text{净申购金额}, \qquad \text{申购份额 } Q = \frac{\text{净申购金额}}{\text{NAV}_0}
+  \]
+  \[
+    \text{赎回总额} = Q \times \text{NAV}_1, \qquad \text{赎回费} = \text{赎回总额} \times f_{\text{out}}, \qquad \text{净赎回金额} = \text{赎回总额} \times (1 - f_{\text{out}})
+  \]
+  \[
+    \text{基金持有期总收益率} = \frac{\text{净赎回金额} + \text{期间现金分红} - M}{M}
+  \]
+  \begin{warnbox}{外扣法 vs 内扣法与管理费扣除顺序}
+  我国现行基金申购统一采用\textbf{外扣法}（除以 $1+f_{\text{in}}$），严禁直接用 $M(1-f_{\text{in}})$ 代替！此外，基金的\textbf{年度管理费与托管费（Expense Ratio）每日从基金总资产中自动计提扣除}，已体现在每日公布的 NAV 中；若题目给定总收益 $R_{\text{gross}}$ 与年费率 $e$，则计入费用后的净收益约为 $\text{NAV}_1 = \text{NAV}_0(1+R_{\text{gross}})(1-e)$。
+  \end{warnbox}
+\end{enumerate}
+
+% ============================================================
+\chapter{风险厌恶与资本配置}
+% ============================================================
+
+\section{收益与风险度量及效用函数}
+
+\begin{enumerate}
+  \item \textbf{情景分析下的期望收益率与标准差}：设共有 $S$ 种经济情景，发生概率为 $p_s$，对应收益率为 $r_s$：
+  \[
+    E(r) = \sum_{s=1}^{S} p_s r_s, \qquad \sigma^2 = \sum_{s=1}^{S} p_s \big[r_s - E(r)\big]^2, \qquad \sigma = \sqrt{\sigma^2}
+  \]
+  \textbf{算术平均与几何平均}：算术平均 $\bar{r}_A = \frac{1}{n}\sum r_t$ 用于估计未来单期预期收益；几何平均 $\bar{r}_G = \big[\prod(1+r_t)\big]^{1/n}-1$ 准确反映历史复利增长率（总有 $\bar{r}_G \le \bar{r}_A$）。
+  \item \tagcore\ \textbf{投资者效用函数与风险厌恶系数 $A$}：
+  \[
+    U = E(r) - \frac{1}{2} A \sigma^2
+  \]
+  \begin{itemize}
+    \item $A > 0$：\textbf{风险厌恶者}（投资学默认假设，无差异曲线向右上方倾斜且\textbf{向下凸}，$A$ 越大曲线越陡峭）；
+    \item $A = 0$：\textbf{风险中性者}（只看期望收益，无差异曲线为水平线）；
+    \item $A < 0$：\textbf{风险爱好者}（无差异曲线向右下方倾斜）。
+    \item \textbf{确定性等价收益率}：与某风险组合带给投资者相同效用 $U$ 的无风险收益率，数值上即等于 $U$。
+  \end{itemize}
+\end{enumerate}
+
+\section{资本配置线（CAL）、夏普比率与最优比例 $y^*$}
+
+\begin{enumerate}
+  \item \tagcore\ \textbf{完整组合（Complete Portfolio $C$）}：将比例 $y$ 投资于风险资产组合 $P$（期望收益 $E(r_p)$、标准差 $\sigma_p$），比例 $1-y$ 投资于无风险资产 $F$（收益率 $r_f$、标准差 $0$）：
+  \[
+    E(r_c) = r_f + y\big[E(r_p) - r_f\big], \qquad \sigma_c = y \sigma_p \quad (y \ge 0)
+  \]
+  消去 $y = \sigma_c / \sigma_p$，得到\textbf{资本配置线（CAL）方程}：
+  \[
+    E(r_c) = r_f + \underbrace{\frac{E(r_p) - r_f}{\sigma_p}}_{\text{夏普比率 } S_p} \sigma_c
+  \]
+  \textbf{夏普比率（Sharpe Ratio / 报酬--波动比率）}：$S_p = \frac{E(r_p)-r_f}{\sigma_p}$ 即 CAL 的斜率，衡量承担每单位总风险所获得的超额收益。
+  \item \tagexam\ \textbf{效用最大化下的最优风险资产配置比例 $y^*$（计算必考）}：将 $E(r_c)$ 与 $\sigma_c = y\sigma_p$ 代入效用函数 $U(y) = r_f + y[E(r_p)-r_f] - \frac{1}{2}Ay^2\sigma_p^2$，对 $y$ 求导令其为 0：
+  \[
+    y^* = \frac{E(r_p) - r_f}{A \sigma_p^2}
+  \]
+  \textbf{几何意义}：最优点 $C^*$ 是投资者最高一条\textbf{无差异曲线与 CAL 的切点}（切点处无差异曲线斜率等于 CAL 斜率，即夏普比率）。
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.85, >=Stealth]
+  \draw[->, thick] (0,0) -- (6.5,0) node[right] {$\sigma$};
+  \draw[->, thick] (0,0) -- (0,4.6) node[above] {$E(r)$};
+  % rf
+  \coordinate (F) at (0,1.0);
+  \fill[inkDark] (F) circle (2pt) node[left] {$r_f$};
+  % P
+  \coordinate (P) at (4.5,3.7);
+  % CAL
+  \draw[very thick, inkDark] (F) -- (5.5,4.3) node[right, font=\small] {CAL（斜率 $S_p$）};
+  \fill[inkDark] (P) circle (2.2pt) node[below right] {$P(\sigma_p, E(r_p))$};
+  % Optimal point C*
+  \coordinate (C) at (2.8,2.68);
+  \fill[inkAccent] (C) circle (2.5pt) node[above left] {$C^*(y^*)$};
+  % Indifference curves (parabolas U + 0.5*A*x^2, slope at x=2.8 equals 0.6 => A*2.8=0.6 => A=0.214)
+  \draw[thick, inkAccent, domain=0.2:4.5, smooth] plot (\x, {1.84 + 0.107*\x*\x});
+  \node[right, font=\scriptsize, inkAccent] at (4.5,4.0) {$U^*$（最高可达）};
+  \draw[dashed, inkGray, domain=0.2:4.6, smooth] plot (\x, {1.35 + 0.107*\x*\x}) node[right, font=\scriptsize] {$U_1 < U^*$};
+  \draw[dotted, inkGray, domain=0.2:4.1, smooth] plot (\x, {2.35 + 0.107*\x*\x}) node[right, font=\scriptsize] {$U_2$（不可达）};
+  % Dashed projections
+  \draw[dotted, inkGray] (C) -- (2.8,0) node[below] {$\sigma_c^*$};
+  \draw[dotted, inkGray] (C) -- (0,2.68) node[left] {$E(r_c^*)$};
+\end{tikzpicture}
+\caption{资本配置线（CAL）与无差异曲线相切最优点图}
+\end{figure}
+
+\section{借贷利率不等时的弯折 CAL 与资本市场线（CML）}
+
+\begin{enumerate}
+  \item \tagkey\ \textbf{弯折资本配置线（Kinked CAL）}：现实中个人借款利率 $r_B$ 高于无风险存款利率 $r_f$（$r_B > r_f$）：
+  \begin{itemize}
+    \item 当 $0 \le y \le 1$（贷出资金买无风险资产）：CAL 截距为 $r_f$，斜率为 $S_1 = \frac{E(r_p)-r_f}{\sigma_p}$；
+    \item 当 $y > 1$（以 $r_B$ 借钱加杠杆买 $P$）：CAL 在点 $P$ 处向下弯折，斜率降为 $S_2 = \frac{E(r_p)-r_B}{\sigma_p} < S_1$。
+  \end{itemize}
+  \item \textbf{资本市场线（CML）}：当风险资产组合 $P$ 取为\textbf{市场指数资产组合 $M$}（消极投资策略）时，对应的 CAL 特称为\textbf{资本市场线（CML）}：
+  \[
+    E(r_c) = r_f + \frac{E(r_M) - r_f}{\sigma_M}\sigma_c
+  \]
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.85, >=Stealth]
+  \draw[->, thick] (0,0) -- (6.8,0) node[right] {$\sigma$};
+  \draw[->, thick] (0,0) -- (0,4.5) node[above] {$E(r)$};
+  \coordinate (F) at (0,0.9);
+  \coordinate (B) at (0,1.7);
+  \coordinate (P) at (3.6,3.2);
+  % Segment 1: lending (0 <= y <= 1)
+  \draw[very thick, inkDark] (F) -- (P);
+  % Segment 2: borrowing (y > 1)
+  \draw[very thick, inkAccent] (P) -- (6.2,4.28);
+  % Dashed extensions
+  \draw[dashed, inkGray] (B) -- (P);
+  \draw[dotted, inkGray] (P) -- (5.6,4.48);
+  \fill[inkDark] (F) circle (2pt) node[left] {$r_f$};
+  \fill[inkAccent] (B) circle (2pt) node[left] {$r_B$};
+  \fill[black] (P) circle (2.5pt) node[above left] {$P\ (y=1)$};
+  \node[below right, font=\scriptsize, inkDark] at (1.5,1.8) {贷出段 $y\le 1$，斜率 $\dfrac{E(r_p)-r_f}{\sigma_p}$};
+  \node[below right, font=\scriptsize, inkAccent] at (3.9,3.3) {借入段 $y>1$，斜率 $\dfrac{E(r_p)-r_B}{\sigma_p}$};
+\end{tikzpicture}
+\caption{借贷利率不等时的弯折资本配置线（Kinked CAL）}
+\end{figure}
+
+\begin{warnbox}{效用函数与 $y^*$ 计算中的单位陷阱}
+代入公式 $U = E(r) - \frac{1}{2}A\sigma^2$ 与 $y^* = \frac{E(r_p)-r_f}{A\sigma_p^2}$ 时，\textbf{务必将所有收益率和标准差统一化为小数}（例如 $15\%$ 写作 $0.15$，$20\%$ 写作 $0.20$），切勿直接代入百分数数值（如 $15$ 和 $20$），否则结果会相差 $100$ 倍！
+\end{warnbox}
+
+% ============================================================
+\chapter{最优风险资产组合}
+% ============================================================
+
+\section{分散化、两资产组合方差与最小方差组合（MVP）}
+
+\begin{enumerate}
+  \item \textbf{总风险的构成与分散化}：
+  \begin{itemize}
+    \item \textbf{系统风险（市场风险/不可分散风险）}：源于宏观经济因素，无法通过增加资产数量消除。
+    \item \textbf{非系统风险（公司特有风险/可分散风险）}：源于个别公司经营事件，通过多资产分散化可几乎完全消除。
+  \end{itemize}
+  \item \tagcore\ \textbf{两风险资产（债券基金 $D$ 与股票基金 $E$）组合公式}：设权重为 $w_D$ 与 $w_E = 1 - w_D$，协方差 $\text{Cov}(r_D,r_E) = \rho_{DE}\sigma_D\sigma_E$：
+  \[
+    E(r_p) = w_D E(r_D) + w_E E(r_E)
+  \]
+  \[
+    \sigma_p^2 = w_D^2 \sigma_D^2 + w_E^2 \sigma_E^2 + 2 w_D w_E \text{Cov}(r_D, r_E)
+  \]
+  \textbf{相关系数 $\rho_{DE}$ 的影响}：$\rho = 1$ 时组合标准差为线性加权平均（无分散化收益）；$\rho < 1$ 时出现分散化降险效果，$\rho$ 越小弯曲越向左；$\rho = -1$ 时可构造出\textbf{零风险组合}（权重 $w_D = \frac{\sigma_E}{\sigma_D+\sigma_E}$）。
+  \item \tagexam\ \textbf{最小方差组合（MVP）权重公式}：对 $\sigma_p^2$ 关于 $w_D$ 求导并令其为 0：
+  \[
+    w_D^{\min} = \frac{\sigma_E^2 - \text{Cov}(r_D, r_E)}{\sigma_D^2 + \sigma_E^2 - 2\text{Cov}(r_D, r_E)}, \qquad w_E^{\min} = 1 - w_D^{\min}
+  \]
+\end{enumerate}
+
+\section{马科维茨有效前沿、切点最优风险组合 $P^*$ 与分离定理}
+
+\begin{enumerate}
+  \item \textbf{马科维茨有效前沿（Efficient Frontier）}：所有风险资产构成的可行集中，给定相同风险下期望收益最高（或给定相同收益下风险最低）的组合轨迹，即\textbf{最小方差前沿位于全球最小方差组合（MVP）之上的上半支}。
+  \item \tagexam\ \textbf{两风险资产最优风险组合 $P^*$ 闭合公式（每次考试必考计算题）}：最优风险组合 $P^*$ 是使 CAL 斜率（夏普比率 $S_p$）最大的切点组合。记超额收益 $R_D = E(r_D)-r_f$、$R_E = E(r_E)-r_f$，则：
+  \[
+    w_D^* = \frac{R_D \sigma_E^2 - R_E \text{Cov}(r_D, r_E)}{R_D \sigma_E^2 + R_E \sigma_D^2 - (R_D + R_E)\text{Cov}(r_D, r_E)}, \qquad w_E^* = 1 - w_D^*
+  \]
+  \item \tagcore\ \textbf{分离定理（Separation Property，简答与计算双高频）}：投资组合构建决策可以完全分离为两个独立步骤：
+  \begin{itemize}
+    \item \textbf{第一步（技术性/客观决策）}：根据各风险资产的期望收益、方差、协方差及无风险利率 $r_f$，找出与有效前沿相切的\textbf{唯一最优风险资产组合 $P^*$}。该步骤\textbf{与投资者的风险厌恶系数 $A$ 完全无关}，所有理性投资者持有的风险资产内部比例完全相同。
+    \item \textbf{第二步（个性化/主观决策）}：根据投资者自身的风险厌恶系数 $A$，通过 $y^* = \frac{E(r_{P^*})-r_f}{A\sigma_{P^*}^2}$ 决定在最优风险组合 $P^*$ 与无风险资产 $F$ 之间的资金配置比例，得到个人最优完整组合 $C^*$（即 $w_{D,\text{总}}=y^* w_D^*$，$w_{E,\text{总}}=y^* w_E^*$，$w_F = 1-y^*$）。
+  \end{itemize}
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.88, >=Stealth]
+  \draw[->, thick] (0,0) -- (7.0,0) node[right] {$\sigma$};
+  \draw[->, thick] (0,0) -- (0,4.8) node[above] {$E(r)$};
+  % Minimum variance frontier: x = 1.6 + 0.55*(y - 1.9)^2
+  \draw[dashed, inkGray, thick, domain=0.7:1.9, smooth] plot ({1.6 + 0.55*(\x-1.9)*(\x-1.9)}, \x);
+  \draw[very thick, inkDark, domain=1.9:4.3, smooth] plot ({1.6 + 0.55*(\x-1.9)*(\x-1.9)}, \x);
+  \node[right, font=\scriptsize, inkDark] at (4.8,4.3) {有效前沿（Efficient Frontier）};
+  \node[right, font=\scriptsize, inkGray] at (2.5,0.8) {最小方差前沿无效部分};
+  % MVP
+  \fill[inkDark] (1.6,1.9) circle (2.2pt) node[left] {MVP};
+  % rf and tangent point P*
+  \coordinate (F) at (0,0.8);
+  % Tangent check: y=3.35 -> x = 1.6 + 0.55*(1.45)^2 = 2.756; slope of curve dy/dx = 1/(1.1*1.45) = 0.627; line from (0,0.8) to (2.756,3.35) has slope 2.55/2.756 = 0.925. Let's pick exact tangency!
+  % Exact tangency: x(y) = 1.6 + 0.55*(y-1.9)^2, line from (0, rf): y - rf = (dy/dx)*x => (y - rf)*1.1*(y-1.9) = 1.6 + 0.55*(y-1.9)^2
+  % Let rf=0.95, y=3.5: LHS = 2.55*1.1*1.6 = 4.488; RHS = 1.6 + 0.55*2.56 = 3.008.
+  % Let y=3.1: (3.1-rf)*1.1*1.2 = 1.6 + 0.55*1.44 = 2.392 => 3.1-rf = 1.812 => rf = 1.288!
+  \coordinate (F2) at (0,1.288);
+  \coordinate (Pstar) at (2.392,3.1);
+  \fill[inkDark] (F2) circle (2pt) node[left] {$r_f$};
+  \draw[very thick, inkAccent] (F2) -- (4.8,4.92) node[right, font=\scriptsize] {最优 $\text{CAL}(P^*)$};
+  \fill[inkAccent] (Pstar) circle (2.6pt) node[above left] {$P^*$（最优风险组合）};
+  % Investor C* on CAL
+  \coordinate (Cstar) at (1.5,2.424);
+  \fill[inkDark] (Cstar) circle (2.2pt) node[above left, font=\scriptsize] {$C^*$};
+  \draw[thick, inkGray, domain=0.3:2.8, smooth] plot (\x, {1.85 + 0.253*\x*\x});
+  \node[right, font=\scriptsize, inkGray] at (2.8,3.83) {无差异曲线 $U$};
+  \draw[dotted, inkGray] (Pstar) -- (2.392,0) node[below, font=\scriptsize] {$\sigma_{P^*}$};
+\end{tikzpicture}
+\caption{马科维茨有效前沿、MVP 与切点最优风险组合 $P^*$（分离定理几何图）}
+\end{figure}
+
+% ============================================================
+\setcounter{chapter}{7}
+\chapter{指数模型}
+% ============================================================
+
+\section{单指数模型的提出与参数估计量大幅缩减}
+
+\begin{enumerate}
+  \item \tagcore\ \textbf{为何引入指数模型}：马科维茨模型对 $n$ 只证券需要估计 $n$ 个期望收益、$n$ 个方差以及 $\frac{n(n-1)}{2}$ 个协方差，总参数估计量为：
+  \[
+    N_{\text{Markowitz}} = 2n + \frac{n(n-1)}{2} = \frac{n(n+3)}{2}
+  \]
+  当 $n=100$ 时需估计 $5,150$ 个参数，估计误差极大。单指数模型将所有证券的共同宏观影响归结为一个市场指数 $M$，仅需估计 $n$ 个 $\alpha_i$、$n$ 个 $\beta_i$、$n$ 个非系统方差 $\sigma^2(e_i)$ 以及市场的 $E(R_M)$ 与 $\sigma_M^2$，总估计量骤降至：
+  \[
+    N_{\text{Index}} = 3n + 2
+  \]
+  \item \tagexam\ \textbf{单指数模型方程（超额收益形式）}：记超额收益率 $R_i = r_i - r_f$、$R_M = r_M - r_f$，则：
+  \[
+    R_i = \alpha_i + \beta_i R_M + e_i
+  \]
+  其中 $\alpha_i$ 为市场超额收益为零时的预期超额收益（选股超额回报），$\beta_i$ 为证券对市场波动的敏感度，$e_i$ 为公司特有随机冲击，满足假设：$E(e_i)=0$，$\text{Cov}(R_M, e_i)=0$，$\text{Cov}(e_i, e_j)=0\ (i\neq j)$。
+\end{enumerate}
+
+\section{总风险分解、证券特征线（SCL）与最优组合构建}
+
+\begin{enumerate}
+  \item \tagcore\ \textbf{单指数模型的期望收益、方差分解与协方差（高频计算点）}：
+  \[
+    E(R_i) = \alpha_i + \beta_i E(R_M), \qquad \sigma_i^2 = \underbrace{\beta_i^2 \sigma_M^2}_{\text{系统风险}} + \underbrace{\sigma^2(e_i)}_{\text{非系统风险}}, \qquad \text{Cov}(R_i, R_j) = \beta_i \beta_j \sigma_M^2\ (i \neq j)
+  \]
+  \textbf{决定系数 $R^2$}（系统风险占总风险的比重）：$R^2 = \frac{\beta_i^2 \sigma_M^2}{\sigma_i^2} = \rho_{i,M}^2$。
+  \item \textbf{组合的指数模型参数与分散化}：设组合权重为 $w_i$，则 $\alpha_p = \sum w_i \alpha_i$，$\beta_p = \sum w_i \beta_i$，$\sigma^2(e_p) = \sum w_i^2 \sigma^2(e_i)$。对等权组合（$w_i = 1/n$），非系统风险 $\sigma^2(e_p) = \frac{1}{n}\bar{\sigma}^2(e) \to 0$（当 $n \to \infty$），而系统风险 $\beta_p^2\sigma_M^2$ 无法分散。
+  \item \tagcore\ \textbf{证券特征线（SCL，Security Characteristic Line）}：以市场超额收益 $R_M$ 为横轴、个股超额收益 $R_i$ 为纵轴，对历史超额收益率做一元线性回归得到的直线：
+  \begin{itemize}
+    \item \textbf{纵截距} $= \alpha_i$（衡量历史超额选股表现）；
+    \item \textbf{斜率} $= \beta_i = \frac{\text{Cov}(R_i, R_M)}{\sigma_M^2}$（衡量系统风险敏感度）；
+    \item \textbf{散点到直线的垂直偏差} $= e_i$（非系统冲击残差）。
+  \end{itemize}
+  \item \tagkey\ \textbf{基于指数模型的最优组合（积极--消极组合 / $\alpha$ 选股）}：将消极市场指数 $M$ 与由 $\alpha_i \neq 0$ 证券构成的主动组合 $A$ 结合，使总组合夏普比率最大化：
+  \begin{itemize}
+    \item 主动组合内各证券初始权重与 $\frac{\alpha_i}{\sigma^2(e_i)}$ 成正比（$\alpha_i > 0$ 做多，$\alpha_i < 0$ 做空，受非系统风险惩罚）；
+    \item 合并后的最优风险组合夏普比率平方满足：$S_P^2 = S_M^2 + \left[\frac{\alpha_A}{\sigma(e_A)}\right]^2$，其中 $\frac{\alpha_A}{\sigma(e_A)}$ 称为\textbf{信息比率（Information Ratio）}。
+  \end{itemize}
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.85, >=Stealth]
+  \draw[->, thick] (-2.2,0) -- (4.8,0) node[right] {$R_M = r_M - r_f$};
+  \draw[->, thick] (0,-2.0) -- (0,3.8) node[above] {$R_i = r_i - r_f$};
+  % SCL line: y = 0.65 + 0.72*x
+  \draw[very thick, inkDark] (-2.0,-0.79) -- (4.2,3.67) node[right, font=\small] {SCL: $R_i = \alpha_i + \beta_i R_M + e_i$};
+  % Intercept alpha
+  \fill[inkAccent] (0,0.65) circle (2.2pt) node[left] {$\alpha_i$};
+  % Slope triangle
+  \draw[dashed, inkGray] (1.2,1.514) -- (2.7,1.514) -- (2.7,2.594);
+  \node[below, font=\scriptsize] at (1.95,1.514) {$\Delta R_M = 1$};
+  \node[right, font=\scriptsize, inkDark] at (2.7,2.05) {斜率 $\beta_i$};
+  % Scatter points & residual e_i
+  \foreach \x/\y in {-1.4/-0.1, -0.8/-0.4, -0.3/0.7, 0.5/1.3, 1.0/0.9, 1.8/2.5, 2.4/1.9, 3.2/3.5, 3.7/2.9} {
+    \fill[inkGray] (\x,\y) circle (1.6pt);
+  }
+  % Highlight one residual
+  \draw[thick, inkAccent, <->] (1.8,1.946) -- (1.8,2.5) node[midway, left, font=\scriptsize] {$e_i$};
+\end{tikzpicture}
+\caption{证券特征线（SCL）回归直线与 $\alpha, \beta$ 几何意义图}
+\end{figure}
+
+% ============================================================
+\chapter{资本资产定价模型（CAPM）}
+% ============================================================
+
+\section{CAPM 的核心假设与扩展（零贝塔 CAPM）}
+
+\begin{enumerate}
+  \item \textbf{标准 CAPM 的核心假设}：
+  \begin{itemize}
+    \item 市场完全竞争，所有投资者均为价格接受者，仅关注单期期望收益与方差；
+    \item 存在无风险资产，投资者可按相同的无风险利率 $r_f$ 无限制借贷；
+    \item 无交易成本、无税收，所有资产均可公开交易且无限可分；
+    \item \textbf{同质预期（Homogeneous Expectations）}：所有投资者对证券的期望收益、方差和协方差估计完全一致。
+  \end{itemize}
+  \item \textbf{核心均衡结论}：在同质预期下，所有投资者面对完全相同的有效前沿与最优风险组合，因此在市场出清均衡时，\textbf{切点最优风险组合必然是包含全部风险资产的市值加权市场组合 $M$}，此时所有有效组合均位于\textbf{资本市场线（CML）}上。
+  \item \textbf{假设放松：零贝塔 CAPM（Black，1972）}：当不存在无风险资产（或无法按无风险利率借贷）时，可用与市场组合 $M$ 协方差为零的\textbf{伴随零贝塔组合 $Z$}（$\beta_Z = 0$）替代 $r_f$：
+  \[
+    E(r_i) = E(r_Z) + \beta_i \big[E(r_M) - E(r_Z)\big]
+  \]
+\end{enumerate}
+
+\section{证券市场线（SML）推导与 $\alpha$ 定价判断}
+
+\begin{enumerate}
+  \item \tagcore\ \textbf{证券市场线（SML，Security Market Line）方程}：对于市场中\textbf{任意单个证券或任意资产组合}（无论是否有效），均衡状态下的期望收益率仅由其\textbf{系统风险 $\beta_i$} 决定：
+  \[
+    E(r_i) = r_f + \beta_i \big[E(r_M) - r_f\big], \qquad \text{其中 } \beta_i = \frac{\text{Cov}(r_i, r_M)}{\sigma_M^2}
+  \]
+  \textbf{推导直觉}：由于非系统风险可通过分散化完全消除，市场只对无法分散的系统风险（以 $\beta_i$ 度量）给予风险溢价补偿；若将任意证券 $i$ 与市场组合 $M$ 构造成组合 $G$，其轨迹必与 CML 相切于 $M$ 点，利用切点斜率相等即可严格推出 SML 方程。
+  \item \tagexam\ \textbf{均衡状态与 $\alpha$ 选股判断（高频计算与选择）}：定义证券的 $\alpha$ 值为其\textbf{实际预期收益率}与 \textbf{CAPM 要求收益率}之差：
+  \[
+    \alpha_i = E(r_i)_{\text{预期}} - \Big\{r_f + \beta_i \big[E(r_M) - r_f\big]\Big\}
+  \]
+  \begin{itemize}
+    \item \textbf{市场均衡}：所有证券均准确落在 SML 上，必有 $\alpha_i = 0$；
+    \item \textbf{$\alpha_i > 0$（位于 SML 上方）}：实际预期收益高于风险应得回报 $\Rightarrow$ 证券被\textbf{低估（Undervalued）}，\textbf{值得买入}；
+    \item \textbf{$\alpha_i < 0$（位于 SML 下方）}：实际预期收益低于风险应得回报 $\Rightarrow$ 证券被\textbf{高估（Overvalued）}，\textbf{应卖出或做空}。
+  \end{itemize}
+  \item \textbf{CAPM 与单指数模型的关系}：单指数模型是描述现实收益率生成过程的统计模型（允许 $\alpha_i \neq 0$，且用可观测大盘指数如沪深300/S\&P500 替代市场）；\textbf{CAPM 是单指数模型在市场完全均衡（$\alpha_i = 0$）且使用理论全部财富市场组合 $M$ 时的特例}。
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.88, >=Stealth]
+  \draw[->, thick] (0,0) -- (6.5,0) node[right] {$\beta$};
+  \draw[->, thick] (0,0) -- (0,4.5) node[above] {$E(r)$};
+  % SML: y = 1.0 + 1.4*x (scaled: beta=1 at x=2.5, y=2.6)
+  \coordinate (F) at (0,1.0);
+  \coordinate (M) at (2.8,2.6);
+  \draw[very thick, inkDark] (F) -- (5.6,4.2) node[right, font=\small] {SML（斜率 $E(r_M)-r_f$）};
+  \fill[inkDark] (F) circle (2pt) node[left] {$r_f$};
+  \fill[inkDark] (M) circle (2.4pt) node[below right] {$M\ (\beta=1)$};
+  \draw[dotted, inkGray] (M) -- (2.8,0) node[below] {$1.0$};
+  \draw[dotted, inkGray] (M) -- (0,2.6) node[left] {$E(r_M)$};
+  % Undervalued stock A (alpha > 0)
+  \coordinate (A) at (2.0,3.15);
+  \coordinate (Asml) at (2.0,2.143);
+  \fill[inkAccent] (A) circle (2.4pt) node[above left, font=\small] {$A$（低估，买入）};
+  \draw[thick, inkAccent, <->] (Asml) -- (A) node[midway, left, font=\scriptsize] {$\alpha_A > 0$};
+  % Overvalued stock B (alpha < 0)
+  \coordinate (B) at (4.2,2.45);
+  \coordinate (Bsml) at (4.2,3.4);
+  \fill[inkGray] (B) circle (2.4pt) node[below right, font=\small] {$B$（高估，卖出）};
+  \draw[thick, inkGray, <->] (Bsml) -- (B) node[midway, right, font=\scriptsize] {$\alpha_B < 0$};
+\end{tikzpicture}
+\caption{证券市场线（SML）与低估（$\alpha>0$）/高估（$\alpha<0$）证券定位图}
+\end{figure}
+
+\section{CAL、CML、SML、SCL 四线终极对比（简答题超级高频）}
+
+\medskip
+\begin{center}
+\begin{tabular}{p{1.6cm}p{2.3cm}p{2.2cm}p{2.4cm}p{2.7cm}p{3.4cm}}
+\toprule
+\textbf{直线} & \textbf{横轴（风险）} & \textbf{纵轴（收益）} & \textbf{截距} & \textbf{斜率} & \textbf{适用对象与经济含义} \\
+\midrule
+\textbf{CAL} & 组合总风险 $\sigma_c$ & 期望收益 $E(r_c)$ & $r_f$ & 夏普比率 $\frac{E(r_p)-r_f}{\sigma_p}$ & 无风险资产与\textbf{任意风险组合 $P$} 的资本配置轨迹 \\
+\textbf{CML} & 组合总风险 $\sigma_c$ & 期望收益 $E(r_c)$ & $r_f$ & 市场夏普比率 $\frac{E(r_M)-r_f}{\sigma_M}$ & 仅适用于\textbf{有效资产组合}（CAL 以市场组合 $M$ 为特例） \\
+\textbf{SML} & 系统风险 $\beta_i$ & 期望收益 $E(r_i)$ & $r_f$ & 市场风险溢价 $E(r_M)-r_f$ & 适用于\textbf{任意单个证券与组合}，刻画均衡风险--收益定价 \\
+\textbf{SCL} & 市场超额收益 $R_M$ & 个股超额收益 $R_i$ & $\alpha_i$ & 个股系统敏感度 $\beta_i$ & 单指数回归直线，用历史数据估计个股 $\alpha_i$ 与 $\beta_i$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\medskip
+
+% ============================================================
+\chapter{套利定价理论与多因素模型}
+% ============================================================
+
+\section{APT 的三大假设与一价定律推导}
+
+\begin{enumerate}
+  \item \tagcore\ \textbf{套利定价理论（APT，Ross，1976）的三大基本假设}：
+  \begin{itemize}
+    \item 证券收益率可以用一个\textbf{因素模型}（单因素或多因素）来描述；
+    \item 市场上存在\textbf{足够多的证券}，可以构建出充分分散化组合以彻底消除非系统风险；
+    \item 运作良好的证券市场中\textbf{不存在持续的无风险套利机会}（无套利均衡）。
+  \end{itemize}
+  \item \tagkey\ \textbf{一价定律（Law of One Price）与无套利推导}：
+  \begin{itemize}
+    \item \textbf{一价定律}：若两种资产（或组合）在所有未来状态下的现金流与风险特征完全相同，则它们必须具有相同的价格（或相同的期望收益率），否则投资者可“买低卖高”构造零投资、无风险且赚取正收益的\textbf{套利组合}，直至价差迅速消失。
+    \item \textbf{单因素 APT 结论}：对于充分分散化组合（$\sigma(e_p)\approx 0$），其期望收益与因子敏感度 $\beta_p$ 必呈严格线性关系：
+    \[
+      E(r_p) = r_f + \beta_p \big[E(r_M) - r_f\big]
+    \]
+    \item \textbf{多因素 APT 结论}：若收益率受 $k$ 个系统性宏观因素（如 GDP 增长、通胀、利率等）驱动，则均衡期望收益率为：
+    \[
+      E(r_i) = r_f + \beta_{i1} RP_1 + \beta_{i2} RP_2 + \dots + \beta_{ik} RP_k
+    \]
+    其中 $RP_j = E(r_{\text{因素组合 } j}) - r_f$ 为第 $j$ 个因素的风险溢价。
+  \end{itemize}
+\end{enumerate}
+
+\section{APT 与 CAPM 的对比及 Fama-French 多因素模型}
+
+\begin{enumerate}
+  \item \tagexam\ \textbf{APT vs CAPM 核心区别（简答题高频）}：
+  \medskip
+  \begin{center}
+  \begin{tabular}{p{2.3cm}p{5.8cm}p{5.8cm}}
+  \toprule
+  \textbf{对比维度} & \textbf{CAPM 模型} & \textbf{APT 套利定价理论} \\
+  \midrule
+  理论前提 & 假设严苛（均值--方差效用、同质预期、单期） & 假设宽松（仅需因素模型、充分分散、无套利） \\
+  推导逻辑 & 依赖市场一般均衡与全体投资者效用最大化 & 依赖\textbf{一价定律与无套利原则}（少数套利者即可驱动） \\
+  市场组合角色 & 必须依赖难以观测的理论“全市场组合 $M$” & 无需市场组合，可用任意可观测的多重系统性因素 \\
+  适用精确度 & 理论上对\textbf{每一只单个证券}均严格成立 & 对\textbf{充分分散化组合}严格成立，对单只股票仅近似成立 \\
+  \bottomrule
+  \end{tabular}
+  \end{center}
+  \medskip
+
+  \item \textbf{Fama-French 三因素与五因素模型因子直觉}：
+  \begin{itemize}
+    \item \textbf{三因素模型（1993）}：$R_i = \alpha_i + \beta_{iM} R_M + \beta_{i,\text{SMB}} \text{SMB} + \beta_{i,\text{HML}} \text{HML} + e_i$。其中：\textbf{MKT（$R_M$）} 为市场超额收益；\textbf{SMB（Small Minus Big）} 为小盘股减大盘股收益率（规模因子）；\textbf{HML（High Minus Low）} 为高账面市值比（价值股）减低账面市值比（成长股）收益率（价值因子）。
+    \item \textbf{五因素模型（2015）}：在三因素基础上新增\textbf{盈利因子 RMW}（高盈利减低盈利公司）与\textbf{投资风格因子 CMA}（保守低投资减激进高投资公司）。
+  \end{itemize}
+\end{enumerate}
+
+% ============================================================
+\chapter{有效市场假说与行为金融}
+% ============================================================
+
+\section{随机漫步与有效市场假说（EMH）三种形态}
+
+\begin{enumerate}
+  \item \textbf{随机漫步（Random Walk）直觉}：在信息有效市场中，当前股价已经充分反映了所有可获得信息；未来股价变动只能由\textbf{不可预测的新信息}驱动，因此股价变动必然是随机、不可预测的（随机漫步恰恰是市场高度有效的体现，而非市场非理性）。
+  \item \tagexam\ \textbf{有效市场假说的三种形态（简答与选择题必考）}：
+  \medskip
+  \begin{center}
+  \begin{tabular}{p{2.2cm}p{4.3cm}p{4.4cm}p{3.6cm}}
+  \toprule
+  \textbf{有效形态} & \textbf{股价已反映的信息集} & \textbf{失效的投资分析方法} & \textbf{仍可能获超额收益的方法} \\
+  \midrule
+  \textbf{弱式有效} & 全部历史交易信息（历史价格、成交量、涨跌幅） & \textbf{技术分析}（K线、均线、趋势追随）失效 & 基本面分析、内幕信息 \\
+  \textbf{半强式有效} & 全部\textbf{公开信息}（历史信息 + 财报、公告、宏观新闻） & 技术分析 + \textbf{基本面分析}均失效 & 仅\textbf{内幕信息}（非公开信息） \\
+  \textbf{强式有效} & 全部公开与\textbf{非公开信息}（含公司高管内幕信息） & 技术分析、基本面分析、\textbf{内幕交易}全部失效 & 无（任何人都无法持续跑赢市场） \\
+  \bottomrule
+  \end{tabular}
+  \end{center}
+  \medskip
+  \item \textbf{常见实证检验与市场异象}：半强式检验常采用\textbf{事件研究法（Event Study）}（观察公告日前后的累积超额收益 CAR 是否瞬间跳升后走平）；实证中发现的挑战 EMH 的异象包括\textbf{小公司效应、低市盈率/高账面市值比（价值）效应、一月效应、盈余公告后漂移（PEAD）}等。
+\end{enumerate}
+
+\section{行为金融：信息处理误差、行为偏误与套利限制}
+
+\tagkey\ \textbf{选择题情境识别高频}：行为金融认为投资者并非完全理性，且现实套利存在限制，导致错误定价难以瞬间消除。
+
+\begin{enumerate}
+  \item \textbf{信息处理误差（Information Processing Errors，4类）}：
+  \begin{itemize}
+    \item \textbf{预测误差（Forecasting Errors）}：过度看重近期经历或新闻（记忆偏差），对近期趋势做过度外推（如低估远期基本面而高估短期业绩）。
+    \item \textbf{过度自信（Overconfidence）}：高估自身预测能力与信息精度，导致\textbf{过度频繁交易}（交易越多净收益越低）。
+    \item \textbf{保守主义（Conservatism）}：对新信息反应迟钝，过慢更新先验信念（导致盈余公告后价格漂移）。
+    \item \textbf{样本量忽视与代表性偏差（Sample Size Neglect \& Representativeness）}：根据极小样本或刻板印象草率推断总体规律（如把连续两年业绩好当成长青白马）。
+  \end{itemize}
+  \item \textbf{行为偏误 / 行为偏态（Behavioral Biases，4类）}：
+  \begin{itemize}
+    \item \textbf{框定偏差（Framing）}：同一决策问题因表述方式（“赚”还是“亏”）不同而做出截然不同的风险选择。
+    \item \textbf{心理账户（Mental Accounting）}：将本可互换的资金人为划入不同“账户”分别决策（如把工资和股市盈利区别对待，或偏好高股利股以便“花股利不动本金”）。
+    \item \textbf{后悔规避（Regret Avoidance）}：为避免事后懊悔，宁可买入知名大蓝筹（亏了也能归咎于大盘）也不敢买冷门股；表现为\textbf{处置效应}（过早卖出盈利股、死扛亏损股）。
+    \item \textbf{前景理论与损失厌恶（Prospect Theory）}：投资者对收益和损失的感受不对称（\textbf{亏损的痛苦远大于同等盈利的快乐}）；面对盈利时厌恶风险，面对亏损时反而偏好赌一把（风险寻求）。
+  \end{itemize}
+  \item \textbf{套利限制（Limits to Arbitrage）}：理性套利者无法轻易纠正市场非理性定价的三大障碍：\textbf{基本面风险}（套利期间公司基本面恶化）、\textbf{实施成本}（融券困难、做空成本与保证金追缴风险）、\textbf{模型风险}（估值模型本身可能出错）。
+\end{enumerate}
+
+% ============================================================
+\chapter{股权估值模型}
+% ============================================================
+
+\section{内在价值与股利贴现模型（DDM）}
+
+\begin{enumerate}
+  \item \textbf{内在价值与资本化率}：股票的\textbf{内在价值 $V_0$} 等于未来所有预期现金股利按\textbf{市场资本化率 $k$}（通常由 CAPM 确定：$k = r_f + \beta[E(r_M)-r_f]$）折现的现值之和。若 $V_0 > P_0$，股票被低估（买入）；若 $V_0 < P_0$，股票被高估（卖出）。
+  \item \tagexam\ \textbf{不变增长 DDM（戈登增长模型，必考）}：假设股利以恒定增长率 $g$ 永续增长（要求 $k > g$）：
+  \[
+    V_0 = \frac{D_1}{k - g} = \frac{D_0 (1 + g)}{k - g}, \qquad \text{可持续增长率 } g = \text{ROE} \times b
+  \]
+  其中 $D_0$ 为\textbf{刚刚支付的当期股利}，$D_1 = D_0(1+g)$ 为\textbf{下一期预期股利}，$b = 1 - \text{股利支付率}$ 为盈余留存比率（再投资比率）。
+  \item \tagexam\ \textbf{两阶段股利贴现模型（计算大题高频）}：假设前 $T$ 年股利以高增长率 $g_1$（或逐年给出 $D_1,\dots,D_T$）增长，从第 $T+1$ 年起转入永续稳定增长率 $g_2$（$g_2 < k$）：
+  \[
+    V_0 = \sum_{t=1}^{T} \frac{D_t}{(1+k)^t} + \frac{P_T}{(1+k)^T}, \qquad \text{其中终值 } P_T = \frac{D_{T+1}}{k - g_2} = \frac{D_T(1 + g_2)}{k - g_2}
+  \]
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.88, >=Stealth]
+  % Timeline
+  \draw[->, thick, inkDark] (0,0) -- (12.2,0) node[right] {时间 $t$};
+  \foreach \x/\lbl in {0/$0$, 2.2/$1$, 4.4/$2$, 6.6/$\cdots$, 8.8/$T$, 11.0/$T+1$} {
+    \draw[thick] (\x,-0.12) -- (\x,0.12);
+    \node[below=3pt, font=\small] at (\x,0) {\lbl};
+  }
+  % Dividends
+  \node[above=4pt, font=\small, inkDark] (d1) at (2.2,0.2) {$D_1$};
+  \node[above=4pt, font=\small, inkDark] (d2) at (4.4,0.2) {$D_2$};
+  \node[above=4pt, font=\small, inkDark] (dt) at (8.8,0.2) {$D_T + P_T$};
+  \node[above=4pt, font=\small, inkAccent] (dt1) at (11.0,0.2) {$D_{T+1}$};
+  % Stage labels
+  \draw[<->, inkGray] (0.1,-0.75) -- (8.7,-0.75) node[midway, below, font=\scriptsize] {第一阶段：高速/非稳定增长（$g_1$）};
+  \draw[<->, inkAccent] (8.9,-0.75) -- (12.0,-0.75) node[midway, below, font=\scriptsize] {永续增长（$g_2 < k$）};
+  % Terminal value arrow
+  \draw[->, thick, inkAccent, bend right=35] (11.0,0.8) to node[above, font=\scriptsize] {$P_T = \dfrac{D_{T+1}}{k-g_2}$} (9.1,0.8);
+  % Discount arrows to t=0
+  \draw[->, dashed, inkDark, bend right=22] (2.2,0.8) to node[above, font=\scriptsize] {$\div(1+k)^1$} (0.1,0.4);
+  \draw[->, dashed, inkDark, bend right=26] (4.4,0.85) to node[above, font=\scriptsize] {$\div(1+k)^2$} (0.05,0.6);
+  \draw[->, dashed, inkDark, bend right=28] (8.6,0.9) to node[above, font=\scriptsize] {$\div(1+k)^T$} (0.0,0.85);
+  \node[left, font=\small\bfseries, inkAccent] at (0,0.6) {$V_0$};
+\end{tikzpicture}
+\caption{两阶段股利贴现模型（DDM）现金流时间轴与终值 $P_T$ 折现图}
+\end{figure}
+
+\begin{warnbox}{DDM 估值致命易错点：分子必须用 $D_1$ 而非 $D_0$}
+张昱老师课堂特别强调：计算戈登模型 $V_0 = \frac{D_1}{k-g}$ 时，\textbf{分子必须是下一期预期股利 $D_1$}（若题干给的是“刚刚发放的股利 $D_0$”，必须先乘以 $1+g$ 得到 $D_1$）；同样，计算两阶段终值 $P_T = \frac{D_{T+1}}{k-g_2}$ 时，\textbf{分子必须是 $D_{T+1} = D_T(1+g_2)$}，且 $P_T$ 折现回 $t=0$ 的指数是 $T$ 而非 $T+1$！
+\end{warnbox}
+
+\section{领先市盈率（$P_0/E_1$）与增长机会现值（PVGO）}
+
+\begin{enumerate}
+  \item \tagcore\ \textbf{增长机会现值（PVGO）分解}：公司股价等于“零增长现金牛价值”与“未来再投资净现值（PVGO）”之和：
+  \[
+    P_0 = \frac{E_1}{k} + \text{PVGO} \quad \Longrightarrow \quad \text{PVGO} = P_0 - \frac{E_1}{k}
+  \]
+  \item \tagexam\ \textbf{领先市盈率（Leading P/E）公式（务必用预期每股收益 $E_1$）}：
+  \[
+    \frac{P_0}{E_1} = \frac{1 - b}{k - g} = \frac{1 - b}{k - \text{ROE}\cdot b} = \frac{1}{k}\left(1 + \frac{\text{PVGO}}{E_1 / k}\right)
+  \]
+  \textbf{关键结论}：
+  \begin{itemize}
+    \item 当 $\text{ROE} > k$ 时，留存再投资创造正净现值，$\text{PVGO} > 0$，留存比例 $b$ 越高、市盈率 $P_0/E_1$ 越高；
+    \item 当 $\text{ROE} = k$ 时，$\text{PVGO} = 0$，市盈率恒等于 $1/k$（留存与否不影响股价）；
+    \item 当 $\text{ROE} < k$ 时，盲目留存反而毁灭价值，$\text{PVGO} < 0$，市盈率低于 $1/k$。
+  \end{itemize}
+\end{enumerate}
+
+\section{自由现金流估值模型（FCFF 与 FCFE）}
+
+\tagexam\ \textbf{必考计算大题核心}：对于不发股利或股利政策不稳定的公司，采用自由现金流折现模型。
+
+\begin{enumerate}
+  \item \textbf{公司自由现金流（FCFF，归属于债权人与股东的共同现金流）}：
+  \[
+    \text{FCFF} = \text{EBIT}(1 - t) + \text{折旧（Depreciation）} - \text{资本性支出（CapEx）} - \text{营运资本净增加（}\Delta\text{NWC）}
+  \]
+  \textbf{估值步骤}：以\textbf{加权平均资本成本（WACC）}将各期 FCFF 折现得到\textbf{企业总价值 $V_{\text{firm}}$}，再减去债务市值即得股权价值：
+  \[
+    V_{\text{firm}} = \sum_{t=1}^{T}\frac{\text{FCFF}_t}{(1+\text{WACC})^t} + \frac{\text{FCFF}_{T+1}}{(\text{WACC}-g)(1+\text{WACC})^T}, \qquad V_{\text{equity}} = V_{\text{firm}} - V_{\text{debt}}
+  \]
+  \item \textbf{股权自由现金流（FCFE，仅归属于普通股股东的现金流）}：
+  \[
+    \text{FCFE} = \text{FCFF} - \text{利息费用}(1 - t) + \text{净借款增加额（新借债务} - \text{偿还债务）}
+  \]
+  \[
+    \text{等价写法：}\text{FCFE} = \text{净利润} + \text{折旧} - \text{CapEx} - \Delta\text{NWC} + \text{净借款增加额}
+  \]
+  \textbf{估值步骤}：直接以\textbf{股权资本成本 $k_E$} 将各期 FCFE 折现，直接得到\textbf{股权总价值 $V_{\text{equity}}$}（无需再减债务），除以总股本即得每股内在价值。
+\end{enumerate}
+
+\begin{warnbox}{自由现金流计算必考避坑：折旧必须“先减后加”}
+张昱老师课堂特别强调的最高频失分点：如果题干给出的是\textbf{息税折旧摊销前利润（EBITDA）}而非 EBIT，计算税后营业利润时，\textbf{第一步必须先减去折旧}得到 $\text{EBIT} = \text{EBITDA} - \text{折旧}$ 并乘以 $(1-t)$（因为折旧具有抵税作用！），\textbf{第二步再将非现金支出“折旧”加回}！即：
+\[
+  \text{EBIT}(1-t) + \text{折旧} = (\text{EBITDA} - \text{折旧})(1-t) + \text{折旧} = \text{EBITDA}(1-t) + \text{折旧}\cdot t
+\]
+切记不可跳过“先减折旧”直接对 EBITDA 征税，也不可减完折旧后忘记加回！
+\end{warnbox}
+
+\end{document}

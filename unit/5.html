@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>第5章 风险厌恶与资本配置（Risk Aversion and Capital Allocation）</title>
+  <link rel="stylesheet" href="../unit.css">
+</head>
+<body data-unit-id="5">
+  <header class="chapter-hero">
+    <div class="chapter-hero-inner">
+      <div class="hero-top-row">
+        <span class="chapter-kicker">第5章 · 投资组合理论基础</span>
+        <span class="hero-star-pill s5">★★★★★ 全书核心基础章 · 必考计算与画图</span>
+      </div>
+      <h1>第5章 风险厌恶与资本配置（Risk Aversion and Capital Allocation）</h1>
+      <div class="hero-tags"><span class="hero-tag">[资本配置线CAL, 效用函数与y*, 夏普比率, 资本市场线CML]</span></div>
+    </div>
+  </header>
+
+  <div class="nav-bar-wrap">
+    <div class="nav-bar-inner">
+      <div class="nav-tabs">
+        <button class="nav-tab active" type="button" data-target="tab1">📋 核心考点总览</button>
+<button class="nav-tab" type="button" data-target="tab2">📊 资产风险与收益度量</button>
+<button class="nav-tab" type="button" data-target="tab3">🧠 风险厌恶与效用理论</button>
+<button class="nav-tab" type="button" data-target="tab4">📈 资本配置线（CAL）与最优配置</button>
+<button class="nav-tab" type="button" data-target="tab5">🌐 消极策略、CML与四线初步辨析</button>
+<button class="nav-tab" type="button" data-target="tab6">✏️ 模拟自测题</button>
+<button class="nav-tab" type="button" data-target="raw-materials">📄 原始课件</button>
+      </div>
+      <div class="star-filter" aria-label="按重要程度筛选考点">
+        <span class="star-filter-label">星级筛选：</span>
+        <button class="filter-btn active" type="button" data-min="0">全部考点</button>
+        <button class="filter-btn" type="button" data-min="4">★★★★+</button>
+        <button class="filter-btn" type="button" data-min="5">★★★★★</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="page-wrap">
+    <section class="section active" id="section-tab1">
+<article class="card">
+  <div class="card-header">
+    <h2>全章知识框架导图</h2>
+  </div>
+  <div class="mermaid-wrap"><div class="mermaid">flowchart LR
+    R[&quot;第5章 风险厌恶与资本配置&quot;]
+    A[&quot;1. 风险与收益度量&quot;]
+    B[&quot;2. 风险厌恶与效用理论&quot;]
+    C[&quot;3. 资本配置线 CAL&quot;]
+    D[&quot;4. 最优资本配置 y*&quot;]
+    E[&quot;5. 消极策略与 CML&quot;]
+
+    R --&gt; A
+    R --&gt; B
+    R --&gt; C
+    R --&gt; D
+    R --&gt; E
+
+    A --&gt; A1[&quot;HPR / 期望收益 / 算术与几何平均&quot;]
+    A --&gt; A2[&quot;情景方差 vs 历史样本方差(n-1)&quot;]
+    A --&gt; A3[&quot;风险溢价 / 超额收益 / 夏普比率&quot;]
+
+    B --&gt; B1[&quot;效用函数 U = E(r) - 0.5Aσ²&quot;]
+    B --&gt; B2[&quot;确定等价收益率 CEQ 与三类态度&quot;]
+    B --&gt; B3[&quot;无差异曲线特征与斜率 Aσ&quot;]
+
+    C --&gt; C1[&quot;完整组合 C = yP + (1-y)F&quot;]
+    C --&gt; C2[&quot;CAL 方程与斜率(夏普比率)&quot;]
+    C --&gt; C3[&quot;借贷利率不等: 弯折 CAL&quot;]
+
+    D --&gt; D1[&quot;相切条件: 无差异曲线斜率 = CAL斜率&quot;]
+    D --&gt; D2[&quot;最优比例 y* = [E(rP)-rf] / (AσP²)&quot;]
+    D --&gt; D3[&quot;风险厌恶 A 对贷出/借入的影响&quot;]
+
+    E --&gt; E1[&quot;消极策略: 国库券 + 市场指数 M&quot;]
+    E --&gt; E2[&quot;CML 是以 M 为风险组合的特例 CAL&quot;]
+    E --&gt; E3[&quot;四线对比预告: CAL / CML / SML / SCL&quot;]
+
+    classDef root fill:#1e3a8a,stroke:#1e3a8a,color:#ffffff,font-weight:bold
+    classDef s5 fill:#dc2626,stroke:#991b1b,color:#ffffff,font-weight:bold
+    classDef s4 fill:#d97706,stroke:#92400e,color:#ffffff
+    classDef s3 fill:#2563eb,stroke:#1e40af,color:#ffffff
+
+    class R root
+    class A,B,C,D,A3,B1,C2,C3,D2,E3 s5
+    class A1,A2,B2,B3,C1,D1,D3,E1,E2 s4</div></div>
+<div class="callout exam"><p><strong>考情提示</strong>：本章是博迪《投资学》现代投资组合理论（MPT）的<strong>第一块基石</strong>，张昱老师期末划重点中明确为<strong>最高频必考章</strong>！考试题型全覆盖：单选题（效用计算、几何平均、夏普比率、风险态度辨析）、简答/画图题（<strong>CAL 与 CML 的区别</strong>、<strong>弯折 CAL 图示</strong>、以及历年真题考过的 <strong>CAL/CML/SML/SCL 四线画图辨析</strong>）、计算大题（**完整组合收益/风险、CAL 方程、效用最大化最优配置比例 <span class="math-inline">y^*</span>、借贷利率不等时的分段决策**）。</p></div>
+</article>
+<article class="card">
+  <div class="card-header">
+    <h2>本章核心公式速查表</h2>
+  </div>
+  <div class="table-wrap"><table><thead><tr><th>编号</th><th>考点名称</th><th>核心公式</th><th>关键说明与避坑点</th></tr></thead><tbody><tr><td>1</td><td>持有期收益率（HPR）</td><td><span class="math-inline">HPR = (P<sub>1</sub> - P<sub>0</sub> + D<sub>1</sub>) ÷ (P<sub>0</sub>)</span></td><td>包含<strong>资本利得收益率</strong>与<strong>股利收益率</strong>两部分</td></tr><tr><td>2</td><td>情景期望收益率</td><td><span class="math-inline">E(r) = Σ<sub>s</sub> P(s)\, r(s)</span></td><td>事前（ex-ante）概率加权平均</td></tr><tr><td>3</td><td>情景方差与标准差</td><td><span class="math-inline">\sigma<sup>2</sup> = Σ<sub>s</sub> P(s)\,[r(s) - E(r)]<sup>2</sup>,\quad \sigma = \sqrt{\sigma<sup>2</sup>}</span></td><td>衡量总体风险（波动率）</td></tr><tr><td>4</td><td>历史样本方差</td><td><span class="math-inline">\hat{\sigma}<sup>2</sup> = (1) ÷ (n-1)Σ<sub>t=1</sub><sup>n</sup>(r<sub>t</sub> - \bar{r})<sup>2</sup></span></td><td><strong>必记分母为 <span class="math-inline">n-1</span></strong>（自由度修正，无偏估计）</td></tr><tr><td>5</td><td>几何平均收益率</td><td><span class="math-inline">r<sub>G</sub> = ≤ft[\prod<sub>t=1</sub><sup>n</sup>(1 + r<sub>t</sub>)\right]<sup>1/n</sup> - 1</span></td><td>反映真实复利增长率，总满足 <span class="math-inline">r<sub>G</sub> ≤ r<sub>A</sub></span></td></tr><tr><td>6</td><td>风险溢价与超额收益</td><td><span class="math-inline">RP = E(r) - r<sub>f</sub>,\quad ER<sub>t</sub> = r<sub>t</sub> - r<sub>f</sub></span></td><td><strong>风险溢价是事前期望</strong>，<strong>超额收益是事后实现</strong></td></tr><tr><td>7</td><td>夏普比率（报酬-波动率）</td><td><span class="math-inline">S<sub>P</sub> = (E(r<sub>P</sub>) - r<sub>f</sub>) ÷ (\sigma<sub>P</sub>)</span></td><td><strong>CAL 的斜率</strong>，单位总风险对应的风险溢价</td></tr><tr><td>8</td><td>二次效用函数（CEQ）</td><td><span class="math-inline">U = E(r) - (1) ÷ (2) A \sigma<sup>2</sup></span></td><td><strong>必须将 <span class="math-inline">E(r)</span> 和 <span class="math-inline">\sigma</span> 化为小数代入！</strong></td></tr><tr><td>9</td><td>完整组合期望与标准差</td><td><span class="math-inline">E(r<sub>C</sub>) = r<sub>f</sub> + y\,[E(r<sub>P</sub>) - r<sub>f</sub>],\quad \sigma<sub>C</sub> = y\,\sigma<sub>P</sub></span></td><td>仅当无风险资产 <span class="math-inline">\sigma<sub>f</sub> = 0</span> 时线性成立（<span class="math-inline">y ≥ 0</span>）</td></tr><tr><td>10</td><td>资本配置线（CAL）方程</td><td><span class="math-inline">E(r<sub>C</sub>) = r<sub>f</sub> + (E(r<sub>P</sub>) - r<sub>f</sub>) ÷ (\sigma<sub>P</sub>)\,\sigma<sub>C</sub> = r<sub>f</sub> + S<sub>P</sub>\,\sigma<sub>C</sub></span></td><td>横轴 <span class="math-inline">\sigma<sub>C</sub></span>，纵轴 <span class="math-inline">E(r<sub>C</sub>)</span>，截距 <span class="math-inline">r<sub>f</sub></span></td></tr><tr><td>11</td><td>无差异曲线斜率</td><td><span class="math-inline">Slope<sub>IC</sub> = (dE(r<sub>C</sub>)) ÷ (d\sigma<sub>C</sub>) = A\sigma<sub>C</sub> = A y \sigma<sub>P</sub></span></td><td>随 <span class="math-inline">\sigma<sub>C</sub></span> 增大而递增（向上凸/下凹曲线）</td></tr><tr><td>12</td><td>最优风险资产比例</td><td><span class="math-inline">y^* = (E(r<sub>P</sub>) - r<sub>f</sub>) ÷ (A\sigma<sub>P</sub><sup>2</sup>)</span></td><td>仅对<strong>风险厌恶者（<span class="math-inline">A &gt; 0</span>）</strong>适用；借入段将 <span class="math-inline">r<sub>f</sub></span> 换为 <span class="math-inline">r<sub>B</sub></span></td></tr></tbody></table></div>
+</article>
+</section>
+<section class="section" id="section-tab2">
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点1：收益率度量（HPR、期望收益、算术与几何平均）</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <h4>1. 持有期收益率（Holding-Period Return, HPR）</h4>
+<p><strong>持有期收益率（HPR）</strong>是指投资于某项证券在给定持有期内实现的<strong>总收益率</strong>，由<strong>资本利得收益率</strong>和<strong>现金股利（或利息）收益率</strong>两部分组成： <span class="math-inline">HPR = (P<sub>1</sub> - P<sub>0</sub> + D<sub>1</sub>) ÷ (P<sub>0</sub>) = \underbrace{(P<sub>1</sub> - P<sub>0</sub>) ÷ (P<sub>0</sub>)}<sub>资本利得收益率</sub> + \underbrace{(D<sub>1</sub>) ÷ (P<sub>0</sub>)}<sub>股利收益率</sub></span></p>
+<ul>
+<li><strong>课件例题（P6）</strong>：投资于股票指数基金，期初价格 <span class="math-inline">P<sub>0</sub> = 100</span> 元，年末价格 <span class="math-inline">P<sub>1</sub> = 110</span> 元，期间现金股利 <span class="math-inline">D<sub>1</sub> = 4</span> 元，则：<br><span class="math-inline">HPR = (110 - 100 + 4) ÷ (100) = 14\%</span></li>
+</ul>
+<h4>2. 情景分析下的期望收益率（Expected Return）</h4>
+<p>面对未来收益的不确定性，<strong>期望收益率</strong>是各种可能经济情景下收益率以<strong>情景发生概率 <span class="math-inline">P(s)</span></strong> 为权重的加权平均值： <span class="math-inline">E(r) = Σ<sub>s</sub> P(s)\, r(s)</span></p>
+<ul>
+<li><strong>课件例题（P7）</strong>：初始投入 <span class="math-inline">W<sub>0</sub> = 100</span> 元，未来有两种情景：</li>
+<ul>
+<li>情景 1（概率 <span class="math-inline">p = 0.6</span>）：期末财富 <span class="math-inline">W<sub>1</sub> = 150</span>（收益 <span class="math-inline">+50</span>，收益率 <span class="math-inline">+50\%</span>）</li>
+<li>情景 2（概率 <span class="math-inline">1 - p = 0.4</span>）：期末财富 <span class="math-inline">W<sub>2</sub> = 80</span>（收益 <span class="math-inline">-20</span>，收益率 <span class="math-inline">-20\%</span>）</li>
+<li>期望期末财富：<span class="math-inline">E(W) = 0.6 × 150 + 0.4 × 80 = 122</span> 元</li>
+<li>期望收益率：<span class="math-inline">E(r) = 0.6 × 50\% + 0.4 × (-20\%) = 22\%</span>（等价于 <span class="math-inline">(122 - 100)/100 = 22\%</span>）</li>
+</ul>
+</ul>
+<h4>3. 算术平均收益率 vs 几何平均收益率</h4>
+<p>在分析多期历史收益率序列 <span class="math-inline">\{r<sub>1</sub>, r<sub>2</sub>, …, r<sub>n</sub>\}</span> 时，有两种核心平均口径：</p>
+<div class="table-wrap"><table><thead><tr><th>对比维度</th><th><strong>算术平均收益率（Arithmetic Average）</strong></th><th><strong>几何平均收益率（Geometric Average）</strong></th></tr></thead><tbody><tr><td><strong>计算公式</strong></td><td><span class="math-inline">\bar{r}<sub>A</sub> = (1) ÷ (n)Σ<sub>t=1</sub><sup>n</sup> r<sub>t</sub></span></td><td><span class="math-inline">r<sub>G</sub> = ≤ft[\prod<sub>t=1</sub><sup>n</sup>(1 + r<sub>t</sub>)\right]<sup>1/n</sup> - 1</span></td></tr><tr><td><strong>经济含义</strong></td><td>各期收益率的简单平均，是对<strong>未来单期期望收益率的无偏估计</strong></td><td>考虑复利效应的<strong>时间加权平均收益率（真实复合年增长率）</strong></td></tr><tr><td><strong>大小关系</strong></td><td>当各期收益率存在波动时，恒有 <strong><span class="math-inline">\bar{r}<sub>A</sub> &gt; r<sub>G</sub></span></strong>；近似关系：<span class="math-inline">r<sub>G</sub> ≈ \bar{r}<sub>A</sub> - (1) ÷ (2)\sigma<sup>2</sup></span></td><td>只有当各期收益率完全相等（<span class="math-inline">\sigma = 0</span>）时，才满足 <span class="math-inline">r<sub>G</sub> = \bar{r}<sub>A</sub></span></td></tr><tr><td><strong>适用场景</strong></td><td><strong>预测未来单期收益</strong>、计算历史样本方差</td><td><strong>衡量历史实际投资业绩</strong>、评估多期复利财富增长</td></tr></tbody></table></div>
+<h4>4. 风险溢价（Risk Premium）与超额收益（Excess Return）</h4>
+<div class="callout term"><p><strong>术语对照</strong>：</p>
+<ul>
+<li><strong>风险溢价（Risk Premium）</strong>：<strong>事前（ex-ante）</strong>概念，指风险资产的<strong>期望收益率</strong>与<strong>无风险利率</strong>之差：<span class="math-inline">Risk Premium = E(r) - r<sub>f</sub></span> 课件 P9 例题中，风险投资期望收益为 <span class="math-inline">22\%</span>，国库券无风险收益为 <span class="math-inline">5\%</span>，故风险溢价 <span class="math-inline">= 22\% - 5\% = 17\%</span>。</li>
+<li><strong>超额收益（Excess Return）</strong>：<strong>事后（ex-post）</strong>概念，指某一具体时期内<strong>实际实现的收益率</strong>与<strong>无风险利率</strong>之差：<span class="math-inline">Excess Return<sub>t</sub> = r<sub>t</sub> - r<sub>f</sub></span> 实际超额收益可能为正，也可能为负；而对风险厌恶者而言，风险溢价必须为正（<span class="math-inline">E(r) - r<sub>f</sub> &gt; 0</span>）。</li>
+</ul></div>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点2：风险度量（方差、标准差、历史样本方差与夏普比率）</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <h4>1. 情景分布的方差与标准差（事前风险）</h4>
+<p><strong>方差（Variance）</strong>是资产收益率偏离期望收益率的平方的期望值；<strong>标准差（Standard Deviation）</strong>是方差的平方根，量纲与收益率一致，最常用于衡量投资组合的<strong>总风险（波动率）</strong>： <span class="math-inline">\sigma<sup>2</sup> = Σ<sub>s</sub> P(s)\,[r(s) - E(r)]<sup>2</sup>,\qquad \sigma = \sqrt{\sigma<sup>2</sup>}</span></p>
+<ul>
+<li><strong>课件例题（P8）</strong>：延续 P7 数据，<span class="math-inline">E(W) = 122</span>，则期末财富的方差与标准差为：<br><span class="math-inline">\sigma<sub>W</sub><sup>2</sup> = 0.6 × (150 - 122)<sup>2</sup> + 0.4 × (80 - 122)<sup>2</sup> = 0.6 × 784 + 0.4 × 1764 = 1176</span><br><span class="math-inline">\sigma<sub>W</sub> = \sqrt{1176} ≈ 34.29 （课件取  34.3）</span><br>对应收益率的标准差为 <span class="math-inline">\sigma<sub>r</sub> = 34.29\%</span>。</li>
+</ul>
+<h4>2. 历史时间序列的样本方差（事后风险）</h4>
+<p>当给定过去 <span class="math-inline">n</span> 期的历史实现收益率 <span class="math-inline">\{r<sub>1</sub>, r<sub>2</sub>, …, r<sub>n</sub>\}</span> 时，由于样本均值 <span class="math-inline">\bar{r}</span> 消耗了 1 个自由度，为保证方差估计的<strong>无偏性</strong>，分母必须除以 <strong><span class="math-inline">n - 1</span></strong>： <span class="math-inline">\hat{\sigma}<sup>2</sup> = (1) ÷ (n - 1)Σ<sub>t=1</sub><sup>n</sup>(r<sub>t</sub> - \bar{r})<sup>2</sup>,\qquad \hat{\sigma} = \sqrt{\hat{\sigma}<sup>2</sup>}</span></p>
+<div class="callout warn"><p><strong>易错避坑</strong>：情景分析（给出概率 <span class="math-inline">P(s)</span>）直接按概率加权求和，<strong>不除以 <span class="math-inline">n-1</span></strong>；历史样本数据（给出过去 <span class="math-inline">n</span> 年实际收益率）计算样本方差时，<strong>必须除以 <span class="math-inline">n-1</span></strong>！</p></div>
+<h4>3. 夏普比率（Sharpe Ratio / 报酬-波动率比率）</h4>
+<p><strong>夏普比率（Reward-to-Volatility Ratio）</strong>衡量投资者每承担<strong>一单位总风险（标准差）</strong>所获得的<strong>风险溢价（超额期望收益）</strong>： <span class="math-inline">S<sub>P</sub> = (E(r<sub>P</sub>) - r<sub>f</sub>) ÷ (\sigma<sub>P</sub>)</span></p>
+<ul>
+<li><strong>核心地位</strong>：夏普比率是<strong>资本配置线（CAL）的斜率</strong>，也是评估<strong>整个投资组合（总风险口径）</strong>绩效的核心指标。夏普比率越高，代表该风险组合的风险-收益权衡效率越高。</li>
+</ul>
+</article>
+<article class="card kp-card" data-stars="4">
+  <div class="card-header">
+    <h2>考点3：资产组合的期望收益与方差（含三资产完整组合算例）</h2>
+    <span class="star-badge s4">★★★★ 高频重点</span>
+  </div>
+  <h4>1. 组合收益率与风险的一般公式</h4>
+<p>设资产组合由 <span class="math-inline">n</span> 种资产构成，第 <span class="math-inline">i</span> 种资产的资金权重为 <span class="math-inline">w<sub>i</sub></span>（<span class="math-inline">Σ<sub>i=1</sub>^n w<sub>i</sub> = 1</span>）：</p>
+<ul>
+<li><strong>组合期望收益率</strong>（线性加权平均）：<br><span class="math-inline">E(r<sub>p</sub>) = Σ<sub>i=1</sub><sup>n</sup> w<sub>i</sub> E(r<sub>i</sub>)</span></li>
+<li><strong>两种风险资产组合的方差</strong>：<br><span class="math-inline">\sigma<sub>p</sub><sup>2</sup> = w<sub>A</sub><sup>2</sup>\sigma<sub>A</sub><sup>2</sup> + w<sub>B</sub><sup>2</sup>\sigma<sub>B</sub><sup>2</sup> + 2 w<sub>A</sub> w<sub>B</sub> Cov(r<sub>A</sub>, r<sub>B</sub>) = w<sub>A</sub><sup>2</sup>\sigma<sub>A</sub><sup>2</sup> + w<sub>B</sub><sup>2</sup>\sigma<sub>B</sub><sup>2</sup> + 2 w<sub>A</sub> w<sub>B</sub> \rho<sub>AB</sub>\sigma<sub>A</sub>\sigma<sub>B</sub></span><br>其中 <strong><span class="math-inline">Cov(r<sub>A</sub>, r<sub>B</sub>) = \rho<sub>AB</sub>\sigma<sub>A</sub>\sigma<sub>B</sub></span></strong> 为两种证券收益的协方差，<span class="math-inline">\rho<sub>AB</sub> \in [-1, 1]</span> 为相关系数。</li>
+<li><strong><span class="math-inline">n</span> 种资产组合的方差</strong>：<br><span class="math-inline">\sigma<sub>p</sub><sup>2</sup> = Σ<sub>i=1</sub><sup>n</sup> w<sub>i</sub><sup>2</sup>\sigma<sub>i</sub><sup>2</sup> + Σ<sub>i=1</sub><sup>n</sup>Σ<sub>j=1, j ≠ i</sub><sup>n</sup> w<sub>i</sub> w<sub>j</sub> \sigma<sub>ij</sub></span></li>
+</ul>
+<h4>2. 完整组合（Complete Portfolio）与课件三资产算例（P11–P16）</h4>
+<p>我们将包含<strong>无风险资产 <span class="math-inline">F</span></strong>（如国库券 T-bills、货币市场工具）与<strong>风险资产组合 <span class="math-inline">P</span></strong>（股票或股债组合）的总投资组合称为<strong>完整组合（Complete Portfolio, <span class="math-inline">C</span>）</strong>。其中投入风险资产组合 <span class="math-inline">P</span> 的比例记为 <strong><span class="math-inline">y</span></strong>，投入无风险资产 <span class="math-inline">F</span> 的比例记为 <strong><span class="math-inline">1 - y</span></strong>。</p>
+<ul>
+<li><strong>课件原题（P11–P16）</strong>：总投资额为 <span class="math-inline">\</span>300,000<span class="math-inline">，其中</span>\<span class="math-inline">90,000</span> 投入货币市场基金（无风险国库券 <span class="math-inline">F</span>），其余 <span class="math-inline">\</span>210,000<span class="math-inline">投入风险组合</span>P<span class="math-inline">（含</span>\<span class="math-inline">113,400</span> 股票 <span class="math-inline">E</span> 与 <span class="math-inline">\</span>96,600<span class="math-inline">长期债券</span>B$）。已知：</li>
+<ul>
+<li>股票 <span class="math-inline">E</span>：<span class="math-inline">E(r<sub>E</sub>) = 22\%</span>，<span class="math-inline">\sigma<sub>E</sub> = 24.9\%</span></li>
+<li>长期债券 <span class="math-inline">B</span>：<span class="math-inline">E(r<sub>B</sub>) = 9\%</span>，<span class="math-inline">\sigma<sub>B</sub> = 8.9\%</span></li>
+<li>国库券 <span class="math-inline">F</span>：<span class="math-inline">r<sub>f</sub> = 5\%</span>，<span class="math-inline">\sigma<sub>f</sub> = 0\%</span></li>
+<li>股票 <span class="math-inline">E</span> 与债券 <span class="math-inline">B</span> 的相关系数 <span class="math-inline">\rho<sub>EB</sub> = -0.65</span></li>
+</ul>
+<li><strong>分步精算</strong>：</li>
+<ol>
+<li><strong>各资产在完整组合 <span class="math-inline">C</span> 中的权重</strong>：</li>
+<ul>
+<li>风险组合总权重：<span class="math-inline">y = (210,000) ÷ (300,000) = 70\%</span>；无风险权重：<span class="math-inline">w<sub>F</sub> = 1 - y = (90,000) ÷ (300,000) = 30\%</span></li>
+<li>风险组合 <span class="math-inline">P</span> 内部权重：<span class="math-inline">w<sub>E|P</sub> = (113,400) ÷ (210,000) = 54\%</span>，<span class="math-inline">w<sub>B|P</sub> = (96,600) ÷ (210,000) = 46\%</span></li>
+<li>完整组合中各资产权重：<span class="math-inline">w<sub>E</sub> = y · w<sub>E|P</sub> = 0.70 × 0.54 = 37.8\%</span>，<span class="math-inline">w<sub>B</sub> = y · w<sub>B|P</sub> = 0.70 × 0.46 = 32.2\%</span>，<span class="math-inline">w<sub>F</sub> = 30\%</span>（校验：<span class="math-inline">37.8\% + 32.2\% + 30\% = 100\%</span>）。</li>
+</ul>
+<li><strong>完整组合的期望收益率</strong>：<br><span class="math-inline">E(r<sub>C</sub>) = 0.378 × 22\% + 0.322 × 9\% + 0.30 × 5\% = 8.316\% + 2.898\% + 1.500\% = 12.714\%</span></li>
+<li><strong>完整组合的方差与标准差</strong>（因 <span class="math-inline">\sigma<sub>F</sub> = 0</span>，所有含 <span class="math-inline">w<sub>F</sub></span> 的方差项和协方差项均为 <span class="math-inline">0</span>）：<br><span class="math-inline">\sigma<sub>C</sub><sup>2</sup> = w<sub>E</sub><sup>2</sup>\sigma<sub>E</sub><sup>2</sup> + w<sub>B</sub><sup>2</sup>\sigma<sub>B</sub><sup>2</sup> + 2 w<sub>E</sub> w<sub>B</sub> \rho<sub>EB</sub>\sigma<sub>E</sub>\sigma<sub>B</sub></span><br><span class="math-inline">= (0.378)<sup>2</sup>(0.249)<sup>2</sup> + (0.322)<sup>2</sup>(0.089)<sup>2</sup> + 2(0.378)(0.322)(-0.65)(0.249)(0.089)</span><br><span class="math-inline">= 0.008859 + 0.000821 - 0.003506 = 0.006174</span><br><span class="math-inline">\sigma<sub>C</sub> = \sqrt{0.006174} ≈ 7.86\%</span></li>
+</ol>
+</ul>
+<div class="callout tip"><p><strong>进阶验证</strong>：也可以先求风险组合 <span class="math-inline">P</span> 的 <span class="math-inline">E(r<sub>P</sub>) = 0.54 × 22\% + 0.46 × 9\% = 16.02\%</span>，<span class="math-inline">\sigma<sub>P</sub> = 11.22\%</span>，再由 <span class="math-inline">\sigma<sub>C</sub> = y\sigma<sub>P</sub> = 0.70 × 11.22\% = 7.86\%</span> 得到完全一致的结果！这正是资本配置线线性性质的体现。</p></div>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-tab3">
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点4：效用函数与确定等价收益率（CEQ）</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <h4>1. 二次效用函数（均值-方差效用模型）</h4>
+<p>投资管理与研究协会（AIMR / CFA 协会）及博迪教材采用经典的<strong>二次效用函数</strong>来为不同风险-收益特征的投资组合打分： <span class="math-inline">U = E(r) - (1) ÷ (2) A \sigma<sup>2</sup></span></p>
+<ul>
+<li><strong><span class="math-inline">U</span></strong>：<strong>效用值（Utility Value）</strong>，在经济意义上等于该风险组合的<strong>确定等价收益率（Certainty Equivalent Rate, CEQ）</strong>。</li>
+<li><strong><span class="math-inline">A</span></strong>：<strong>风险厌恶系数（Coefficient of Risk Aversion）</strong>，衡量投资者对风险的厌恶程度。典型个人投资者的 <span class="math-inline">A</span> 通常介于 <span class="math-inline">2 \sim 4</span> 之间。</li>
+<li><strong><span class="math-inline">(1) ÷ (2)A\sigma<sup>2</sup></span></strong>：<strong>风险惩罚项</strong>，投资者为承担方差 <span class="math-inline">\sigma<sup>2</sup></span> 而在主观效用上扣除的收益折价。</li>
+</ul>
+<div class="callout warn"><p><strong>易错避坑（期末最高频扣分点！）</strong>： 在计算 <span class="math-inline">U = E(r) - (1) ÷ (2) A \sigma<sup>2</sup></span> 时，<strong>必须把 <span class="math-inline">E(r)</span> 和 <span class="math-inline">\sigma</span> 统一转换成小数（例如 <span class="math-inline">22\% = 0.22</span>，<span class="math-inline">34\% = 0.34</span>）再代入计算</strong>，算出的 <span class="math-inline">U</span> 是小数，最后再转为百分比！如果直接把百分数 <span class="math-inline">22</span> 和 <span class="math-inline">34</span> 代入，方差项会放大 <span class="math-inline">100</span> 倍，结果完全错误！</p></div>
+<h4>2. 确定等价收益率（Certainty Equivalent Rate, CEQ）</h4>
+<p><strong>确定等价收益率（CEQ）</strong>是指：某项<strong>无风险投资</strong>必须提供多高的收益率，才能使投资者觉得它与该<strong>风险组合</strong>具有<strong>完全相同的效用（吸引力）</strong>。</p>
+<ul>
+<li>决策准则：<strong>当且仅当风险组合的 <span class="math-inline">CEQ &gt; r<sub>f</sub></span> 时，投资者才愿意放弃纯无风险资产而选择该风险组合</strong>；在多个备选组合中，投资者总是选择 <strong>效用值 <span class="math-inline">U</span>（即 CEQ）最高</strong> 的组合。</li>
+</ul>
+<h4>3. 课件核心算例复现（P18 与 P20）</h4>
+<ul>
+<li><strong>算例 1（P18）</strong>：某风险组合 <span class="math-inline">E(r) = 22\%</span>，<span class="math-inline">\sigma = 34\%</span>，国库券利率 <span class="math-inline">r<sub>f</sub> = 5\%</span>。计算不同 <span class="math-inline">A</span> 下的效用值 <span class="math-inline">U</span>：</li>
+<ul>
+<li><span class="math-inline">A = 5</span>（高风险厌恶）：<span class="math-inline">U = 0.22 - 0.5 × 5 × 0.34<sup>2</sup> = 0.22 - 0.289 = -6.90\%</span>（远低于 <span class="math-inline">r<sub>f</sub> = 5\%</span>，拒绝！）</li>
+<li><span class="math-inline">A = 3</span>（中等风险厌恶）：<span class="math-inline">U = 0.22 - 0.5 × 3 × 0.34<sup>2</sup> = 0.22 - 0.1734 = 4.66\%</span>（仍低于 <span class="math-inline">r<sub>f</sub> = 5\%</span>，不如买国库券！）</li>
+<li><span class="math-inline">A = 1</span>（低风险厌恶）：<span class="math-inline">U = 0.22 - 0.5 × 1 × 0.34<sup>2</sup> = 0.22 - 0.0578 = 16.22\%</span>（高于 <span class="math-inline">r<sub>f</sub> = 5\%</span>，愿意投资！）</li>
+</ul>
+<li><strong>算例 2（P20 组合选择表，<span class="math-inline">r<sub>f</sub> = 5\%</span>）</strong>：</li>
+</ul>
+<div class="table-wrap"><table><thead><tr><th>资产组合</th><th>期望收益 <span class="math-inline">E(r)</span></th><th>标准差 <span class="math-inline">\sigma</span></th><th>风险溢价</th><th><span class="math-inline">A=2.0</span> 效用</th><th><span class="math-inline">A=3.5</span> 效用</th><th><span class="math-inline">A=5.0</span> 效用</th></tr></thead><tbody><tr><td><strong>低风险（L）</strong></td><td><span class="math-inline">7\%</span></td><td><span class="math-inline">5\%</span></td><td><span class="math-inline">2\%</span></td><td><span class="math-inline">6.75\%</span></td><td><span class="math-inline">6.56\%</span></td><td><span class="math-inline">6.38\%</span></td></tr><tr><td><strong>中度风险（M）</strong></td><td><span class="math-inline">9\%</span></td><td><span class="math-inline">10\%</span></td><td><span class="math-inline">4\%</span></td><td><span class="math-inline">8.00\%</span></td><td><strong><span class="math-inline">7.25\%</span>（最优）</strong></td><td><strong><span class="math-inline">6.50\%</span>（最优）</strong></td></tr><tr><td><strong>高风险（H）</strong></td><td><span class="math-inline">13\%</span></td><td><span class="math-inline">20\%</span></td><td><span class="math-inline">8\%</span></td><td><strong><span class="math-inline">9.00\%</span>（最优）</strong></td><td><span class="math-inline">6.00\%</span></td><td><span class="math-inline">3.00\%</span></td></tr></tbody></table></div>
+<ul>
+<li><strong>结论</strong>：<span class="math-inline">A</span> 越小（风险容忍度越高），越倾向于选择高风险高收益组合（如 <span class="math-inline">A=2.0</span> 选 H）；<span class="math-inline">A</span> 越大（越厌恶风险），对高波动率的惩罚越重，会转向中低风险组合（如 <span class="math-inline">A=3.5</span> 和 <span class="math-inline">5.0</span> 均选 M，且对 <span class="math-inline">A=5.0</span> 而言 H 组合的效用 <span class="math-inline">3\%</span> 甚至低于无风险利率 <span class="math-inline">5\%</span>）。</li>
+</ul>
+</article>
+<article class="card kp-card" data-stars="4">
+  <div class="card-header">
+    <h2>考点5：三类风险态度与均值-方差占优原则</h2>
+    <span class="star-badge s4">★★★★ 高频重点</span>
+  </div>
+  <h4>1. 投资者对风险的三类态度（课件 P19）</h4>
+<p><strong>公平博弈（Fair Game）</strong>是指<strong>风险溢价为零（<span class="math-inline">E(r) = r<sub>f</sub></span>）</strong>的风险投资前景。根据投资者对公平博弈的态度，分为三类：</p>
+<div class="table-wrap"><table><thead><tr><th>投资者类型</th><th>风险厌恶系数 <span class="math-inline">A</span></th><th>对待公平博弈的态度</th><th>CEQ 与 <span class="math-inline">E(r)</span> 关系</th><th>决策依据</th></tr></thead><tbody><tr><td><strong>风险厌恶（Risk Averse）</strong></td><td><strong><span class="math-inline">A &gt; 0</span></strong></td><td><strong>拒绝</strong>公平博弈及更差赌局，只考虑无风险资产或有<strong>正风险溢价</strong>的投机前景</td><td><span class="math-inline">CEQ &lt; E(r)</span></td><td>权衡 <span class="math-inline">E(r)</span> 与 <span class="math-inline">\sigma<sup>2</sup></span></td></tr><tr><td><strong>风险中性（Risk Neutral）</strong></td><td><strong><span class="math-inline">A = 0</span></strong></td><td>对公平博弈与无风险投资<strong>无差异</strong></td><td><span class="math-inline">CEQ = E(r)</span></td><td><strong>仅看期望收益率 <span class="math-inline">E(r)</span></strong>，完全忽略风险</td></tr><tr><td><strong>风险偏好（Risk Seeking）</strong></td><td><strong><span class="math-inline">A &lt; 0</span></strong></td><td><strong>愿意参与</strong>公平博弈与赌博，把风险本身视为正效用来源</td><td><span class="math-inline">CEQ &gt; E(r)</span></td><td>偏好高波动率</td></tr></tbody></table></div>
+<div class="callout exam"><p><strong>考情提示</strong>：现代投资组合理论默认投资者是<strong>理性的风险厌恶者（<span class="math-inline">A &gt; 0</span>）</strong>。</p></div>
+<h4>2. 均值-方差占优原则（Mean-Variance Dominance, 课件 P21）</h4>
+<p>在均值-标准差（<span class="math-inline">E(r)-\sigma</span>）平面上，对于所有<strong>风险厌恶型投资者</strong>，如果组合 <span class="math-inline">A</span> 满足以下两个条件之一（且另一个不劣于），则称 <strong>组合 <span class="math-inline">A</span> 占优于组合 <span class="math-inline">B</span></strong>： <span class="math-inline">E(r<sub>A</sub>) ≥ E(r<sub>B</sub>) \quad 且 \quad \sigma<sub>A</sub> ≤ \sigma<sub>B</sub> \quad （至少一个严格不等号成立）</span></p>
+<ul>
+<li><strong>图形象限法则</strong>：以任意组合 <span class="math-inline">P</span> 为原点划分四个象限，位于<strong>西北象限（更高收益、更低风险）</strong>的所有组合均严格占优于 <span class="math-inline">P</span>；而 <span class="math-inline">P</span> 严格占优于<strong>东南象限（更低收益、更高风险）</strong>的所有组合。</li>
+<li><strong>课件 P21 示例</strong>：组合 2 与组合 1 风险相同但收益更高 <span class="math-inline">⇒</span> 2 优于 1；组合 2 与组合 3 收益相同但风险更低 <span class="math-inline">⇒</span> 2 优于 3；组合 4 与组合 3 风险相同但收益更高 <span class="math-inline">⇒</span> 4 优于 3。但组合 2 与组合 4（高风险高收益 vs 低风险低收益）<strong>无法由占优原则直接比较</strong>，必须依靠投资者的<strong>风险厌恶系数 <span class="math-inline">A</span>（无差异曲线）</strong>来决定。</li>
+</ul>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点6：无差异曲线的几何特征与斜率</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <h4>1. 无差异曲线（Indifference Curve）的定义与数据例（P22）</h4>
+<p><strong>无差异曲线</strong>是在均值-标准差（<span class="math-inline">E(r)-\sigma</span>）平面上，能够给投资者带来<strong>相同效用值 <span class="math-inline">U</span></strong> 的所有投资组合的集合，反映了投资者在<strong>收益与风险之间的权衡意愿</strong>。</p>
+<p>由效用函数 <span class="math-inline">U = E(r) - (1) ÷ (2)A\sigma<sup>2</sup></span> 移项可得无差异曲线方程： <span class="math-inline">E(r) = U + (1) ÷ (2) A \sigma<sup>2</sup></span></p>
+<ul>
+<li><strong>课件算例（P22）</strong>：假定 <span class="math-inline">A = 4</span>，效用水平 <span class="math-inline">U = 2\% = 0.02</span>，则各点满足 <span class="math-inline">E(r) = 0.02 + 2\sigma<sup>2</sup></span>：</li>
+<ul>
+<li><span class="math-inline">E(r) = 10\% ⇒ \sigma = 20.0\%</span>；<span class="math-inline">E(r) = 15\% ⇒ \sigma = 25.5\%</span>；<span class="math-inline">E(r) = 20\% ⇒ \sigma = 30.0\%</span>；<span class="math-inline">E(r) = 25\% ⇒ \sigma = 33.9\%</span>。这些组合位于同一条无差异曲线上，对该投资者无差异。</li>
+</ul>
+</ul>
+<h4>2. 无差异曲线的核心性质与三类投资者对比（P23–P26, P40）</h4>
+<p>对 <span class="math-inline">E(r) = U + (1) ÷ (2) A \sigma<sup>2</sup></span> 关于 <span class="math-inline">\sigma</span> 求导，得到<strong>无差异曲线的斜率</strong>： <span class="math-inline">Slope<sub>IC</sub> = (dE(r)) ÷ (d\sigma) = A \sigma</span></p>
+<ol>
+<li><strong>风险厌恶者（<span class="math-inline">A &gt; 0</span>）</strong>：</li>
+<ul>
+<li>曲线<strong>向右上方倾斜</strong>（斜率 <span class="math-inline">A\sigma &gt; 0</span>）：承担更高风险必须有更高期望收益来补偿。</li>
+<li>曲线<strong>下凸（斜率递增）</strong>（二阶导 <span class="math-inline">A &gt; 0</span>）：风险越大，每增加一单位风险所需的边际收益补偿越高。</li>
+<li><strong>越往西北方向（左上方），效用水平 <span class="math-inline">U</span> 越高</strong>（纵轴截距即为效用值 <span class="math-inline">U</span>）。</li>
+<li><strong>同一投资者的任意两条无差异曲线永不相交</strong>。</li>
+<li><strong><span class="math-inline">A</span> 越大（越厌恶风险），无差异曲线越陡峭</strong>（相同 <span class="math-inline">\sigma</span> 下斜率 <span class="math-inline">A\sigma</span> 更大，要求的风险补偿更高）。</li>
+</ul>
+<li><strong>风险中性者（<span class="math-inline">A = 0</span>）</strong>：无差异曲线是一族<strong>水平直线</strong>（斜率为 <span class="math-inline">0</span>），越往上效用越高。</li>
+<li><strong>风险偏好者（<span class="math-inline">A &lt; 0</span>）</strong>：无差异曲线<strong>向右下方倾斜</strong>（斜率 <span class="math-inline">A\sigma &lt; 0</span>），且向下凹，越往右上方效用越高。</li>
+</ol>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-tab4">
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点7：资本配置线（CAL）的推导、含义与杠杆头寸</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <h4>1. 完整组合的期望收益与标准差（P28–P30）</h4>
+<p>将资金按比例 <strong><span class="math-inline">y</span></strong> 投资于风险资产组合 <span class="math-inline">P</span>，按比例 <strong><span class="math-inline">1 - y</span></strong> 投资于无风险资产 <span class="math-inline">F</span>（<span class="math-inline">r<sub>f</sub>, \sigma<sub>f</sub> = 0</span>），构成完整组合 <span class="math-inline">C</span>：</p>
+<ul>
+<li><strong>期望收益率</strong>：<br><span class="math-inline">E(r<sub>C</sub>) = y E(r<sub>P</sub>) + (1 - y) r<sub>f</sub> = r<sub>f</sub> + y\,[E(r<sub>P</sub>) - r<sub>f</sub>]</span></li>
+<li><strong>标准差</strong>（因 <span class="math-inline">\sigma<sub>f</sub> = 0</span> 且 <span class="math-inline">Cov(r<sub>P</sub>, r<sub>f</sub>) = 0</span>）：<br><span class="math-inline">\sigma<sub>C</sub> = \sqrt{y<sup>2</sup>\sigma<sub>P</sub><sup>2</sup> + (1-y)<sup>2</sup>\sigma<sub>f</sub><sup>2</sup> + 2y(1-y)\rho<sub>Pf</sub>\sigma<sub>P</sub>\sigma<sub>f</sub>} = y\,\sigma<sub>P</sub> \quad (y ≥ 0)</span></li>
+</ul>
+<h4>2. 资本配置线（CAL）方程与经济含义（P32–P33）</h4>
+<p>由 <span class="math-inline">\sigma<sub>C</sub> = y\sigma<sub>P</sub></span> 解出 <span class="math-inline">y = (\sigma<sub>C</sub>) ÷ (\sigma<sub>P</sub>)</span>，代入期望收益率公式，即得<strong>资本配置线（Capital Allocation Line, CAL）</strong>方程： <span class="math-inline">E(r<sub>C</sub>) = r<sub>f</sub> + (E(r<sub>P</sub>) - r<sub>f</sub>) ÷ (\sigma<sub>P</sub>)\,\sigma<sub>C</sub> = r<sub>f</sub> + S<sub>P</sub>\,\sigma<sub>C</sub></span></p>
+<ul>
+<li><strong>定义</strong>：CAL 刻画了投资者将资金在无风险资产 <span class="math-inline">F</span> 与风险组合 <span class="math-inline">P</span> 之间进行不同比例配置时，所有可能达到的风险-收益组合，构成了投资者的<strong>投资机会集（Investment Opportunity Set）</strong>。</li>
+<li><strong>纵轴截距</strong>：无风险利率 <span class="math-inline">r<sub>f</sub></span>（对应 <span class="math-inline">y = 0</span>，全部买国库券，点 <span class="math-inline">F</span>）。</li>
+<li><strong>斜率</strong>：<strong>夏普比率（报酬-波动率比率）</strong> <span class="math-inline">S<sub>P</sub> = (E(r<sub>P</sub>) - r<sub>f</sub>) ÷ (\sigma<sub>P</sub>)</span>，代表每增加 1 单位标准差所能换取的额外期望收益。</li>
+</ul>
+<h4>3. 三种资金配置区间与课件算例（P29–P32）</h4>
+<p>已知课件基准参数：<span class="math-inline">r<sub>f</sub> = 7\%</span>，<span class="math-inline">\sigma<sub>f</sub> = 0\%</span>，<span class="math-inline">E(r<sub>P</sub>) = 15\%</span>，<span class="math-inline">\sigma<sub>P</sub> = 22\%</span>，故夏普比率 <span class="math-inline">S<sub>P</sub> = (15\% - 7\%) ÷ (22\%) = (8) ÷ (22) ≈ 0.3636</span>。</p>
+<div class="table-wrap"><table><thead><tr><th>配置区间</th><th><span class="math-inline">y</span> 取值</th><th>无风险资产头寸 <span class="math-inline">1-y</span></th><th>经济含义</th><th>课件算例计算</th></tr></thead><tbody><tr><td><strong>纯无风险（点 <span class="math-inline">F</span>）</strong></td><td><span class="math-inline">y = 0</span></td><td><span class="math-inline">1 - y = 1</span></td><td>100% 投资国库券</td><td><span class="math-inline">E(r<sub>C</sub>)=7\%</span>，<span class="math-inline">\sigma<sub>C</sub>=0\%</span></td></tr><tr><td><strong>贷出区间（线段 <span class="math-inline">FP</span>）</strong></td><td><span class="math-inline">0 &lt; y &lt; 1</span></td><td><span class="math-inline">1 - y &gt; 0</span>（多头）</td><td>部分买风险资产、部分买国库券（<strong>资金借出者 Lender</strong>）</td><td>取 <span class="math-inline">y = 0.75</span>：<span class="math-inline">E(r<sub>C</sub>) = 7\% + 0.75 × 8\% = 13\%</span>，<span class="math-inline">\sigma<sub>C</sub> = 0.75 × 22\% = 16.5\%</span></td></tr><tr><td><strong>纯风险组合（点 <span class="math-inline">P</span>）</strong></td><td><span class="math-inline">y = 1</span></td><td><span class="math-inline">1 - y = 0</span></td><td>100% 自有资金投资风险组合 <span class="math-inline">P</span></td><td><span class="math-inline">E(r<sub>C</sub>) = 15\%</span>，<span class="math-inline">\sigma<sub>C</sub> = 22\%</span></td></tr><tr><td><strong>杠杆借入区间（<span class="math-inline">P</span> 点右上方）</strong></td><td><span class="math-inline">y &gt; 1</span></td><td><span class="math-inline">1 - y &lt; 0</span>（空头）</td><td>以无风险利率<strong>借入资金</strong>并全部投入风险组合（<strong>资金借入者 Borrower / 杠杆头寸</strong>）</td><td>自有 <span class="math-inline">\</span>300,000<span class="math-inline">，按</span>7\%<span class="math-inline">借入</span>\<span class="math-inline">150,000</span>（<span class="math-inline">y=1.5, 1-y=-0.5</span>）：<span class="math-inline">E(r<sub>C</sub>) = -0.5(7\%) + 1.5(15\%) = 19\%</span>，<span class="math-inline">\sigma<sub>C</sub> = 1.5 × 22\% = 33\%</span></td></tr></tbody></table></div>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点8：借贷利率不等时的弯折资本配置线（Kinked CAL）</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <p>在现实金融市场中，个人投资者无法像政府一样以无风险利率 <span class="math-inline">r<sub>f</sub></span> 借入资金，<strong>借入利率 <span class="math-inline">r<sub>B</sub></span> 通常高于借出（国库券）利率 <span class="math-inline">r<sub>f</sub></span></strong>（即 <strong><span class="math-inline">r<sub>B</sub> &gt; r<sub>f</sub></span></strong>）。这导致资本配置线在点 <span class="math-inline">P</span>（<span class="math-inline">y = 1</span>）处发生<strong>向下弯折（Kinked CAL）</strong>：</p>
+<ul>
+<li><strong>借出段（<span class="math-inline">0 ≤ y ≤ 1</span>，即 <span class="math-inline">0 ≤ \sigma<sub>C</sub> ≤ \sigma<sub>P</sub></span>）</strong>：<br><span class="math-inline">E(r<sub>C</sub>) = r<sub>f</sub> + (E(r<sub>P</sub>) - r<sub>f</sub>) ÷ (\sigma<sub>P</sub>)\,\sigma<sub>C</sub>,\qquad S<sub>lend</sub> = (E(r<sub>P</sub>) - r<sub>f</sub>) ÷ (\sigma<sub>P</sub>)</span></li>
+<li><strong>借入段（<span class="math-inline">y &gt; 1</span>，即 <span class="math-inline">\sigma<sub>C</sub> &gt; \sigma<sub>P</sub></span>）</strong>：<br><span class="math-inline">E(r<sub>C</sub>) = r<sub>B</sub> + (E(r<sub>P</sub>) - r<sub>B</sub>) ÷ (\sigma<sub>P</sub>)\,\sigma<sub>C</sub>,\qquad S<sub>borrow</sub> = (E(r<sub>P</sub>) - r<sub>B</sub>) ÷ (\sigma<sub>P</sub>)</span></li>
+<li><strong>课件算例（P34 &amp; P46）</strong>：<span class="math-inline">r<sub>f</sub> = 7\%</span>，<span class="math-inline">r<sub>B</sub> = 9\%</span>，<span class="math-inline">E(r<sub>P</sub>) = 15\%</span>，<span class="math-inline">\sigma<sub>P</sub> = 22\%</span>：</li>
+<ul>
+<li>借出段斜率（<span class="math-inline">y ≤ 1</span>）：<span class="math-inline">S<sub>lend</sub> = (15\% - 7\%) ÷ (22\%) ≈ 0.36</span></li>
+<li>借入段斜率（<span class="math-inline">y &gt; 1</span>）：<span class="math-inline">S<sub>borrow</sub> = (15\% - 9\%) ÷ (22\%) ≈ 0.27</span></li>
+<li>当 <span class="math-inline">y = 1.5</span> 时，期望收益由原来的 <span class="math-inline">19\%</span> 下降为 <span class="math-inline">-0.5 × 9\% + 1.5 × 15\% = 18\%</span>（标准差仍为 <span class="math-inline">33\%</span>）。</li>
+</ul>
+</ul>
+<h4>借入利率上升对三类投资者的影响（课件 P45 概念检查第二问！）</h4>
+<div class="mermaid-wrap"><div class="mermaid">flowchart TD
+    Q[&quot;借入利率 rB &gt; rF 形成弯折 CAL&quot;]
+    Q --&gt; T1[&quot;第一类: 较厌恶风险者 (原 y* &lt;= 1)&quot;]
+    Q --&gt; T2[&quot;第二类: 中等偏激进者 (原 y* &gt; 1 但 y*_B &lt; 1)&quot;]
+    Q --&gt; T3[&quot;第三类: 极低风险厌恶者 (y*_B &gt; 1)&quot;]
+
+    T1 --&gt; R1[&quot;完全不受影响! 仍在借出段 (y &lt;= 1) 与原 CAL 相切&quot;]
+    T2 --&gt; R2[&quot;放弃借钱! 最优选择退回弯折点 P (y* = 1, 满仓不加杠杆)&quot;]
+    T3 --&gt; R3[&quot;继续借钱但降低杠杆! 在借入段以 rB 计算新的 y*_B&quot;]
+
+    classDef s5 fill:#dc2626,stroke:#991b1b,color:#ffffff,font-weight:bold
+    classDef s4 fill:#d97706,stroke:#92400e,color:#ffffff
+    classDef s3 fill:#2563eb,stroke:#1e40af,color:#ffffff
+
+    class Q s5
+    class T1,T2,T3 s4
+    class R1,R2,R3 s3</div></div>
+<div class="callout warn"><p><strong>易错避坑（弯折 CAL 最优配置计算铁律）</strong>： 给定 <span class="math-inline">r<sub>f</sub></span>、<span class="math-inline">r<sub>B</sub></span> 与某投资者的 <span class="math-inline">A</span>，求最优 <span class="math-inline">y^*</span> 时<strong>必须分步检验</strong>：</p>
+<ol>
+<li>先用 <span class="math-inline">r<sub>f</sub></span> 算 <span class="math-inline">y<sub>lend</sub>^* = (E(r<sub>P</sub>) - r<sub>f</sub>) ÷ (A\sigma<sub>P</sub><sup>2</sup>)</span>：若 **<span class="math-inline">y<sub>lend</sub>^* ≤ 1</span>**，则最优解就是 <span class="math-inline">y^<em> = y<sub>lend</sub>^</em></span>（落在借出段）。</li>
+<li>若 <span class="math-inline">y<sub>lend</sub>^<em> &gt; 1</span>，改用 <span class="math-inline">r<sub>B</sub></span> 算 <span class="math-inline">y<sub>borrow</sub>^</em> = (E(r<sub>P</sub>) - r<sub>B</sub>) ÷ (A\sigma<sub>P</sub><sup>2</sup>)</span>：若 **<span class="math-inline">y<sub>borrow</sub>^* ≥ 1</span>**，则最优解就是 <span class="math-inline">y^<em> = y<sub>borrow</sub>^</em></span>（落在借入段）。</li>
+<li>若出现 **<span class="math-inline">y<sub>lend</sub>^<em> &gt; 1</span> 且 <span class="math-inline">y<sub>borrow</sub>^</em> &lt; 1</span><strong>，说明投资者想以 <span class="math-inline">r<sub>f</sub></span> 借钱但嫌 <span class="math-inline">r<sub>B</sub></span> 太贵，最优解恰好停留在</strong>弯折点 <span class="math-inline">P</span>（<span class="math-inline">y^* = 1</span>）**！</li>
+</ol></div>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点9：效用最大化与最优资本配置比例 <span class="math-inline">y^*</span></h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <h4>1. 效用最大化推导（解析法 + 图示法，P36–P41）</h4>
+<p>投资者在给定 CAL 上选择风险资产投资比例 <span class="math-inline">y</span>，以最大化自身二次效用函数： <span class="math-inline">\max<sub>y</sub> \; U = E(r<sub>C</sub>) - (1) ÷ (2) A \sigma<sub>C</sub><sup>2</sup> = r<sub>f</sub> + y\,[E(r<sub>P</sub>) - r<sub>f</sub>] - (1) ÷ (2) A y<sup>2</sup> \sigma<sub>P</sub><sup>2</sup></span></p>
+<ul>
+<li><strong>方法一（微积分一阶条件）</strong>：对 <span class="math-inline">y</span> 求导并令其等于 <span class="math-inline">0</span>：<br><span class="math-inline">(dU) ÷ (dy) = [E(r<sub>P</sub>) - r<sub>f</sub>] - A y \sigma<sub>P</sub><sup>2</sup> = 0 \implies y^* = (E(r<sub>P</sub>) - r<sub>f</sub>) ÷ (A \sigma<sub>P</sub><sup>2</sup>)</span></li>
+<li><strong>方法二（图示相切条件，P40）</strong>：最优完整组合位于<strong>最高可达无差异曲线与 CAL 的相切点</strong>，即两条曲线的斜率相等：<br><span class="math-inline">无差异曲线斜率 = CAL 斜率 \implies A\sigma<sub>C</sub> = A y \sigma<sub>P</sub> = (E(r<sub>P</sub>) - r<sub>f</sub>) ÷ (\sigma<sub>P</sub>) \implies y^* = (E(r<sub>P</sub>) - r<sub>f</sub>) ÷ (A \sigma<sub>P</sub><sup>2</sup>)</span></li>
+</ul>
+<h4>2. 课件核心例题与概念检查精解（P41 &amp; P45）</h4>
+<p>沿用基准参数：<span class="math-inline">r<sub>f</sub> = 7\%</span>，<span class="math-inline">E(r<sub>P</sub>) = 15\%</span>，<span class="math-inline">\sigma<sub>P</sub> = 22\%</span>（<span class="math-inline">\sigma<sub>P</sub><sup>2</sup> = 0.0484</span>）：</p>
+<ul>
+<li><strong>情形 1（课件 P41，<span class="math-inline">A = 4</span>）</strong>：</li>
+<ul>
+<li>最优比例：<span class="math-inline">y^* = (0.15 - 0.07) ÷ (4 × 0.22<sup>2</sup>) = (0.08) ÷ (0.1936) ≈ 0.4132</span>（<span class="math-inline">41.32\%</span> 投资风险组合 <span class="math-inline">P</span>，<span class="math-inline">58.68\%</span> 投资无风险资产 <span class="math-inline">F</span>）</li>
+<li>最优期望收益：<span class="math-inline">E(r<sub>C</sub>^*) = 7\% + 0.4132 × (15\% - 7\%) = 10.31\%</span></li>
+<li>最优标准差：<span class="math-inline">\sigma<sub>C</sub>^* = 0.4132 × 22\% = 9.09\%</span></li>
+<li>最大效用值：<span class="math-inline">U^* = 0.1031 - 0.5 × 4 × 0.0909<sup>2</sup> ≈ 8.65\%</span></li>
+</ul>
+<li><strong>情形 2（课件 P45 概念检查第一问，<span class="math-inline">A = 3</span>）</strong>：</li>
+<ul>
+<li>最优比例：<span class="math-inline">y^* = (0.15 - 0.07) ÷ (3 × 0.22<sup>2</sup>) = (0.08) ÷ (0.1452) ≈ 0.5510</span>（<span class="math-inline">55.10\%</span> 投资风险组合 <span class="math-inline">P</span>，<span class="math-inline">44.90\%</span> 投资无风险资产 <span class="math-inline">F</span>）</li>
+<li>最优期望收益：<span class="math-inline">E(r<sub>C</sub>^*) = 7\% + 0.5510 × 8\% = 11.41\%</span></li>
+<li>最优标准差：<span class="math-inline">\sigma<sub>C</sub>^* = 0.5510 × 22\% = 12.12\%</span></li>
+<li>最大效用值：<span class="math-inline">U^* = 0.1141 - 0.5 × 3 × 0.1212<sup>2</sup> ≈ 9.20\%</span></li>
+</ul>
+</ul>
+<h4>3. 风险厌恶系数 <span class="math-inline">A</span> 与资产配置的规律总结（P43–P44）</h4>
+<ul>
+<li>**<span class="math-inline">y^*</span> 与 <span class="math-inline">A</span> 成反比**：</li>
+<ul>
+<li><strong><span class="math-inline">A</span> 越大</strong>（风险厌恶程度高）<span class="math-inline">⇒</span> 无差异曲线越陡峭 <span class="math-inline">⇒</span> 切点越靠左下方 <span class="math-inline">⇒</span> **投入无风险资产的比例 <span class="math-inline">(1-y^*)</span> 越高<strong>（偏向</strong>资金借出者 Lender**）。</li>
+<li><strong><span class="math-inline">A</span> 越小</strong>（风险厌恶程度低）<span class="math-inline">⇒</span> 无差异曲线越平缓 <span class="math-inline">⇒</span> 切点越靠右上方 <span class="math-inline">⇒</span> **投入风险资产的比例 <span class="math-inline">y^<em></span> 越高<strong>；当 <span class="math-inline">A</span> 足够小时，切点越过 <span class="math-inline">P</span> 点，形成</strong>杠杆借入头寸（资金借入者 Borrower，<span class="math-inline">y^</em> &gt; 1</span>）**。</li>
+</ul>
+<li>**<span class="math-inline">y^*</span> 与风险溢价 <span class="math-inline">[E(r<sub>P</sub>) - r<sub>f</sub>]</span> 成正比，与风险资产方差 <span class="math-inline">\sigma<sub>P</sub><sup>2</sup></span> 成反比**。</li>
+</ul>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-tab5">
+<article class="card kp-card" data-stars="4">
+  <div class="card-header">
+    <h2>考点10：消极投资策略与资本市场线（CML）</h2>
+    <span class="star-badge s4">★★★★ 高频重点</span>
+  </div>
+  <h4>1. 消极投资策略（Passive Strategy, P48）</h4>
+<ul>
+<li><strong>定义</strong>：一种<strong>避免任何直接或间接证券分析</strong>的投资组合决策策略。</li>
+<li><strong>资产构成</strong>：消极策略仅将资金配置于两种消极资产：</li>
+<ol>
+<li>几乎无风险的<strong>短期国库券（T-bills）</strong>或货币市场基金；</li>
+<li>复制宽基市场指数的<strong>普通股指数基金（市场组合 <span class="math-inline">M</span>）</strong>（如追踪 S&amp;P 500 或沪深 300 指数）。</li>
+</ol>
+<li><strong>为何采用消极策略</strong>？一是避免高昂的积极证券分析与频繁交易成本；二是<strong>搭便车（Free-rider）优势</strong>——在高度竞争的有效市场中，积极投资者的分析已使证券价格合理反映其价值，市场指数本身就是高度分散化的有效风险组合。</li>
+</ul>
+<h4>2. 资本市场线（Capital Market Line, CML, P48–P50）</h4>
+<p><strong>资本市场线（CML）</strong>是<strong>以货币市场无风险资产和市场组合（Market Portfolio, <span class="math-inline">M</span>）构建的特殊资本配置线（CAL）</strong>。 <span class="math-inline">E(r<sub>C</sub>) = y E(r<sub>M</sub>) + (1 - y) r<sub>f</sub> = r<sub>f</sub> + (E(r<sub>M</sub>) - r<sub>f</sub>) ÷ (\sigma<sub>M</sub>)\,\sigma<sub>C</sub></span></p>
+<ul>
+<li><strong>斜率</strong>：市场组合 <span class="math-inline">M</span> 的夏普比率 <span class="math-inline">S<sub>M</sub> = (E(r<sub>M</sub>) - r<sub>f</sub>) ÷ (\sigma<sub>M</sub>)</span>。</li>
+<li><strong>课件历史实证（P50，1926–2005 美国市场数据）</strong>：</li>
+<ul>
+<li>S&amp;P 500 年均收益率 <span class="math-inline">E(r<sub>M</sub>) = 12.15\%</span>，标准差 <span class="math-inline">\sigma<sub>M</sub> = 20.54\%</span>；</li>
+<li>短期国库券年均收益率 <span class="math-inline">r<sub>f</sub> = 3.75\%</span>，历史风险溢价 <span class="math-inline">= 8.39\%</span>，夏普比率 <span class="math-inline">= 0.41</span>；</li>
+<li>对应的历史 CML 方程为：<strong><span class="math-inline">E(r<sub>C</sub>) = 3.75\% + 0.41\,\sigma<sub>C</sub></span></strong>。</li>
+</ul>
+</ul>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点11：四线初步辨析（CAL / CML / SML / SCL 考前预告）</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <div class="callout exam"><p><strong>考情提示</strong>：张昱老师在期末复习中特别提醒，历年真题曾直接考查<strong>“画出资本配置线（CAL）、资本市场线（CML）、证券市场线（SML）等图形并阐述其区别与联系”</strong>。本章已学习 CAL 与 CML，后续第 6 章、第 8 章、第 9 章将陆续引入有效前沿、SCL 与 SML，此处先建立全局对比框架！</p></div>
+<div class="mermaid-wrap"><div class="mermaid">flowchart LR
+    P[&quot;任意风险资产组合 P + 无风险资产 F&quot;] --&gt; CAL[&quot;资本配置线 CAL (一般情形)&quot;]
+    M[&quot;市场组合 M (有效切点组合) + 无风险资产 F&quot;] --&gt; CML[&quot;资本市场线 CML (最优特例 CAL)&quot;]
+    CAL --&gt;|&quot;当风险组合 P 为最优市场组合 M 时&quot;| CML
+    CML --&gt;|&quot;从有效组合总风险 σ 推广到任意个股系统风险 β&quot;| SML[&quot;证券市场线 SML (第9章 CAPM)&quot;]
+
+    classDef s5 fill:#dc2626,stroke:#991b1b,color:#ffffff,font-weight:bold
+    classDef s4 fill:#d97706,stroke:#92400e,color:#ffffff
+    classDef s3 fill:#2563eb,stroke:#1e40af,color:#ffffff
+
+    class CAL,CML s5
+    class SML s4
+    class P,M s3</div></div>
+<div class="table-wrap"><table><thead><tr><th>对比维度</th><th><strong>CAL（资本配置线）</strong></th><th><strong>CML（资本市场线）</strong></th><th><strong>SML（证券市场线，第9章）</strong></th><th><strong>SCL（证券特征线，第8章）</strong></th></tr></thead><tbody><tr><td><strong>英文全称</strong></td><td>Capital Allocation Line</td><td>Capital Market Line</td><td>Security Market Line</td><td>Security Characteristic Line</td></tr><tr><td><strong>横轴</strong></td><td>组合总风险 <strong><span class="math-inline">\sigma<sub>C</sub></span></strong></td><td>有效组合总风险 <strong><span class="math-inline">\sigma<sub>C</sub></span></strong></td><td>系统风险 <strong><span class="math-inline">β<sub>i</sub></span></strong></td><td>市场超额收益 <strong><span class="math-inline">R<sub>M</sub> = r<sub>M</sub> - r<sub>f</sub></span></strong></td></tr><tr><td><strong>纵轴</strong></td><td>期望收益率 <strong><span class="math-inline">E(r<sub>C</sub>)</span></strong></td><td>期望收益率 <strong><span class="math-inline">E(r<sub>C</sub>)</span></strong></td><td>期望收益率 <strong><span class="math-inline">E(r<sub>i</sub>)</span></strong></td><td>个股超额收益 <strong><span class="math-inline">R<sub>i</sub> = r<sub>i</sub> - r<sub>f</sub></span></strong></td></tr><tr><td><strong>截距</strong></td><td>无风险利率 <span class="math-inline">r<sub>f</sub></span></td><td>无风险利率 <span class="math-inline">r<sub>f</sub></span></td><td>无风险利率 <span class="math-inline">r<sub>f</sub></span></td><td>詹森阿尔法 <span class="math-inline">α<sub>i</sub></span></td></tr><tr><td><strong>斜率</strong></td><td>风险组合 <span class="math-inline">P</span> 的夏普比率 <span class="math-inline">(E(r<sub>P</sub>)-r<sub>f</sub>) ÷ (\sigma<sub>P</sub>)</span></td><td>市场组合 <span class="math-inline">M</span> 的夏普比率 <span class="math-inline">(E(r<sub>M</sub>)-r<sub>f</sub>) ÷ (\sigma<sub>M</sub>)</span></td><td>市场风险溢价 <span class="math-inline">E(r<sub>M</sub>) - r<sub>f</sub></span></td><td>证券的贝塔系数 <span class="math-inline">β<sub>i</sub></span></td></tr><tr><td><strong>适用对象</strong></td><td><strong>任意风险组合 <span class="math-inline">P</span></strong> 与无风险资产的组合</td><td><strong>仅限有效组合</strong>（市场组合 <span class="math-inline">M</span> 与无风险资产的组合）</td><td><strong>任意单个证券</strong>与<strong>任意投资组合</strong>（无论是否有效）</td><td>单只证券或组合的超额收益回归拟合</td></tr><tr><td><strong>本章核心联系</strong></td><td>最一般化的资本配置工具</td><td><strong>CML 是 CAL 的特例</strong>（斜率最大、占优于所有其他 CAL）</td><td>均衡定价工具，衡量个股是否被高估/低估</td><td>估计 <span class="math-inline">β<sub>i</sub></span> 与 <span class="math-inline">α<sub>i</sub></span> 的单指数回归线</td></tr></tbody></table></div>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-tab6">
+<div class="quiz-toolbar">
+  <span>点击每题下方按钮显示或收起答案</span>
+  <button class="btn-outline" id="toggleAllAnswers" type="button">全部展开答案</button>
+</div>
+<article class="qa-item mcq">
+  <div class="qa-meta"><span class="qa-type">单选题 1 · 效用函数与小数陷阱</span></div>
+  <div class="qa-question"><p>某风险投资组合的期望收益率为 <span class="math-inline">14\%</span>，标准差为 <span class="math-inline">20\%</span>，无风险国库券利率为 <span class="math-inline">5\%</span>。若某投资者的风险厌恶系数 <span class="math-inline">A = 4</span>，采用效用函数 <span class="math-inline">U = E(r) - (1) ÷ (2)A\sigma<sup>2</sup></span>，则该风险组合的确定等价收益率（CEQ）及投资者的选择为（　）。 A. <span class="math-inline">CEQ = 6\%</span>，愿意投资该风险组合 B. <span class="math-inline">CEQ = 4\%</span>，拒绝该风险组合，选择国库券 C. <span class="math-inline">CEQ = -66\%</span>，拒绝该风险组合 D. <span class="math-inline">CEQ = 10\%</span>，愿意投资该风险组合</p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>答案：A</strong></p>
+<p><strong>解析</strong>： 将 <span class="math-inline">E(r) = 0.14</span>、<span class="math-inline">\sigma = 0.20</span>、<span class="math-inline">A = 4</span> 代入效用函数（务必使用小数！）： <span class="math-inline">U = CEQ = 0.14 - (1) ÷ (2) × 4 × (0.20)<sup>2</sup> = 0.14 - 2 × 0.04 = 0.06 = 6\%</span> 由于 <span class="math-inline">CEQ = 6\% &gt; r<sub>f</sub> = 5\%</span>，该风险组合给投资者带来的效用高于纯无风险国库券，故投资者愿意投资该风险组合。选项 C 是误将百分数 <span class="math-inline">14</span> 和 <span class="math-inline">20</span> 直接代入导致的典型错误。</p></div>
+</article>
+<article class="qa-item mcq">
+  <div class="qa-meta"><span class="qa-type">单选题 2 · 风险态度与无差异曲线</span></div>
+  <div class="qa-question"><p>关于风险厌恶型投资者（<span class="math-inline">A &gt; 0</span>）在均值-标准差（<span class="math-inline">E(r)-\sigma</span>）平面上的无差异曲线，下列说法<strong>错误</strong>的是（　）。 A. 无差异曲线向右上方倾斜，且随标准差增大斜率逐渐变大 B. 风险厌恶系数 <span class="math-inline">A</span> 越大的投资者，其无差异曲线越陡峭 C. 越靠近左上方（西北方向）的无差异曲线代表的效用水平越高 D. 风险中性投资者（<span class="math-inline">A = 0</span>）的无差异曲线是一族垂直于横轴的直线</p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>答案：D</strong></p>
+<p><strong>解析</strong>： 由无差异曲线方程 <span class="math-inline">E(r) = U + (1) ÷ (2)A\sigma<sup>2</sup></span> 可知：</p>
+<ul>
+<li>当 <span class="math-inline">A = 0</span>（风险中性）时，方程退化为 <span class="math-inline">E(r) = U</span>，即一族<strong>平行于横轴的水平直线</strong>（斜率为 <span class="math-inline">0</span>），说明投资者只关心期望收益、完全不在乎标准差大小，故 D 选项“垂直于横轴”错误。</li>
+<li>A、B、C 均准确描述了风险厌恶者无差异曲线的性质（斜率 <span class="math-inline">Slope = A\sigma &gt; 0</span>，递增且与 <span class="math-inline">A</span> 正相关）。</li>
+</ul></div>
+</article>
+<article class="qa-item mcq">
+  <div class="qa-meta"><span class="qa-type">单选题 3 · 资本配置线与杠杆头寸</span></div>
+  <div class="qa-question"><p>已知无风险利率 <span class="math-inline">r<sub>f</sub> = 4\%</span>，风险资产组合 <span class="math-inline">P</span> 的期望收益率 <span class="math-inline">E(r<sub>P</sub>) = 12\%</span>，标准差 <span class="math-inline">\sigma<sub>P</sub> = 20\%</span>。若投资者以无风险利率借入资金，使其投入风险组合 <span class="math-inline">P</span> 的资金比例达到 <span class="math-inline">y = 1.4</span>，则该完整组合 <span class="math-inline">C</span> 的期望收益率和标准差分别为（　）。 A. <span class="math-inline">15.2\%</span>，<span class="math-inline">28.0\%</span> B. <span class="math-inline">16.8\%</span>，<span class="math-inline">28.0\%</span> C. <span class="math-inline">15.2\%</span>，<span class="math-inline">20.0\%</span> D. <span class="math-inline">12.0\%</span>，<span class="math-inline">28.0\%</span></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>答案：A</strong></p>
+<p><strong>解析</strong>：</p>
+<ul>
+<li>期望收益率：<span class="math-inline">E(r<sub>C</sub>) = r<sub>f</sub> + y\,[E(r<sub>P</sub>) - r<sub>f</sub>] = 4\% + 1.4 × (12\% - 4\%) = 4\% + 11.2\% = 15.2\%</span>（也可写为 <span class="math-inline">-0.4 × 4\% + 1.4 × 12\% = 15.2\%</span>）。</li>
+<li>标准差：<span class="math-inline">\sigma<sub>C</sub> = y\,\sigma<sub>P</sub> = 1.4 × 20\% = 28.0\%</span>。</li>
+</ul>
+<p>故选择 A。</p></div>
+</article>
+<article class="qa-item mcq">
+  <div class="qa-meta"><span class="qa-type">单选题 4 · 算术平均与几何平均</span></div>
+  <div class="qa-question"><p>某股票基金第一年收益率为 <span class="math-inline">+50\%</span>，第二年收益率为 <span class="math-inline">-50\%</span>。关于该基金这两年的算术平均收益率与几何平均收益率，下列说法正确的是（　）。 A. 算术平均为 <span class="math-inline">0\%</span>，几何平均为 <span class="math-inline">0\%</span> B. 算术平均为 <span class="math-inline">0\%</span>，几何平均为 <span class="math-inline">-13.40\%</span> C. 算术平均为 <span class="math-inline">-13.40\%</span>，几何平均为 <span class="math-inline">0\%</span> D. 算术平均为 <span class="math-inline">+13.40\%</span>，几何平均为 <span class="math-inline">-25\%</span></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>答案：B</strong></p>
+<p><strong>解析</strong>：</p>
+<ul>
+<li>算术平均收益率：<span class="math-inline">\bar{r}<sub>A</sub> = (50\% + (-50\%)) ÷ (2) = 0\%</span>。</li>
+<li>几何平均收益率：<span class="math-inline">r<sub>G</sub> = \sqrt{(1 + 0.50)(1 - 0.50)} - 1 = \sqrt{0.75} - 1 ≈ 0.8660 - 1 = -13.40\%</span>。</li>
+</ul>
+<p>两年总资产实际缩水了 <span class="math-inline">25\%</span>（<span class="math-inline">1 × 1.5 × 0.5 = 0.75</span>），几何平均才能真实反映复合亏损率，且验证了存在波动时 <span class="math-inline">\bar{r}<sub>A</sub> &gt; r<sub>G</sub></span>。</p></div>
+</article>
+<article class="qa-item mcq">
+  <div class="qa-meta"><span class="qa-type">单选题 5 · 弯折 CAL 与资本市场线</span></div>
+  <div class="qa-question"><p>关于资本配置线（CAL）与资本市场线（CML），下列说法正确的是（　）。 A. 当借入利率高于借出利率时，CAL 在点 <span class="math-inline">P</span>（<span class="math-inline">y=1</span>）处向上弯折，借入段斜率更大 B. CML 的斜率等于市场风险溢价 <span class="math-inline">E(r<sub>M</sub>) - r<sub>f</sub></span> C. 任意单个风险证券都必然位于 CML 上 D. CML 是以市场组合 <span class="math-inline">M</span> 作为风险资产组合构建的特殊 CAL，其斜率为市场组合的夏普比率</p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>答案：D</strong></p>
+<p><strong>解析</strong>：</p>
+<ul>
+<li>A 错：借入利率 <span class="math-inline">r<sub>B</sub> &gt; r<sub>f</sub></span> 时，借入段斜率 <span class="math-inline">(E(r<sub>P</sub>)-r<sub>B</sub>) ÷ (\sigma<sub>P</sub>)</span> <strong>小于</strong>借出段斜率 <span class="math-inline">(E(r<sub>P</sub>)-r<sub>f</sub>) ÷ (\sigma<sub>P</sub>)</span>，故 CAL 在点 <span class="math-inline">P</span> 处<strong>向下弯折</strong>。</li>
+<li>B 错：CML 的斜率是市场组合的<strong>夏普比率</strong> <span class="math-inline">(E(r<sub>M</sub>)-r<sub>f</sub>) ÷ (\sigma<sub>M</sub>)</span>；市场风险溢价 <span class="math-inline">E(r<sub>M</sub>)-r<sub>f</sub></span> 是 SML（证券市场线）的斜率。</li>
+<li>C 错：CML 仅适用于<strong>有效组合</strong>（由市场组合 <span class="math-inline">M</span> 与无风险资产线性组合而成），单个证券因含有非系统风险，必然位于 CML 的<strong>下方</strong>。</li>
+<li>D 正确。</li>
+</ul></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">简答题 1 · CAL 与 CML 的含义、联系与区别</span></div>
+  <div class="qa-question"><p>请简述<strong>资本配置线（CAL）</strong>与<strong>资本市场线（CML）</strong>的含义、数学表达式，并比较二者的联系与区别。</p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案与采分点</strong>：</p>
+<ol>
+<li><strong>定义与方程（3 分）</strong>：</li>
+<ul>
+<li><strong>资本配置线（CAL）</strong>：刻画将资金在<strong>无风险资产 <span class="math-inline">F</span></strong> 与<strong>任意风险资产组合 <span class="math-inline">P</span></strong> 之间进行不同比例配置所形成的所有完整组合的风险-收益机会集。方程为：<br><span class="math-inline">E(r<sub>C</sub>) = r<sub>f</sub> + (E(r<sub>P</sub>) - r<sub>f</sub>) ÷ (\sigma<sub>P</sub>)\,\sigma<sub>C</sub></span></li>
+<li><strong>资本市场线（CML）</strong>：采用<strong>消极投资策略</strong>，将资金配置于<strong>无风险资产 <span class="math-inline">F</span></strong> 与<strong>宽基股票市场组合 <span class="math-inline">M</span></strong> 所构成的资本配置线。方程为：<br><span class="math-inline">E(r<sub>C</sub>) = r<sub>f</sub> + (E(r<sub>M</sub>) - r<sub>f</sub>) ÷ (\sigma<sub>M</sub>)\,\sigma<sub>C</sub></span></li>
+</ul>
+<li><strong>二者的联系（2 分）</strong>：</li>
+<ul>
+<li><strong>CML 是 CAL 的特例</strong>：二者均在均值-标准差（<span class="math-inline">E(r)-\sigma</span>）平面内绘制，纵轴截距均为无风险利率 <span class="math-inline">r<sub>f</sub></span>，斜率均为对应风险组合的<strong>夏普比率（报酬-波动率比率）</strong>。当风险组合 <span class="math-inline">P</span> 恰好选择为市场组合 <span class="math-inline">M</span> 时，CAL 即转化为 CML。</li>
+</ul>
+<li><strong>二者的区别（3 分）</strong>：</li>
+<ul>
+<li><strong>风险组合的选取不同</strong>：CAL 可以使用<strong>任意单个风险资产或主动构造的风险组合 <span class="math-inline">P</span></strong>，因此存在无数条 CAL；CML 只能使用高度分散化的<strong>市场组合 <span class="math-inline">M</span></strong>，在均衡状态下是唯一的一条直线。</li>
+<li><strong>策略属性不同</strong>：CAL 往往对应主动选股或特定风险组合的配置；CML 对应<strong>消极投资策略</strong>（避免证券分析，持有无风险资产 + 指数基金）。</li>
+<li><strong>斜率与效率不同</strong>：在有效市场与均衡条件下，市场组合 <span class="math-inline">M</span> 具有最高的夏普比率，因此 <strong>CML 是斜率最大的 CAL</strong>，对其他任意 CAL 构成均值-方差占优。</li>
+</ul>
+</ol></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">简答题 2 · 风险厌恶系数 A 的影响机制</span></div>
+  <div class="qa-question"><p>在均值-方差分析框架下，试分析投资者的<strong>风险厌恶系数 <span class="math-inline">A</span></strong> 如何影响：（1）无差异曲线的形状与斜率；（2）最优风险资产配置比例 <span class="math-inline">y^*</span> 与借出/借入头寸选择；（3）当市场借入利率 <span class="math-inline">r<sub>B</sub> &gt; r<sub>f</sub></span> 时，哪些投资者不受高借入利率的影响？</p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案与采分点</strong>：</p>
+<ol>
+<li><strong>对无差异曲线的影响（3 分）</strong>：</li>
+<ul>
+<li>由 <span class="math-inline">E(r) = U + (1) ÷ (2)A\sigma<sup>2</sup></span> 可知，无差异曲线的斜率为 <span class="math-inline">(dE(r)) ÷ (d\sigma) = A\sigma</span>。</li>
+<li>对风险厌恶者（<span class="math-inline">A &gt; 0</span>），无差异曲线向右上方倾斜且下凸；<strong><span class="math-inline">A</span> 越大，曲线越陡峭</strong>，表明投资者每多承担一单位风险所要求的期望收益补偿越高。</li>
+</ul>
+<li>**对最优配置比例 <span class="math-inline">y^*</span> 与借贷选择的影响（3 分）**：</li>
+<ul>
+<li>由效用最大化切点条件可得 <span class="math-inline">y^* = (E(r<sub>P</sub>) - r<sub>f</sub>) ÷ (A\sigma<sub>P</sub><sup>2</sup>)</span>，即 **<span class="math-inline">y^*</span> 与 <span class="math-inline">A</span> 成反比**。</li>
+<li><strong><span class="math-inline">A</span> 越大</strong>（高度风险厌恶）：切点越靠 CAL 左下方，<span class="math-inline">y^<em></span> 越小，配置于无风险资产的比例 <span class="math-inline">(1 - y^</em>)</span> 越高，倾向于成为**资金借出者（Lender，<span class="math-inline">0 &lt; y^* &lt; 1</span>）**。</li>
+<li><strong><span class="math-inline">A</span> 越小</strong>（低度风险厌恶）：切点越靠 CAL 右上方，<span class="math-inline">y^<em></span> 越大；当 <span class="math-inline">A &lt; (E(r<sub>P</sub>)-r<sub>f</sub>) ÷ (\sigma<sub>P</sub><sup>2</sup>)</span> 时，<span class="math-inline">y^</em> &gt; 1</span>，投资者愿意借入资金加杠杆投资风险组合，成为<strong>资金借入者（Borrower）</strong>。</li>
+</ul>
+<li><strong>借入利率 <span class="math-inline">r<sub>B</sub> &gt; r<sub>f</sub></span> 时不受影响的投资者（2 分）</strong>：</li>
+<ul>
+<li>当 <span class="math-inline">r<sub>B</sub> &gt; r<sub>f</sub></span> 时，CAL 仅在点 <span class="math-inline">P</span>（<span class="math-inline">y = 1</span>）右侧的<strong>借入段</strong>发生向下弯折，左侧的借出段（<span class="math-inline">0 ≤ y ≤ 1</span>）完全不变。</li>
+<li>因此，**风险厌恶系数较大、原本最优配置就满足 <span class="math-inline">y^* ≤ 1</span>（即满足 <span class="math-inline">A ≥ (E(r<sub>P</sub>)-r<sub>f</sub>) ÷ (\sigma<sub>P</sub><sup>2</sup>)</span>）的资金借出者（及恰好满仓点 <span class="math-inline">P</span> 的投资者）完全不受高借入利率的影响**。</li>
+</ul>
+</ol></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">计算大题 1 · CAL 方程与效用最大化最优配置</span></div>
+  <div class="qa-question"><p>假定风险资产组合 <span class="math-inline">P</span> 的期望收益率 <span class="math-inline">E(r<sub>P</sub>) = 16\%</span>，标准差 <span class="math-inline">\sigma<sub>P</sub> = 20\%</span>，无风险利率 <span class="math-inline">r<sub>f</sub> = 6\%</span>（假定借贷利率相同）。某投资者的效用函数为 <span class="math-inline">U = E(r) - (1) ÷ (2)A\sigma<sup>2</sup></span>，其风险厌恶系数 <span class="math-inline">A = 4</span>，总投资预算为 <span class="math-inline">100</span> 万元。请计算：</p>
+<ol>
+<li>写出该风险组合 <span class="math-inline">P</span> 与无风险资产构成的资本配置线（CAL）方程，并求其夏普比率 <span class="math-inline">S<sub>P</sub></span>。</li>
+<li>若该投资者希望将完整组合的标准差控制在 <span class="math-inline">15\%</span>，求应投入风险资产的比例 <span class="math-inline">y</span>、投入风险资产与无风险资产的金额，以及此时完整组合的期望收益率 <span class="math-inline">E(r<sub>C</sub>)</span>。</li>
+<li>求该投资者效用最大化时的最优风险资产配置比例 <span class="math-inline">y^<em></span>、最优完整组合的期望收益率 <span class="math-inline">E(r<sub>C</sub>^</em>)</span>、标准差 <span class="math-inline">\sigma<sub>C</sub>^<em></span> 以及最大效用值（CEQ）<span class="math-inline">U^</em></span>。</li>
+<li>若另一位投资者的风险厌恶系数为 <span class="math-inline">A' = 2</span>，求其最优配置比例 <span class="math-inline">y<sup>*\prime</sup></span>、期望收益率与标准差，并说明其头寸性质。</li>
+</ol></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>分步解答与采分点</strong>：</p>
+<p><strong>1. CAL 方程与夏普比率（3 分）</strong></p>
+<ul>
+<li>夏普比率（CAL 斜率）：<br><span class="math-inline">S<sub>P</sub> = (E(r<sub>P</sub>) - r<sub>f</sub>) ÷ (\sigma<sub>P</sub>) = (16\% - 6\%) ÷ (20\%) = (0.10) ÷ (0.20) = 0.50</span></li>
+<li>资本配置线（CAL）方程：<br><span class="math-inline">E(r<sub>C</sub>) = r<sub>f</sub> + S<sub>P</sub>\,\sigma<sub>C</sub> = 6\% + 0.50\,\sigma<sub>C</sub></span></li>
+</ul>
+<p><strong>2. 目标标准差 <span class="math-inline">\sigma<sub>C</sub> = 15\%</span> 时的配置（3 分）</strong></p>
+<ul>
+<li>由 <span class="math-inline">\sigma<sub>C</sub> = y\,\sigma<sub>P</sub></span> 得：<br><span class="math-inline">y = (\sigma<sub>C</sub>) ÷ (\sigma<sub>P</sub>) = (15\%) ÷ (20\%) = 0.75 （即  75\%）</span></li>
+<li>资金分配：投入风险资产组合 <span class="math-inline">P</span> 的金额为 <span class="math-inline">100 × 75\% = 75</span> 万元，投入无风险资产的金额为 <span class="math-inline">100 × (1 - 75\%) = 25</span> 万元。</li>
+<li>期望收益率：<br><span class="math-inline">E(r<sub>C</sub>) = 6\% + 0.75 × (16\% - 6\%) = 13.50\%</span><br>（或直接代入 CAL 方程：<span class="math-inline">E(r<sub>C</sub>) = 6\% + 0.50 × 15\% = 13.50\%</span>）</li>
+</ul>
+<p><strong>3. <span class="math-inline">A = 4</span> 时的效用最大化最优配置（5 分）</strong></p>
+<ul>
+<li>最优风险资产比例：<br><span class="math-inline">y^* = (E(r<sub>P</sub>) - r<sub>f</sub>) ÷ (A\sigma<sub>P</sub><sup>2</sup>) = (0.16 - 0.06) ÷ (4 × (0.20)<sup>2</sup>) = (0.10) ÷ (0.16) = 0.625 （即  62.50\%）</span><br>（投入无风险资产比例为 <span class="math-inline">1 - y^* = 37.50\%</span>）</li>
+<li>最优完整组合期望收益率：<br><span class="math-inline">E(r<sub>C</sub>^*) = 6\% + 0.625 × (16\% - 6\%) = 12.25\%</span></li>
+<li>最优完整组合标准差：<br><span class="math-inline">\sigma<sub>C</sub>^* = 0.625 × 20\% = 12.50\%</span></li>
+<li>最大效用值（CEQ，务必小数代入）：<br><span class="math-inline">U^* = 0.1225 - (1) ÷ (2) × 4 × (0.125)<sup>2</sup> = 0.1225 - 2 × 0.015625 = 0.09125 = 9.125\%</span></li>
+</ul>
+<p><strong>4. <span class="math-inline">A' = 2</span> 时的最优配置与头寸性质（3 分）</strong></p>
+<ul>
+<li>最优风险资产比例：<br><span class="math-inline">y<sup>*\prime</sup> = (0.16 - 0.06) ÷ (2 × (0.20)<sup>2</sup>) = (0.10) ÷ (0.08) = 1.25 （即  125.00\%）</span></li>
+<li>期望收益率与标准差：<br><span class="math-inline">E(r<sub>C</sub><sup><em>\prime</sup>) = 6\% + 1.25 × (16\% - 6\%) = 18.50\%,\qquad \sigma<sub>C</sub><sup></em>\prime</sup> = 1.25 × 20\% = 25.00\%</span></li>
+<li><strong>头寸性质</strong>：由于 <span class="math-inline">y<sup><em>\prime</sup> = 1.25 &gt; 1</span>（<span class="math-inline">1 - y<sup></em>\prime</sup> = -0.25</span>），该投资者风险厌恶程度较低，选择以 <span class="math-inline">6\%</span> 的利率<strong>借入自有资金的 <span class="math-inline">25\%</span>（即 <span class="math-inline">25</span> 万元）</strong>，连同自有 <span class="math-inline">100</span> 万元共 <span class="math-inline">125</span> 万元全部投入风险资产组合 <span class="math-inline">P</span>，属于<strong>杠杆借入头寸（资金借入者）</strong>。</li>
+</ul></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">计算大题 2 · 弯折 CAL 分段最优决策与历史收益率度量</span></div>
+  <div class="qa-question"><p>（一）已知无风险借出利率（国库券利率）<span class="math-inline">r<sub>f</sub> = 5\%</span>，市场借入利率 <span class="math-inline">r<sub>B</sub> = 9\%</span>；风险资产组合 <span class="math-inline">P</span> 的期望收益率 <span class="math-inline">E(r<sub>P</sub>) = 17\%</span>，标准差 <span class="math-inline">\sigma<sub>P</sub> = 25\%</span>。</p>
+<ol>
+<li>分别写出借出段（<span class="math-inline">0 ≤ y ≤ 1</span>）与借入段（<span class="math-inline">y &gt; 1</span>）的资本配置线（CAL）方程及各自的夏普比率。</li>
+<li>现有三位投资者甲、乙、丙，风险厌恶系数分别为 <span class="math-inline">A_甲 = 4.0</span>、<span class="math-inline">A_乙 = 1.6</span>、<span class="math-inline">A_丙 = 1.0</span>，分别求三位投资者的最优风险资产配置比例 <span class="math-inline">y^*</span>，以及最优完整组合的期望收益率与标准差。</li>
+</ol>
+<p>（二）另有一只基金过去 3 年的年收益率分别为 <span class="math-inline">+20\%</span>、<span class="math-inline">-10\%</span>、<span class="math-inline">+25\%</span>，请分别计算其<strong>算术平均收益率</strong>、<strong>几何平均收益率</strong>以及<strong>历史样本标准差</strong>（保留两位小数）。</p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>分步解答与采分点</strong>：</p>
+<p><strong>（一）弯折 CAL 与分段最优决策（10 分）</strong></p>
+<p><strong>1. 两段 CAL 方程与夏普比率（3 分）</strong></p>
+<ul>
+<li><strong>借出段（<span class="math-inline">0 ≤ y ≤ 1</span>，即 <span class="math-inline">0 ≤ \sigma<sub>C</sub> ≤ 25\%</span>）</strong>：<br><span class="math-inline">S<sub>lend</sub> = (17\% - 5\%) ÷ (25\%) = (0.12) ÷ (0.25) = 0.48</span><br><span class="math-inline">CAL<sub>lend</sub>:\quad E(r<sub>C</sub>) = 5\% + 0.48\,\sigma<sub>C</sub></span></li>
+<li><strong>借入段（<span class="math-inline">y &gt; 1</span>，即 <span class="math-inline">\sigma<sub>C</sub> &gt; 25\%</span>）</strong>：<br><span class="math-inline">S<sub>borrow</sub> = (17\% - 9\%) ÷ (25\%) = (0.08) ÷ (0.25) = 0.32</span><br><span class="math-inline">CAL<sub>borrow</sub>:\quad E(r<sub>C</sub>) = 9\% + 0.32\,\sigma<sub>C</sub></span><br>（CAL 在点 <span class="math-inline">P(25\%, 17\%)</span> 处向下弯折，斜率由 <span class="math-inline">0.48</span> 降至 <span class="math-inline">0.32</span>。）</li>
+</ul>
+<p><strong>2. 三位投资者的最优配置检验（7 分）</strong> 注意 <span class="math-inline">\sigma<sub>P</sub><sup>2</sup> = 0.25<sup>2</sup> = 0.0625</span>。</p>
+<ul>
+<li><strong>投资者甲（<span class="math-inline">A_甲 = 4.0</span>）</strong>：</li>
+<ul>
+<li>先用 <span class="math-inline">r<sub>f</sub> = 5\%</span> 试算：<span class="math-inline">y<sub>lend</sub>^* = (0.17 - 0.05) ÷ (4.0 × 0.0625) = (0.12) ÷ (0.25) = 0.48 ≤ 1</span>。</li>
+<li>落在<strong>借出段</strong>，故 **<span class="math-inline">y_甲^* = 0.48</span>（<span class="math-inline">48\%</span>）**，不受高借入利率影响。</li>
+<li>期望收益与标准差：<span class="math-inline">E(r<sub>C,甲</sub>) = 5\% + 0.48 × 12\% = 10.76\%</span>，<span class="math-inline">\sigma<sub>C,甲</sub> = 0.48 × 25\% = 12.00\%</span>。</li>
+</ul>
+<li><strong>投资者乙（<span class="math-inline">A_乙 = 1.6</span>）</strong>：</li>
+<ul>
+<li>先用 <span class="math-inline">r<sub>f</sub> = 5\%</span> 试算：<span class="math-inline">y<sub>lend</sub>^* = (0.12) ÷ (1.6 × 0.0625) = (0.12) ÷ (0.10) = 1.20 &gt; 1</span>（超出借出段）。</li>
+<li>改用 <span class="math-inline">r<sub>B</sub> = 9\%</span> 试算：<span class="math-inline">y<sub>borrow</sub>^* = (0.17 - 0.09) ÷ (1.6 × 0.0625) = (0.08) ÷ (0.10) = 0.80 &lt; 1</span>（低于借入段）。</li>
+<li>由于 <span class="math-inline">y<sub>lend</sub>^<em> &gt; 1</span> 且 <span class="math-inline">y<sub>borrow</sub>^</em> &lt; 1</span>，乙既不愿借出也不愿按 <span class="math-inline">9\%</span> 借入，最优解停在<strong>弯折点 <span class="math-inline">P</span></strong>，故 **<span class="math-inline">y_乙^* = 1.00</span>（<span class="math-inline">100\%</span>）**。</li>
+<li>期望收益与标准差：<span class="math-inline">E(r<sub>C,乙</sub>) = 17.00\%</span>，<span class="math-inline">\sigma<sub>C,乙</sub> = 25.00\%</span>。</li>
+</ul>
+<li><strong>投资者丙（<span class="math-inline">A_丙 = 1.0</span>）</strong>：</li>
+<ul>
+<li>用 <span class="math-inline">r<sub>f</sub> = 5\%</span> 试算得 <span class="math-inline">y<sub>lend</sub>^<em> = 1.92 &gt; 1</span>；改用 <span class="math-inline">r<sub>B</sub> = 9\%</span> 试算：<span class="math-inline">y<sub>borrow</sub>^</em> = (0.08) ÷ (1.0 × 0.0625) = 1.28 ≥ 1</span>。</li>
+<li>落在<strong>借入段</strong>，故 **<span class="math-inline">y_丙^* = 1.28</span>（<span class="math-inline">128\%</span>）**（借入自有资金的 <span class="math-inline">28\%</span> 加杠杆投资）。</li>
+<li>期望收益与标准差：<span class="math-inline">E(r<sub>C,丙</sub>) = 9\% + 1.28 × (17\% - 9\%) = 19.24\%</span>，<span class="math-inline">\sigma<sub>C,丙</sub> = 1.28 × 25\% = 32.00\%</span>。</li>
+</ul>
+</ul>
+<p><strong>（二）历史收益率与样本标准差计算（6 分）</strong></p>
+<ol>
+<li><strong>算术平均收益率</strong>：<br><span class="math-inline">\bar{r}<sub>A</sub> = (20\% + (-10\%) + 25\%) ÷ (3) = (35\%) ÷ (3) ≈ 11.67\%</span></li>
+<li><strong>几何平均收益率</strong>：<br><span class="math-inline">r<sub>G</sub> = ≤ft[(1 + 0.20)(1 - 0.10)(1 + 0.25)\right]<sup>1/3</sup> - 1 = (1.20 × 0.90 × 1.25)<sup>1/3</sup> - 1 = (1.35)<sup>1/3</sup> - 1 ≈ 10.52\%</span></li>
+<li><strong>历史样本方差与样本标准差（注意分母为 <span class="math-inline">n - 1 = 2</span>！）</strong>：<br><span class="math-inline">\hat{\sigma}<sup>2</sup> = ((0.20 - 0.116667)<sup>2</sup> + (-0.10 - 0.116667)<sup>2</sup> + (0.25 - 0.116667)<sup>2</sup>) ÷ (3 - 1)</span><br><span class="math-inline">= (0.006944 + 0.046944 + 0.017778) ÷ (2) = (0.071667) ÷ (2) = 0.035833</span><br><span class="math-inline">\hat{\sigma} = \sqrt{0.035833} ≈ 18.93\%</span></li>
+</ol></div>
+</article>
+</section>
+<section class="section" id="section-raw-materials">
+<div class="pdf-block">
+  <div class="pdf-head">
+    <div class="pdf-name">📄 第五章 风险厌恶与资本配置（原始课件）</div>
+    <div class="pdf-actions">
+      <a class="pdf-btn" href="../%E8%AF%BE%E4%BB%B6%E5%8E%9F%E4%BB%B6/5%20Risk%20Aversion%20and%20Capital%20Allocation.pdf" target="_blank" rel="noopener">↗ 新窗口打开</a>
+      <a class="pdf-btn primary" href="../%E8%AF%BE%E4%BB%B6%E5%8E%9F%E4%BB%B6/5%20Risk%20Aversion%20and%20Capital%20Allocation.pdf" download="5 Risk Aversion and Capital Allocation.pdf">↓ 下载 PDF</a>
+    </div>
+  </div>
+  <iframe class="pdf-viewer" data-src="../%E8%AF%BE%E4%BB%B6%E5%8E%9F%E4%BB%B6/5%20Risk%20Aversion%20and%20Capital%20Allocation.pdf" title="第五章 风险厌恶与资本配置（原始课件）"></iframe>
+</div>
+</section>
+  </main>
+
+  <footer class="chapter-footer">
+    <div class="review-bar">
+      <button class="review-btn" id="markReviewedBtn" type="button">☐ 标记本章已复习完成</button>
+    </div>
+  </footer>
+
+  <script src="../vendor/mermaid.min.js"></script>
+  <script src="../unit.js"></script>
+</body>
+</html>

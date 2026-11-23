@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>有效市场假说与行为金融 · 投资学复习资料</title>
+<style>
+
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;600&display=swap');
+  :root {
+    --ink:#1a1410; --red:#c0392b; --red-light:#f9edec;
+    --gold:#a07800; --gold-light:#fdf8e8;
+    --blue:#1a4a7a; --blue-light:#eaf1f8;
+    --green:#1a5c3a; --green-light:#eaf5ef;
+    --border:#d4c8b8; --bg:#faf8f4; --paper:#fffefb;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Noto Sans SC','PingFang SC',sans-serif; background:var(--bg); color:var(--ink); font-size:15px; line-height:1.85; }
+  .header { background:linear-gradient(135deg,#1a3a5c 0%,#1a4a7a 60%,#2a5a8a 100%); color:#fff; padding:44px 48px 34px; position:relative; overflow:hidden; }
+  .header::before { content:''; position:absolute; top:-50px; right:-50px; width:260px; height:260px; border-radius:50%; background:rgba(255,255,255,.05); }
+  .header::after { content:''; position:absolute; bottom:-70px; left:80px; width:180px; height:180px; border-radius:50%; background:rgba(255,255,255,.04); }
+  .header .chapter-tag { font-size:11px; letter-spacing:4px; color:rgba(255,255,255,.6); margin-bottom:11px; text-transform:uppercase; }
+  .header h1 { font-family:'Noto Serif SC',serif; font-size:29px; font-weight:700; letter-spacing:2px; position:relative; }
+  .header .subtitle { margin-top:9px; color:rgba(255,255,255,.68); font-size:13px; letter-spacing:1px; position:relative; }
+  .nav { display:flex; background:var(--paper); border-bottom:2px solid var(--border); padding:0 30px; overflow-x:auto; gap:2px; position:sticky; top:0; z-index:20; }
+  .nav-tab { padding:13px 17px; font-size:13px; font-weight:500; color:#999; cursor:pointer; border-bottom:3px solid transparent; white-space:nowrap; transition:color .2s,border-color .2s; margin-bottom:-2px; user-select:none; }
+  .nav-tab:hover { color:var(--blue); }
+  .nav-tab.active { color:var(--blue); border-bottom-color:var(--red); font-weight:600; }
+  .main { max-width:960px; margin:0 auto; padding:34px 24px 100px; }
+  .section { display:none; }
+  .section.active { display:block; }
+  .sec-title { font-family:'Noto Serif SC',serif; font-size:18px; font-weight:700; color:var(--blue); border-left:4px solid var(--red); padding-left:14px; margin:34px 0 16px; }
+  .sec-title:first-child { margin-top:0; }
+  .sub-title { font-size:14px; font-weight:600; color:var(--ink); margin:18px 0 9px; padding-left:10px; border-left:3px solid var(--gold); }
+  p { margin:9px 0; font-size:14px; line-height:1.9; }
+  .lead { font-size:14.5px; color:#444; background:var(--blue-light); border-left:4px solid var(--blue); border-radius:0 6px 6px 0; padding:13px 17px; margin:14px 0 20px; }
+  .card { background:var(--paper); border:1px solid var(--border); border-radius:8px; padding:18px 22px; margin-bottom:15px; }
+  .card-title { font-weight:600; font-size:15px; margin-bottom:10px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .badge { display:inline-block; padding:2px 9px; border-radius:20px; font-size:11px; font-weight:600; letter-spacing:.3px; flex-shrink:0; }
+  .badge-red { background:var(--red-light); color:var(--red); }
+  .badge-gold { background:var(--gold-light); color:var(--gold); }
+  .badge-blue { background:var(--blue-light); color:var(--blue); }
+  .badge-green { background:var(--green-light); color:var(--green); }
+  .badge-grey { background:#eeeae4; color:#6b6257; }
+  .concept-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:16px; }
+  .concept-item { background:var(--paper); border:1px solid var(--border); border-radius:6px; padding:13px 16px; }
+  .concept-item .term { font-weight:600; color:var(--blue); font-size:13.5px; margin-bottom:5px; }
+  .concept-item .def { font-size:13px; color:#555; line-height:1.78; }
+  .concept-item .def em { color:var(--red); font-style:normal; font-weight:600; }
+  .keypoint { display:flex; gap:12px; margin-bottom:11px; align-items:flex-start; }
+  .keypoint-num { flex-shrink:0; width:24px; height:24px; background:var(--red); color:#fff; border-radius:50%; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  .keypoint-num.blue { background:var(--blue); } .keypoint-num.gold { background:var(--gold); } .keypoint-num.green { background:var(--green); }
+  .keypoint-body { flex:1; font-size:14px; line-height:1.8; }
+  .keypoint-body strong { color:var(--red); }
+  .formula-box { background:#f2f6fb; border:1px solid #c2d3e8; border-left:4px solid var(--blue); border-radius:6px; padding:13px 17px; margin:12px 0; }
+  .formula-name { font-size:11px; color:var(--blue); font-weight:700; letter-spacing:1.3px; margin-bottom:6px; }
+  .formula-body { font-family:'Noto Serif SC','Courier New',serif; font-size:14.5px; color:var(--ink); line-height:2; white-space:pre-wrap; }
+  .formula-note { font-size:12.5px; color:#666; margin-top:7px; line-height:1.8; }
+  pre.eq { font-family:Consolas,'Courier New',monospace; font-size:13px; line-height:1.85; background:#f7f9fc; border:1px dashed #c2d3e8; border-radius:6px; padding:12px 15px; overflow-x:auto; margin:10px 0; color:#1a3550; }
+  .alert { border-radius:6px; padding:12px 16px; margin:12px 0; font-size:13.5px; line-height:1.85; }
+  .alert-red { background:var(--red-light); border-left:4px solid var(--red); color:#7a1c12; }
+  .alert-gold { background:var(--gold-light); border-left:4px solid var(--gold); color:#6a4f00; }
+  .alert-green { background:var(--green-light); border-left:4px solid var(--green); color:#0f3d25; }
+  .alert-blue { background:var(--blue-light); border-left:4px solid var(--blue); color:#0f2f54; }
+  table { width:100%; border-collapse:collapse; font-size:13.5px; margin:12px 0; }
+  th { background:var(--blue); color:#fff; padding:9px 12px; text-align:left; font-weight:600; }
+  td { padding:8px 12px; border-bottom:1px solid #e8e0d8; vertical-align:top; line-height:1.75; }
+  tr:nth-child(even) td { background:#f8f7f4; }
+  tr:hover td { background:var(--blue-light); }
+  table.matrix { width:auto; min-width:60%; font-family:Consolas,'Courier New',monospace; text-align:center; }
+  table.matrix th, table.matrix td { text-align:center; padding:6px 10px; }
+  table.matrix th { background:#e6edf5; color:var(--blue); }
+  ul.styled { padding-left:20px; font-size:14px; line-height:1.95; margin:8px 0; }
+  ul.styled li::marker { color:var(--red); }
+  ol.styled { padding-left:22px; font-size:14px; line-height:1.95; margin:8px 0; }
+  ol.styled li::marker { color:var(--blue); font-weight:600; }
+  .qa-item { border:1px solid var(--border); border-radius:8px; margin-bottom:11px; overflow:hidden; }
+  .qa-q { background:#f5f3ef; padding:12px 16px; font-weight:600; font-size:13.5px; cursor:pointer; display:flex; align-items:flex-start; gap:10px; }
+  .qa-q:hover { background:var(--blue-light); }
+  .qa-q::before { content:'Q'; flex-shrink:0; width:22px; height:22px; background:var(--red); color:#fff; border-radius:4px; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; margin-top:1px; }
+  .qa-a { padding:13px 17px; font-size:13.5px; line-height:1.9; color:#333; border-top:1px solid var(--border); background:var(--paper); display:none; }
+  .qa-a.open { display:block; }
+  .qa-a strong { color:var(--blue); }
+  .pq-item { border:1px solid var(--border); border-radius:7px; margin-bottom:10px; overflow:hidden; }
+  .pq-q { padding:11px 15px; font-size:13.5px; cursor:pointer; display:flex; align-items:flex-start; gap:10px; background:#f7f5f1; }
+  .pq-q:hover { background:var(--blue-light); }
+  .pq-q > div:nth-child(2) { flex:1; min-width:0; }
+  .pq-q::after { content:'+'; margin-left:auto; flex-shrink:0; width:20px; height:20px; border:1px solid var(--border); border-radius:4px; background:var(--paper); color:var(--blue); font-size:14px; font-weight:700; line-height:18px; text-align:center; }
+  .pq-item.open .pq-q::after { content:'−'; background:var(--blue); border-color:var(--blue); color:#fff; }
+  .pq-num { flex-shrink:0; min-width:26px; height:22px; background:var(--blue); color:#fff; border-radius:4px; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; padding:0 4px; }
+  .pq-a { padding:10px 16px 12px 52px; font-size:13px; color:#333; border-top:1px dashed var(--border); background:var(--paper); display:none; line-height:1.85; }
+  .pq-a.open { display:block; }
+  .pq-a .ans-tag { display:inline-block; background:var(--green); color:#fff; font-size:11px; font-weight:700; padding:1px 8px; border-radius:3px; margin-right:6px; }
+  .mindmap { background:var(--paper); border:1px solid var(--border); border-radius:8px; padding:20px; margin-bottom:16px; }
+  .mindmap-center { text-align:center; font-family:'Noto Serif SC',serif; font-size:17px; font-weight:700; color:var(--blue); padding-bottom:13px; border-bottom:2px solid var(--border); margin-bottom:16px; }
+  .mindmap-branches { display:grid; grid-template-columns:1fr 1fr; gap:13px; }
+  .branch { border:1px solid var(--border); border-radius:6px; overflow:hidden; }
+  .branch-head { padding:8px 13px; font-weight:600; font-size:13px; }
+  .branch-head.red { background:var(--red); color:#fff; } .branch-head.blue { background:var(--blue); color:#fff; }
+  .branch-head.gold { background:var(--gold); color:#fff; } .branch-head.green { background:var(--green); color:#fff; }
+  .branch-body { padding:9px 13px; font-size:12.5px; color:#444; line-height:1.9; }
+  .branch-body li { list-style:none; padding:1px 0; } .branch-body li::before { content:'› '; color:var(--red); font-weight:700; }
+  .compare-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin:12px 0; }
+  .compare-card { border:1px solid var(--border); border-radius:6px; overflow:hidden; }
+  .compare-head { padding:8px 12px; font-size:13px; font-weight:600; }
+  .compare-head.r { background:var(--red); color:#fff; } .compare-head.b { background:var(--blue); color:#fff; } .compare-head.g { background:var(--green); color:#fff; }
+  .compare-body { padding:10px 12px; font-size:12.5px; color:#444; line-height:1.85; }
+  .compare-body li { list-style:none; padding:1px 0; } .compare-body li::before { content:'· '; color:#999; }
+  .steps { counter-reset:st; margin:12px 0; }
+  .step { position:relative; padding:11px 14px 11px 48px; background:var(--paper); border:1px solid var(--border); border-radius:6px; margin-bottom:8px; font-size:13.5px; line-height:1.8; }
+  .step::before { counter-increment:st; content:counter(st); position:absolute; left:12px; top:11px; width:24px; height:24px; background:var(--blue); color:#fff; border-radius:50%; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  .flow { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:14px 0; }
+  .flow span { background:var(--blue-light); border:1px solid #c2d3e8; color:var(--blue); border-radius:5px; padding:5px 11px; font-size:12.5px; font-weight:600; }
+  .flow i { color:var(--red); font-style:normal; font-weight:700; }
+  .timeline { border-left:3px solid var(--border); margin:14px 0 18px 8px; padding-left:20px; }
+  .tl-item { position:relative; margin-bottom:15px; }
+  .tl-item::before { content:''; position:absolute; left:-27px; top:7px; width:11px; height:11px; background:var(--red); border:2px solid var(--paper); border-radius:50%; box-shadow:0 0 0 1px var(--red); }
+  .tl-date { font-size:12px; font-weight:700; color:var(--red); letter-spacing:.5px; }
+  .tl-body { font-size:13.5px; line-height:1.8; }
+  .layer { display:flex; align-items:stretch; gap:10px; margin-bottom:9px; }
+  .layer-tag { flex-shrink:0; width:92px; background:var(--blue); color:#fff; border-radius:5px; display:flex; align-items:center; justify-content:center; font-size:12.5px; font-weight:600; text-align:center; padding:8px 4px; }
+  .layer-tag.l2 { background:#2a5a8a; } .layer-tag.l3 { background:#4a7aa8; } .layer-tag.l4 { background:#6f96bb; }
+  .layer-body { flex:1; border:1px solid var(--border); border-radius:5px; background:var(--paper); padding:9px 14px; font-size:13.5px; line-height:1.8; }
+  .src-note { margin-top:38px; padding-top:14px; border-top:1px dashed var(--border); font-size:12px; color:#8a8073; line-height:1.8; }
+  code.inline { font-family:Consolas,'Courier New',monospace; background:#f0f2f5; border-radius:3px; padding:1px 5px; font-size:12.5px; color:#1a4a7a; }
+  /* ── 原件预览 ── */
+  .pdf-block { margin-bottom:28px; }
+  .pdf-head { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    background:var(--paper); border:1px solid var(--border); border-radius:8px 8px 0 0; padding:11px 16px; }
+  .pdf-name { font-weight:600; font-size:14.5px; color:var(--blue); }
+  .pdf-meta { font-size:12px; color:#888; margin-top:2px; line-height:1.6; }
+  .pdf-actions { display:flex; gap:8px; flex-wrap:wrap; }
+  .pdf-btn { display:inline-flex; align-items:center; padding:6px 13px; border:1px solid var(--border);
+    border-radius:5px; color:var(--blue); text-decoration:none; font-size:12.5px; background:var(--bg); white-space:nowrap; }
+  .pdf-btn:hover { background:var(--blue-light); }
+  .pdf-btn.primary { background:var(--red); border-color:var(--red); color:#fff; }
+  .pdf-btn.primary:hover { background:#a83224; }
+  .pdf-viewer { display:block; width:100%; height:78vh; min-height:600px;
+    border:1px solid var(--border); border-top:none; border-radius:0 0 8px 8px; background:var(--paper); }
+  .pdf-slot { width:100%; height:78vh; min-height:600px; border:1px dashed var(--border); border-top:none;
+    border-radius:0 0 8px 8px; background:var(--paper); display:flex; align-items:center; justify-content:center;
+    color:#999; font-size:13px; letter-spacing:.5px; }
+  .pdf-slot::before { content:'📄 加载中…'; }
+  .pdf-slot.loaded { border:none; padding:0; box-shadow:none; }
+  .pdf-slot.loaded::before { content:none; }
+  .dl-only { background:var(--paper); border:1px solid var(--border); border-left:4px solid var(--gold);
+    border-radius:6px; padding:11px 16px; margin-bottom:12px; display:flex; align-items:center;
+    justify-content:space-between; gap:12px; flex-wrap:wrap; }
+  @media (max-width:640px) {
+    .header { padding:26px 18px 20px; } .header h1 { font-size:21px; }
+    .nav { padding:0 8px; } .main { padding:22px 12px 60px; }
+    .concept-grid, .mindmap-branches, .compare-grid { grid-template-columns:1fr; }
+    .layer { flex-direction:column; } .layer-tag { width:100%; padding:5px; }
+    .pdf-viewer, .pdf-slot { height:60vh; min-height:400px; }
+    .pdf-head { flex-direction:column; align-items:flex-start; }
+  }
+
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="chapter-tag">Investment · Chapter 11</div>
+  <h1>有效市场假说与行为金融</h1>
+  <div class="subtitle">随机漫步 · 三种有效形式 · 市场异象 · 前景理论 · 有限套利</div>
+</div>
+<div class="nav">
+  <div class="nav-tab active" data-tab="overview" onclick="switchTab('overview')">📋 知识框架</div>
+  <div class="nav-tab" data-tab="concepts" onclick="switchTab('concepts')">📖 核心概念</div>
+  <div class="nav-tab" data-tab="topics" onclick="switchTab('topics')">🔍 专题内容</div>
+  <div class="nav-tab" data-tab="qa" onclick="switchTab('qa')">❓ 重点问答</div>
+  <div class="nav-tab" data-tab="practice" onclick="switchTab('practice')">✏️ 练习题</div>
+  <div class="nav-tab" data-tab="key" onclick="switchTab('key')">⭐ 重难点</div>
+  <div class="nav-tab" data-tab="pdf" onclick="switchTab('pdf')">📄 原始讲义</div>
+</div>
+<div class="main">
+<div class="section active" id="section-overview">
+
+<div class="sec-title">本章知识框架</div>
+  <div class="mindmap"><div class="mindmap-center">有效市场与行为金融</div>
+    <div class="mindmap-branches">
+      <div class="branch"><div class="branch-head red">一、有效市场</div><ul class="branch-body">
+        <li>股价已反映所有已知信息</li>
+        <li>随机漫步与无记忆性</li>
+        <li>弱式、半强式、强式</li>
+        <li>信息集层层包含</li>
+      </ul></div>
+      <div class="branch"><div class="branch-head blue">二、检验与异象</div><ul class="branch-body">
+        <li>弱式：序列相关、动量与反转</li>
+        <li>半强式：事件研究法</li>
+        <li>强式：基金绩效与内部人交易</li>
+        <li>规模、一月、价值、动量效应</li>
+      </ul></div>
+      <div class="branch"><div class="branch-head gold">三、行为偏差</div><ul class="branch-body">
+        <li>预测错误、过度自信、保守</li>
+        <li>框定偏差、心理账户</li>
+        <li>后悔规避、前景理论</li>
+        <li>权重函数与阿莱悖论</li>
+      </ul></div>
+      <div class="branch"><div class="branch-head green">四、有限套利</div><ul class="branch-body">
+        <li>基本面风险</li>
+        <li>执行成本</li>
+        <li>模型风险</li>
+        <li>技术分析与基本面分析</li>
+      </ul></div>
+    </div>
+  </div>
+  <div class="lead">随机漫步描述的是：给定已有信息后，股价只对新信息作出反应；新信息一定不可预测，否则它就已经是当天信息的一部分并反映在价格里。</div>
+
+</div>
+
+<div class="section" id="section-concepts">
+
+<div class="sec-title">核心概念卡片</div>
+  <div class="concept-grid">
+    <div class="concept-item"><div class="term">有效市场假说</div><div class="def">股价已反映所有已知信息的观点；价格变化的随机性正是市场有效性的佐证，<em>没有免费的午餐</em>。</div></div>
+    <div class="concept-item"><div class="term">随机漫步</div><div class="def">价格从一个阶段到下一阶段的变化随机，序列增量独立同分布；最简单的模型是二叉树模型。</div></div>
+    <div class="concept-item"><div class="term">弱式有效</div><div class="def">证券价格已完全反映从历史交易数据中得到的信息，包括历史股价、交易量、未平仓量。</div></div>
+    <div class="concept-item"><div class="term">半强式有效</div><div class="def">价格已完全反映所有公开可用信息，包括历史交易数据以及公司、行业、宏观层面的公开信息。</div></div>
+    <div class="concept-item"><div class="term">强式有效</div><div class="def">价格已完全反映所有相关信息，包括历史交易信息、所有公开信息以及仅为内部人掌握的内幕信息。</div></div>
+    <div class="concept-item"><div class="term">事件研究法</div><div class="def">研究公开信息公布时是否产生累计超额收益率，用于检验基于公开信息的投资能否产生超额收益。</div></div>
+    <div class="concept-item"><div class="term">前景理论</div><div class="def">用价值函数替代效用函数、用权重替代概率；在参照点处，损失带来的价值变动远大于同等收益。</div></div>
+    <div class="concept-item"><div class="term">有限套利</div><div class="def">基本面风险、执行成本与模型风险使套利者无法及时消除定价错误，异常收益得以持续。</div></div>
+    <div class="concept-item"><div class="term">技术分析</div><div class="def">寻找股价起伏周期与预测模式；成功的关键是价格对基本供求要素反应迟钝，与有效市场观点相悖。</div></div>
+    <div class="concept-item"><div class="term">基本面分析</div><div class="def">把所有影响未来现金流的因素折现相加得到最佳估值，与现有价格比较以发现错配的股票。</div></div>
+  </div>
+
+</div>
+
+<div class="section" id="section-topics">
+
+<div class="sec-title">一、理论脉络</div>
+  <div class="timeline">
+    <div class="tl-item"><div class="tl-date">1900 年</div><div class="tl-body">巴施里耶的博士论文《投机理论》对布朗运动作出数学定义，被视为有效市场理论与期权定价理论的共同起点。</div></div>
+    <div class="tl-item"><div class="tl-date">1933 年</div><div class="tl-body">考尔斯在《股市预测家能预测吗？》中实证得出股市无法预测；沃金对商品价格作类似研究。</div></div>
+    <div class="tl-item"><div class="tl-date">1953 年</div><div class="tl-body">肯德尔研究 19 种英国工业股票价格和棉花、小麦即期价格，发现价格像随机漫步，找不到可预测形式。</div></div>
+    <div class="tl-item"><div class="tl-date">1959 年</div><div class="tl-body">Roberts 与奥斯本分别得出股价波动符合普通布朗运动、价格变化完全随机。</div></div>
+    <div class="tl-item"><div class="tl-date">1965 年</div><div class="tl-body">Samuelson 发表价格随机涨落的两篇论文，强化价格变化的随机性证明。</div></div>
+    <div class="tl-item"><div class="tl-date">2013 年</div><div class="tl-body">诺贝尔经济学奖授予 Fama、Hansen、Shiller：几天或几周后的价格无法预测，三五年后的长期走势可以预测。</div></div>
+  </div>
+  <div class="card"><p>理性预期理论由约翰·缪斯于上世纪 60 年代初提出：人们对未来的预期与依据一切可收集信息所做出的最优预测相同。格罗斯曼和斯蒂格里茨 1980 年提出的悖论说明市场不是完全有效的——若市场完全有效，就没有人愿意花费成本挖掘信息；若无人挖掘信息，市场又不可能有效。</p></div>
+  <div class="sec-title">二、三类信息与三种有效形式</div>
+  <table><tr><th>信息类别</th><th>内容</th><th>对应有效形式</th></tr>
+    <tr><td>第Ⅰ类</td><td>所有公开可用信息 + 所有私人的、内部信息</td><td>强式有效</td></tr>
+    <tr><td>第Ⅱ类</td><td>已公布的公开可用信息：国际金融、国内宏观、产业与公司层面公告</td><td>半强式有效</td></tr>
+    <tr><td>第Ⅲ类</td><td>历史交易量、换手率、价格、收益率</td><td>弱式有效</td></tr>
+  </table>
+  <div class="alert alert-blue">强式包含的信息集最广，故强式成立必然包含弱式成立，弱式成立推不出强式成立。公司经理投资本公司股票获得高额收益不违背弱式有效，但违背强式有效。</div>
+  <div class="sec-title">三、EMH 三道防线与假设</div>
+  <div class="card"><ol class="styled">
+    <li>所有投资者都是理性人，能够对证券进行理性评价。</li>
+    <li>部分投资者非理性时，其交易的随机性彼此抵消，不形成系统价格偏差。</li>
+    <li>即使非理性交易同向偏离，理性套利者的竞争也会使价格回归基本价值。</li>
+  </ol>
+  <p>有效市场假说的假设条件：信息成本为零、完全市场、完全理性。</p></div>
+  <div class="sec-title">四、检验方法与市场异象</div>
+  <table><tr><th>检验层次</th><th>方法</th><th>主要结论</th></tr>
+    <tr><td>弱式有效</td><td>收益与价格序列自相关、短期动量与长期反转检验</td><td>存在周一效应、一月效应，小公司一月效应尤其明显</td></tr>
+    <tr><td>半强式有效</td><td>事件研究法、组合排序法</td><td>规模效应、账面市值比效应、忽略公司效应、公司更名效应、盈余公告后漂移</td></tr>
+    <tr><td>强式有效</td><td>共同基金绩效评估、内部人交易研究</td><td>美国大多数共同基金表现不比指数好；内部人拥有信息优势但程度很小，且信息很快传开</td></tr>
+  </table>
+  <div class="card"><p>Jaffe 基于 SEC 发布的《内部人交易官方摘要》6 年数据设计事件研究，测算内部人交易利润。1934 年《证券交易法案》禁止内部人持有股票不足 6 个月时通过交易本公司股票获利；持有超过 6 个月则允许获得交易利润。</p></div>
+  <div class="card"><div class="card-title">共同基金绩效评估的五个结论</div><ul class="styled">
+    <li>大基金表现通常不如小基金。</li>
+    <li>换手率高的基金表现通常比换手率低的表现差。</li>
+    <li>收取佣金的基金比不收取佣金的基金表现差。</li>
+    <li>管理费高的基金比管理费低的基金表现差。</li>
+    <li>美国大多数共同基金收益率不超过没有任何技术的投资组合（如指数基金）。</li>
+  </ul></div>
+  <div class="sec-title">五、行为金融三类解释</div>
+  <table><tr><th>类别</th><th>核心命题</th><th>具体表现</th></tr>
+    <tr><td>信息处理误差</td><td>投资者不能正确处理信息，无法正确推断未来收益的概率分布</td><td>预测错误、过度自信、保守、样本选择错误与代表性</td></tr>
+    <tr><td>行为偏差</td><td>即使信息处理完美，也不能利用信息做出完全理性决策</td><td>框定偏差、心理账户、后悔规避、前景理论</td></tr>
+    <tr><td>套利的限制</td><td>定价错误存在时，套利无法及时消除偏差</td><td>基本面风险、执行成本、模型风险</td></tr>
+  </table>
+  <div class="card"><p>前景理论由 Kahneman 与 Tversky 于 1979 年提出：用价值函数替代效用函数、用权重替代概率。权重函数描述人们在思维中扭曲概率，概率在心理上只有不可能发生、可能发生、确定发生三种。</p></div>
+  <div class="card"><div class="card-title">阿莱悖论的两组前景选择</div>
+    <p>第一组：25% 机会赢 3000 美元，或 20% 机会赢 4000 美元；第二组：100% 机会赢 3000 美元，或 80% 机会赢 4000 美元。人对结果确定的现象过度重视，因而不符合期望效用理论。</p>
+  </div>
+  <div class="card"><div class="card-title">框定偏差实验</div>
+    <p>丢了价值 80 元的两张电影票，是否再花 80 元买票；与丢了 80 元现金，是否仍按原计划付款取票。人的思维把票与现金分别划入不同的心理账户，形成金钱框架与实物框架的区分。</p>
+  </div>
+  <div class="sec-title">六、主动与被动策略</div>
+  <div class="card"><p>相信市场有效者成为被动投资者，消极投资者的需求催生指数基金；不相信市场有效性者成为主动投资者，采用技术分析法与基本面分析法。技术分析鼻祖是查尔斯·道，提出道氏理论；技术分析家也称图表分析家，认为价格调整到反映所有信息需要时间。积极投资者的研究本身正是有效市场形成的原因。</p></div>
+
+</div>
+
+<div class="section" id="section-qa">
+
+<div class="sec-title">重点问答</div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">为什么股价的随机性反而是市场有效性的佐证？</div><div class="qa-a"><span class="ans-tag">参考答案</span>给定已有信息后，股价只对新信息作出反应；新信息若可预测，就已作为当天信息的一部分反映在价格中。因此价格随不可预测的新信息变动，表现出随机漫步。若股价可预测，投资者蜂拥购买会令价格立刻上升到正常水平。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">三种有效形式之间的包含关系是什么？</div><div class="qa-a"><span class="ans-tag">参考答案</span>强式有效的信息集最广，强式成立必然包含半强式与弱式成立；半强式成立包含弱式成立；弱式成立推不出半强式或强式成立。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">事件研究法如何检验半强式有效？</div><div class="qa-a"><span class="ans-tag">参考答案</span>考察公开信息公布后是否产生累计超额收益率。若市场半强式有效，价格应及时反映所有信息，好消息宣布后不会再有正超额收益；若公告后仍存在累计超额收益，则构成对半强式有效的拒绝。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">前景理论对传统金融理论做了哪两条修正？</div><div class="qa-a"><span class="ans-tag">参考答案</span>用价值函数替代效用函数、用权重替代概率。在参照点处，损失带来的价值变动远大于同等收益，因此投资者表现出损失厌恶，且会扭曲客观概率。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">为什么定价错误可能长期存在？</div><div class="qa-a"><span class="ans-tag">参考答案</span>有限套利的三类限制使套利者无法及时纠正偏差：基本面风险使价格可能需要很久才回归真实价值；执行成本如交易费用与卖空期限限制套利；模型风险指可能使用了错误的定价模型。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">格罗斯曼—斯蒂格里茨悖论说明了什么？</div><div class="qa-a"><span class="ans-tag">参考答案</span>市场不是完全有效的：若市场完全有效，就没有套利者愿意付出成本挖掘信息；若无人挖掘信息，价格又无法反映信息。有效市场的成立以一定的市场无效性为前提。</div></div>
+
+</div>
+
+<div class="section" id="section-practice">
+
+<div class="sec-title">练习题</div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">1</div><div>公司经理买入本公司股票后获得高额收益，这违背哪种有效形式？</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>违背强式有效（强式信息集含内幕信息），但不违背弱式有效，因为弱式只要求价格反映历史交易数据。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">2</div><div>盈余公告公布后股价仍持续漂移并产生超额收益，这构成对哪种有效形式的拒绝？</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>半强式有效。公开信息公布后价格应及时、充分反应；持续的公告后漂移说明价格没有立即吸收公开信息。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">3</div><div>「小公司一月份收益率显著更高」属于哪类异象？主要挑战哪种有效形式？</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>一月效应与小公司效应属于日历与规模异象，主要作为弱式有效与半强式有效检验中的反例；小公司一月效应尤其明显。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">4</div><div>心理账户与框定偏差有什么关系？</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>心理账户是框定偏差的一种特定形式：人们把决策分开，将资金按风险与报酬划入不同部分，因而不愿动用原有资本；选择被描述的方式会影响决策。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">5</div><div>技术分析与基本面分析对价格调整速度的假设有何不同？</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>技术分析认为价格调整到反映所有信息需要时间，因此历史价格中存在可预测模式；基本面分析把未来现金流折现得到内在价值，再与现有价格比较发现错配。有效市场观点认为价格即时反映信息。</div></div>
+
+</div>
+
+<div class="section" id="section-key">
+
+<div class="sec-title">高频考点</div>
+  <div class="card"><ul class="styled">
+    <li>三种有效形式对应的信息集与包含关系。</li>
+    <li>事件研究法的判定逻辑：公告后有无累计超额收益。</li>
+    <li>市场异象清单：规模、一月、动量、反转、账面市值比、盈余公告后漂移。</li>
+    <li>行为金融三类解释与前景理论两条修正。</li>
+  </ul></div>
+  <div class="sec-title">易错辨析</div>
+  <div class="alert alert-red"><strong>「有效市场意味着价格无法预测且不需分析」不严谨。</strong>积极投资者的信息挖掘正是价格有效的原因，市场有效性是竞争的结果而非前提。</div>
+  <div class="alert alert-gold"><strong>强式有效成立包含弱式，反之不成立。</strong>信息集是层层包含关系，判断题常在这里设陷阱。</div>
+  <div class="alert alert-blue"><strong>异象不等于可套利。</strong>风险补偿、定价错误与联合检验问题都会影响对检验结果的解释。</div>
+
+</div>
+
+<div class="section" id="section-pdf">
+
+<div class="sec-title">原始资料</div>
+<div class="pdf-block">
+  <div class="pdf-head">
+    <div class="pdf-name">📄 Market Efficiency and Behavioral Finance</div>
+    <div class="pdf-actions">
+      <a class="pdf-btn" href="../../课件原件/11%20Market%20Efficiency%20and%20Behavioral%20Finance.pdf" target="_blank" rel="noopener">↗ 新窗口打开</a>
+      <a class="pdf-btn primary" href="../../课件原件/11%20Market%20Efficiency%20and%20Behavioral%20Finance.pdf" download="11 Market Efficiency and Behavioral Finance.pdf">↓ 下载 PDF</a>
+    </div>
+  </div>
+  <div class="pdf-slot" data-pdf="../../课件原件/11%20Market%20Efficiency%20and%20Behavioral%20Finance.pdf" data-title="Market Efficiency and Behavioral Finance"></div>
+</div>
+<div class="pdf-block">
+  <div class="pdf-head">
+    <div class="pdf-name">📄 Behavioral Finance</div>
+    <div class="pdf-actions">
+      <a class="pdf-btn" href="../../课件原件/11%20Behavioral%20Finance.pdf" target="_blank" rel="noopener">↗ 新窗口打开</a>
+      <a class="pdf-btn primary" href="../../课件原件/11%20Behavioral%20Finance.pdf" download="11 Behavioral Finance.pdf">↓ 下载 PDF</a>
+    </div>
+  </div>
+  <div class="pdf-slot" data-pdf="../../课件原件/11%20Behavioral%20Finance.pdf" data-title="Behavioral Finance"></div>
+</div>
+<div class="pdf-block">
+  <div class="pdf-head">
+    <div class="pdf-name">📄 技术分析</div>
+    <div class="pdf-actions">
+      <a class="pdf-btn" href="../../课件原件/%E6%8A%80%E6%9C%AF%E5%88%86%E6%9E%90.pdf" target="_blank" rel="noopener">↗ 新窗口打开</a>
+      <a class="pdf-btn primary" href="../../课件原件/%E6%8A%80%E6%9C%AF%E5%88%86%E6%9E%90.pdf" download="技术分析.pdf">↓ 下载 PDF</a>
+    </div>
+  </div>
+  <div class="pdf-slot" data-pdf="../../课件原件/%E6%8A%80%E6%9C%AF%E5%88%86%E6%9E%90.pdf" data-title="技术分析"></div>
+</div>
+
+</div>
+</div>
+<script>
+
+  // 按需创建预览框架，避免一次性加载全部文件
+  function ensurePdfLoaded(sectionEl){
+    if(!sectionEl) return;
+    sectionEl.querySelectorAll('.pdf-slot').forEach(function(slot){
+      if(slot.classList.contains('loaded')) return;
+      var src = slot.dataset.pdf;
+      if(!src) return;
+      var f = document.createElement('iframe');
+      f.className = 'pdf-viewer';
+      f.src = src;
+      f.title = slot.dataset.title || 'PDF 预览';
+      f.loading = 'lazy';
+      slot.appendChild(f);
+      slot.classList.add('loaded');
+    });
+  }
+  function switchTab(id){
+    document.querySelectorAll('.section').forEach(function(s){ s.classList.toggle('active', s.id === 'section-'+id); });
+    document.querySelectorAll('.nav-tab').forEach(function(t){ t.classList.toggle('active', t.dataset.tab === id); });
+    ensurePdfLoaded(document.getElementById('section-'+id));
+    window.scrollTo(0,0);
+    try { parent.postMessage({type:'unitTab', tab:id}, '*'); } catch(e) {}
+  }
+  document.addEventListener('DOMContentLoaded', function(){
+    var s = document.querySelector('.section.active');
+    if(s) ensurePdfLoaded(s);
+  });
+  function toggleAns(el){
+    var a = el.nextElementSibling;
+    if(!a) return;
+    var open = a.classList.toggle('open');
+    if(el.parentElement) el.parentElement.classList.toggle('open', open);
+  }
+
+</script>
+</body>
+</html>

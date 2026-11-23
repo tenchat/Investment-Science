@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>第2章 资产类别和金融工具（Asset Classes and Financial Instruments）</title>
+  <link rel="stylesheet" href="../unit.css">
+</head>
+<body data-unit-id="2">
+  <header class="chapter-hero">
+    <div class="chapter-hero-inner">
+      <div class="hero-top-row">
+        <span class="chapter-kicker">第2章 · 投资要素与市场基础</span>
+        <span class="hero-star-pill s4">★★★★ 高频核心章 · 选择/简答/计算全覆盖</span>
+      </div>
+      <h1>第2章 资产类别和金融工具（Asset Classes and Financial Instruments）</h1>
+      <div class="hero-tags"><span class="hero-tag">货币市场与回购</span>
+        <span class="hero-tag">市政债免税换算</span>
+        <span class="hero-tag">除权除息与股价指数</span>
+        <span class="hero-tag">期权期货与可转债</span></div>
+    </div>
+  </header>
+
+  <div class="nav-bar-wrap">
+    <div class="nav-bar-inner">
+      <div class="nav-tabs">
+        <button class="nav-tab active" type="button" data-target="tab1">📋 核心考点总览</button>
+<button class="nav-tab" type="button" data-target="tab2">💵 货币市场与债券市场</button>
+<button class="nav-tab" type="button" data-target="tab3">📈 权益证券与股票市场指数</button>
+<button class="nav-tab" type="button" data-target="tab4">⚖️ 金融衍生工具与含权债券</button>
+<button class="nav-tab" type="button" data-target="tab5">✏️ 模拟自测题</button>
+<button class="nav-tab" type="button" data-target="raw-materials">📄 原始课件</button>
+      </div>
+      <div class="star-filter" aria-label="按重要程度筛选考点">
+        <span class="star-filter-label">星级筛选：</span>
+        <button class="filter-btn active" type="button" data-min="0">全部考点</button>
+        <button class="filter-btn" type="button" data-min="4">★★★★+</button>
+        <button class="filter-btn" type="button" data-min="5">★★★★★</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="page-wrap">
+    <section class="section active" id="section-tab1">
+<article class="card">
+  <div class="card-header">
+    <h2>全章知识框架导图</h2>
+  </div>
+  <div class="mermaid-wrap"><div class="mermaid">flowchart LR
+    R[&quot;第2章 资产类别和金融工具&quot;] --&gt; M1[&quot;货币市场 Money Market&quot;]
+    R --&gt; M2[&quot;债券市场 Bond Market&quot;]
+    R --&gt; M3[&quot;权益证券 Equity Securities&quot;]
+    R --&gt; M4[&quot;股票市场指数 Indexes&quot;]
+    R --&gt; M5[&quot;衍生工具与含权债券&quot;]
+
+    M1 --&gt; M1a[&quot;国库券 T-bills / CDs / CP / BA&quot;]
+    M1 --&gt; M1b[&quot;欧洲美元 / 回购与逆回购 / LIBOR&quot;]
+
+    M2 --&gt; M2a[&quot;国际债券: 欧洲债券 vs 外国债券&quot;]
+    M2 --&gt; M2b[&quot;市政债券免税与等价应税收益率&quot;]
+    M2 --&gt; M2c[&quot;公司债 / 抵押支持证券 MBS&quot;]
+
+    M3 --&gt; M3a[&quot;普通股 vs 优先股特征对比&quot;]
+    M3 --&gt; M3b[&quot;普通股除权除息基准价计算&quot;]
+
+    M4 --&gt; M4a[&quot;价格加权 DJIA 与除数调整&quot;]
+    M4 --&gt; M4b[&quot;市值加权 S&amp;P500 / 等权重指数&quot;]
+
+    M5 --&gt; M5a[&quot;期权 Call/Put 与美式/欧式&quot;]
+    M5 --&gt; M5b[&quot;期货多空与期权期货异同&quot;]
+    M5 --&gt; M5c[&quot;可赎回债券与可转换债券&quot;]
+
+    classDef root fill:#1e3a8a,color:#ffffff,stroke:#1e3a8a,stroke-width:2px
+    classDef s5 fill:#fee2e2,color:#991b1b,stroke:#ef4444,stroke-width:2px
+    classDef s4 fill:#fef3c7,color:#92400e,stroke:#f59e0b,stroke-width:1.5px
+    classDef s3 fill:#e0f2fe,color:#075985,stroke:#0284c7,stroke-width:1px
+
+    class R root
+    class M2b,M3b,M4a,M4b,M5a,M5b s5
+    class M1b,M2a,M3a,M5c s4
+    class M1,M2,M3,M4,M5,M1a,M2c s3</div></div>
+<div class="callout exam"><p><strong>考情提示</strong>：本章是《投资学》基础工具篇的<strong>核心得分章</strong>，期末考试在<strong>选择题、简答题与计算题</strong>中均有直接命题。务必重点攻克五大硬核板块：（1）<strong>回购/逆回购与欧洲美元</strong>；（2）<strong>市政债券等价应税收益率换算</strong>与<strong>欧洲债券/外国债券辨析</strong>；（3）<strong>普通股除权除息基准价计算</strong>；（4）<strong>道琼斯价格加权指数除数调整</strong>与<strong>市值加权指数计算</strong>；（5）<strong>期权与期货的异同对比（高频简答）</strong>及到期损益计算、<strong>可转换/可赎回债券</strong>机制。</p></div>
+</article>
+<article class="card">
+  <div class="card-header">
+    <h2>高频考点速查表</h2>
+  </div>
+  <div class="table-wrap"><table><thead><tr><th>板块</th><th>核心考点</th><th>重要度</th><th>常考题型</th><th>核心公式 / 关键词</th></tr></thead><tbody><tr><td>货币市场</td><td>回购与逆回购、欧洲美元、国库券、LIBOR</td><td>★★★★</td><td>单选、简答</td><td>质押式短期借贷、TED利差、贴现率与等价收益率</td></tr><tr><td>债券市场</td><td>市政债券免税换算、欧洲债 vs 外国债</td><td>★★★★★</td><td>单选、计算</td><td><span class="math-inline">r<sub>t</sub> = r<sub>m</sub> / (1-t)</span>、发行地货币 vs 第三方货币</td></tr><tr><td>权益证券</td><td>普通股 vs 优先股、除权除息基准价</td><td>★★★★★</td><td>单选、计算</td><td>剩余索取权、有限责任、<span class="math-inline">(P<sub>0</sub> + k<sub>p</sub> P<sub>p</sub> - D)/(1+k<sub>s</sub>+k<sub>p</sub>)</span></td></tr><tr><td>市场指数</td><td>价格加权（除数调整）、市值加权、等权重</td><td>★★★★★</td><td>单选、计算</td><td>拆股调除数 <span class="math-inline">d</span>、市值加权不受拆股影响</td></tr><tr><td>衍生工具</td><td>期权与期货损益及异同、可赎回/可转债</td><td>★★★★★</td><td>单选、简答、计算</td><td>权利 vs 义务、期权费、转换比率、转换溢价</td></tr></tbody></table></div>
+</article>
+</section>
+<section class="section" id="section-tab2">
+<article class="card kp-card" data-stars="4">
+  <div class="card-header">
+    <h2>考点1：货币市场工具分类与核心机制</h2>
+    <span class="star-badge s4">★★★★ 高频重点</span>
+  </div>
+  <p><strong>货币市场（Money Market）</strong>是<strong>固定收益证券市场</strong>的子市场，由期限在<strong>一年以内</strong>、<strong>变现能力极强（流动性高）</strong>、<strong>违约风险极低</strong>的短期债务工具组成。由于多数货币市场证券<strong>面额巨大</strong>（如 $100,000 以上），个人投资者通常无法直接参与，而是通过<strong>货币市场共同基金（Money Market Funds）</strong>间接投资。</p>
+<h4>1. 主要货币市场工具全景对比</h4>
+<div class="table-wrap"><table><thead><tr><th>工具名称</th><th>发行主体 / 信用基础</th><th>典型期限与面额</th><th>核心特点与高频考点</th></tr></thead><tbody><tr><td><strong>国库券（Treasury Bills, T-bills）</strong></td><td>联邦/中央政府（国家信用）</td><td>28、91、182、364天；个人易通过拍卖或二级市场购买</td><td><strong>变现能力最强</strong>；<strong>唯一无违约风险</strong>的货币市场工具；<strong>贴现发行</strong>；利息收入<strong>免征州税和地方税</strong></td></tr><tr><td><strong>大额可转让定期存单（CDs）</strong></td><td>商业银行（银行信用）</td><td>固定期限，到期一次性还本付息；面额超过 <strong>$100,000</strong> 通常可转让</td><td>短期 CDs 流动性强；存在一定银行违约风险</td></tr><tr><td><strong>商业票据（Commercial Paper, CP）</strong></td><td>声誉良好的<strong>大型企业</strong>（无担保信用）</td><td>通常 1–2 个月，<strong>最长 270 天</strong>（免 SEC 注册）；面额为 <strong>$100,000</strong> 倍数</td><td><strong>短期无担保债务凭证</strong>，通常由<strong>银行信贷额度（Line of Credit）</strong>提供支撑</td></tr><tr><td><strong>银行承兑汇票（Bankers' Acceptances, BA）</strong></td><td>银行客户签发、<strong>银行承兑</strong></td><td>通常在 <strong>6 个月以内</strong></td><td>类似<em>远期支票</em>，核心在于<strong>以银行信用替代客户商业信用</strong>，极为安全，广泛用于国际贸易</td></tr><tr><td><strong>欧洲美元（Eurodollars）</strong></td><td><strong>外国银行</strong>或<strong>美国银行国外分支机构</strong></td><td>多为大额、<strong>6 个月以下</strong>定期存款</td><td><strong>以美元计价但存放于美国境外的存款</strong>（不受地域限于欧洲）；欧洲美元 CDs 流动性弱于美国国内 CDs、风险略高，故<strong>收益率更高</strong></td></tr><tr><td><strong>回购与逆回购（Repos &amp; Reverses）</strong></td><td>证券交易商、银行、机构投资者、央行</td><td>多为<strong>隔夜（Overnight）</strong>；<strong>长期回购（Term Repo）</strong>为 <strong>30 天以上</strong></td><td>以<strong>政府证券</strong>作抵押的短期融资，<strong>信用风险极低</strong></td></tr><tr><td><strong>联邦基金（Federal Funds）</strong></td><td>商业银行之间（美联储准备金账户）</td><td>通常为<strong>隔夜拆借</strong></td><td>商业银行间调剂法定存款准备金余缺的<strong>超短期同业贷款</strong>，利率称<strong>联邦基金利率（Fed Funds Rate）</strong></td></tr><tr><td><strong>经纪人拆借（Brokers' Calls）</strong></td><td>经纪人向商业银行借入</td><td>通知贷款（<em>On Call</em>，银行要求时立即归还）</td><td>用于为客户<strong>保证金买空股票</strong>融资，利率通常比短期国库券<strong>高约 1%</strong></td></tr><tr><td><strong>伦敦同业拆借利率（LIBOR）</strong></td><td>伦敦大型商业银行之间</td><td>短期美元计价贷款报价</td><td>欧洲货币市场主要短期参考利率；<strong>TED 利差</strong> = <strong>3 个月期 LIBOR − 3 个月期美国国库券利率</strong>，危机期间飙升</td></tr></tbody></table></div>
+<div class="callout warn"><p><strong>易错避坑</strong>：</p>
+<ol>
+<li><strong>欧洲美元（Eurodollars）</strong>的关键在于“<strong>美元计价 + 存放于美国境外银行</strong>”，并非只能在欧洲！例如存放在东京、新加坡或伦敦银行的美元存款都属于欧洲美元。</li>
+<li>除<strong>国库券（T-bills）</strong>外，所有其他货币市场工具均<strong>存在一定违约风险</strong>；金融危机（如 2008 年）期间，银行 CDs 风险溢价与 <strong>TED 利差</strong>均会急剧扩大。</li>
+</ol></div>
+<h4>2. 回购（Repo）与逆回购（Reverse Repo）运作机制</h4>
+<p><strong>回购协议（Repurchase Agreement, Repo）</strong>是指交易商（正回购方）先将政府证券卖给投资者（逆回购方）以融入资金，同时约定在次日或未来某一到期日以<strong>略高的价格</strong>将证券买回；<strong>买入价与卖出价的差额即为回购利息</strong>。本质上是<strong>以政府证券为质押品的短期抵押贷款</strong>。</p>
+<div class="mermaid-wrap"><div class="mermaid">flowchart LR
+    A[&quot;正回购方 / 资金融入方\n(商业银行/交易商)&quot;] -- &quot;期初: 融出政府证券&quot; --&gt; B[&quot;逆回购方 / 资金融出方\n(投资者/货币基金)&quot;]
+    B -- &quot;期初: 融出资金&quot; --&gt; A
+    A -- &quot;到期: 归还本金 + 回购利息&quot; --&gt; B
+    B -- &quot;到期: 返还政府证券&quot; --&gt; A
+
+    classDef s4 fill:#fef3c7,color:#92400e,stroke:#f59e0b,stroke-width:1.5px
+    classDef s3 fill:#e0f2fe,color:#075985,stroke:#0284c7,stroke-width:1px
+    class A s4
+    class B s3</div></div>
+<ul>
+<li><strong>正回购方</strong>：期初<strong>融出证券、融入资金</strong>；到期购回证券并支付利息。</li>
+<li><strong>逆回购方</strong>：期初<strong>融进证券、融出资金</strong>；到期收回本金并赚取利息（逆回购是回购的镜像操作）。</li>
+<li><strong>中央银行公开市场操作</strong>：</li>
+<ul>
+<li>当央行需要<strong>投放基础货币（刺激经济、增加流动性）</strong>时，央行作为<strong>逆回购方</strong>进行<strong>逆回购操作</strong>（央行融进证券、向市场<strong>融出资金</strong>，到期再收回资金）。</li>
+<li>当央行需要<strong>回笼基础货币（抑制通胀、收紧流动性）</strong>时，央行作为<strong>正回购方</strong>进行<strong>正回购操作</strong>（融出证券、从市场<strong>收回资金</strong>）。</li>
+</ul>
+</ul>
+<h4>3. 国库券（T-bills）收益率报价与换算</h4>
+<p>国库券以低于面值的价格<strong>贴现发行</strong>，到期按面值 <span class="math-inline">F</span>（通常为 <span class="math-inline">\</span>10,000<span class="math-inline">）兑付，常见三种收益率口径（设购买价为</span>P<span class="math-inline">，距到期日天数为</span>n$）：</p>
+<ol>
+<li><strong>银行贴现收益率（Bank Discount Yield, <span class="math-inline">r<sub>BD</sub></span>）</strong>：以面值为分母、一年按 <strong>360 天</strong>计息：</li>
+</ol>
+<div class="formula-box">r<sub>BD</sub> = (F - P) ÷ (F) × (360) ÷ (n)</div>
+<ol>
+<li><strong>债券等价收益率（Bond Equivalent Yield, <span class="math-inline">r<sub>BEY</sub></span>）</strong>：以实际投资额 <span class="math-inline">P</span> 为分母、一年按 <strong>365 天</strong>单利计息：</li>
+</ol>
+<div class="formula-box">r<sub>BEY</sub> = (F - P) ÷ (P) × (365) ÷ (n)</div>
+<ol>
+<li><strong>有效年利率（Effective Annual Rate, <span class="math-inline">EAR</span>）</strong>：考虑复利效应：</li>
+</ol>
+<div class="formula-box">EAR = ≤ft(1 + (F - P) ÷ (P)\right)<sup>(365) ÷ (n)</sup> - 1</div>
+<div class="callout tip"><p><strong>【随堂验算例题】</strong> 面值 <span class="math-inline">\</span>10,000<span class="math-inline">的 91 天期国库券售价</span>\<span class="math-inline">9,900</span>，则：</p>
+<ul>
+<li>银行贴现率：<span class="math-inline">r<sub>BD</sub> = (10000 - 9900) ÷ (10000) × (360) ÷ (91) = 3.96\%</span></li>
+<li>债券等价收益率：<span class="math-inline">r<sub>BEY</sub> = (10000 - 9900) ÷ (9900) × (365) ÷ (91) = 4.05\%</span></li>
+<li>有效年利率：<span class="math-inline">EAR = ≤ft(1 + (100) ÷ (9900)\right)<sup>365/91</sup> - 1 = 4.11\%</span></li>
+<li><strong>规律</strong>：同一张贴现国库券恒满足 <span class="math-inline">r<sub>BD</sub> &lt; r<sub>BEY</sub> &lt; EAR</span>。</li>
+</ul></div>
+</article>
+<article class="card kp-card" data-stars="4">
+  <div class="card-header">
+    <h2>考点2：资本市场债券与国际债券分类</h2>
+    <span class="star-badge s4">★★★★ 高频重点</span>
+  </div>
+  <p><strong>债券市场（Bond Market）</strong>由期限超过 1 年的长期借贷和债务工具组成。债券的核心要素包括：<strong>面值（Face/Par Value）</strong>、<strong>息票利率（Coupon Rate）</strong>、<strong>到期日（Maturity）</strong>以及<strong>债券合约（Bond Indenture，发行人与持有人之间的法律合同）</strong>。</p>
+<h4>1. 资本市场主要债券类别</h4>
+<ul>
+<li><strong>中长期国债（Treasury Notes &amp; Bonds）</strong>：中期国债（Notes）期限通常 1–10 年，长期国债（Bonds）期限 10–30 年，每半年付息一次。</li>
+<li><strong>通胀保值国债（TIPS, Inflation-Protected Treasury Bonds）</strong>：本金随消费者物价指数（CPI）调整，提供无通胀侵蚀的真实收益率。</li>
+<li><strong>联邦机构债券（Federal Agency Debt）</strong>：由政府支持企业（如<em>房利美、房地美</em>）发行，信用略低于国债但极高。</li>
+<li><strong>公司债券（Corporate Bonds）</strong>：由私营企业发行，通常<strong>每半年付息一次</strong>，违约风险高于国债，常内嵌<strong>可赎回（Callable）</strong>或<strong>可转换（Convertible）</strong>期权。按清偿保障程度分为三类：</li>
+<ol>
+<li><strong>担保债券（Secured Bonds）</strong>：破产时有特定抵押品或质押资产作为还款保障。</li>
+<li><strong>无担保债券（Unsecured Bonds / Debentures）</strong>：仅凭企业一般信用发行，无特定抵押品。</li>
+<li><strong>次级无担保债券（Subordinated Debentures）</strong>：企业破产清算时，对企业资产的<strong>索取权优先级最低</strong>（排在普通债务之后、优先股和普通股之前）。</li>
+</ol>
+<li><strong>抵押贷款与抵押支持证券（Mortgages &amp; MBS）</strong>：起源于 20 世纪 70 年代，旨在提高金融机构流动性，代表对<strong>抵押贷款资产池的部分所有权</strong>或由资产池担保的特定负债。</li>
+<ul>
+<li><strong>传统抵押贷款（Conventional Mortgage）</strong>：15–20 年长期、<strong>固定利率</strong>。</li>
+<li><strong>可调整利率抵押贷款（Adjustable-Rate Mortgage, ARM）</strong>：利率随市场基准利率变动，通常<strong>每年调整一次</strong>。</li>
+</ul>
+</ul>
+<h4>2. 国际债券：欧洲债券 vs 外国债券（高频辨析）</h4>
+<p><strong>国际债券（International Bonds）</strong>是指发行人在本国以外的资本市场发行的债券，核心分为<strong>欧洲债券</strong>与<strong>外国债券</strong>两大类：</p>
+<div class="table-wrap"><table><thead><tr><th>对比维度</th><th>欧洲债券（Eurobonds）</th><th>外国债券（Foreign Bonds）</th></tr></thead><tbody><tr><td><strong>核心定义</strong></td><td>以<strong>发行所在国以外的货币</strong>计价的国际债券</td><td>在外国发行并<strong>以发行所在国（投资者所在国）货币</strong>计价的债券</td></tr><tr><td><strong>记法口诀</strong></td><td><strong>货币 ≠ 发行地货币</strong>（第三方货币）</td><td><strong>货币 = 发行地货币</strong>（入乡随俗）</td></tr><tr><td><strong>典型例子</strong></td><td><em>欧洲美元债券</em>（如日本公司在伦敦发行的美元债）、<em>欧洲日元债券</em>（美国公司在法兰克福发行的日元债）</td><td><strong>扬基债券（Yankee）</strong>：外国人在美国发行的美元债<br><strong>武士债券（Samurai）</strong>：外国人在日本发行的日元债<br><strong>熊猫债券（Panda）</strong>：外国人在中国发行的人民币债<br><strong>猛犬债券（Bulldog）</strong>：英国英镑债；<strong>斗牛士债券</strong>：西班牙；<strong>伦勃朗债券</strong>：荷兰</td></tr><tr><td><strong>监管特征</strong></td><td>跨国离岸发行，受单一国家监管较少</td><td>需严格遵守发行所在国的证券法规与监管</td></tr></tbody></table></div>
+<div class="callout term"><p><strong>术语对照</strong>：<strong>扬基债（美国）</strong>、<strong>武士债（日本）</strong>、<strong>熊猫债（中国）</strong>、<strong>猛犬债（英国）</strong>均属于<strong>外国债券（Foreign Bonds）</strong>，切勿因为名字带地域特色就误判为欧洲债券。</p></div>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点3：市政债券免税特性与等价应税收益率</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <h4>1. 市政债券（Municipal Bonds）的定义与分类</h4>
+<p>由<strong>州政府和地方政府</strong>发行，期限可达 30 年，最核心特征是其<strong>利息收入免征联邦所得税</strong>（有时也免征发行州的州税和地方税）。按还款来源分为三类：</p>
+<ol>
+<li><strong>一般责任债券（General Obligation Bonds, GO）</strong>：以发行地方政府的<strong>完全信任和信用（Full Faith and Credit）</strong>（即政府税收能力）作担保，安全性更高。</li>
+<li><strong>收益债券（Revenue Bonds）</strong>：为特定基础设施项目（如<em>机场、医院、收费公路、港口</em>）融资，<strong>仅以该项目运营收益</strong>作为还款来源，风险高于一般责任债券。</li>
+<li><strong>产业收益债券（Industrial Revenue Bonds）</strong>：地方政府代私营企业发行、用于地方产业建设的收益债券。</li>
+</ol>
+<h4>2. 等价应税收益率换算公式（必考计算！）</h4>
+<p>设投资者边际所得税税率为 <span class="math-inline">t</span>，应税债券税前收益率为 <span class="math-inline">r<sub>t</sub></span>，免税市政债券收益率为 <span class="math-inline">r<sub>m</sub></span>：</p>
+<ul>
+<li><strong>应税债券的税后收益率</strong>：</li>
+</ul>
+<div class="formula-box">r<sub>税后</sub> = r<sub>t</sub> (1 - t)</div>
+<ul>
+<li><strong>免税市政债券的等价应税收益率（Taxable Equivalent Yield, TEY）</strong>：</li>
+</ul>
+<div class="formula-box">r<sub>t</sub>^* = (r<sub>m</sub>) ÷ (1 - t)</div>
+<ul>
+<li>**无差异（临界）边际税率 <span class="math-inline">t^*</span>**（令 <span class="math-inline">r<sub>t</sub>(1-t) = r<sub>m</sub></span>）：</li>
+</ul>
+<div class="formula-box">t^* = 1 - (r<sub>m</sub>) ÷ (r<sub>t</sub>)</div>
+<div class="callout tip"><p><strong>决策准则</strong>：</p>
+<ul>
+<li>若投资者实际边际税率 <span class="math-inline">t &gt; t^*</span>（高税率人群），选<strong>免税市政债券</strong>更划算；</li>
+<li>若投资者实际边际税率 <span class="math-inline">t &lt; t^*</span>（低税率人群），选<strong>应税债券</strong>更划算。</li>
+</ul></div>
+<div class="callout term"><p><strong>【课件 P23 原题精解】</strong> 假设你的收入边际税率为 <span class="math-inline">28\%</span>，面临收益率 <span class="math-inline">6\%</span> 的应税债券与收益率 <span class="math-inline">4\%</span> 的免税市政债券，应如何选择？与 <span class="math-inline">4\%</span> 免税收益等价的应税收益率是多少？</p>
+<ul>
+<li><strong>方法一（税后口径对比）</strong>：应税债券税后收益率 <span class="math-inline">= 6\% × (1 - 28\%) = \mathbf{4.32\%} &gt; 4\%</span>，故选择<strong>应税债券</strong>。</li>
+<li><strong>方法二（税前等价口径对比）</strong>：市政债等价应税收益率 <span class="math-inline">= (4\%) ÷ (1 - 28\%) = \mathbf{5.56\%} &lt; 6\%</span>，故选择<strong>应税债券</strong>。</li>
+<li><strong>拓展（临界税率）</strong>：<span class="math-inline">t^* = 1 - (4\%) ÷ (6\%) = \mathbf{33.33\%}</span>。仅当税率高于 <span class="math-inline">33.33\%</span> 时，该市政债券才优于应税债券。</li>
+</ul></div>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-tab3">
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点4：普通股、优先股对比与除权除息计算</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <h4>1. 普通股、优先股与公司债券核心特征对比</h4>
+<ul>
+<li><strong>普通股（Common Stock）</strong>代表对公司的所有权，拥有两大核心法律特征：<strong>剩余索取权（Residual Claim）</strong>（破产清算时排在债权人与优先股股东之后分配剩余资产）与<strong>有限责任（Limited Liability）</strong>（股东最大损失仅限于其投入股本）。</li>
+<li><strong>优先股（Preferred Stock）</strong>是具有<strong>权益与债务双重特征</strong>的混合型证券：股利固定（类似债券），但公司不支付优先股股利<strong>不会触发破产</strong>（类似股票）；清偿顺序优先于普通股，但劣后于债权人；<strong>优先股股利属于税后利润分配，不能在企业所得税前扣除</strong>（无税盾效应，区别于债券利息）。</li>
+<li><strong>存托凭证（Depository Receipts, 如 ADR）</strong>：在美国市场交易的代表外国公司股票所有权的凭证，方便投资者跨国投资。</li>
+</ul>
+<div class="table-wrap"><table><thead><tr><th>比较维度</th><th>普通股（Common Stock）</th><th>优先股（Preferred Stock）</th><th>公司债券（Corporate Bond）</th></tr></thead><tbody><tr><td><strong>法律属性</strong></td><td>公司所有权（权益）</td><td>混合型权益证券（股债兼具）</td><td>债权债务关系（负债）</td></tr><tr><td><strong>收益形式</strong></td><td>浮动股利 + 资本利得</td><td><strong>固定股利</strong>（多为累积型）</td><td>固定/浮动<strong>利息</strong> + 到期还本</td></tr><tr><td><strong>投票权</strong></td><td><strong>有</strong>（参与公司治理）</td><td>通常<strong>无</strong>投票权</td><td><strong>无</strong>投票权</td></tr><tr><td><strong>破产清偿顺序</strong></td><td>第 3 位（<strong>剩余索取权</strong>）</td><td>第 2 位（<strong>优先于普通股</strong>）</td><td>第 1 位（最优先）</td></tr><tr><td><strong>违约与破产</strong></td><td>不分红不构成违约</td><td>拖欠股利不触发破产（但通常限制普通股分红）</td><td>违约可触发破产清算</td></tr><tr><td><strong>企业税收处理</strong></td><td>税后利润支付，<strong>不能税前扣除</strong></td><td>税后利润支付，<strong>不能税前扣除</strong></td><td>利息费用<strong>可税前扣除</strong>（具税盾效应）</td></tr></tbody></table></div>
+<h4>2. 普通股分配权与除权除息基准价计算（必考！）</h4>
+<p>普通股股东分配权的表现方式有四种：<strong>现金分配（派现）</strong>、<strong>股票分配（送红股）</strong>、<strong>资本公积金转增股本（转增）</strong>以及<strong>股票和现金混合分配</strong>。</p>
+<ul>
+<li><strong>除息（Ex-Dividend）</strong>：因<strong>现金分红</strong>引起每股净资产减少，在除息日将股价向下调整剔除分红影响的行为。</li>
+<li><strong>除权（Ex-Rights）</strong>：因<strong>送股、转增股或配股</strong>导致总股本增加、每股净资产摊薄，在除权日剔除股本扩张影响的行为。</li>
+</ul>
+<p><strong>除权、除息基准价核心计算公式</strong>： <span class="math-inline">除权除息基准价 = (股权登记日收盘价 + 配股比例 × 配股价 - 每股所派现金) ÷ (1 + 送股比例 + 转增比例 + 配股比例)</span></p>
+<div class="callout warn"><p><strong>易错避坑</strong>：</p>
+<ol>
+<li><strong>送股与转增股不改变股东投入成本</strong>，因此只增加分母股数（<code class="inline-code">送股比例 + 转增比例</code>），分子不加钱；<strong>配股需要股东按配股价掏钱认购</strong>，因此分子必须加上 <code class="inline-code">配股比例 × 配股价</code>，分母也要加上 <code class="inline-code">配股比例</code>！</li>
+<li>注意“<strong>10 派 5 送 1 配 2</strong>”是针对<strong>每 10 股</strong>而言，换算为每股时全部除以 10：每股派现 <span class="math-inline">D = 0.5</span> 元，送股比例 <span class="math-inline">k<sub>s</sub> = 0.1</span>，配股比例 <span class="math-inline">k<sub>p</sub> = 0.2</span>。</li>
+</ol></div>
+<div class="callout exam"><p><strong>【课件 P36 原题精解】</strong> 某上市公司今年分配方案为“10 派 5 送 1 配 2”，股权登记日收盘价为 15 元/股，配股价为 10 元/股，求除权除息后的基准价。</p>
+<ul>
+<li>每股现金分红 <span class="math-inline">D = 5 / 10 = 0.5</span> 元；送股比例 <span class="math-inline">k<sub>s</sub> = 1 / 10 = 0.1</span>；配股比例 <span class="math-inline">k<sub>p</sub> = 2 / 10 = 0.2</span>。</li>
+<li>代入公式：</li>
+</ul>
+<div class="formula-box">除权除息基准价 = (15 + 0.2 × 10 - 0.5) ÷ (1 + 0.1 + 0.2) = (16.5) ÷ (1.3) ≈ \mathbf{12.69  元/股}</div></div>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点5：股票市场指数编制方法与除数调整</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <p><strong>股票市场指数（Stock Market Indexes）</strong>用于衡量股票市场整体表现，具有三大用途：（1）<strong>跟踪市场平均收益</strong>；（2）<strong>比较投资管理人绩效（业绩基准）</strong>；（3）<strong>作为衍生证券（如股指期货、股指期权）的标的资产</strong>。构建和使用指数需关注三要素：<strong>代表性（Representative）</strong>、<strong>覆盖面（Broad or Narrow）</strong>、<strong>编制加权方法（How it is constructed）</strong>。</p>
+<h4>1. 三大指数编制方法深度对比</h4>
+<div class="table-wrap"><table><thead><tr><th>编制方法</th><th>代表指数</th><th>投资组合对应含义</th><th>计算公式</th><th>股票拆分的影响</th></tr></thead><tbody><tr><td><strong>价格加权指数（Price-Weighted）</strong></td><td><strong>道琼斯工业平均指数（DJIA，30只蓝筹股）</strong>、日经 225</td><td>每只成分股<strong>各买 1 股</strong>所构成组合的收益</td><td><span class="math-inline">I<sub>t</sub> = \frac{Σ<sub>i=1</sub><sup>n</sup> P<sub>it</sub>}{d}</span></td><td><strong>受拆股影响！</strong> 拆股使高价股权重下降，<strong>必须调低除数 <span class="math-inline">d</span></strong> 以保持指数连续性</td></tr><tr><td><strong>市值加权指数（Market-Value-Weighted）</strong></td><td><strong>标准普尔 500（S&amp;P 500）</strong>、NYSE 综指、NASDAQ 综指、恒生指数、<strong>上证综指、深证成指、沪深 300</strong></td><td>按各股票<strong>市值比例</strong>投资所构成组合的收益</td><td><span class="math-inline">I<sub>t</sub> = \frac{Σ<sub>i=1</sub><sup>n</sup> P<sub>it</sub> Q<sub>it</sub>}{Σ<sub>i=1</sub><sup>n</sup> P<sub>i0</sub> Q<sub>i0</sub>} × I<sub>0</sub></span></td><td><strong>不受拆股影响！</strong> 拆股后价格减半但股数翻倍，单只股票市值 <span class="math-inline">P × Q</span> 恒定不变</td></tr><tr><td><strong>等权重指数（Equally-Weighted）</strong></td><td>价值线指数（Value Line）等</td><td>每只成分股投入<strong>相等金额</strong>所构成组合的收益</td><td><span class="math-inline">r<sub>EW</sub> = (1) ÷ (n) Σ<sub>i=1</sub><sup>n</sup> \frac{P<sub>i1</sub> - P<sub>i0</sub>}{P<sub>i0</sub>}</span></td><td>不受拆股影响，但每期需动态再平衡</td></tr></tbody></table></div>
+<h4>2. 道琼斯价格加权指数的除数（Divisor）调整机制</h4>
+<p>当成分股发生<strong>股票拆分（Stock Split）</strong>、<strong>支付股票股利</strong>或<strong>成分股替换</strong>时，价格加权指数的总股价会突然跳变。为保证指数在事件发生瞬间<strong>数值保持连续不变</strong>，必须重新求解新的除数 <span class="math-inline">d<sub>新</sub></span>：</p>
+<div class="formula-box">\frac{Σ P<sub>调整后价格</sub>}{d<sub>新</sub>} = 调整前指数值  I<sub>旧</sub> \implies d<sub>新</sub> = \frac{Σ P<sub>调整后价格</sub>}{I<sub>旧</sub>}</div>
+<div class="callout tip"><p><strong>【课件 P45 &amp; P47 经典案例】</strong> 市场仅有 ABC（<span class="math-inline">P<sub>0</sub>=25, P<sub>1</sub>=30, Q=20</span>）和 XYZ（<span class="math-inline">P<sub>0</sub>=100, P<sub>1</sub>=90, Q=1</span>）两只股票：</p>
+<ul>
+<li><strong>未拆股时</strong>：价格加权 <span class="math-inline">I<sub>0</sub> = (25+100)/2 = 62.5</span>，<span class="math-inline">I<sub>1</sub> = (30+90)/2 = 60</span>，收益率 <span class="math-inline">= 60/62.5 - 1 = \mathbf{-4\%}</span>（高价股 XYZ 下跌主导了指数下跌）。</li>
+<li><strong>若 XYZ 期初 1 拆 2</strong>（<span class="math-inline">P<sub>0</sub>'=50, P<sub>1</sub>'=45, Q'=2</span>）：</li>
+<ol>
+<li>调整除数：<span class="math-inline">(25 + 50) / d<sub>新</sub> = 62.5 \implies d<sub>新</sub> = 75 / 62.5 = \mathbf{1.2}</span>；</li>
+<li>期末指数：<span class="math-inline">I<sub>1</sub>' = (30 + 45) / 1.2 = \mathbf{62.5}</span>，收益率变为 <strong><span class="math-inline">0\%</span></strong>！</li>
+</ol>
+<li><strong>核心洞察</strong>：拆股使表现较差的高价股 XYZ 在价格加权指数中的相对权重下降，导致指数收益率从 <span class="math-inline">-4\%</span> 莫名变为 <span class="math-inline">0\%</span>——这暴露了价格加权指数<strong>权重由股价高低决定而具有随意性</strong>的缺陷；反观市值加权指数，拆股前后总市值均由 600 升至 690，指数均为 <span class="math-inline">690/600 × 100 = \mathbf{115}</span>（收益率恒为 <span class="math-inline">+15\%</span>），完全不受拆股干扰。</li>
+</ul></div>
+<h4>3. 课件 P52 三股票两阶段综合例题（完整验算解答）</h4>
+<div class="callout tip"><p><strong>题目数据</strong>：</p>
+<div class="table-wrap"><table><thead><tr><th>股票</th><th><span class="math-inline">P<sub>0</sub></span></th><th><span class="math-inline">Q<sub>0</sub></span></th><th><span class="math-inline">P<sub>1</sub></span></th><th><span class="math-inline">Q<sub>1</sub></span></th><th><span class="math-inline">P<sub>2</sub></span></th><th><span class="math-inline">Q<sub>2</sub></span></th></tr></thead><tbody><tr><td>Stock A</td><td>90</td><td>100</td><td>95</td><td>100</td><td>95</td><td>100</td></tr><tr><td>Stock B</td><td>50</td><td>200</td><td>45</td><td>200</td><td>45</td><td>200</td></tr><tr><td>Stock C</td><td>100</td><td>200</td><td>110</td><td>200</td><td>55</td><td>400</td></tr></tbody></table></div>
+<p><strong>问题 1：计算第一阶段（<span class="math-inline">t=0 → t=1</span>）三种指数的收益率</strong></p>
+<ol>
+<li><strong>价格加权指数</strong>：</li>
+<ul>
+<li><span class="math-inline">I<sub>0</sub> = (90 + 50 + 100) / 3 = 80.00</span>；<span class="math-inline">I<sub>1</sub> = (95 + 45 + 110) / 3 = 83.3333</span></li>
+<li>收益率：<span class="math-inline">r<sub>PW,1</sub> = (83.3333 - 80) ÷ (80) = \mathbf{4.17\%}</span></li>
+</ul>
+<li><strong>市值加权指数</strong>：</li>
+<ul>
+<li><span class="math-inline">MV<sub>0</sub> = 90× 100 + 50× 200 + 100× 200 = 9000 + 10000 + 20000 = 39,000</span></li>
+<li><span class="math-inline">MV<sub>1</sub> = 95× 100 + 45× 200 + 110× 200 = 9500 + 9000 + 22000 = 40,500</span></li>
+<li>收益率：<span class="math-inline">r<sub>MV,1</sub> = (40500 - 39000) ÷ (39000) = \mathbf{3.85\%}</span></li>
+</ul>
+<li><strong>等权重指数</strong>：</li>
+<ul>
+<li>各股收益率：<span class="math-inline">r<sub>A</sub> = (95-90) ÷ (90) = +5.56\%</span>，<span class="math-inline">r<sub>B</sub> = (45-50) ÷ (50) = -10.00\%</span>，<span class="math-inline">r<sub>C</sub> = (110-100) ÷ (100) = +10.00\%</span></li>
+<li>等权重收益率：<span class="math-inline">r<sub>EW,1</sub> = (5.56\% - 10.00\% + 10.00\%) ÷ (3) = \mathbf{1.85\%}</span></li>
+</ul>
+</ol>
+<p><strong>问题 2：计算第二阶段（<span class="math-inline">t=1 → t=2</span>）的调整除数与收益率</strong></p>
+<ul>
+<li>观察数据：<span class="math-inline">t=1</span> 到 <span class="math-inline">t=2</span> 期间，Stock C 发生 <strong>1 拆 2</strong>（股价从 110 变为 55，股数从 200 变为 400），且 A、B、C 三只股票实际均无涨跌。</li>
+<li><strong>新除数计算</strong>：令拆股瞬间指数等于 <span class="math-inline">I<sub>1</sub> = 250/3 ≈ 83.3333</span>：<br><span class="math-inline">d<sub>新</sub> = (95 + 45 + 55) ÷ (250/3) = (195 × 3) ÷ (250) = \mathbf{2.34}</span></li>
+<li><strong>第二阶段收益率</strong>：</li>
+<ul>
+<li>价格加权：<span class="math-inline">I<sub>2</sub> = (95 + 45 + 55) / 2.34 = 83.3333 \implies r<sub>PW,2</sub> = \mathbf{0\%}</span></li>
+<li>市值加权：<span class="math-inline">MV<sub>2</sub> = 95× 100 + 45× 200 + 55× 400 = 40,500 \implies r<sub>MV,2</sub> = \mathbf{0\%}</span></li>
+</ul>
+</ul></div>
+<h4>4. 中国股市主要指数对比（课件 P55 思考题）</h4>
+<div class="callout term"><p><strong>思考题</strong>：<em>2022 年 11 月 7 日上证综指为 3077.82 点，深证成指为 11207.73 点，能否直接说明深圳股市总市值比上海股市涨幅大？</em> <strong>答案</strong>：<strong>不能直接比较！</strong> 原因有三：</p>
+<ol>
+<li><strong>基日与基日指数不同</strong>：上证综指基日为 1990 年 12 月 19 日、基点为 <strong>100 点</strong>（1994 年 7 月 20 日为 393.87 点）；深证成指基日为 1994 年 7 月 20 日、基点为 <strong>1000 点</strong>。</li>
+<li><strong>样本范围不同</strong>：上证综指覆盖上交所<strong>全部上市股票</strong>；深证成指早期仅抽取 40 家（现为 500 家）代表性样本股。</li>
+<li><strong>权数口径不同</strong>：上证综指以<strong>总发行股本</strong>加权，深证成指以<strong>流通股本</strong>加权。</li>
+<li>补充：<strong>沪深 300 指数</strong>从沪深两市选取 300 只 A 股，以<strong>规模和流动性</strong>为选样标准（赋予流动性更大权重），覆盖约六成市值，是中国股指期货的标的指数。</li>
+</ol></div>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-tab4">
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点6：期权定义、分类与到期损益计算</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <p><strong>原生证券（Primitive Security）</strong>的收益仅取决于发行人的财务状况（如<em>股票、债券</em>）；<strong>衍生证券（Derivative Securities）</strong>又称<strong>或有权益（Contingent Claims）</strong>，其收益取决于其他标的资产（商品、股票、债券、指数等）的价格。</p>
+<h4>1. 期权（Options）核心要素与分类</h4>
+<p>期权赋予持有人在到期日当天或之前，以约定价格（<strong>行权价 / 执行价格 <span class="math-inline">X</span></strong>）买入或卖出某项标的资产的<strong>权利（非义务）</strong>。购买该权利需支付<strong>期权费（Premium / Price）</strong>。</p>
+<ul>
+<li><strong>按权利方向分类</strong>：</li>
+<ul>
+<li><strong>看涨期权（Call Option）</strong>：赋予持有人以行权价 <span class="math-inline">X</span> <strong>买入</strong>标的资产的权利。</li>
+<li><strong>看跌期权（Put Option）</strong>：赋予持有人以行权价 <span class="math-inline">X</span> <strong>卖出</strong>标的资产的权利。</li>
+</ul>
+<li><strong>按行权时间分类（高频单选！）</strong>：</li>
+<ul>
+<li><strong>美式期权（American Option）</strong>：在<strong>到期日及之前的任何时间</strong>都可以行权（灵活性高，同条件下价格 <span class="math-inline">≥</span> 欧式期权）。</li>
+<li><strong>欧式期权（European Option）</strong>：<strong>只能在到期日当天</strong>行权。</li>
+<li><strong>百慕大期权（Bermuda Option）</strong>：只能在到期日前<strong>规定的一系列特定时间点</strong>行权。</li>
+</ul>
+</ul>
+<h4>2. 期权价格构成与价值状态</h4>
+<div class="formula-box">期权价格（Premium） = 内在价值（Intrinsic Value） + 时间价值（Time Value）</div>
+<ul>
+<li><strong>内在价值</strong>：立即履行期权合约可获得的利润（最低为 0）。</li>
+<li><strong>时间价值（外在价值）</strong>：期权价格超出内在价值的部分，反映到期前标的资产价格向有利方向波动的期望，<strong>到期日当天时间价值归零</strong>。</li>
+</ul>
+<div class="table-wrap"><table><thead><tr><th>价值状态</th><th>含义</th><th>看涨期权（Call）判定</th><th>看跌期权（Put）判定</th><th>内在价值</th></tr></thead><tbody><tr><td><strong>实值（In the Money, ITM）</strong></td><td>立即行权可获利</td><td><span class="math-inline">S &gt; X</span></td><td><span class="math-inline">S &lt; X</span></td><td><span class="math-inline">&gt; 0</span></td></tr><tr><td><strong>平价（At the Money, ATM）</strong></td><td>标的价等于行权价</td><td><span class="math-inline">S = X</span></td><td><span class="math-inline">S = X</span></td><td><span class="math-inline">= 0</span></td></tr><tr><td><strong>虚值（Out of the Money, OTM）</strong></td><td>立即行权会亏损（不行权）</td><td><span class="math-inline">S &lt; X</span></td><td><span class="math-inline">S &gt; X</span></td><td><span class="math-inline">= 0</span></td></tr></tbody></table></div>
+<h4>3. 期权买卖四方到期收益（Payoff）与利润（Profit）汇总</h4>
+<p>设到期日标的资产价格为 <span class="math-inline">S<sub>T</sub></span>，行权价为 <span class="math-inline">X</span>，看涨期权费为 <span class="math-inline">c</span>，看跌期权费为 <span class="math-inline">p</span>：</p>
+<div class="table-wrap"><table><thead><tr><th>头寸角色</th><th>到期收益（Payoff）</th><th>到期净利（Profit）</th><th>最大盈利 / 最大亏损</th><th>盈亏平衡点</th></tr></thead><tbody><tr><td><strong>看涨期权买方（Long Call）</strong></td><td><span class="math-inline">\max(S<sub>T</sub> - X, 0)</span></td><td><span class="math-inline">\max(S<sub>T</sub> - X, 0) - c</span></td><td>盈利<strong>无限</strong> / 亏损限于 <strong><span class="math-inline">c</span></strong></td><td><span class="math-inline">X + c</span></td></tr><tr><td><strong>看涨期权卖方（Short Call）</strong></td><td><span class="math-inline">-\max(S<sub>T</sub> - X, 0)</span></td><td><span class="math-inline">c - \max(S<sub>T</sub> - X, 0)</span></td><td>盈利限于 <strong><span class="math-inline">c</span></strong> / 亏损<strong>无限</strong></td><td><span class="math-inline">X + c</span></td></tr><tr><td><strong>看跌期权买方（Long Put）</strong></td><td><span class="math-inline">\max(X - S<sub>T</sub>, 0)</span></td><td><span class="math-inline">\max(X - S<sub>T</sub>, 0) - p</span></td><td>盈利限于 <span class="math-inline">X - p</span> / 亏损限于 <strong><span class="math-inline">p</span></strong></td><td><span class="math-inline">X - p</span></td></tr><tr><td><strong>看跌期权卖方（Short Put）</strong></td><td><span class="math-inline">-\max(X - S<sub>T</sub>, 0)</span></td><td><span class="math-inline">p - \max(X - S<sub>T</sub>, 0)</span></td><td>盈利限于 <strong><span class="math-inline">p</span></strong> / 亏损限于 <span class="math-inline">X - p</span></td><td><span class="math-inline">X - p</span></td></tr></tbody></table></div>
+<div class="callout warn"><p><strong>【课件 P65 原题精解】</strong> XYZ 股票看涨期权，行权价 <span class="math-inline">X = \</span>48<span class="math-inline">，3 个月到期，期权费</span>c = \<span class="math-inline">3</span>。求买方在以下到期股价下的净利润：</p>
+<ul>
+<li><span class="math-inline">S<sub>T</sub> = \</span>40<span class="math-inline">：放弃行权，利润</span>= 0 - 3 = \mathbf{-\<span class="math-inline">3}</span>；</li>
+<li><span class="math-inline">S<sub>T</sub> = \</span>45<span class="math-inline">：放弃行权，利润</span>= 0 - 3 = \mathbf{-\<span class="math-inline">3}</span>；</li>
+<li><span class="math-inline">S<sub>T</sub> = \</span>50<span class="math-inline">：<strong>选择行权</strong>（尽管总利润为负，但行权收益</span>50-48=2<span class="math-inline">可弥补部分期权费！），利润</span>= (50 - 48) - 3 = \mathbf{-\<span class="math-inline">1}</span>；</li>
+<li><span class="math-inline">S<sub>T</sub> = \</span>55<span class="math-inline">：选择行权，利润</span>= (55 - 48) - 3 = \mathbf{+\<span class="math-inline">4}</span>。</li>
+<li><strong>易错点</strong>：当 <span class="math-inline">X &lt; S<sub>T</sub> &lt; X + c</span>（如 <span class="math-inline">S<sub>T</sub>=50</span>）时，买方<strong>仍然应当行权</strong>，因为行权可减少损失（亏 1 元优于不行权亏 3 元）。</li>
+</ul></div>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点7：期货合约与期权期货异同对比</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <h4>1. 期货（Futures）基本概念与到期损益</h4>
+<p><strong>期货合约（Futures Contract）</strong>是约定在未来特定交割日，按预先确定的<strong>期货价格（<span class="math-inline">F<sub>0</sub></span>）</strong>交割一定数量标的资产（或现金差价）的<strong>标准化合约</strong>。合约类型包括：<em>农产品、金属与能源、外汇、金融期货（利率期货如中金所 5 年期国债期货 TF、股指期货如沪深 300 股指期货 IF）</em>。</p>
+<ul>
+<li><strong>多头（Long Position）</strong>：承诺在交割日按 <span class="math-inline">F<sub>0</sub></span> <strong>买入</strong>标的资产。到期利润：</li>
+</ul>
+<div class="formula-box">Long Profit = S<sub>T</sub> - F<sub>0</sub></div>
+<ul>
+<li><strong>空头（Short Position）</strong>：承诺在交割日按 <span class="math-inline">F<sub>0</sub></span> <strong>卖出</strong>标的资产。到期利润：</li>
+</ul>
+<div class="formula-box">Short Profit = F<sub>0</sub> - S<sub>T</sub></div>
+<h4>2. 期权与期货的相同点与核心差异（高频简答题！）</h4>
+<ul>
+<li><strong>相同点</strong>：</li>
+<ol>
+<li>均属于<strong>金融衍生工具（或有权益）</strong>，价值均派生于标的资产价格；</li>
+<li>均具有<strong>价格发现、套期保值（风险管理）与杠杆投机</strong>功能；</li>
+<li>场内交易的期权与期货均为<strong>标准化合约</strong>，由清算所担保履约。</li>
+</ol>
+<li><strong>核心差异（必背五维度！）</strong>：</li>
+</ul>
+<div class="table-wrap"><table><thead><tr><th>对比维度</th><th>期权（Options）</th><th>期货（Futures）</th></tr></thead><tbody><tr><td><strong>1. 权利与义务</strong></td><td><strong>权利与义务不对称</strong>：买方只有<strong>权利</strong>没有义务（可行权也可放弃），卖方只有<strong>义务</strong>没有权利</td><td><strong>权利与义务对称</strong>：多头与空头<strong>双方均有必须履约交割的义务</strong>（除非提前平仓）</td></tr><tr><td><strong>2. 期初交易成本</strong></td><td>买方必须向卖方支付<strong>期权费（Premium）</strong>才能获得期权</td><td>签订期货合约本身<strong>不需要支付期权费（零初始成本）</strong>，但买卖双方均需缴纳<strong>交易保证金</strong></td></tr><tr><td><strong>3. 盈亏结构（对称性）</strong></td><td><strong>非线性、不对称</strong>：买方亏损有限（限于期权费）、盈利潜力大；卖方盈利有限（限于期权费）、亏损风险大</td><td><strong>线性、对称</strong>：多空双方的潜在盈利与潜在亏损均为<strong>对称且无限的</strong>（零和线性博弈）</td></tr><tr><td><strong>4. 保证金制度</strong></td><td>仅<strong>期权卖方（立权人）</strong>需要缴纳保证金，买方无需缴纳</td><td><strong>多头和空头双方</strong>均需缴纳初始保证金并实行逐日盯市（每日无负债结算）</td></tr><tr><td><strong>5. 履约与交割方式</strong></td><td>买方可选择行权、平仓或到期作废</td><td>到期必须实物交割或现金交割，或在到期前反向平仓了结</td></tr></tbody></table></div>
+</article>
+<article class="card kp-card" data-stars="4">
+  <div class="card-header">
+    <h2>考点8：可赎回债券与可转换债券</h2>
+    <span class="star-badge s4">★★★★ 高频重点</span>
+  </div>
+  <p>公司债券常嵌入特殊期权条款，形成两类重要的含权债券：</p>
+<h4>1. 可赎回债券（Callable Bonds）</h4>
+<ul>
+<li><strong>定义</strong>：赋予<strong>债券发行人（企业）</strong>一项看涨期权，允许其在债券到期前以约定的<strong>赎回价格（Call Price）</strong>从投资者手中回购债券。</li>
+<li><strong>核心条款</strong>：</li>
+<ul>
+<li><strong>赎回条款（Call Provision）</strong>：通常在<strong>市场利率大幅下降</strong>时触发，发行人赎回高息旧债、改发低息新债以降低融资成本。</li>
+<li><strong>初始赎回价格（Initial Call Price）</strong>：通常等于 <strong>债券面值 + 1 年期票面利息</strong>。</li>
+<li><strong>赎回保护期（Call Protection）</strong>：债券发行初期规定的一段<strong>不可被赎回</strong>的时间（此类债券又称<strong>递延可赎回债券 Deferred Callable Bonds</strong>）。</li>
+</ul>
+<li><strong>定价与收益特征</strong>：因为赎回权对发行人有利、对投资者不利，可赎回债券的票面利率（收益率）通常<strong>高于</strong>同等条件的普通不可赎回债券，价格则更低。</li>
+</ul>
+<h4>2. 可转换债券（Convertible Bonds）</h4>
+<ul>
+<li><strong>定义</strong>：赋予<strong>债券持有人（投资者）</strong>一项看涨期权，允许其在规定条件下将债券按约定比例转换为发行公司的普通股。</li>
+<li><strong>三大核心指标与计算公式</strong>：</li>
+<ol>
+<li><strong>转换比率（Conversion Ratio）</strong>：每份债券可兑换的股票股数：<br><span class="math-inline">转换比率 = (债券面值) ÷ (约定转换价格)</span></li>
+<li><strong>市场转换价值（Market Conversion Value）</strong>：债券立即转换为股票所对应的当前股票市场价值：<br><span class="math-inline">市场转换价值 = 转换比率 × 当前股票市价</span></li>
+<li><strong>转换溢价（Conversion Premium）</strong>：可转债当前市场价格超出其市场转换价值的差额（反映期权的时间价值与债券底价保护）：<br><span class="math-inline">转换溢价 = 可转债市场价格 - 市场转换价值</span><br><span class="math-inline">转换溢价率 = (转换溢价) ÷ (市场转换价值) × 100\%</span></li>
+</ol>
+</ul>
+<div class="callout tip"><p><strong>【随堂验算例题】</strong> 某可转换债券面值 <span class="math-inline">\</span>1,000<span class="math-inline">，约定转换价格为</span>\<span class="math-inline">25</span>/股，当前该可转债市场价格为 <span class="math-inline">\</span>1,050<span class="math-inline">，标的股票市价为</span>\<span class="math-inline">22</span>/股。求转换比率、市场转换价值与转换溢价。</p>
+<ul>
+<li><strong>转换比率</strong> <span class="math-inline">= 1000 / 25 = \mathbf{40  股/张}</span>；</li>
+<li><strong>市场转换价值</strong> <span class="math-inline">= 40 × 22 = \mathbf{\</span>880}$；</li>
+<li><strong>转换溢价</strong> <span class="math-inline">= 1050 - 880 = \mathbf{\</span>170}<span class="math-inline">（转换溢价率</span>= 170 / 880 = \mathbf{19.32\%}$）。</li>
+</ul></div>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-tab5">
+<div class="quiz-toolbar">
+  <span>点击每题下方按钮显示或收起答案</span>
+  <button class="btn-outline" id="toggleAllAnswers" type="button">全部展开答案</button>
+</div>
+<article class="qa-item mcq">
+  <div class="qa-meta"><span class="qa-type">单选题 1</span></div>
+  <div class="qa-question"><p>当中央银行判断宏观经济面临通缩压力、需要向金融市场<strong>投放基础货币以增加流动性</strong>时，央行在公开市场操作中通常会采取以下哪种交易方式？（ ）</p>
+<p>A. 作为正回购方，融出政府证券、收回资金 B. 作为逆回购方，融进政府证券、融出资金 C. 提高商业银行法定存款准备金率 D. 在二级市场大量抛售短期国库券</p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>答案：B</strong></p>
+<p><strong>解析</strong>：</p>
+<ul>
+<li>回购交易中，<strong>正回购方</strong>期初融出证券、融入资金；<strong>逆回购方</strong>期初融进证券、融出资金。</li>
+<li>央行投放流动性时，需要向商业银行<strong>融出资金</strong>，因此央行作为<strong>逆回购方</strong>开展<strong>逆回购操作</strong>（融进政府证券、放出基础货币），到期再收回资金。A、C、D 均为紧缩流动性的操作。</li>
+</ul></div>
+</article>
+<article class="qa-item mcq">
+  <div class="qa-meta"><span class="qa-type">单选题 2</span></div>
+  <div class="qa-question"><p>中国某大型企业在伦敦金融市场发行以<strong>美元</strong>计价的 5 年期债券，同时另一家德国企业在美国纽约市场发行以<strong>美元</strong>计价的 5 年期债券。这两只债券分别属于（ ）。</p>
+<p>A. 外国债券；欧洲债券 B. 扬基债券；欧洲债券 C. 欧洲债券；外国债券（扬基债券） D. 欧洲美元存款；武士债券</p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>答案：C</strong></p>
+<p><strong>解析</strong>：</p>
+<ul>
+<li>辨析核心看<strong>计价货币是否与发行所在国货币一致</strong>：</li>
+<ol>
+<li>在<strong>伦敦（英国）</strong>发行<strong>美元</strong>债：计价货币（美元）≠ 发行地货币（英镑），故为<strong>欧洲债券（Eurobond / 欧洲美元债券）</strong>；</li>
+<li>外国企业在<strong>美国</strong>发行<strong>美元</strong>债：计价货币（美元）= 发行地货币（美元），故为<strong>外国债券（Foreign Bond）</strong>，在美国特称<strong>扬基债券（Yankee Bond）</strong>。</li>
+</ol>
+</ul></div>
+</article>
+<article class="qa-item mcq">
+  <div class="qa-meta"><span class="qa-type">单选题 3</span></div>
+  <div class="qa-question"><p>关于<strong>优先股（Preferred Stock）</strong>与<strong>普通股、公司债券</strong>的特征比较，以下说法<strong>错误</strong>的是（ ）。</p>
+<p>A. 优先股在企业破产清算时的资产索取权优先于普通股，但劣后于公司债券 B. 优先股通常支付固定股利，且公司未能按期支付优先股股利会直接导致公司破产 C. 优先股股利属于税后利润分配，不能像公司债券利息那样在企业所得税前扣除 D. 优先股股东通常不享有公司日常经营事务的投票权</p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>答案：B</strong></p>
+<p><strong>解析</strong>：</p>
+<ul>
+<li>优先股是股债混合证券：虽然股利固定（类似债券），但公司若财务困难而暂停支付优先股股利，<strong>并不会触发破产清算</strong>（区别于债券违约），通常会以累积未付股利的形式要求在未来向普通股分红前补足。故 B 项错误。</li>
+</ul></div>
+</article>
+<article class="qa-item mcq">
+  <div class="qa-meta"><span class="qa-type">单选题 4</span></div>
+  <div class="qa-question"><p>关于<strong>道琼斯工业平均指数（DJIA）</strong>与<strong>标准普尔 500 指数（S&amp;P 500）</strong>，下列说法正确的是（ ）。</p>
+<p>A. 两者均采用市值加权法编制，因此都不受成分股拆股的影响 B. DJIA 采用价格加权法，高价股对指数波动的影响更大；成分股发生拆股时必须调低除数以保持指数连续 C. S&amp;P 500 仅包含 30 家蓝筹股，代表性不如 DJIA D. 成分股拆股后，S&amp;P 500 必须同步调低除数，否则指数会大幅下跌</p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>答案：B</strong></p>
+<p><strong>解析</strong>：</p>
+<ul>
+<li><strong>DJIA</strong> 为 30 只蓝筹股的<strong>价格加权指数</strong>，高价股隐含权重更大；发生拆股或成分股替换时，股价总和突变，必须调低除数 <span class="math-inline">d</span> 以维持指数连续。</li>
+<li><strong>S&amp;P 500</strong> 覆盖 500 家公司，为<strong>市值加权指数</strong>，拆股后单股价格减半、股数翻倍，总市值 <span class="math-inline">P × Q</span> 恒定不变，故<strong>不受拆股影响</strong>。</li>
+</ul></div>
+</article>
+<article class="qa-item mcq">
+  <div class="qa-meta"><span class="qa-type">单选题 5</span></div>
+  <div class="qa-question"><p>某投资者以 4 元/股的期权费买入一份标的股票为 A 公司的<strong>欧式看跌期权（European Put）</strong>，行权价为 50 元。若到期日当天 A 公司股票收盘价为 47 元，则该投资者的最优决策及到期净利润为（ ）。</p>
+<p>A. 不行权，净利润为 -4 元 B. 行权，净利润为 +3 元 C. 行权，净利润为 -1 元 D. 在到期前任意一天提前行权，净利润为 -1 元</p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>答案：C</strong></p>
+<p><strong>解析</strong>：</p>
+<ul>
+<li>欧式期权<strong>只能在到期日当天行权</strong>，排除 D；</li>
+<li>到期日 <span class="math-inline">S<sub>T</sub> = 47 &lt; X = 50</span>，看跌期权处于<strong>实值（In the Money）</strong>状态，立即行权可获得收益 <span class="math-inline">X - S<sub>T</sub> = 50 - 47 = 3</span> 元；</li>
+<li>扣除期初支付的 4 元期权费，净利润 <span class="math-inline">= 3 - 4 = \mathbf{-1  元}</span>（优于不行权亏损 4 元）。故必须行权，选 C。</li>
+</ul></div>
+</article>
+<article class="qa-item mcq">
+  <div class="qa-meta"><span class="qa-type">单选题 6</span></div>
+  <div class="qa-question"><p>关于<strong>可赎回债券（Callable Bond）</strong>与<strong>可转换债券（Convertible Bond）</strong>，下列表述正确的是（ ）。</p>
+<p>A. 可赎回债券的期权属于债券持有人，因此其票面利率通常低于同等条件的普通债券 B. 当市场利率大幅上升时，发行人最有可能行使可赎回债券的赎回权 C. 可转换债券给予债券持有人将债券转换为发行公司普通股的权利，转换溢价等于可转债市价减去市场转换价值 D. 可赎回债券在赎回保护期内，发行人可以随时按面值强制赎回债券</p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>答案：C</strong></p>
+<p><strong>解析</strong>：</p>
+<ul>
+<li>A 错：可赎回权属于<strong>发行人</strong>，对投资者不利，故票面利率通常<strong>高于</strong>普通债券；</li>
+<li>B 错：当市场利率大幅<strong>下降</strong>时，发行人赎回高息旧债、改发低息新债才划算；</li>
+<li>D 错：<strong>赎回保护期（Call Protection）</strong>内债券<strong>不可被赎回</strong>；</li>
+<li>C 正确：可转债内嵌持有人看涨期权，转换溢价 <span class="math-inline">=</span> 可转债市场价格 <span class="math-inline">-</span> 市场转换价值。</li>
+</ul></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">简答题 1</span></div>
+  <div class="qa-question"><p>请简述<strong>期权合约（Options）</strong>与<strong>期货合约（Futures）</strong>的相同点与主要差异。（高频核心简答！）</p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案与采分点</strong>：</p>
+<p><strong>一、相同点（2 分）</strong>：</p>
+<ol>
+<li>两者均属于<strong>金融衍生工具（或有权益）</strong>，其价值均派生于标的资产（股票、债券、商品、指数等）的价格变动；</li>
+<li>两者均具备<strong>套期保值（风险对冲）、价格发现与杠杆投机</strong>功能，且场内合约均为标准化合约。</li>
+</ol>
+<p><strong>二、主要差异（8 分，答出以下 5 点满分）</strong>：</p>
+<ol>
+<li><strong>权利与义务的对称性不同（最核心）</strong>：<strong>期权</strong>买卖双方的权利与义务<strong>不对称</strong>——买方只享有在约定时间以约定价格买入或卖出标的资产的<strong>权利</strong>（可放弃行权），卖方则负有必须履约的<strong>义务</strong>；<strong>期货</strong>多空双方的权利与义务<strong>完全对称</strong>，双方均承担到期必须履约交割的义务（除非提前平仓）。</li>
+<li><strong>期初交易成本（现金流）不同</strong>：<strong>期权</strong>买方必须在期初向卖方支付<strong>期权费（Premium）</strong>才能获得权利；<strong>期货</strong>合约签订本身<strong>不需要支付期权费</strong>（零初始成本），期货价格只是约定的未来交割价。</li>
+<li><strong>盈亏结构不同</strong>：<strong>期权</strong>盈亏呈<strong>非线性、不对称</strong>特征（买方最大亏损限于期权费、盈利潜力大；卖方最大盈利限于期权费、潜在亏损巨大）；<strong>期货</strong>盈亏呈<strong>线性、对称</strong>特征，多空双方的盈利和亏损在理论上均对称且无限。</li>
+<li><strong>保证金制度不同</strong>：<strong>期权</strong>交易中仅<strong>卖方（立权人）</strong>需要缴纳保证金，买方无需缴纳；<strong>期货</strong>交易中<strong>多头和空头双方</strong>均需缴纳交易保证金，并实行每日无负债结算。</li>
+<li><strong>到期处置方式不同</strong>：期权买方可行权、平仓或到期作废；期货到期必须实物或现金交割，或在到期前反向平仓。</li>
+</ol></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">简答题 2</span></div>
+  <div class="qa-question"><p>请比较<strong>价格加权股票指数（如道琼斯工业平均指数 DJIA）</strong>与<strong>市值加权股票指数（如标准普尔 500 指数 S&amp;P 500）</strong>在编制逻辑、隐含投资策略以及面对成分股拆股时的处理机制上有何主要区别？</p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案与采分点</strong>：</p>
+<ol>
+<li><strong>编制逻辑与权重来源不同（3 分）</strong>：</li>
+<ul>
+<li><strong>价格加权指数（DJIA）</strong>将各成分股股价简单相加后除以除数，<strong>单股价格越高的股票在指数中的隐含权重越大</strong>，权重分布具有一定随意性；</li>
+<li><strong>市值加权指数（S&amp;P 500）</strong>以报告期全部成分股总市值与基期总市值之比乘以基点计算，<strong>市值越大的公司权重越大</strong>，更能客观反映大盘真实体量。</li>
+</ul>
+<li><strong>对应的投资组合策略不同（3 分）</strong>：</li>
+<ul>
+<li><strong>价格加权指数</strong>跟踪的是“<strong>对每只成分股各购买相同股数（如各 1 股）</strong>”所构成投资组合的资本利得收益率；</li>
+<li><strong>市值加权指数</strong>跟踪的是“<strong>按各成分股市值比例配置资金</strong>”所构成投资组合的资本利得收益率。</li>
+</ul>
+<li><strong>面对成分股拆股时的处理机制不同（4 分）</strong>：</li>
+<ul>
+<li><strong>价格加权指数</strong>会受拆股影响：拆股导致该股票价格骤降、在指数中的隐含权重下降，因此<strong>必须重新计算并调低除数（Divisor）</strong>，以确保拆股瞬间指数值不发生跳变；</li>
+<li><strong>市值加权指数</strong>完全<strong>不受拆股影响</strong>：拆股时股价按比例下降的同时总股本按同比例增加，单只股票总市值（<span class="math-inline">P × Q</span>）保持不变，无需调整除数。</li>
+</ul>
+</ol></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">计算题 1</span></div>
+  <div class="qa-question"><p>某投资者的边际所得税税率为 <span class="math-inline">25\%</span>，目前市场上有两只信用评级相同、期限相同的债券可供选择：</p>
+<ul>
+<li><strong>A 债券</strong>：某公司发行的应税公司债券，年收益率为 <span class="math-inline">6.8\%</span>；</li>
+<li><strong>B 债券</strong>：某地方政府发行的免税市政债券，年收益率为 <span class="math-inline">4.8\%</span>。</li>
+</ul>
+<p>请计算并回答：</p>
+<ol>
+<li>A 债券的税后收益率是多少？该投资者应选择哪只债券？</li>
+<li>与 B 债券等价的应税收益率（Taxable Equivalent Yield）是多少？</li>
+<li>当投资者的边际所得税税率达到多少（无差异临界税率）时，投资 A、B 两只债券的税后收益完全相等？</li>
+</ol></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>完整解答与采分点（已用 Python 验算）</strong>：</p>
+<p><strong>（1）计算 A 债券税后收益率并决策（3 分）</strong>： <span class="math-inline">r<sub>税后</sub> = r<sub>t</sub> × (1 - t) = 6.8\% × (1 - 25\%) = \mathbf{5.10\%}</span></p>
+<ul>
+<li>因为 <span class="math-inline">5.10\% &gt; 4.80\%</span>（B 债券免税收益率），故该投资者应选择 <strong>A 债券（应税公司债）</strong>。</li>
+</ul>
+<p><strong>（2）计算 B 债券的等价应税收益率（3 分）</strong>： <span class="math-inline">r<sub>t</sub>^* = (r<sub>m</sub>) ÷ (1 - t) = (4.8\%) ÷ (1 - 25\%) = (4.8\%) ÷ (0.75) = \mathbf{6.40\%}</span></p>
+<ul>
+<li>验证：等价应税收益率 <span class="math-inline">6.40\% &lt; 6.80\%</span>，同样印证应选择 A 债券。</li>
+</ul>
+<p>**（3）计算无差异临界税率 <span class="math-inline">t^*</span>（4 分）**： 令 <span class="math-inline">r<sub>t</sub> (1 - t^<em>) = r<sub>m</sub></span>，则： <span class="math-inline">t^</em> = 1 - (r<sub>m</sub>) ÷ (r<sub>t</sub>) = 1 - (4.8\%) ÷ (6.8\%) = 1 - 0.7059 = \mathbf{29.41\%}</span></p>
+<ul>
+<li>结论：当边际税率等于 <strong><span class="math-inline">29.41\%</span></strong> 时，两只债券无差异；高于 <span class="math-inline">29.41\%</span> 时选免税市政债 B，低于 <span class="math-inline">29.41\%</span> 时选应税公司债 A。</li>
+</ul></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">计算题 2</span></div>
+  <div class="qa-question"><p><strong>（综合计算：除权除息 + 股票指数除数调整与市值加权）</strong></p>
+<p><strong>第一部分</strong>：某上市公司公布年度利润分配及配股方案为“<strong>每 10 股派发现金红利 4 元，送红股 2 股，以资本公积金转增 1 股，同时按每股 12 元的价格配股 3 股</strong>”。已知股权登记日收盘价为 22 元/股，求除权除息后的基准价。</p>
+<p><strong>第二部分</strong>：假设某小型股票市场仅由 X 和 Y 两只股票构成，三个时点的股价与总股本数据如下表所示（Y 股票在 <span class="math-inline">t=1</span> 期末发生 <strong>1 拆 2</strong> 拆股，拆股瞬间股价由 78 元变为 39 元，股本由 50 百万股变为 100 百万股）：</p>
+<div class="table-wrap"><table><thead><tr><th>股票</th><th><span class="math-inline">P<sub>0</sub></span>（元）</th><th><span class="math-inline">Q<sub>0</sub></span>（百万股）</th><th><span class="math-inline">P<sub>1</sub></span>（元）</th><th><span class="math-inline">Q<sub>1</sub></span>（百万股）</th><th><span class="math-inline">P<sub>2</sub></span>（元）</th><th><span class="math-inline">Q<sub>2</sub></span>（百万股）</th></tr></thead><tbody><tr><td>股票 X</td><td>40</td><td>200</td><td>42</td><td>200</td><td>46</td><td>200</td></tr><tr><td>股票 Y</td><td>80</td><td>50</td><td>78</td><td>50</td><td>44</td><td>100</td></tr></tbody></table></div>
+<p>请计算：</p>
+<ol>
+<li>第一阶段（<span class="math-inline">t=0 → t=1</span>）价格加权指数和市值加权指数的收益率；</li>
+<li>Y 股票在 <span class="math-inline">t=1</span> 期末拆股后，价格加权指数的新除数 <span class="math-inline">d<sub>新</sub></span> 是多少？</li>
+<li>第二阶段（<span class="math-inline">t=1 → t=2</span>）价格加权指数和市值加权指数的收益率。</li>
+</ol></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>完整解答与采分点（已用 Python 验算）</strong>：</p>
+<p><strong>第一部分：普通股除权除息基准价（4 分）</strong></p>
+<ul>
+<li>换算为每股比例：</li>
+<ul>
+<li>每股现金分红 <span class="math-inline">D = 4 / 10 = 0.4</span> 元</li>
+<li>送股比例 <span class="math-inline">k<sub>s</sub> = 2 / 10 = 0.2</span></li>
+<li>转增比例 <span class="math-inline">k<sub>z</sub> = 1 / 10 = 0.1</span></li>
+<li>配股比例 <span class="math-inline">k<sub>p</sub> = 3 / 10 = 0.3</span>，配股价 <span class="math-inline">P<sub>p</sub> = 12</span> 元</li>
+</ul>
+<li>代入除权除息基准价公式：</li>
+</ul>
+<div class="formula-box">除权除息基准价 = (22 + 0.3 × 12 - 0.4) ÷ (1 + 0.2 + 0.1 + 0.3) = (22 + 3.6 - 0.4) ÷ (1.6) = (25.2) ÷ (1.6) = \mathbf{15.75  元/股}</div>
+<p><strong>第二部分：股票市场指数计算（6 分）</strong></p>
+<p><strong>1. 第一阶段（<span class="math-inline">t=0 → t=1</span>）收益率（2 分）</strong>：</p>
+<ul>
+<li><strong>价格加权指数</strong>：</li>
+<ul>
+<li><span class="math-inline">I<sub>PW,0</sub> = (40 + 80) / 2 = 60.00</span>；<span class="math-inline">I<sub>PW,1</sub> = (42 + 78) / 2 = 60.00</span></li>
+<li>收益率：<span class="math-inline">r<sub>PW,1</sub> = (60 - 60) ÷ (60) = \mathbf{0.00\%}</span></li>
+</ul>
+<li><strong>市值加权指数</strong>：</li>
+<ul>
+<li><span class="math-inline">MV<sub>0</sub> = 40 × 200 + 80 × 50 = 8,000 + 4,000 = 12,000</span>（百万元）</li>
+<li><span class="math-inline">MV<sub>1</sub> = 42 × 200 + 78 × 50 = 8,400 + 3,900 = 12,300</span>（百万元）</li>
+<li>收益率：<span class="math-inline">r<sub>MV,1</sub> = (12,300 - 12,000) ÷ (12,000) = \mathbf{2.50\%}</span></li>
+</ul>
+</ul>
+<p><strong>2. Y 股票拆股后的新除数 <span class="math-inline">d<sub>新</sub></span>（2 分）</strong>：</p>
+<ul>
+<li><span class="math-inline">t=1</span> 期末 Y 股票 1 拆 2 后，股价变为 <span class="math-inline">78 / 2 = 39</span> 元，X 股票仍为 42 元。为保证拆股瞬间价格加权指数仍为 <span class="math-inline">I<sub>PW,1</sub> = 60</span>：</li>
+</ul>
+<div class="formula-box">(42 + 39) ÷ (d<sub>新)</sub> = 60 \implies d<sub>新</sub> = (81) ÷ (60) = \mathbf{1.35}</div>
+<p><strong>3. 第二阶段（<span class="math-inline">t=1 → t=2</span>）收益率（2 分）</strong>：</p>
+<ul>
+<li><strong>价格加权指数</strong>：</li>
+<ul>
+<li><span class="math-inline">I<sub>PW,2</sub> = (46 + 44) ÷ (1.35) = (90) ÷ (1.35) ≈ \mathbf{66.67}</span></li>
+<li>收益率：<span class="math-inline">r<sub>PW,2</sub> = (66.6667 - 60) ÷ (60) = \mathbf{11.11\%}</span></li>
+</ul>
+<li><strong>市值加权指数</strong>（不受拆股影响）：</li>
+<ul>
+<li><span class="math-inline">MV<sub>2</sub> = 46 × 200 + 44 × 100 = 9,200 + 4,400 = 13,600</span>（百万元）</li>
+<li>收益率：<span class="math-inline">r<sub>MV,2</sub> = (13,600 - 12,300) ÷ (12,300) = (1,300) ÷ (12,300) ≈ \mathbf{10.57\%}</span></li>
+</ul>
+</ul></div>
+</article>
+</section>
+<section class="section" id="section-raw-materials">
+<div class="pdf-block">
+  <div class="pdf-head">
+    <div class="pdf-name">📄 第二章 资产类别和金融工具（原始课件）</div>
+    <div class="pdf-actions">
+      <a class="pdf-btn" href="../%E8%AF%BE%E4%BB%B6%E5%8E%9F%E4%BB%B6/2%20%E8%B5%84%E4%BA%A7%E7%B1%BB%E5%88%AB%E5%92%8C%E9%87%91%E8%9E%8D%E5%B7%A5%E5%85%B7.pdf" target="_blank" rel="noopener">↗ 新窗口打开</a>
+      <a class="pdf-btn primary" href="../%E8%AF%BE%E4%BB%B6%E5%8E%9F%E4%BB%B6/2%20%E8%B5%84%E4%BA%A7%E7%B1%BB%E5%88%AB%E5%92%8C%E9%87%91%E8%9E%8D%E5%B7%A5%E5%85%B7.pdf" download="2 资产类别和金融工具.pdf">↓ 下载 PDF</a>
+    </div>
+  </div>
+  <iframe class="pdf-viewer" data-src="../%E8%AF%BE%E4%BB%B6%E5%8E%9F%E4%BB%B6/2%20%E8%B5%84%E4%BA%A7%E7%B1%BB%E5%88%AB%E5%92%8C%E9%87%91%E8%9E%8D%E5%B7%A5%E5%85%B7.pdf" title="第二章 资产类别和金融工具（原始课件）"></iframe>
+</div>
+</section>
+  </main>
+
+  <footer class="chapter-footer">
+    <div class="review-bar">
+      <button class="review-btn" id="markReviewedBtn" type="button">☐ 标记本章已复习完成</button>
+    </div>
+  </footer>
+
+  <script src="../vendor/mermaid.min.js"></script>
+  <script src="../unit.js"></script>
+</body>
+</html>

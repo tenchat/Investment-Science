@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>投资学 · 复习资料汇总</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;600&display=swap');
+  :root {
+    --ink:#1a1410; --red:#c0392b; --red-light:#f9edec; --gold:#a07800; --gold-light:#fdf8e8;
+    --blue:#1a4a7a; --blue-light:#eaf1f8; --green:#1a5c3a; --green-light:#eaf5ef;
+    --border:#d4c8b8; --bg:#faf8f4; --paper:#fffefb; --sidebar-width:286px;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Noto Sans SC','PingFang SC',sans-serif; background:var(--bg); color:var(--ink); font-size:15px; line-height:1.85; height:100vh; overflow:hidden; }
+  .header { background:linear-gradient(135deg,#1a3a5c 0%,#1a4a7a 60%,#2a5a8a 100%); color:#fff; padding:20px 34px; height:76px; display:flex; align-items:center; position:relative; overflow:hidden; }
+  .header::before { content:''; position:absolute; top:-50px; right:-50px; width:260px; height:260px; border-radius:50%; background:rgba(255,255,255,.05); }
+  .header h1 { font-family:'Noto Serif SC',serif; font-size:23px; font-weight:700; letter-spacing:2px; z-index:1; }
+  .header .subtitle { margin-left:20px; color:rgba(255,255,255,.65); font-size:12.5px; letter-spacing:1px; z-index:1; }
+  .container { display:flex; height:calc(100vh - 76px); }
+  .sidebar { width:var(--sidebar-width); background:var(--paper); border-right:2px solid var(--border); flex-shrink:0; display:flex; flex-direction:column; transition:width .3s ease; }
+  .sidebar.collapsed { width:70px; }
+  .sidebar-header { padding:18px 22px 14px; border-bottom:1px solid var(--border); background:linear-gradient(180deg,#f8f6f2,var(--paper)); min-height:70px; display:flex; flex-direction:column; justify-content:center; }
+  .sidebar-title { font-family:'Noto Serif SC',serif; font-size:15.5px; font-weight:700; color:var(--blue); white-space:nowrap; }
+  .sidebar.collapsed .sidebar-header > * { display:none; }
+  .nav-list { padding:10px 0; flex:1; overflow-y:auto; overflow-x:hidden; }
+  .nav-group { padding:13px 24px 5px; font-size:11px; font-weight:700; letter-spacing:1.5px; color:#a09585; white-space:nowrap; }
+  .sidebar.collapsed .nav-group { display:none; }
+  .nav-item { padding:11px 22px; font-size:13.5px; color:#666; cursor:pointer; border-left:4px solid transparent; display:flex; align-items:center; gap:11px; position:relative; transition:all .2s; }
+  .nav-item:hover { background:var(--blue-light); color:var(--blue); }
+  .nav-item.active { background:linear-gradient(90deg,rgba(26,74,122,.09),transparent); color:var(--blue); border-left-color:var(--red); font-weight:600; }
+  .nav-item .nav-icon { width:24px; height:24px; background:var(--blue); color:#fff; border-radius:6px; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .nav-item.active .nav-icon { background:var(--red); }
+  .nav-item .nav-text { flex:1; line-height:1.5; white-space:nowrap; overflow:hidden; }
+  .sidebar.collapsed .nav-item { padding:11px 12px; justify-content:center; }
+  .sidebar.collapsed .nav-item .nav-text { display:none; }
+  .sidebar.collapsed .nav-item::after { content:attr(data-title); position:absolute; left:100%; top:50%; transform:translateY(-50%); background:var(--ink); color:#fff; padding:6px 12px; border-radius:6px; font-size:13px; white-space:nowrap; opacity:0; visibility:hidden; z-index:1000; margin-left:8px; pointer-events:none; transition:all .2s; }
+  .sidebar.collapsed .nav-item:hover::after { opacity:1; visibility:visible; }
+  .nav-home { border-bottom:1px solid var(--border); margin-bottom:6px; padding-bottom:14px; }
+  .sidebar-footer { border-top:1px solid var(--border); padding:6px 0; }
+  .content { flex:1; position:relative; overflow:hidden; }
+  .iframe-container { position:absolute; inset:0; opacity:0; transition:opacity .25s; pointer-events:none; }
+  .iframe-container.active { opacity:1; pointer-events:auto; }
+  .iframe-container iframe { width:100%; height:100%; border:none; background:var(--bg); }
+  .welcome { position:absolute; inset:0; overflow-y:auto; background:var(--bg); display:flex; align-items:flex-start; justify-content:center; }
+  .welcome-inner { max-width:760px; padding:56px 34px 80px; width:100%; }
+  .wc-icon { width:70px; height:70px; background:linear-gradient(135deg,var(--blue),#2a5a8a); color:#fff; border-radius:18px; font-size:32px; display:flex; align-items:center; justify-content:center; margin:0 auto 20px; box-shadow:0 8px 24px rgba(26,74,122,.2); }
+  .welcome h2 { font-family:'Noto Serif SC',serif; font-size:25px; color:var(--blue); text-align:center; margin-bottom:10px; }
+  .wc-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(215px,1fr)); gap:12px; margin-bottom:30px; }
+  .wc-card { background:var(--paper); border:1px solid var(--border); border-radius:8px; padding:15px 17px; cursor:pointer; transition:.2s; }
+  .wc-card:hover { border-color:var(--blue); background:var(--blue-light); transform:translateY(-2px); }
+  .wc-card .n { font-family:'Noto Serif SC',serif; font-size:12px; color:var(--red); font-weight:700; letter-spacing:1px; }
+  .wc-card .t { font-size:14px; font-weight:600; color:var(--blue); margin:4px 0 3px; }
+  .wc-card .d { font-size:12.5px; color:#777; line-height:1.7; }
+  .wc-note { background:var(--gold-light); border-left:4px solid var(--gold); border-radius:0 6px 6px 0; padding:13px 17px; font-size:13px; color:#6a4f00; line-height:1.9; margin-bottom:18px; }
+  .wc-legend { font-size:12.5px; color:#888; line-height:1.9; border-top:1px dashed var(--border); padding-top:14px; }
+  .mobile-toggle { display:none; position:fixed; bottom:20px; left:20px; width:50px; height:50px; background:var(--blue); color:#fff; border:none; border-radius:50%; font-size:20px; cursor:pointer; box-shadow:0 4px 12px rgba(0,0,0,.2); z-index:1000; align-items:center; justify-content:center; }
+  .sidebar::-webkit-scrollbar { width:6px; } .sidebar::-webkit-scrollbar-thumb { background:var(--border); border-radius:3px; }
+  @media (max-width:768px) {
+    .header { padding:14px 18px; height:60px; } .header h1 { font-size:17px; } .header .subtitle { display:none; }
+    .container { height:calc(100vh - 60px); }
+    .sidebar { position:fixed; left:-100%; top:60px; height:calc(100vh - 60px); z-index:999; transition:left .3s; box-shadow:4px 0 20px rgba(0,0,0,.1); }
+    .sidebar.open { left:0; } .mobile-toggle { display:flex; }
+    .welcome-inner { padding:34px 18px 70px; }
+  }
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>投资学 · 复习资料汇总</h1>
+  <div class="subtitle">Investment Study Guide</div>
+</div>
+<div class="container">
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <div class="sidebar-title">📚 单元导航</div>
+      </div>
+    <div class="nav-list" id="navList">
+      <div class="nav-item nav-home" data-title="回到主页" onclick="showWelcome()">
+        <div class="nav-icon" style="background:var(--gold)">🏠</div><div class="nav-text">回到主页</div>
+      </div>
+    </div>
+    <div class="sidebar-footer">
+      <div class="nav-item" data-title="折叠导航栏" onclick="toggleSidebarCollapse()">
+        <div class="nav-icon" style="background:var(--blue)">◀</div><div class="nav-text">折叠</div>
+      </div>
+    </div>
+  </div>
+  <div class="content" id="content">
+    <div class="welcome" id="welcome">
+      <div class="welcome-inner">
+        <div class="wc-icon">📖</div>
+        <h2>投资学 · 复习资料</h2>
+        <div class="wc-grid" id="wcGrid"></div>
+      </div>
+    </div>
+  </div>
+</div>
+<button class="mobile-toggle" id="mobileToggle" onclick="toggleSidebar()">☰</button>
+<script>
+// ══ 单元配置：新增或调整单元时只需改动此数组 ══
+const units = [
+  { id: 1, title: '投资学导论', file: 'unit/1.html', icon: '1', group: '市场与工具', desc: '投资的跨期含义、资产形态、市场功能、投资决策流程与两种分析路径' },
+  { id: 2, title: '资产类别与金融工具', file: 'unit/2.html', icon: '2', group: '市场与工具', desc: '各类投资工具的期限、风险与收益结构，指数编制与衍生品到期损益' },
+  { id: 3, title: '证券交易机制', file: 'unit/3.html', icon: '3', group: '市场与工具', desc: '一二级市场、IPO 定价、三类委托、集合竞价、保证金计算与交易成本' },
+  { id: 4, title: '共同基金与投资公司', file: 'unit/4.html', icon: '4', group: '市场与工具', desc: '开放式与封闭式基金、ETF 与 LOF、净值、申赎与费用结构' },
+  { id: 5, title: '风险厌恶与资本配置', file: 'unit/5.html', icon: '5', group: '风险与组合', desc: '风险偏好如何转化为无风险资产与风险组合之间的配置比例' },
+  { id: 6, title: '最优风险资产组合', file: 'unit/6.html', icon: '6', group: '风险与组合', desc: '从资产间共同波动出发构造有效边界并识别切点组合' },
+  { id: 7, title: '宏观·行业与财务报表分析', file: 'unit/7.html', icon: '7', group: '证券分析', desc: '从宏观环境到行业结构再到财报质量与估值的完整分析链条' },
+  { id: 8, title: '指数模型', file: 'unit/8.html', icon: '8', group: '资产定价', desc: '用共同因素解释证券协变性，大幅减少组合构建所需估计量' },
+  { id: 9, title: '资本资产定价模型', file: 'unit/9.html', icon: '9', group: '资产定价', desc: '均衡状态下风险与期望收益的关系，以及用 SML 判断证券定价' },
+  { id: 10, title: '套利定价与多因素模型', file: 'unit/10.html', icon: '10', group: '资产定价', desc: '从无套利推出期望收益—贝塔关系，并扩展到多因素模型' },
+  { id: 11, title: '有效市场假说与行为金融', file: 'unit/11.html', icon: '11', group: '有效市场与专题', desc: '有效市场的检验与异象，行为偏差对定价错误的解释及套利限制' },
+  { id: 12, title: '资产定价实证模型', file: 'unit/12.html', icon: '12', group: '有效市场与专题', desc: '从股票与债券的共同风险因子到盈利、投资因子的模型演进' },
+  { id: 13, title: '名词·公式·模型速查', file: 'unit/REFERENCE.html', icon: '★', group: '速查', desc: '全课程核心公式、模型对比、关键数字与易错点一页速查' },
+];
+let currentUnit = null;
+let iframeCache = {};
+// 站点基准目录：兼容 /new、/new/、/new/index.html 等入口形态，避免相对路径被解析到域名根
+function siteBase(){
+  if (window.location.protocol === 'file:') return '';
+  var p = window.location.pathname;
+  if (/index\.html$/.test(p)) p = p.replace(/index\.html$/, '');
+  if (p.charAt(p.length - 1) !== '/') p += '/';
+  return p;
+}
+function init(){
+  renderNavigation();
+  renderWelcomeCards();
+  setupKeyboardNavigation();
+  initSidebarState();
+  const p = new URLSearchParams(window.location.search);
+  const id = parseInt(p.get('unit'));
+  if(id) loadUnit(id);
+}
+function renderNavigation(){
+  const navList = document.getElementById('navList');
+  const home = navList.querySelector('.nav-home');
+  navList.innerHTML = '';
+  if(home) navList.appendChild(home);
+  let lastGroup = null;
+  units.forEach(function(u){
+    if(u.group && u.group !== lastGroup){
+      const g = document.createElement('div');
+      g.className = 'nav-group'; g.textContent = u.group;
+      navList.appendChild(g); lastGroup = u.group;
+    }
+    const item = document.createElement('div');
+    item.className = 'nav-item';
+    item.dataset.id = u.id; item.dataset.title = u.title;
+    item.onclick = function(){ loadUnit(u.id); };
+    item.innerHTML = '<div class="nav-icon">' + u.icon + '</div><div class="nav-text">' + u.title + '</div>';
+    navList.appendChild(item);
+  });
+}
+function renderWelcomeCards(){
+  const grid = document.getElementById('wcGrid');
+  grid.innerHTML = units.map(function(u){
+    return '<div class="wc-card" onclick="loadUnit(' + u.id + ')"><div class="n">' + (u.group || '单元') + '</div><div class="t">' + u.title + '</div><div class="d">' + (u.desc || '') + '</div></div>';
+  }).join('');
+}
+function loadUnit(id){
+  const u = units.find(function(x){ return x.id === id; });
+  if(!u) return;
+  currentUnit = id;
+  document.querySelectorAll('.nav-item').forEach(function(it){ it.classList.toggle('active', parseInt(it.dataset.id) === id); });
+  const url = new URL(window.location); url.searchParams.set('unit', id);
+  window.history.pushState({}, '', url);
+  document.getElementById('welcome').style.display = 'none';
+  if(iframeCache[id]) showIframe(id); else createIframe(u);
+  if(window.innerWidth <= 768) document.getElementById('sidebar').classList.remove('open');
+}
+function createIframe(u){
+  document.querySelectorAll('.iframe-container').forEach(function(c){ c.classList.remove('active'); });
+  const c = document.createElement('div'); c.className = 'iframe-container'; c.id = 'iframe-' + u.id;
+  const f = document.createElement('iframe'); f.src = siteBase() + u.file; f.title = u.title;
+  f.onload = function(){ c.classList.add('active'); iframeCache[u.id] = c; };
+  c.appendChild(f);
+  document.getElementById('content').appendChild(c);
+}
+function showIframe(id){
+  document.querySelectorAll('.iframe-container').forEach(function(c){ c.classList.remove('active'); });
+  if(iframeCache[id]) iframeCache[id].classList.add('active');
+}
+function showWelcome(){
+  currentUnit = null;
+  document.getElementById('welcome').style.display = 'flex';
+  document.querySelectorAll('.nav-item').forEach(function(it){ it.classList.remove('active'); });
+  document.querySelectorAll('.iframe-container').forEach(function(c){ c.classList.remove('active'); });
+  const url = new URL(window.location); url.searchParams.delete('unit');
+  window.history.pushState({}, '', url);
+}
+function setupKeyboardNavigation(){
+  document.addEventListener('keydown', function(e){
+    if(e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+    if(e.key === 'ArrowLeft' && currentUnit && currentUnit > units[0].id) loadUnit(currentUnit - 1);
+    if(e.key === 'ArrowRight' && currentUnit && currentUnit < units[units.length-1].id) loadUnit(currentUnit + 1);
+    if(e.key === 'Escape') showWelcome();
+  });
+}
+function toggleSidebar(){ document.getElementById('sidebar').classList.toggle('open'); }
+function toggleSidebarCollapse(){
+  const sb = document.getElementById('sidebar');
+  const btn = document.querySelector('.sidebar-footer .nav-item');
+  const on = sb.classList.toggle('collapsed');
+  btn.querySelector('.nav-icon').textContent = on ? '▶' : '◀';
+  btn.querySelector('.nav-text').textContent = on ? '展开' : '折叠';
+  btn.dataset.title = on ? '展开导航栏' : '折叠导航栏';
+  localStorage.setItem('mseSidebarCollapsed', on);
+}
+function initSidebarState(){
+  const on = localStorage.getItem('mseSidebarCollapsed') === 'true';
+  if(on){
+    const btn = document.querySelector('.sidebar-footer .nav-item');
+    document.getElementById('sidebar').classList.add('collapsed');
+    btn.querySelector('.nav-icon').textContent = '▶';
+    btn.querySelector('.nav-text').textContent = '展开';
+    btn.dataset.title = '展开导航栏';
+  }
+}
+init();
+</script>
+</body>
+</html>

@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>投资学导论 · 投资学复习资料</title>
+<style>
+
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;600&display=swap');
+  :root {
+    --ink:#1a1410; --red:#c0392b; --red-light:#f9edec;
+    --gold:#a07800; --gold-light:#fdf8e8;
+    --blue:#1a4a7a; --blue-light:#eaf1f8;
+    --green:#1a5c3a; --green-light:#eaf5ef;
+    --border:#d4c8b8; --bg:#faf8f4; --paper:#fffefb;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Noto Sans SC','PingFang SC',sans-serif; background:var(--bg); color:var(--ink); font-size:15px; line-height:1.85; }
+  .header { background:linear-gradient(135deg,#1a3a5c 0%,#1a4a7a 60%,#2a5a8a 100%); color:#fff; padding:44px 48px 34px; position:relative; overflow:hidden; }
+  .header::before { content:''; position:absolute; top:-50px; right:-50px; width:260px; height:260px; border-radius:50%; background:rgba(255,255,255,.05); }
+  .header::after { content:''; position:absolute; bottom:-70px; left:80px; width:180px; height:180px; border-radius:50%; background:rgba(255,255,255,.04); }
+  .header .chapter-tag { font-size:11px; letter-spacing:4px; color:rgba(255,255,255,.6); margin-bottom:11px; text-transform:uppercase; }
+  .header h1 { font-family:'Noto Serif SC',serif; font-size:29px; font-weight:700; letter-spacing:2px; position:relative; }
+  .header .subtitle { margin-top:9px; color:rgba(255,255,255,.68); font-size:13px; letter-spacing:1px; position:relative; }
+  .nav { display:flex; background:var(--paper); border-bottom:2px solid var(--border); padding:0 30px; overflow-x:auto; gap:2px; position:sticky; top:0; z-index:20; }
+  .nav-tab { padding:13px 17px; font-size:13px; font-weight:500; color:#999; cursor:pointer; border-bottom:3px solid transparent; white-space:nowrap; transition:color .2s,border-color .2s; margin-bottom:-2px; user-select:none; }
+  .nav-tab:hover { color:var(--blue); }
+  .nav-tab.active { color:var(--blue); border-bottom-color:var(--red); font-weight:600; }
+  .main { max-width:960px; margin:0 auto; padding:34px 24px 100px; }
+  .section { display:none; }
+  .section.active { display:block; }
+  .sec-title { font-family:'Noto Serif SC',serif; font-size:18px; font-weight:700; color:var(--blue); border-left:4px solid var(--red); padding-left:14px; margin:34px 0 16px; }
+  .sec-title:first-child { margin-top:0; }
+  .sub-title { font-size:14px; font-weight:600; color:var(--ink); margin:18px 0 9px; padding-left:10px; border-left:3px solid var(--gold); }
+  p { margin:9px 0; font-size:14px; line-height:1.9; }
+  .lead { font-size:14.5px; color:#444; background:var(--blue-light); border-left:4px solid var(--blue); border-radius:0 6px 6px 0; padding:13px 17px; margin:14px 0 20px; }
+  .card { background:var(--paper); border:1px solid var(--border); border-radius:8px; padding:18px 22px; margin-bottom:15px; }
+  .card-title { font-weight:600; font-size:15px; margin-bottom:10px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .badge { display:inline-block; padding:2px 9px; border-radius:20px; font-size:11px; font-weight:600; letter-spacing:.3px; flex-shrink:0; }
+  .badge-red { background:var(--red-light); color:var(--red); }
+  .badge-gold { background:var(--gold-light); color:var(--gold); }
+  .badge-blue { background:var(--blue-light); color:var(--blue); }
+  .badge-green { background:var(--green-light); color:var(--green); }
+  .badge-grey { background:#eeeae4; color:#6b6257; }
+  .concept-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:16px; }
+  .concept-item { background:var(--paper); border:1px solid var(--border); border-radius:6px; padding:13px 16px; }
+  .concept-item .term { font-weight:600; color:var(--blue); font-size:13.5px; margin-bottom:5px; }
+  .concept-item .def { font-size:13px; color:#555; line-height:1.78; }
+  .concept-item .def em { color:var(--red); font-style:normal; font-weight:600; }
+  .keypoint { display:flex; gap:12px; margin-bottom:11px; align-items:flex-start; }
+  .keypoint-num { flex-shrink:0; width:24px; height:24px; background:var(--red); color:#fff; border-radius:50%; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  .keypoint-num.blue { background:var(--blue); } .keypoint-num.gold { background:var(--gold); } .keypoint-num.green { background:var(--green); }
+  .keypoint-body { flex:1; font-size:14px; line-height:1.8; }
+  .keypoint-body strong { color:var(--red); }
+  .formula-box { background:#f2f6fb; border:1px solid #c2d3e8; border-left:4px solid var(--blue); border-radius:6px; padding:13px 17px; margin:12px 0; }
+  .formula-name { font-size:11px; color:var(--blue); font-weight:700; letter-spacing:1.3px; margin-bottom:6px; }
+  .formula-body { font-family:'Noto Serif SC','Courier New',serif; font-size:14.5px; color:var(--ink); line-height:2; white-space:pre-wrap; }
+  .formula-note { font-size:12.5px; color:#666; margin-top:7px; line-height:1.8; }
+  pre.eq { font-family:Consolas,'Courier New',monospace; font-size:13px; line-height:1.85; background:#f7f9fc; border:1px dashed #c2d3e8; border-radius:6px; padding:12px 15px; overflow-x:auto; margin:10px 0; color:#1a3550; }
+  .alert { border-radius:6px; padding:12px 16px; margin:12px 0; font-size:13.5px; line-height:1.85; }
+  .alert-red { background:var(--red-light); border-left:4px solid var(--red); color:#7a1c12; }
+  .alert-gold { background:var(--gold-light); border-left:4px solid var(--gold); color:#6a4f00; }
+  .alert-green { background:var(--green-light); border-left:4px solid var(--green); color:#0f3d25; }
+  .alert-blue { background:var(--blue-light); border-left:4px solid var(--blue); color:#0f2f54; }
+  table { width:100%; border-collapse:collapse; font-size:13.5px; margin:12px 0; }
+  th { background:var(--blue); color:#fff; padding:9px 12px; text-align:left; font-weight:600; }
+  td { padding:8px 12px; border-bottom:1px solid #e8e0d8; vertical-align:top; line-height:1.75; }
+  tr:nth-child(even) td { background:#f8f7f4; }
+  tr:hover td { background:var(--blue-light); }
+  table.matrix { width:auto; min-width:60%; font-family:Consolas,'Courier New',monospace; text-align:center; }
+  table.matrix th, table.matrix td { text-align:center; padding:6px 10px; }
+  table.matrix th { background:#e6edf5; color:var(--blue); }
+  ul.styled { padding-left:20px; font-size:14px; line-height:1.95; margin:8px 0; }
+  ul.styled li::marker { color:var(--red); }
+  ol.styled { padding-left:22px; font-size:14px; line-height:1.95; margin:8px 0; }
+  ol.styled li::marker { color:var(--blue); font-weight:600; }
+  .qa-item { border:1px solid var(--border); border-radius:8px; margin-bottom:11px; overflow:hidden; }
+  .qa-q { background:#f5f3ef; padding:12px 16px; font-weight:600; font-size:13.5px; cursor:pointer; display:flex; align-items:flex-start; gap:10px; }
+  .qa-q:hover { background:var(--blue-light); }
+  .qa-q::before { content:'Q'; flex-shrink:0; width:22px; height:22px; background:var(--red); color:#fff; border-radius:4px; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; margin-top:1px; }
+  .qa-a { padding:13px 17px; font-size:13.5px; line-height:1.9; color:#333; border-top:1px solid var(--border); background:var(--paper); display:none; }
+  .qa-a.open { display:block; }
+  .qa-a strong { color:var(--blue); }
+  .pq-item { border:1px solid var(--border); border-radius:7px; margin-bottom:10px; overflow:hidden; }
+  .pq-q { padding:11px 15px; font-size:13.5px; cursor:pointer; display:flex; align-items:flex-start; gap:10px; background:#f7f5f1; }
+  .pq-q:hover { background:var(--blue-light); }
+  .pq-q > div:nth-child(2) { flex:1; min-width:0; }
+  .pq-q::after { content:'+'; margin-left:auto; flex-shrink:0; width:20px; height:20px; border:1px solid var(--border); border-radius:4px; background:var(--paper); color:var(--blue); font-size:14px; font-weight:700; line-height:18px; text-align:center; }
+  .pq-item.open .pq-q::after { content:'−'; background:var(--blue); border-color:var(--blue); color:#fff; }
+  .pq-num { flex-shrink:0; min-width:26px; height:22px; background:var(--blue); color:#fff; border-radius:4px; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; padding:0 4px; }
+  .pq-a { padding:10px 16px 12px 52px; font-size:13px; color:#333; border-top:1px dashed var(--border); background:var(--paper); display:none; line-height:1.85; }
+  .pq-a.open { display:block; }
+  .pq-a .ans-tag { display:inline-block; background:var(--green); color:#fff; font-size:11px; font-weight:700; padding:1px 8px; border-radius:3px; margin-right:6px; }
+  .mindmap { background:var(--paper); border:1px solid var(--border); border-radius:8px; padding:20px; margin-bottom:16px; }
+  .mindmap-center { text-align:center; font-family:'Noto Serif SC',serif; font-size:17px; font-weight:700; color:var(--blue); padding-bottom:13px; border-bottom:2px solid var(--border); margin-bottom:16px; }
+  .mindmap-branches { display:grid; grid-template-columns:1fr 1fr; gap:13px; }
+  .branch { border:1px solid var(--border); border-radius:6px; overflow:hidden; }
+  .branch-head { padding:8px 13px; font-weight:600; font-size:13px; }
+  .branch-head.red { background:var(--red); color:#fff; } .branch-head.blue { background:var(--blue); color:#fff; }
+  .branch-head.gold { background:var(--gold); color:#fff; } .branch-head.green { background:var(--green); color:#fff; }
+  .branch-body { padding:9px 13px; font-size:12.5px; color:#444; line-height:1.9; }
+  .branch-body li { list-style:none; padding:1px 0; } .branch-body li::before { content:'› '; color:var(--red); font-weight:700; }
+  .compare-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin:12px 0; }
+  .compare-card { border:1px solid var(--border); border-radius:6px; overflow:hidden; }
+  .compare-head { padding:8px 12px; font-size:13px; font-weight:600; }
+  .compare-head.r { background:var(--red); color:#fff; } .compare-head.b { background:var(--blue); color:#fff; } .compare-head.g { background:var(--green); color:#fff; }
+  .compare-body { padding:10px 12px; font-size:12.5px; color:#444; line-height:1.85; }
+  .compare-body li { list-style:none; padding:1px 0; } .compare-body li::before { content:'· '; color:#999; }
+  .steps { counter-reset:st; margin:12px 0; }
+  .step { position:relative; padding:11px 14px 11px 48px; background:var(--paper); border:1px solid var(--border); border-radius:6px; margin-bottom:8px; font-size:13.5px; line-height:1.8; }
+  .step::before { counter-increment:st; content:counter(st); position:absolute; left:12px; top:11px; width:24px; height:24px; background:var(--blue); color:#fff; border-radius:50%; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  .flow { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:14px 0; }
+  .flow span { background:var(--blue-light); border:1px solid #c2d3e8; color:var(--blue); border-radius:5px; padding:5px 11px; font-size:12.5px; font-weight:600; }
+  .flow i { color:var(--red); font-style:normal; font-weight:700; }
+  .timeline { border-left:3px solid var(--border); margin:14px 0 18px 8px; padding-left:20px; }
+  .tl-item { position:relative; margin-bottom:15px; }
+  .tl-item::before { content:''; position:absolute; left:-27px; top:7px; width:11px; height:11px; background:var(--red); border:2px solid var(--paper); border-radius:50%; box-shadow:0 0 0 1px var(--red); }
+  .tl-date { font-size:12px; font-weight:700; color:var(--red); letter-spacing:.5px; }
+  .tl-body { font-size:13.5px; line-height:1.8; }
+  .layer { display:flex; align-items:stretch; gap:10px; margin-bottom:9px; }
+  .layer-tag { flex-shrink:0; width:92px; background:var(--blue); color:#fff; border-radius:5px; display:flex; align-items:center; justify-content:center; font-size:12.5px; font-weight:600; text-align:center; padding:8px 4px; }
+  .layer-tag.l2 { background:#2a5a8a; } .layer-tag.l3 { background:#4a7aa8; } .layer-tag.l4 { background:#6f96bb; }
+  .layer-body { flex:1; border:1px solid var(--border); border-radius:5px; background:var(--paper); padding:9px 14px; font-size:13.5px; line-height:1.8; }
+  .src-note { margin-top:38px; padding-top:14px; border-top:1px dashed var(--border); font-size:12px; color:#8a8073; line-height:1.8; }
+  code.inline { font-family:Consolas,'Courier New',monospace; background:#f0f2f5; border-radius:3px; padding:1px 5px; font-size:12.5px; color:#1a4a7a; }
+  /* ── 原件预览 ── */
+  .pdf-block { margin-bottom:28px; }
+  .pdf-head { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    background:var(--paper); border:1px solid var(--border); border-radius:8px 8px 0 0; padding:11px 16px; }
+  .pdf-name { font-weight:600; font-size:14.5px; color:var(--blue); }
+  .pdf-meta { font-size:12px; color:#888; margin-top:2px; line-height:1.6; }
+  .pdf-actions { display:flex; gap:8px; flex-wrap:wrap; }
+  .pdf-btn { display:inline-flex; align-items:center; padding:6px 13px; border:1px solid var(--border);
+    border-radius:5px; color:var(--blue); text-decoration:none; font-size:12.5px; background:var(--bg); white-space:nowrap; }
+  .pdf-btn:hover { background:var(--blue-light); }
+  .pdf-btn.primary { background:var(--red); border-color:var(--red); color:#fff; }
+  .pdf-btn.primary:hover { background:#a83224; }
+  .pdf-viewer { display:block; width:100%; height:78vh; min-height:600px;
+    border:1px solid var(--border); border-top:none; border-radius:0 0 8px 8px; background:var(--paper); }
+  .pdf-slot { width:100%; height:78vh; min-height:600px; border:1px dashed var(--border); border-top:none;
+    border-radius:0 0 8px 8px; background:var(--paper); display:flex; align-items:center; justify-content:center;
+    color:#999; font-size:13px; letter-spacing:.5px; }
+  .pdf-slot::before { content:'📄 加载中…'; }
+  .pdf-slot.loaded { border:none; padding:0; box-shadow:none; }
+  .pdf-slot.loaded::before { content:none; }
+  .dl-only { background:var(--paper); border:1px solid var(--border); border-left:4px solid var(--gold);
+    border-radius:6px; padding:11px 16px; margin-bottom:12px; display:flex; align-items:center;
+    justify-content:space-between; gap:12px; flex-wrap:wrap; }
+  @media (max-width:640px) {
+    .header { padding:26px 18px 20px; } .header h1 { font-size:21px; }
+    .nav { padding:0 8px; } .main { padding:22px 12px 60px; }
+    .concept-grid, .mindmap-branches, .compare-grid { grid-template-columns:1fr; }
+    .layer { flex-direction:column; } .layer-tag { width:100%; padding:5px; }
+    .pdf-viewer, .pdf-slot { height:60vh; min-height:400px; }
+    .pdf-head { flex-direction:column; align-items:flex-start; }
+  }
+
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="chapter-tag">Investment · Chapter 1</div>
+  <h1>投资学导论</h1>
+  <div class="subtitle">投资的定义 · 实物与金融资产 · 金融市场功能 · 投资过程 · 分析思路</div>
+</div>
+<div class="nav">
+  <div class="nav-tab active" data-tab="overview" onclick="switchTab('overview')">📋 知识框架</div>
+  <div class="nav-tab" data-tab="concepts" onclick="switchTab('concepts')">📖 核心概念</div>
+  <div class="nav-tab" data-tab="topics" onclick="switchTab('topics')">🔍 专题内容</div>
+  <div class="nav-tab" data-tab="qa" onclick="switchTab('qa')">❓ 重点问答</div>
+  <div class="nav-tab" data-tab="practice" onclick="switchTab('practice')">✏️ 练习题</div>
+  <div class="nav-tab" data-tab="key" onclick="switchTab('key')">⭐ 重难点</div>
+  <div class="nav-tab" data-tab="pdf" onclick="switchTab('pdf')">📄 原始讲义</div>
+</div>
+<div class="main">
+<div class="section active" id="section-overview">
+
+<div class="sec-title">本章知识框架</div>
+  <div class="mindmap"><div class="mindmap-center">投资学导论</div>
+    <div class="mindmap-branches">
+      <div class="branch"><div class="branch-head red">一、投资是什么</div><ul class="branch-body">
+        <li>牺牲当前消费，换取未来不确定的回报</li>
+        <li>收益、风险、期限、约束必须同时比较</li>
+        <li>投资不同于储蓄，也不同于投机</li>
+      </ul></div>
+      <div class="branch"><div class="branch-head blue">二、资产形态</div><ul class="branch-body">
+        <li>实物资产：土地、设备、知识产权</li>
+        <li>金融资产：对未来现金流的索取权</li>
+        <li>固定收益、权益、衍生证券三大类</li>
+      </ul></div>
+      <div class="branch"><div class="branch-head gold">三、金融市场</div><ul class="branch-body">
+        <li>价格发现与信息传递</li>
+        <li>连接储蓄与融资、提供流动性</li>
+        <li>安排消费时点、分配与转移风险</li>
+      </ul></div>
+      <div class="branch"><div class="branch-head green">四、投资过程</div><ul class="branch-body">
+        <li>明确目标与约束 → 资产配置</li>
+        <li>证券分析与选择 → 交易执行</li>
+        <li>监测组合 → 绩效评估</li>
+        <li>自上而下 / 自下而上</li>
+      </ul></div>
+    </div>
+  </div>
+  <div class="sec-title">投资决策的逻辑链</div>
+  <div class="flow"><span>当前可支配资源</span><i>→</i><span>延后消费</span><i>→</i><span>配置到资产</span><i>→</i><span>未来不确定回报</span><i>→</i><span>承担风险</span></div>
+  <div class="lead">投资把当前可支配资源转化为未来收益的可能性，意味着延后部分消费。未来结果存在不确定性，因此投资决策必须同时比较预期回报、风险、期限和个人约束。</div>
+
+</div>
+
+<div class="section" id="section-concepts">
+
+<div class="sec-title">核心概念卡片</div>
+  <div class="concept-grid">
+    <div class="concept-item"><div class="term">投资</div><div class="def">牺牲当前可用资金或消费，把资源配置到资产上，以期<em>在未来获得回报</em>；回报不是保证值，必须与承担的不确定性一起评价。</div></div>
+    <div class="concept-item"><div class="term">实物资产</div><div class="def">土地、设备、知识产权等能够直接生产商品或服务的资产，直接形成社会的生产和消费能力。</div></div>
+    <div class="concept-item"><div class="term">金融资产</div><div class="def">对未来现金流或其他资产的<em>契约性索取权</em>，是财富的权利凭证，本身通常不直接提供生产能力。</div></div>
+    <div class="concept-item"><div class="term">资产配置</div><div class="def">在股票、债券、现金等大类资产之间决定组合比例，决定组合收益与风险的大框架。</div></div>
+    <div class="concept-item"><div class="term">金融中介</div><div class="def">在资金供需双方之间提供融资、投资、托管或交易服务的机构，包括银行、基金、投资银行。</div></div>
+    <div class="concept-item"><div class="term">风险溢价</div><div class="def">风险资产的预期收益率超过无风险利率的部分，是对承担不确定性的补偿。</div></div>
+    <div class="concept-item"><div class="term">自上而下分析</div><div class="def">从宏观经济与行业环境入手，逐层向下选择具体证券。</div></div>
+    <div class="concept-item"><div class="term">自下而上分析</div><div class="def">从公司与证券的基本面入手，再判断其在组合中的位置。</div></div>
+  </div>
+  <div class="sec-title">金融资产如何联系实体经济</div>
+  <div class="card"><ol class="styled">
+    <li>储蓄者提供资金，经由银行、基金或证券市场配置给融资者。</li>
+    <li>融资者将资金用于设备、研发、营运等实物投资。</li>
+    <li>未来产生的现金流支持利息、分红或本金偿付。</li>
+    <li>金融权利的价值最终依赖底层经济活动与履约能力。</li>
+  </ol></div>
+
+</div>
+
+<div class="section" id="section-topics">
+
+<div class="sec-title">一、金融市场的功能</div>
+  <div class="keypoint"><div class="keypoint-num">1</div><div class="keypoint-body"><strong>信息功能</strong>：市场形成价格并传递信息，把分散的经济信息汇总到资产价格中。</div></div>
+  <div class="keypoint"><div class="keypoint-num blue">2</div><div class="keypoint-body"><strong>资本配置</strong>：连接资金供需，把储蓄导向能够运用资金的融资者。</div></div>
+  <div class="keypoint"><div class="keypoint-num gold">3</div><div class="keypoint-body"><strong>消费时点安排</strong>：提供流动性，让投资者在不同时期之间转移购买力。</div></div>
+  <div class="keypoint"><div class="keypoint-num green">4</div><div class="keypoint-body"><strong>风险配置</strong>：通过资产组合与衍生工具分配风险；市场并不消除风险，而是改变风险由谁承担、如何定价。</div></div>
+  <div class="sec-title">二、投资决策过程</div>
+  <div class="steps">
+    <div class="step">明确投资目标、期限、流动性需求、税收状况与风险承受等约束。</div>
+    <div class="step">在大类资产之间做出<strong>资产配置</strong>决策，确定股票、债券、现金等的比例。</div>
+    <div class="step">进行证券分析与选择，在每一类资产内部挑选具体品种。</div>
+    <div class="step">执行交易，控制交易成本与市场冲击。</div>
+    <div class="step">持续监测组合，结合目标变化与市场变化再平衡，并评估绩效。</div>
+  </div>
+  <div class="sec-title">三、两类分析路径</div>
+  <table><tr><th>比较项</th><th>自上而下</th><th>自下而上</th></tr>
+    <tr><td>起点</td><td>宏观经济与行业环境</td><td>公司或证券的基本面</td></tr>
+    <tr><td>路径</td><td>宏观 → 行业 → 公司 → 证券</td><td>公司 → 证券 → 组合位置</td></tr>
+    <tr><td>关键判断</td><td>周期位置、政策方向、行业景气</td><td>盈利、现金流、估值与价格</td></tr>
+    <tr><td>共同要求</td><td colspan="2">最终都要把价格、风险与投资目标联系起来</td></tr>
+  </table>
+  <div class="sec-title">四、市场参与者与风险传导</div>
+  <div class="card"><p>企业、家庭、银行、基金和投资银行分别承担融资、储蓄、投资管理与证券发行交易等角色。证券化和杠杆会改变风险的持有者，也可能把局部风险传导到系统层面。</p></div>
+
+</div>
+
+<div class="section" id="section-qa">
+
+<div class="sec-title">重点问答</div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">投资与储蓄、当前消费之间是什么关系？</div><div class="qa-a"><span class="ans-tag">参考答案</span>投资把当前可支配资源转化为未来收益的可能性，意味着延后部分消费。未来结果存在不确定性，因此投资决策必须同时比较预期回报、风险、期限和个人约束。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">金融资产本身是否直接创造社会财富？它与实物资产如何联系？</div><div class="qa-a"><span class="ans-tag">参考答案</span>金融资产通常是对现金流或资产的索取权，不像设备、土地和知识产权那样直接提供生产能力。它把资金从储蓄者引向融资者；融资者据此购置实物资产、开展生产，金融权利的价值最终依赖底层经济活动和履约能力。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">金融市场对投资者和融资者有哪些作用？</div><div class="qa-a"><span class="ans-tag">参考答案</span>市场形成价格并传递信息，连接资金供需、提供流动性，让投资者安排消费时点，并通过资产组合和衍生工具分配风险。市场并不消除风险，而是改变风险由谁承担、如何定价。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">自上而下和自下而上的分析有何不同？</div><div class="qa-a"><span class="ans-tag">参考答案</span>自上而下先看宏观环境，再看行业、公司和证券；自下而上先研究公司或证券，再判断其在组合中的位置。两者是互补的分析入口，最终都要回到价格、风险和投资目标。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">为什么说资产配置比挑选个股更决定组合结果？</div><div class="qa-a"><span class="ans-tag">参考答案</span>资产配置决定组合暴露在哪些大类风险上，是收益与风险的大框架；个别证券的选择只在大框架内产生边际影响。实证中股票与债券之间、行业之间的分配对组合收益的解释力大于个股挑选。</div></div>
+
+</div>
+
+<div class="section" id="section-practice">
+
+<div class="sec-title">练习题</div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">1</div><div>下列哪项最能概括投资的经济含义？<br>A. 保证未来获得固定收益　B. 牺牲当前资源以换取未来不确定回报　C. 只购买能够交易的金融产品　D. 把风险完全转移给金融市场</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>B。投资涉及跨期资源配置，未来回报具有不确定性；交易市场可以分配风险，但不能将风险完全消除。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">2</div><div>请用「储蓄者—金融市场—融资者」说明资金如何流向实体经济。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>储蓄者提供资金，经由银行、基金或证券市场配置给融资者；融资者将资金用于设备、研发、营运等实物投资，未来现金流再支持利息、分红或本金偿付。金融资产是资金配置的权利凭证，最终偿付依赖真实现金流。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">3</div><div>「只要一家公司的基本面好，它的股票就是好投资。」这句话是否成立？</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>不一定。投资回报不仅取决于公司质量，还取决于买入价格、未来预期、风险和持有期限。优秀公司若价格已经过高，仍可能带来较低甚至负的投资回报。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">4</div><div>某投资者年初投入 10 万元，年末资产价值 10.8 万元，期间收到现金收入 3000 元。持有期收益率是多少？</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>(10.8 − 10 + 0.3) ÷ 10 = 11%。持有期收益同时计入价格变化和现金收入，分母为期初投入。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">5</div><div>金融市场能够分散掉全部风险吗？为什么？</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>不能。市场通过组合与衍生工具改变风险的承担者与定价，可以分散公司特有的非系统风险；影响所有资产的共同冲击仍无法消除，投资者承担系统风险才获得相应补偿。</div></div>
+
+</div>
+
+<div class="section" id="section-key">
+
+<div class="sec-title">高频考点</div>
+  <div class="card"><ul class="styled">
+    <li>投资的三要素：当前牺牲、未来回报、不确定性。</li>
+    <li>实物资产与金融资产的区分标准：是否直接形成生产能力。</li>
+    <li>金融市场四项功能：信息、资本配置、消费时点、风险配置。</li>
+    <li>投资决策五步流程与资产配置在其中的地位。</li>
+  </ul></div>
+  <div class="sec-title">易错辨析</div>
+  <div class="alert alert-red"><strong>「金融市场消除风险」是错的。</strong>市场分配与转移风险，改变由谁承担、如何定价，但系统风险始终存在。</div>
+  <div class="alert alert-gold"><strong>「金融资产就是社会财富」是错的。</strong>金融资产是对实物资产所产生现金流的索取权，是社会财富的权利凭证；同一份实物资产可能对应多层金融权利。</div>
+  <div class="alert alert-blue"><strong>自上而下与自下而上不是互斥答案。</strong>两者起点不同，可以结合使用；题目问「区别」时抓起点，问「关系」时答互补。</div>
+
+</div>
+
+<div class="section" id="section-pdf">
+
+<div class="sec-title">原始资料</div>
+<div class="pdf-block">
+  <div class="pdf-head">
+    <div class="pdf-name">📄 投资学导论</div>
+    <div class="pdf-actions">
+      <a class="pdf-btn" href="../../课件原件/1%20%E6%8A%95%E8%B5%84%E5%AD%A6.pdf" target="_blank" rel="noopener">↗ 新窗口打开</a>
+      <a class="pdf-btn primary" href="../../课件原件/1%20%E6%8A%95%E8%B5%84%E5%AD%A6.pdf" download="1 投资学.pdf">↓ 下载 PDF</a>
+    </div>
+  </div>
+  <div class="pdf-slot" data-pdf="../../课件原件/1%20%E6%8A%95%E8%B5%84%E5%AD%A6.pdf" data-title="投资学导论"></div>
+</div>
+
+</div>
+</div>
+<script>
+
+  // 按需创建预览框架，避免一次性加载全部文件
+  function ensurePdfLoaded(sectionEl){
+    if(!sectionEl) return;
+    sectionEl.querySelectorAll('.pdf-slot').forEach(function(slot){
+      if(slot.classList.contains('loaded')) return;
+      var src = slot.dataset.pdf;
+      if(!src) return;
+      var f = document.createElement('iframe');
+      f.className = 'pdf-viewer';
+      f.src = src;
+      f.title = slot.dataset.title || 'PDF 预览';
+      f.loading = 'lazy';
+      slot.appendChild(f);
+      slot.classList.add('loaded');
+    });
+  }
+  function switchTab(id){
+    document.querySelectorAll('.section').forEach(function(s){ s.classList.toggle('active', s.id === 'section-'+id); });
+    document.querySelectorAll('.nav-tab').forEach(function(t){ t.classList.toggle('active', t.dataset.tab === id); });
+    ensurePdfLoaded(document.getElementById('section-'+id));
+    window.scrollTo(0,0);
+    try { parent.postMessage({type:'unitTab', tab:id}, '*'); } catch(e) {}
+  }
+  document.addEventListener('DOMContentLoaded', function(){
+    var s = document.querySelector('.section.active');
+    if(s) ensurePdfLoaded(s);
+  });
+  function toggleAns(el){
+    var a = el.nextElementSibling;
+    if(!a) return;
+    var open = a.classList.toggle('open');
+    if(el.parentElement) el.parentElement.classList.toggle('open', open);
+  }
+
+</script>
+</body>
+</html>

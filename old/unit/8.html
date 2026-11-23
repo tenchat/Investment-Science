@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>指数模型 · 投资学复习资料</title>
+<style>
+
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;600&display=swap');
+  :root {
+    --ink:#1a1410; --red:#c0392b; --red-light:#f9edec;
+    --gold:#a07800; --gold-light:#fdf8e8;
+    --blue:#1a4a7a; --blue-light:#eaf1f8;
+    --green:#1a5c3a; --green-light:#eaf5ef;
+    --border:#d4c8b8; --bg:#faf8f4; --paper:#fffefb;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Noto Sans SC','PingFang SC',sans-serif; background:var(--bg); color:var(--ink); font-size:15px; line-height:1.85; }
+  .header { background:linear-gradient(135deg,#1a3a5c 0%,#1a4a7a 60%,#2a5a8a 100%); color:#fff; padding:44px 48px 34px; position:relative; overflow:hidden; }
+  .header::before { content:''; position:absolute; top:-50px; right:-50px; width:260px; height:260px; border-radius:50%; background:rgba(255,255,255,.05); }
+  .header::after { content:''; position:absolute; bottom:-70px; left:80px; width:180px; height:180px; border-radius:50%; background:rgba(255,255,255,.04); }
+  .header .chapter-tag { font-size:11px; letter-spacing:4px; color:rgba(255,255,255,.6); margin-bottom:11px; text-transform:uppercase; }
+  .header h1 { font-family:'Noto Serif SC',serif; font-size:29px; font-weight:700; letter-spacing:2px; position:relative; }
+  .header .subtitle { margin-top:9px; color:rgba(255,255,255,.68); font-size:13px; letter-spacing:1px; position:relative; }
+  .nav { display:flex; background:var(--paper); border-bottom:2px solid var(--border); padding:0 30px; overflow-x:auto; gap:2px; position:sticky; top:0; z-index:20; }
+  .nav-tab { padding:13px 17px; font-size:13px; font-weight:500; color:#999; cursor:pointer; border-bottom:3px solid transparent; white-space:nowrap; transition:color .2s,border-color .2s; margin-bottom:-2px; user-select:none; }
+  .nav-tab:hover { color:var(--blue); }
+  .nav-tab.active { color:var(--blue); border-bottom-color:var(--red); font-weight:600; }
+  .main { max-width:960px; margin:0 auto; padding:34px 24px 100px; }
+  .section { display:none; }
+  .section.active { display:block; }
+  .sec-title { font-family:'Noto Serif SC',serif; font-size:18px; font-weight:700; color:var(--blue); border-left:4px solid var(--red); padding-left:14px; margin:34px 0 16px; }
+  .sec-title:first-child { margin-top:0; }
+  .sub-title { font-size:14px; font-weight:600; color:var(--ink); margin:18px 0 9px; padding-left:10px; border-left:3px solid var(--gold); }
+  p { margin:9px 0; font-size:14px; line-height:1.9; }
+  .lead { font-size:14.5px; color:#444; background:var(--blue-light); border-left:4px solid var(--blue); border-radius:0 6px 6px 0; padding:13px 17px; margin:14px 0 20px; }
+  .card { background:var(--paper); border:1px solid var(--border); border-radius:8px; padding:18px 22px; margin-bottom:15px; }
+  .card-title { font-weight:600; font-size:15px; margin-bottom:10px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .badge { display:inline-block; padding:2px 9px; border-radius:20px; font-size:11px; font-weight:600; letter-spacing:.3px; flex-shrink:0; }
+  .badge-red { background:var(--red-light); color:var(--red); }
+  .badge-gold { background:var(--gold-light); color:var(--gold); }
+  .badge-blue { background:var(--blue-light); color:var(--blue); }
+  .badge-green { background:var(--green-light); color:var(--green); }
+  .badge-grey { background:#eeeae4; color:#6b6257; }
+  .concept-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:16px; }
+  .concept-item { background:var(--paper); border:1px solid var(--border); border-radius:6px; padding:13px 16px; }
+  .concept-item .term { font-weight:600; color:var(--blue); font-size:13.5px; margin-bottom:5px; }
+  .concept-item .def { font-size:13px; color:#555; line-height:1.78; }
+  .concept-item .def em { color:var(--red); font-style:normal; font-weight:600; }
+  .keypoint { display:flex; gap:12px; margin-bottom:11px; align-items:flex-start; }
+  .keypoint-num { flex-shrink:0; width:24px; height:24px; background:var(--red); color:#fff; border-radius:50%; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  .keypoint-num.blue { background:var(--blue); } .keypoint-num.gold { background:var(--gold); } .keypoint-num.green { background:var(--green); }
+  .keypoint-body { flex:1; font-size:14px; line-height:1.8; }
+  .keypoint-body strong { color:var(--red); }
+  .formula-box { background:#f2f6fb; border:1px solid #c2d3e8; border-left:4px solid var(--blue); border-radius:6px; padding:13px 17px; margin:12px 0; }
+  .formula-name { font-size:11px; color:var(--blue); font-weight:700; letter-spacing:1.3px; margin-bottom:6px; }
+  .formula-body { font-family:'Noto Serif SC','Courier New',serif; font-size:14.5px; color:var(--ink); line-height:2; white-space:pre-wrap; }
+  .formula-note { font-size:12.5px; color:#666; margin-top:7px; line-height:1.8; }
+  pre.eq { font-family:Consolas,'Courier New',monospace; font-size:13px; line-height:1.85; background:#f7f9fc; border:1px dashed #c2d3e8; border-radius:6px; padding:12px 15px; overflow-x:auto; margin:10px 0; color:#1a3550; }
+  .alert { border-radius:6px; padding:12px 16px; margin:12px 0; font-size:13.5px; line-height:1.85; }
+  .alert-red { background:var(--red-light); border-left:4px solid var(--red); color:#7a1c12; }
+  .alert-gold { background:var(--gold-light); border-left:4px solid var(--gold); color:#6a4f00; }
+  .alert-green { background:var(--green-light); border-left:4px solid var(--green); color:#0f3d25; }
+  .alert-blue { background:var(--blue-light); border-left:4px solid var(--blue); color:#0f2f54; }
+  table { width:100%; border-collapse:collapse; font-size:13.5px; margin:12px 0; }
+  th { background:var(--blue); color:#fff; padding:9px 12px; text-align:left; font-weight:600; }
+  td { padding:8px 12px; border-bottom:1px solid #e8e0d8; vertical-align:top; line-height:1.75; }
+  tr:nth-child(even) td { background:#f8f7f4; }
+  tr:hover td { background:var(--blue-light); }
+  table.matrix { width:auto; min-width:60%; font-family:Consolas,'Courier New',monospace; text-align:center; }
+  table.matrix th, table.matrix td { text-align:center; padding:6px 10px; }
+  table.matrix th { background:#e6edf5; color:var(--blue); }
+  ul.styled { padding-left:20px; font-size:14px; line-height:1.95; margin:8px 0; }
+  ul.styled li::marker { color:var(--red); }
+  ol.styled { padding-left:22px; font-size:14px; line-height:1.95; margin:8px 0; }
+  ol.styled li::marker { color:var(--blue); font-weight:600; }
+  .qa-item { border:1px solid var(--border); border-radius:8px; margin-bottom:11px; overflow:hidden; }
+  .qa-q { background:#f5f3ef; padding:12px 16px; font-weight:600; font-size:13.5px; cursor:pointer; display:flex; align-items:flex-start; gap:10px; }
+  .qa-q:hover { background:var(--blue-light); }
+  .qa-q::before { content:'Q'; flex-shrink:0; width:22px; height:22px; background:var(--red); color:#fff; border-radius:4px; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; margin-top:1px; }
+  .qa-a { padding:13px 17px; font-size:13.5px; line-height:1.9; color:#333; border-top:1px solid var(--border); background:var(--paper); display:none; }
+  .qa-a.open { display:block; }
+  .qa-a strong { color:var(--blue); }
+  .pq-item { border:1px solid var(--border); border-radius:7px; margin-bottom:10px; overflow:hidden; }
+  .pq-q { padding:11px 15px; font-size:13.5px; cursor:pointer; display:flex; align-items:flex-start; gap:10px; background:#f7f5f1; }
+  .pq-q:hover { background:var(--blue-light); }
+  .pq-q > div:nth-child(2) { flex:1; min-width:0; }
+  .pq-q::after { content:'+'; margin-left:auto; flex-shrink:0; width:20px; height:20px; border:1px solid var(--border); border-radius:4px; background:var(--paper); color:var(--blue); font-size:14px; font-weight:700; line-height:18px; text-align:center; }
+  .pq-item.open .pq-q::after { content:'−'; background:var(--blue); border-color:var(--blue); color:#fff; }
+  .pq-num { flex-shrink:0; min-width:26px; height:22px; background:var(--blue); color:#fff; border-radius:4px; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; padding:0 4px; }
+  .pq-a { padding:10px 16px 12px 52px; font-size:13px; color:#333; border-top:1px dashed var(--border); background:var(--paper); display:none; line-height:1.85; }
+  .pq-a.open { display:block; }
+  .pq-a .ans-tag { display:inline-block; background:var(--green); color:#fff; font-size:11px; font-weight:700; padding:1px 8px; border-radius:3px; margin-right:6px; }
+  .mindmap { background:var(--paper); border:1px solid var(--border); border-radius:8px; padding:20px; margin-bottom:16px; }
+  .mindmap-center { text-align:center; font-family:'Noto Serif SC',serif; font-size:17px; font-weight:700; color:var(--blue); padding-bottom:13px; border-bottom:2px solid var(--border); margin-bottom:16px; }
+  .mindmap-branches { display:grid; grid-template-columns:1fr 1fr; gap:13px; }
+  .branch { border:1px solid var(--border); border-radius:6px; overflow:hidden; }
+  .branch-head { padding:8px 13px; font-weight:600; font-size:13px; }
+  .branch-head.red { background:var(--red); color:#fff; } .branch-head.blue { background:var(--blue); color:#fff; }
+  .branch-head.gold { background:var(--gold); color:#fff; } .branch-head.green { background:var(--green); color:#fff; }
+  .branch-body { padding:9px 13px; font-size:12.5px; color:#444; line-height:1.9; }
+  .branch-body li { list-style:none; padding:1px 0; } .branch-body li::before { content:'› '; color:var(--red); font-weight:700; }
+  .compare-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin:12px 0; }
+  .compare-card { border:1px solid var(--border); border-radius:6px; overflow:hidden; }
+  .compare-head { padding:8px 12px; font-size:13px; font-weight:600; }
+  .compare-head.r { background:var(--red); color:#fff; } .compare-head.b { background:var(--blue); color:#fff; } .compare-head.g { background:var(--green); color:#fff; }
+  .compare-body { padding:10px 12px; font-size:12.5px; color:#444; line-height:1.85; }
+  .compare-body li { list-style:none; padding:1px 0; } .compare-body li::before { content:'· '; color:#999; }
+  .steps { counter-reset:st; margin:12px 0; }
+  .step { position:relative; padding:11px 14px 11px 48px; background:var(--paper); border:1px solid var(--border); border-radius:6px; margin-bottom:8px; font-size:13.5px; line-height:1.8; }
+  .step::before { counter-increment:st; content:counter(st); position:absolute; left:12px; top:11px; width:24px; height:24px; background:var(--blue); color:#fff; border-radius:50%; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  .flow { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:14px 0; }
+  .flow span { background:var(--blue-light); border:1px solid #c2d3e8; color:var(--blue); border-radius:5px; padding:5px 11px; font-size:12.5px; font-weight:600; }
+  .flow i { color:var(--red); font-style:normal; font-weight:700; }
+  .timeline { border-left:3px solid var(--border); margin:14px 0 18px 8px; padding-left:20px; }
+  .tl-item { position:relative; margin-bottom:15px; }
+  .tl-item::before { content:''; position:absolute; left:-27px; top:7px; width:11px; height:11px; background:var(--red); border:2px solid var(--paper); border-radius:50%; box-shadow:0 0 0 1px var(--red); }
+  .tl-date { font-size:12px; font-weight:700; color:var(--red); letter-spacing:.5px; }
+  .tl-body { font-size:13.5px; line-height:1.8; }
+  .layer { display:flex; align-items:stretch; gap:10px; margin-bottom:9px; }
+  .layer-tag { flex-shrink:0; width:92px; background:var(--blue); color:#fff; border-radius:5px; display:flex; align-items:center; justify-content:center; font-size:12.5px; font-weight:600; text-align:center; padding:8px 4px; }
+  .layer-tag.l2 { background:#2a5a8a; } .layer-tag.l3 { background:#4a7aa8; } .layer-tag.l4 { background:#6f96bb; }
+  .layer-body { flex:1; border:1px solid var(--border); border-radius:5px; background:var(--paper); padding:9px 14px; font-size:13.5px; line-height:1.8; }
+  .src-note { margin-top:38px; padding-top:14px; border-top:1px dashed var(--border); font-size:12px; color:#8a8073; line-height:1.8; }
+  code.inline { font-family:Consolas,'Courier New',monospace; background:#f0f2f5; border-radius:3px; padding:1px 5px; font-size:12.5px; color:#1a4a7a; }
+  /* ── 原件预览 ── */
+  .pdf-block { margin-bottom:28px; }
+  .pdf-head { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    background:var(--paper); border:1px solid var(--border); border-radius:8px 8px 0 0; padding:11px 16px; }
+  .pdf-name { font-weight:600; font-size:14.5px; color:var(--blue); }
+  .pdf-meta { font-size:12px; color:#888; margin-top:2px; line-height:1.6; }
+  .pdf-actions { display:flex; gap:8px; flex-wrap:wrap; }
+  .pdf-btn { display:inline-flex; align-items:center; padding:6px 13px; border:1px solid var(--border);
+    border-radius:5px; color:var(--blue); text-decoration:none; font-size:12.5px; background:var(--bg); white-space:nowrap; }
+  .pdf-btn:hover { background:var(--blue-light); }
+  .pdf-btn.primary { background:var(--red); border-color:var(--red); color:#fff; }
+  .pdf-btn.primary:hover { background:#a83224; }
+  .pdf-viewer { display:block; width:100%; height:78vh; min-height:600px;
+    border:1px solid var(--border); border-top:none; border-radius:0 0 8px 8px; background:var(--paper); }
+  .pdf-slot { width:100%; height:78vh; min-height:600px; border:1px dashed var(--border); border-top:none;
+    border-radius:0 0 8px 8px; background:var(--paper); display:flex; align-items:center; justify-content:center;
+    color:#999; font-size:13px; letter-spacing:.5px; }
+  .pdf-slot::before { content:'📄 加载中…'; }
+  .pdf-slot.loaded { border:none; padding:0; box-shadow:none; }
+  .pdf-slot.loaded::before { content:none; }
+  .dl-only { background:var(--paper); border:1px solid var(--border); border-left:4px solid var(--gold);
+    border-radius:6px; padding:11px 16px; margin-bottom:12px; display:flex; align-items:center;
+    justify-content:space-between; gap:12px; flex-wrap:wrap; }
+  @media (max-width:640px) {
+    .header { padding:26px 18px 20px; } .header h1 { font-size:21px; }
+    .nav { padding:0 8px; } .main { padding:22px 12px 60px; }
+    .concept-grid, .mindmap-branches, .compare-grid { grid-template-columns:1fr; }
+    .layer { flex-direction:column; } .layer-tag { width:100%; padding:5px; }
+    .pdf-viewer, .pdf-slot { height:60vh; min-height:400px; }
+    .pdf-head { flex-direction:column; align-items:flex-start; }
+  }
+
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="chapter-tag">Investment · Chapter 8</div>
+  <h1>指数模型</h1>
+  <div class="subtitle">单因素模型 · 证券特征线 · 风险分解 · 分散化极限 · 信息比率</div>
+</div>
+<div class="nav">
+  <div class="nav-tab active" data-tab="overview" onclick="switchTab('overview')">📋 知识框架</div>
+  <div class="nav-tab" data-tab="concepts" onclick="switchTab('concepts')">📖 核心概念</div>
+  <div class="nav-tab" data-tab="topics" onclick="switchTab('topics')">🔍 专题内容</div>
+  <div class="nav-tab" data-tab="qa" onclick="switchTab('qa')">❓ 重点问答</div>
+  <div class="nav-tab" data-tab="practice" onclick="switchTab('practice')">✏️ 练习题</div>
+  <div class="nav-tab" data-tab="key" onclick="switchTab('key')">⭐ 重难点</div>
+  <div class="nav-tab" data-tab="pdf" onclick="switchTab('pdf')">📄 原始讲义</div>
+</div>
+<div class="main">
+<div class="section active" id="section-overview">
+
+<div class="sec-title">本章知识框架</div>
+  <div class="mindmap"><div class="mindmap-center">指数模型</div>
+    <div class="mindmap-branches">
+      <div class="branch"><div class="branch-head red">一、动机</div><ul class="branch-body">
+        <li>马科维茨模型需 n(n+3)/2 个估计量</li>
+        <li>50 支股票需 1325 个估计量</li>
+        <li>相关系数误差可导致负方差</li>
+        <li>无法提供风险溢价的预测方法</li>
+      </ul></div>
+      <div class="branch"><div class="branch-head blue">二、模型方程</div><ul class="branch-body">
+        <li>r_i = E(r_i) + β_i F + e_i</li>
+        <li>单指数模型以 r_m 代替 F</li>
+        <li>R_i = α_i + β_i R_m + e_i</li>
+        <li>证券特征线 SCL</li>
+      </ul></div>
+      <div class="branch"><div class="branch-head gold">三、风险分解</div><ul class="branch-body">
+        <li>σ²_i = β²_i σ²_m + σ²(e_i)</li>
+        <li>Cov(R_i, R_j) = β_i β_j σ²_m</li>
+        <li>分散化使残差方差趋于 0</li>
+        <li>系统风险不可分散</li>
+      </ul></div>
+      <div class="branch"><div class="branch-head green">四、组合构建</div><ul class="branch-body">
+        <li>积极组合 + 市场指数组合</li>
+        <li>信息比率 IR = α_A / σ(e_A)</li>
+        <li>S_H² = S_m² + IR²</li>
+        <li>九个步骤确定最优权重</li>
+      </ul></div>
+    </div>
+  </div>
+  <div class="lead">因素模型认为证券之间的关联性来自共同外部经济因素同时影响各种证券，因此从共同影响因素入手，而不是像马科维茨理论那样直接估计所有协方差。</div>
+
+</div>
+
+<div class="section" id="section-concepts">
+
+<div class="sec-title">核心概念卡片</div>
+  <div class="concept-grid">
+    <div class="concept-item"><div class="term">市场风险</div><div class="def">又称系统风险、不可分散风险，来源于经济周期、通胀、资源成本、利率和汇率，<em>分散化之后仍然保留</em>。</div></div>
+    <div class="concept-item"><div class="term">个体风险</div><div class="def">又称企业特定风险、非系统风险、可分散风险，只影响特定企业发行的证券，可通过分散化消除。</div></div>
+    <div class="concept-item"><div class="term">因素 β</div><div class="def">证券收益对共同宏观因素的敏感系数，β_i = Cov(r_i, F) ÷ σ²_F。</div></div>
+    <div class="concept-item"><div class="term">证券特征线 SCL</div><div class="def">证券超额收益对市场超额收益的回归线 R_i = α_i + β_i R_m + e_i，截距为 α、斜率为 β。</div></div>
+    <div class="concept-item"><div class="term">α 的含义</div><div class="def">市场超额收益为 0 时股票的期望收益，代表来源于企业私有信息的增量风险溢价。</div></div>
+    <div class="concept-item"><div class="term">信息比率 IR</div><div class="def">积极组合的 α 与其残差标准差之比，度量通过证券分析获得的额外收益。</div></div>
+    <div class="concept-item"><div class="term">因素组合</div><div class="def">跟踪某一特定宏观风险来源、该因素 β 为 1 而其余因素 β 为 0 的组合。</div></div>
+    <div class="concept-item"><div class="term">可决系数 R²</div><div class="def">证券收益方差中能被市场指数解释的比例，R² = β²σ²_m ÷ (β²σ²_m + σ²_e)。</div></div>
+  </div>
+
+</div>
+
+<div class="section" id="section-topics">
+
+<div class="sec-title">一、马科维茨模型的三个缺陷</div>
+  <div class="formula-box"><div class="formula-name">估计量数量对比</div><div class="formula-body">马科维茨全协方差模型：n + n + n(n−1)/2 = n(n+3)/2
+单指数模型：n 个 α、n 个 β、n 个残差方差 + E(R_m) + σ_m = 3n + 2</div><div class="formula-note">n = 50 时，前者 1325 个估计量、后者 152 个估计量。</div></div>
+  <div class="card"><div class="card-title">相关系数估计误差导致负方差的例子</div>
+    <p>三种资产 A、B、C 标准差均为 20%，ρ_AB = 0.90、ρ_AC = 0.90、ρ_BC = 0.00。构造组合 r_P = r_A − r_B + r_C：</p>
+    <p>σ²_P = 0.2² + 0.2² + 0.2² − 2×0.9×0.2×0.2 − 2×0.9×0.2×0.2 + 0 = −0.024，方差为负，与实际不符。此外全协方差模型只利用历史数据，无法提供证券风险溢价的预测方法。</p>
+  </div>
+  <div class="sec-title">二、单因素模型与单指数模型</div>
+  <div class="formula-box"><div class="formula-name">从收益分解到单因素模型</div><div class="formula-body">r_i = E(r_i) + m_i + e_i ，  m_i = β_i F
+r_i = E(r_i) + β_i F + e_i
+单指数模型：r_i = α_i + β_i r_m + e_i</div><div class="formula-note">E(m_i) = E(e_i) = 0；F 是宏观因素的意外波动，r_m 为市场指数收益率；E(e_i, r_m) = 0，Cov(e_i, e_j) = 0。</div></div>
+  <div class="formula-box"><div class="formula-name">风险溢价形式与证券特征线</div><div class="formula-body">R_i = r_i − r_f ，  R_m = r_m − r_f
+R_i = α_i + β_i R_m + e_i
+E(R_i) = α_i + β_i E(R_m)
+σ²_i = β²_i σ²_m + σ²(e_i)
+Cov(R_i, R_j) = β_i β_j σ²_m</div><div class="formula-note">总风险 = 系统性方差 + 非系统方差；任意两只证券的协方差仅由它们的 β 决定，因为残差之间互不相关。</div></div>
+  <div class="card"><p>参数用 OLS 估计：R_i(t) = α_i + β_i R_m(t) + e_i(t)，β̂ = Cov(R_m, R_i) ÷ σ²_m，α̂ = R̄_i − β̂ R̄_m。样本量越大，估计越精确。</p></div>
+  <div class="sec-title">三、分散化极限</div>
+  <div class="formula-box"><div class="formula-name">等权重组合的残差方差</div><div class="formula-body">σ²(e_P) = Σ (1/n)² σ²(e_i) = σ̄²(e) ÷ n
+lim(n→∞) σ²(e_P) = 0 ，  lim(n→∞) σ²_P = β²_P σ²_m</div><div class="formula-note">分散化只能消除非系统风险，组合方差收敛到系统性风险，不可再分散。</div></div>
+  <div class="sec-title">四、HP 证券特征线估计案例</div>
+  <div class="card"><p>样本为信息技术板块惠普与戴尔、零售板块塔吉特与沃尔玛、能源板块英国石油与壳牌六只股票，以及标准普尔 500 指数与国库券 2001 年 4 月至 2006 年 3 月的月度收益率，共 60 组样本。市场超额收益月度均值 −0.60%、标准差 4.97%；HP 超额收益月度均值 1.75%、标准差 3.32%。</p></div>
+  <div class="formula-box"><div class="formula-name">HP 回归结果</div><div class="formula-body">R_HP(t) = 0.0086 + 2.0348 R_S&amp;P500(t) + e_HP(t)
+            (0.8719)   (7.9898)
+α̂ = 0.0086 ， β̂ = 2.0348 ， S(α̂) = 0.0099 ， t(α̂) = 0.87 ， t(β̂) = 7.989</div></div>
+  <div class="card"><p>方差分析：TSS = 0.7162、ESS = 0.3752、RSS = 0.3410；R² = 0.3752 ÷ 0.7162 = 0.5239，调整后 R² = 0.5157。说明标准普尔 500 指数解释了 HP 收益方差约 52%。残差方差估计 0.0059。各板块超额收益波动性：信息技术行业最大，零售次之，能源最小。</p></div>
+  <div class="sec-title">五、信息比率与最优组合</div>
+  <div class="formula-box"><div class="formula-name">信息比率与夏普比率的关系</div><div class="formula-body">IR = α_A ÷ σ(e_A)
+S_H² = S_m² + IR²</div><div class="formula-note">S_m 是市场指数组合的夏普比率，投资者无法改变；要最大化组合夏普比率，必须最大化积极组合的信息比率。</div></div>
+  <div class="formula-box"><div class="formula-name">积极组合权重与最优权重</div><div class="formula-body">w_i* = [α_i ÷ σ²(e_i)] ÷ Σ_j [α_j ÷ σ²(e_j)]
+IR = [Σ (α_i ÷ σ(e_i))²]^0.5
+w_A* = w_A⁰ ÷ [1 + (1 − β_A) w_A⁰] ，  w_A⁰ = α_A σ²_m ÷ [σ²(e_A) E(R_m)]</div><div class="formula-note">α 为负的证券在最优组合中应取空头；若不允许卖空则剔除，权重为 0。当且仅当所有证券 α 均为 0 时，市场指数组合即最优有效组合。</div></div>
+  <div class="steps">
+    <div class="step">确定市场组合的风险溢价与标准差、每只证券的 α、β 与残差方差。</div>
+    <div class="step">计算积极组合中每只证券的原始头寸 w_i⁰ = α_i ÷ σ²(e_i)。</div>
+    <div class="step">调整原始头寸使权重之和为 1。</div>
+    <div class="step">计算积极组合的 α_A = Σ w_i α_i 与 σ²(e_A) = Σ w_i² σ²(e_i)。</div>
+    <div class="step">计算积极组合原始头寸 w_A⁰ = (α_A ÷ σ²(e_A)) ÷ (E(R_m) ÷ σ²_m)。</div>
+    <div class="step">计算积极组合的 β_A = Σ w_i β_i。</div>
+    <div class="step">调整得 w_A* = w_A⁰ ÷ [1 + (1 − β_A) w_A⁰]。</div>
+    <div class="step">计算最优风险资产组合权重 w_i = w_A* · w_i*，市场组合权重 w_m* = 1 − w_A*。</div>
+    <div class="step">计算 E(R_H) = w_A* α_A + (w_A* β_A + w_m*) E(R_m) 与 σ²_H = (w_A* β_A + w_m*)² σ²_m + (w_A*)² σ²(e_A)。</div>
+  </div>
+  <div class="sec-title">六、数值例题</div>
+  <div class="card"><div class="card-title">例题一：三只股票组成的市场，满足单指数模型</div>
+    <p>市值 A = 3000、B = 1940、C = 1360；平均超额收益 A = 10%、B = 2%、C = 17%；β_A = 1.0、β_B = 0.2；σ_m = 25%；σ_B = 30%。</p>
+    <p>市值权重 w_A = 3000 ÷ 6300 = 47.62%、w_B = 30.79%、w_C = 21.59%；市场组合平均超额收益 = 0.4762×10% + 0.3079×2% + 0.2159×17% = 9.05%。</p>
+    <p>Cov(R_B, R_m) = 0.2 × 0.25² = 0.0125；Cov(R_A, R_B) = 1.0 × 0.2 × 0.25² = 0.0125。</p>
+    <p>σ²_B = 0.2² × 0.25² + σ²(e_B) = 0.0025 + σ²(e_B) = 0.09，故系统风险 0.0025、企业特定风险 0.0875。</p>
+  </div>
+  <div class="card"><div class="card-title">例题二：两只股票 R_A = 1.0% + 0.9R_m + e_A，R_B = −2.0% + 1.1R_m + e_B</div>
+    <p>σ_m = 20%、σ(e_A) = 30%、σ(e_B) = 10%。σ²_A = 0.9²×0.2² + 0.3² = 0.1224，σ_A = 35%；σ²_B = 1.1²×0.2² + 0.1² = 0.0584，σ_B = 24%；Cov(R_A, R_B) = 0.9×1.1×0.2² = 0.0396。</p>
+    <p>等权重组合 β_P = 1.0，系统风险 = 0.04，σ²(e_P) = (0.3² + 0.1²) ÷ 4 = 0.025，σ(e_P) = 15.8%。</p>
+  </div>
+
+</div>
+
+<div class="section" id="section-qa">
+
+<div class="sec-title">重点问答</div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">为什么单指数模型能大幅减少估计量？</div><div class="qa-a"><span class="ans-tag">参考答案</span>单指数模型假定证券之间只通过共同市场因素相关，残差互不相关，因此不必估计所有两两协方差，只需 n 个 α、n 个 β、n 个残差方差加上市场组合的期望收益与标准差，共 3n+2 个估计量，而全协方差模型需 n(n+3)/2 个。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">单因素模型与单指数模型的区别是什么？</div><div class="qa-a"><span class="ans-tag">参考答案</span>单因素模型的 F 是任意共同宏观因素的意外波动；单指数模型把 F 具体化为市场指数收益率 r_m，从而可用指数数据与回归直接估计 β 和残差方差。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">为什么分散化无法消除系统风险？</div><div class="qa-a"><span class="ans-tag">参考答案</span>等权重组合的残差方差为平均残差方差除以 n，随 n 增大趋于 0；但系统部分 β²_P σ²_m 与所有证券共同相关，不随证券数量下降，因此组合方差最终收敛到系统风险。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">信息比率在组合构建中起什么作用？</div><div class="qa-a"><span class="ans-tag">参考答案</span>由 S_H² = S_m² + IR² 可知，市场指数组合的夏普比率是既定的，积极组合只能通过提高信息比率 α_A ÷ σ(e_A) 改善整体组合；α 为负的证券应取空头，不允许卖空时剔除。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">证券特征线与证券市场线是同一条线吗？</div><div class="qa-a"><span class="ans-tag">参考答案</span>不是。证券特征线是超额收益对市场超额收益的时间序列回归线，截距 α、斜率 β；证券市场线是均衡状态下期望收益与 β 的横截面关系，截距为无风险利率。</div></div>
+
+</div>
+
+<div class="section" id="section-practice">
+
+<div class="sec-title">练习题</div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">1</div><div>n = 50 时，马科维茨模型与单指数模型各需多少估计量？</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>全协方差模型 n(n+3)/2 = 50×53÷2 = 1325；单指数模型 3n+2 = 152。其中期望收益 50、方差 50、协方差 1225。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">2</div><div>β_i = 1.2、σ_m = 25%、σ_i = 40%。该证券的系统方差与残差方差各是多少？</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>系统方差 = 1.2² × 0.25² = 0.09；总方差 = 0.4² = 0.16；残差方差 = 0.16 − 0.09 = 0.07。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">3</div><div>β_A = 0.8、β_B = 1.5、σ_m = 20%，求两只证券超额收益的协方差。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>Cov(R_A, R_B) = 0.8 × 1.5 × 0.2² = 0.048。残差之间不相关，故协方差只由 β 与市场方差决定。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">4</div><div>HP 回归中 TSS = 0.7162、ESS = 0.3752，求 R² 并解释其含义。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>R² = 0.3752 ÷ 0.7162 = 0.5239。标准普尔 500 指数解释了 HP 超额收益方差约 52%，其余约 48% 为公司特有风险。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">5</div><div>市场组合夏普比率 S_m = 0.4，积极组合 α_A = 3%、残差标准差 σ(e_A) = 6%。最优组合夏普比率是多少？</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>IR = 3% ÷ 6% = 0.5；S_H² = 0.4² + 0.5² = 0.41，S_H ≈ 0.64。积极组合的信息比率提升了整体夏普比率。</div></div>
+
+</div>
+
+<div class="section" id="section-key">
+
+<div class="sec-title">高频考点</div>
+  <div class="card"><ul class="styled">
+    <li>3n+2 与 n(n+3)/2 的估计量对比。</li>
+    <li>σ²_i = β²_i σ²_m + σ²(e_i) 与协方差公式。</li>
+    <li>信息比率、S_H² = S_m² + IR²、九个步骤。</li>
+    <li>α 为负取空头、所有 α 为 0 时市场组合最优。</li>
+  </ul></div>
+  <div class="sec-title">易错辨析</div>
+  <div class="alert alert-red"><strong>F 是因素的意外波动，不是因素水平值。</strong>E(F) = 0，模型中的 βF 表示非预期冲击带来的收益。</div>
+  <div class="alert alert-gold"><strong>SCL 与 SML 不是同一条线。</strong>前者是时间序列回归，后者是均衡定价关系。</div>
+  <div class="alert alert-blue"><strong>指数模型理论上不如全协方差模型，但估计误差更小。</strong>累积误差可能使全协方差模型的实际组合反而更差。</div>
+
+</div>
+
+<div class="section" id="section-pdf">
+
+<div class="sec-title">原始资料</div>
+<div class="pdf-block">
+  <div class="pdf-head">
+    <div class="pdf-name">📄 Index Models</div>
+    <div class="pdf-actions">
+      <a class="pdf-btn" href="../../课件原件/8%20Index%20Models.pdf" target="_blank" rel="noopener">↗ 新窗口打开</a>
+      <a class="pdf-btn primary" href="../../课件原件/8%20Index%20Models.pdf" download="8 Index Models.pdf">↓ 下载 PDF</a>
+    </div>
+  </div>
+  <div class="pdf-slot" data-pdf="../../课件原件/8%20Index%20Models.pdf" data-title="Index Models"></div>
+</div>
+
+</div>
+</div>
+<script>
+
+  // 按需创建预览框架，避免一次性加载全部文件
+  function ensurePdfLoaded(sectionEl){
+    if(!sectionEl) return;
+    sectionEl.querySelectorAll('.pdf-slot').forEach(function(slot){
+      if(slot.classList.contains('loaded')) return;
+      var src = slot.dataset.pdf;
+      if(!src) return;
+      var f = document.createElement('iframe');
+      f.className = 'pdf-viewer';
+      f.src = src;
+      f.title = slot.dataset.title || 'PDF 预览';
+      f.loading = 'lazy';
+      slot.appendChild(f);
+      slot.classList.add('loaded');
+    });
+  }
+  function switchTab(id){
+    document.querySelectorAll('.section').forEach(function(s){ s.classList.toggle('active', s.id === 'section-'+id); });
+    document.querySelectorAll('.nav-tab').forEach(function(t){ t.classList.toggle('active', t.dataset.tab === id); });
+    ensurePdfLoaded(document.getElementById('section-'+id));
+    window.scrollTo(0,0);
+    try { parent.postMessage({type:'unitTab', tab:id}, '*'); } catch(e) {}
+  }
+  document.addEventListener('DOMContentLoaded', function(){
+    var s = document.querySelector('.section.active');
+    if(s) ensurePdfLoaded(s);
+  });
+  function toggleAns(el){
+    var a = el.nextElementSibling;
+    if(!a) return;
+    var open = a.classList.toggle('open');
+    if(el.parentElement) el.parentElement.classList.toggle('open', open);
+  }
+
+</script>
+</body>
+</html>

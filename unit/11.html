@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>第11章 有效市场假说与行为金融（Market Efficiency and Behavioral Finance）</title>
+  <link rel="stylesheet" href="../unit.css">
+</head>
+<body data-unit-id="11">
+  <header class="chapter-hero">
+    <div class="chapter-hero-inner">
+      <div class="hero-top-row">
+        <span class="chapter-kicker">第11章 · 市场效率与行为金融篇</span>
+        <span class="hero-star-pill s3">★★★ 选择题高频 · 有效市场可考简答</span>
+      </div>
+      <h1>第11章 有效市场假说与行为金融（Market Efficiency and Behavioral Finance）</h1>
+      <div class="hero-tags"><span class="hero-tag">[有效市场假说, 随机漫步, 市场异象, 行为金融]</span></div>
+    </div>
+  </header>
+
+  <div class="nav-bar-wrap">
+    <div class="nav-bar-inner">
+      <div class="nav-tabs">
+        <button class="nav-tab active" type="button" data-target="tab1">📋 核心考点总览</button>
+<button class="nav-tab" type="button" data-target="tab2">🎯 随机漫步与有效市场假说</button>
+<button class="nav-tab" type="button" data-target="tab3">📊 三种有效市场形态与实证检验</button>
+<button class="nav-tab" type="button" data-target="tab4">🧠 行为金融学：非理性来源与套利限制</button>
+<button class="nav-tab" type="button" data-target="tab5">✏️ 模拟自测题</button>
+<button class="nav-tab" type="button" data-target="raw-materials">📄 原始课件</button>
+      </div>
+      <div class="star-filter" aria-label="按重要程度筛选考点">
+        <span class="star-filter-label">星级筛选：</span>
+        <button class="filter-btn active" type="button" data-min="0">全部考点</button>
+        <button class="filter-btn" type="button" data-min="4">★★★★+</button>
+        <button class="filter-btn" type="button" data-min="5">★★★★★</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="page-wrap">
+    <section class="section active" id="section-tab1">
+<article class="card">
+  <div class="card-header">
+    <h2>全章知识框架导图</h2>
+  </div>
+  <div class="mermaid-wrap"><div class="mermaid">flowchart LR
+    R[&quot;第11章 有效市场假说与行为金融&quot;] --&gt; A[&quot;随机漫步与EMH基础&quot;]
+    R --&gt; B[&quot;有效市场的三种形态&quot;]
+    R --&gt; C[&quot;实证检验与市场异象&quot;]
+    R --&gt; D[&quot;行为金融学&quot;]
+
+    A --&gt; A1[&quot;随机漫步与股价不可预测&quot;]
+    A --&gt; A2[&quot;EMH定义与竞争来源&quot;]
+    A --&gt; A3[&quot;三道防线与格罗斯曼悖论&quot;]
+
+    B --&gt; B1[&quot;弱式有效：历史交易信息&quot;]
+    B --&gt; B2[&quot;半强式有效：全部公开信息&quot;]
+    B --&gt; B3[&quot;强式有效：公开+内幕信息&quot;]
+
+    C --&gt; C1[&quot;弱式：动量/反转/一月效应&quot;]
+    C --&gt; C2[&quot;半强式：事件研究/规模/BM/PEAD&quot;]
+    C --&gt; C3[&quot;强式：共同基金与内部人交易&quot;]
+
+    D --&gt; D1[&quot;信息处理误差（4类）&quot;]
+    D --&gt; D2[&quot;行为偏误（4类）&quot;]
+    D --&gt; D3[&quot;套利的限制（3类）&quot;]
+
+    classDef root fill:#1e3a5f,stroke:#1e3a5f,color:#ffffff,font-weight:bold
+    classDef s5 fill:#c0392b,stroke:#922b21,color:#ffffff,font-weight:bold
+    classDef s4 fill:#e67e22,stroke:#ba4a00,color:#ffffff
+    classDef s3 fill:#2980b9,stroke:#1f618d,color:#ffffff
+
+    class R root
+    class A1,A2,B1,B2,B3,D1,D2 s5
+    class A3,C1,C2,C3 s4
+    class D3 s3</div></div>
+<div class="callout exam"><p><strong>考情提示</strong>：本章定位为 <strong>★★★（选择题高频 + 有效市场可考简答）</strong>。</p>
+<ol>
+<li><strong>简答题重点</strong>：<strong>随机漫步与有效市场假说（EMH）的定义与内在逻辑</strong>（为何股价随机反而说明市场有效）、<strong>三种有效市场形态</strong>及其与技术分析、基本面分析、内幕交易的对应关系。</li>
+<li><strong>高频选择题重点</strong>：给具体投资情境判断违背了哪种形态的有效市场；<strong>行为金融约占 1 道选择题（≈2 分）</strong>，重点在于精准区分 <strong>信息处理误差（4 种）</strong> 与 <strong>行为偏误（4 种）</strong> 的具体表现。</li>
+</ol></div>
+<div class="table-wrap"><table><thead><tr><th>考点编号</th><th>考点名称</th><th>考频星级</th><th>常考题型</th></tr></thead><tbody><tr><td>考点 1</td><td>随机漫步与有效市场假说定义</td><td>★★★★★</td><td>简答 / 单选</td></tr><tr><td>考点 2</td><td>EMH 的假设条件、三道防线与缺陷</td><td>★★★★</td><td>单选 / 简答</td></tr><tr><td>考点 3</td><td>三类信息集与有效市场假说的三种形态</td><td>★★★★★</td><td>单选 / 简答</td></tr><tr><td>考点 4</td><td>有效市场实证检验与市场异象</td><td>★★★★</td><td>单选</td></tr><tr><td>考点 5</td><td>行为金融：信息处理误差（4 类）</td><td>★★★★★</td><td>单选（高频辨析）</td></tr><tr><td>考点 6</td><td>行为金融：行为偏误（4 类）</td><td>★★★★★</td><td>单选（高频辨析）</td></tr><tr><td>考点 7</td><td>套利的限制与行为金融评价</td><td>★★★</td><td>单选 / 简答</td></tr></tbody></table></div>
+</article>
+</section>
+<section class="section" id="section-tab2">
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点1：随机漫步（Random Walk）与有效市场假说（EMH）定义</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <h4>1. 生活中的有效市场直觉（课件核心案例）</h4>
+<ul>
+<li><strong>王戎识李</strong>：路边李树多子折枝，诸儿竞走取之，唯戎不动，曰“树在道边而多子，此必苦李”。这说明<strong>市场是有效的，想轻松“捡漏”并没有那么容易</strong>。</li>
+<li><strong>马路上捡 100 元钱</strong>：马路上是否有 100 元可捡？三种回答揭示了有效市场理论的三层境界：</li>
+<ol>
+<li><strong>没有</strong>：如果有早就给人捡走了 → 相信 <strong>有效市场假说</strong> 的人的想法；精髓在于 <strong>“没有免费的午餐（No Free Lunch）”</strong>，任何公开的“发财秘籍”都没有普遍意义。</li>
+<li><strong>不知道</strong>：如果人人都以为没有钱而不去低头看，说不定真有 100 元 → 1980 年 <strong>格罗斯曼与斯蒂格里茨悖论（Grossman-Stiglitz Paradox）</strong>：<strong>有效市场的成立以一定程度的市场无效性为前提</strong>；如果市场完全有效，就没有套利者愿意花成本挖掘信息，而无人挖掘信息，市场就不可能有效。市场有效与无效相互排斥又相互依存。</li>
+<li><strong>可能有，但一般人捡不到</strong>：捡钱要冒风险或靠本事 → 说明<strong>套利机会和有利信息的搜集是有成本的</strong>。</li>
+</ol>
+</ul>
+<h4>2. 随机漫步（Random Walk）的含义与数学特征</h4>
+<ul>
+<li><strong>起源与实证发现</strong>：</li>
+<ul>
+<li>1900 年 <strong>巴施里耶（Bachelier）</strong> 在《投机理论》中最早用布朗运动（醉汉随机游走 / 二叉树模型）刻画价格波动，比爱因斯坦 1905 年对布朗运动的数学定义还要早。</li>
+<li>1933 年 <strong>考尔斯（Cowles）</strong> 发现股市预测家无法预测股市；<strong>沃金（Working）</strong> 发现商品价格对数序列呈随机游走。</li>
+<li>1953 年 <strong>莫里斯·肯德尔（Maurice Kendall）</strong> 研究 19 种英国工业股及美棉、小麦价格，惊奇地发现：<strong>股价变化几乎是完全随机的</strong>，下一周的价格等于上一周的价格加上一个随机数，过去的数据无法预测未来涨跌。</li>
+<li>1959 年罗伯特与奥斯本、1965 年萨缪尔森进一步从理论上证明了价格变动的随机性。</li>
+<li>2013 年诺贝尔经济学奖授予 <strong>法玛（Fama）、汉森（Hansen）与席勒（Shiller）</strong>：短期（几天或几周）资产价格不可预测，但长期（三到五年）走势在一定程度上可预测。</li>
+</ul>
+<li><strong>随机游走的数学特征</strong>：</li>
+<ul>
+<li>增量序列的每一项是<strong>独立同分布</strong>的随机变量；</li>
+<li>任意时刻位置随机变量的<strong>均值等于起点位置</strong>，<strong>方差与时间间隔成正比</strong>。</li>
+</ul>
+</ul>
+<h4>3. 为什么股价呈“随机漫步”反而是市场有效的最好佐证？（简答核心！）</h4>
+<ul>
+<li><strong>反证逻辑</strong>：假设股价存在可预测的上涨规律（如“肯德尔方程”预测某股 3 天后涨价），投资者会<strong>立刻蜂拥买入</strong>，导致股价<strong>当即上涨</strong>到目标价位，赚钱机会瞬间消失，后来者只能获得<strong>正常收益率</strong>。</li>
+<li><strong>因果链条</strong>：</li>
+<ol>
+<li><strong>已有信息已完全反映</strong>：任何可用于预测未来表现的已知信息，都已经即刻反映在当前股价之中；</li>
+<li><strong>股价只对“新信息”作出反应</strong>：给定已有信息后，股价变动仅由新到达的信息驱动；</li>
+<li><strong>新信息必然不可预测</strong>：如果新信息是可预测的，它就属于“今天已知信息”并早已被计入价格；</li>
+<li><strong>结论</strong>：新信息随机到达 <span class="math-inline">⇒</span> 股价变动不可预测 <span class="math-inline">⇒</span> 股价呈现 <strong>随机漫步</strong>。因此，<strong>股价的随机性正是市场有效性的最好佐证</strong>。</li>
+</ol>
+<li><strong>有效市场假说（EMH）核心定义</strong>：证券价格已经<strong>充分、迅速地反映了所有可得信息</strong>，证券价格代表其真实内在价值，投资者无法利用已有信息持续获得<strong>超额收益</strong>。</li>
+<li><strong>市场有效性的根本来源</strong>：<strong>投资者的竞争</strong>。正是大量财力雄厚、高薪且有野心的分析师投入时间和金钱搜集并分析信息，彼此激烈竞争，才迫使股价迅速反映所有信息，保证了市场的有效。</li>
+</ul>
+<div class="callout term"><p><strong>术语对照</strong>：<strong>理性预期理论（Rational Expectations，约翰·缪斯 John Muth）</strong> 认为人们对未来的预期等于依据一切可收集信息做出的最优预测；理性预期与有效市场假说都具有自我实现的特征。</p></div>
+</article>
+<article class="card kp-card" data-stars="4">
+  <div class="card-header">
+    <h2>考点2：有效市场假说的假设条件、三道防线与缺陷</h2>
+    <span class="star-badge s4">★★★★ 高频重点</span>
+  </div>
+  <h4>1. EMH 的三大假设条件</h4>
+<ol>
+<li><strong>信息成本为零</strong>；</li>
+<li><strong>完全市场假设</strong>（无交易摩擦、自由进出、价格接受者、无操纵）；</li>
+<li><strong>完全理性假设</strong>。</li>
+</ol>
+<h4>2. EMH 的“三道防线”（逐级放松理性假设）</h4>
+<div class="mermaid-wrap"><div class="mermaid">flowchart LR
+    L1[&quot;第一道防线：所有投资者完全理性，正确评估证券价值&quot;] --&gt; L2[&quot;第二道防线：部分投资者非理性，但交易随机且相互抵消，无系统性偏差&quot;]
+    L2 --&gt; L3[&quot;第三道防线：非理性交易同向偏离，但理性套利者消除价差并将其赶出市场&quot;]
+
+    classDef s5 fill:#c0392b,stroke:#922b21,color:#ffffff,font-weight:bold
+    classDef s4 fill:#e67e22,stroke:#ba4a00,color:#ffffff
+    classDef s3 fill:#2980b9,stroke:#1f618d,color:#ffffff
+    class L1 s3
+    class L2 s4
+    class L3 s5</div></div>
+<ul>
+<li><strong>第一道防线</strong>：市场上所有投资者都是<strong>理性人</strong>，能对证券做出理性估值。</li>
+<li><strong>第二道防线</strong>：即便存在部分非理性投资者，只要其交易是<strong>随机的</strong>，买卖方向彼此<strong>相互抵消</strong>，就不会产生系统性价格偏差。</li>
+<li><strong>第三道防线</strong>：即便非理性交易以<strong>相同方向</strong>偏离理性标准，竞争市场中的<strong>理性套利者</strong>也会通过套利使价格回归基本价值，并使非理性者的财富不断减少直至被赶出市场。（注：行为金融学的<strong>套利限制</strong>正是击破这第三道防线！）</li>
+</ul>
+<h4>3. 有效市场的两大特征</h4>
+<ol>
+<li><strong>市场的无记忆性</strong>：证券价格从一个阶段到下一阶段的变化是随机的，历史涨跌不影响未来。</li>
+<li><strong>市场价格可信赖</strong>：市场价格即当前信息下的公平合理价格（巴菲特在致股东的信中将市场比喻为<em>市场先生 Mr. Market</em>）。</li>
+</ol>
+<h4>4. EMH 的两大缺陷</h4>
+<ul>
+<li><strong>假设缺陷</strong>：本质是建立在完全理性上的完全竞争模型，要求交易客体同质、自由进出、无市场操纵、完全信息，与现实存在差距。</li>
+<li><strong>运用缺陷</strong>：① <strong>格罗斯曼-斯蒂格里茨悖论</strong>（若人人相信市场有效而什么都不做，信息就无法反映到价格中）；② 现实中存在大量与 EMH 相悖的<strong>市场异象</strong>。</li>
+</ul>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-tab3">
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点3：三类信息集与有效市场假说的三种形态</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <h4>1. 三类信息集的层次划分</h4>
+<ul>
+<li><strong>第 Ⅲ 类信息（历史交易信息）</strong>：从证券市场历史交易数据中获得的信息，如<strong>历史股价、成交量、换手率、未平仓量、历史收益率</strong>等（交易软件可直接查看）。</li>
+<li><strong>第 Ⅱ 类信息（所有公开可用信息）</strong>：包含第 Ⅲ 类信息，以及所有已公布的宏观、行业与公司信息，如<strong>美元加息、汇率变动、央行利率与存款准备金率调整、税率与行业补贴政策、公司盈余公告、并购公告、分红公告</strong>等。</li>
+<li><strong>第 Ⅰ 类信息（全部相关信息）</strong>：范围最广，包含第 Ⅱ 类公开信息，以及仅为公司内部人掌握的<strong>私人/内幕信息</strong>。</li>
+</ul>
+<div class="mermaid-wrap"><div class="mermaid">flowchart LR
+    I3[&quot;第III类：历史交易信息&quot;] --&gt; I2[&quot;第II类：全部公开信息&quot;]
+    I2 --&gt; I1[&quot;第I类：公开+内幕信息&quot;]
+    I3 -.-&gt; W[&quot;弱式有效（Weak-Form）&quot;]
+    I2 -.-&gt; S[&quot;半强式有效（Semistrong-Form）&quot;]
+    I1 -.-&gt; ST[&quot;强式有效（Strong-Form）&quot;]
+
+    classDef s5 fill:#c0392b,stroke:#922b21,color:#ffffff,font-weight:bold
+    classDef s4 fill:#e67e22,stroke:#ba4a00,color:#ffffff
+    classDef s3 fill:#2980b9,stroke:#1f618d,color:#ffffff
+    class I1,ST s5
+    class I2,S s4
+    class I3,W s3</div></div>
+<h4>2. 三种有效市场形态核心对比表（期末必背！）</h4>
+<div class="table-wrap"><table><thead><tr><th>形态类型</th><th>价格已充分反映的信息集</th><th>技术分析是否有效</th><th>基本面分析是否有效</th><th>内幕交易是否有效</th></tr></thead><tbody><tr><td><strong>弱式有效（Weak-Form EMH）</strong></td><td>仅<strong>历史交易信息</strong>（股价、成交量等）</td><td><strong>无效</strong></td><td><strong>可能有效</strong></td><td><strong>可能有效</strong></td></tr><tr><td><strong>半强式有效（Semistrong-Form EMH）</strong></td><td>全部<strong>公开可用信息</strong>（历史交易 + 财报、公告、宏观新闻等）</td><td><strong>无效</strong></td><td><strong>无效</strong></td><td><strong>可能有效</strong></td></tr><tr><td><strong>强式有效（Strong-Form EMH）</strong></td><td>全部<strong>公开信息 + 内幕（非公开）信息</strong></td><td><strong>无效</strong></td><td><strong>无效</strong></td><td><strong>无效</strong></td></tr></tbody></table></div>
+<div class="callout warn"><p><strong>易错避坑（高频陷阱！）</strong>：注意区分<strong>信息集包含关系</strong>与<strong>市场有效假说的逻辑包含关系</strong>！</p>
+<ul>
+<li><strong>信息集范围</strong>：历史交易信息（第 Ⅲ 类）<span class="math-inline">\subset</span> 全部公开信息（第 Ⅱ 类）<span class="math-inline">\subset</span> 全部信息（第 Ⅰ 类）。</li>
+<li><strong>假说成立的逻辑包含关系</strong>：<strong>强式有效 <span class="math-inline">\subset</span> 半强式有效 <span class="math-inline">\subset</span> 弱式有效</strong>。即<strong>强式有效要求最苛刻</strong>：若市场是强式有效的，则必然是半强式有效和弱式有效的；反之，若市场是弱式有效的，<strong>不一定</strong>是半强式或强式有效的！</li>
+</ul></div>
+<h4>3. 课件课堂思考题精解</h4>
+<ol>
+<li><strong>某公司经理投资自家公司股票获得高额超额收益，是否违背弱式有效？是否违背强式有效？</strong></li>
+<ul>
+<li><strong>解析</strong>：公司经理掌握非公开的<strong>内幕信息</strong>。他凭借内幕信息获利，直接违背了<strong>强式有效市场假说</strong>；但并未利用历史价量规律获利，因此<strong>不违背弱式有效市场假说</strong>（也不违背半强式有效）。</li>
+</ul>
+<li><strong>如果弱式有效成立，强式有效一定成立吗？强式有效是否暗含弱式有效？</strong></li>
+<ul>
+<li><strong>解析</strong>：弱式有效成立<strong>不能</strong>推出强式有效成立；但<strong>强式有效成立必然暗含半强式有效和弱式有效成立</strong>。</li>
+</ul>
+</ol>
+<h4>4. EMH 对投资策略的指导意义</h4>
+<ul>
+<li><strong>积极投资者（不相信市场有效）</strong>：</li>
+<ul>
+<li><strong>技术分析（Technical Analysis）</strong>：又称<em>图表分析（Chart Analysts）</em>，鼻祖为<strong>查尔斯·道</strong>（《华尔街日报》创始人、道琼斯指数发明者、<strong>道氏理论</strong>）。本质是寻找历史股价周期与预测模式，前提是股价对供求反应迟钝——与<strong>弱式有效</strong>相悖。</li>
+<li><strong>基本面分析（Fundamental Analysis）</strong>：分析影响公司未来现金流的全部因素（盈利、红利、利率预期、风险），通过<strong>未来现金流折现估值</strong>并与市价对比以寻找错配股票——与<strong>半强式有效</strong>相悖。</li>
+<li><em>辩证关系</em>：正是积极投资者开展技术与基本面研究，才促成了市场的有效！</li>
+</ul>
+<li><strong>消极投资者（相信市场有效）</strong>：</li>
+<ul>
+<li>既然市价已反映真实价值，无需费力选股；但单只股票无法分散<strong>非系统风险</strong>，因此消极投资需求直接催生了<strong>指数基金（Index Funds）</strong>（低成本买入并持有市场组合）。</li>
+</ul>
+</ul>
+</article>
+<article class="card kp-card" data-stars="4">
+  <div class="card-header">
+    <h2>考点4：有效市场的实证检验与市场异象</h2>
+    <span class="star-badge s4">★★★★ 高频重点</span>
+  </div>
+  <div class="table-wrap"><table><thead><tr><th>检验层次</th><th>核心检验方法</th><th>支持 EMH 的证据</th><th>违背 EMH 的<strong>市场异象（Anomalies）</strong></th></tr></thead><tbody><tr><td><strong>弱式有效检验</strong></td><td>历史收益率序列自相关、价格/交易量范式检验</td><td>早期肯德尔等发现股价短期近似随机漫步</td><td><strong>短期动量效应</strong>（过去赢家短期继续赢）、<strong>长期反转效应</strong>（长期赢家转为输家）、<strong>周一效应</strong>、<strong>一月效应 / 小公司一月效应</strong>（1 月收益率显著高于其他月份）</td></tr><tr><td><strong>半强式有效检验</strong></td><td><strong>事件研究法（Event Study）</strong>（计算公开消息公布后的<strong>累计超额收益率 CAR</strong>）、组合排序法</td><td>多数重大公开消息（如并购、拆股、加息）公布瞬间股价即迅速调整到位</td><td><strong>规模效应（小公司效应）</strong>、<strong>账面市值比效应（BM 效应，高账面市值比/价值股超额收益，对应 Fama-French 三因素）</strong>、<strong>忽略公司效应</strong>、<strong>公司更名效应</strong>、<strong>盈余公告后漂移（PEAD）</strong>（利好公布后股价仍持续缓慢上涨）</td></tr><tr><td><strong>强式有效检验</strong></td><td>① <strong>共同基金绩效评估</strong>；② <strong>内部人交易事件研究</strong></td><td>美国大多数共同基金长期跑不赢指数基金（且大基金不如小基金、高换手不如低换手、收佣金/高管理费更差）</td><td><strong>内部人交易（Jeffrey F. Jaffe 研究）</strong>：利用 SEC《内部人交易官方摘要》6 年数据发现，内部人确实拥有信息优势并获超额利润（<strong>拒绝严格强式有效</strong>），但信息不对称程度不大且内部信息很快传开</td></tr></tbody></table></div>
+<div class="callout term"><p><strong>术语对照</strong>：</p>
+<ul>
+<li><strong>内部人（Insider）</strong>：如董事长、持有公司 <strong>10% 以上</strong>股份的股东及能获取内部消息的公司高管。</li>
+<li><strong>1934 年《证券交易法案》</strong>：禁止内部人在持有本公司股票<strong>不足 6 个月</strong>时通过交易获利（短线交易归入权）；持有<strong>超过 6 个月</strong>则允许保留合法交易利润。</li>
+<li><strong>异象的本质争议（课件延伸）</strong>：① <strong>风险补偿 vs 定价错误</strong>（例如小公司效应、账面市值比效应究竟是市场无效，还是对未捕捉系统风险的合理补偿？）；② <strong>联合检验问题（Joint Hypothesis Problem）</strong>——检验市场是否有效必须依赖某个定价模型（如 CAPM）计算“正常收益率”，一旦出现超额收益，无法区分是<strong>市场无效</strong>还是<strong>定价模型本身错误</strong>。</li>
+</ul></div>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-tab4">
+<div class="card"><div class="callout exam"><p><strong>考情提示</strong>：行为金融学建立在两大支柱之上——① <strong>投资者非理性</strong>（分为<strong>信息处理误差</strong>与<strong>行为偏误</strong>两大来源），② <strong>套利的限制</strong>（解释为何理性套利者无法迅速消除价格偏离）。期末约考 1 道选择题，务必精准区分下列 8 种具体心理现象的关键词！</p></div></div>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点5：信息处理误差（Information Processing Errors）</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <p><strong>核心含义</strong>：投资者无法正确处理信息，从而<strong>不能正确推断未来收益的概率分布</strong>。</p>
+<div class="table-wrap"><table><thead><tr><th>具体类型</th><th>英文原名</th><th>核心定义与机制</th><th>考试高频情境关键词</th></tr></thead><tbody><tr><td><strong>1. 预测错误</strong></td><td>Forecasting Errors</td><td><strong>过度依赖近期经验</strong>而非先验信念，在信息不确定时做出<strong>极端预测</strong></td><td>看到公司近两年业绩高增长，就极端外推其未来十年高增长</td></tr><tr><td><strong>2. 过度自信</strong></td><td>Overconfidence</td><td><strong>高估自己信念和预测的准确性</strong>，高估自身投资能力</td><td>散户（尤其是男性投资者）频繁买卖、<strong>过度交易、高换手率</strong>，坚信自己能打败市场</td></tr><tr><td><strong>3. 保守偏差</strong></td><td>Conservatism</td><td>对新信息、新事件的<strong>信念更新过慢、反应迟钝</strong></td><td>公司发布超预期盈余公告后，投资者迟迟不愿修正原有看法，引发<strong>盈余公告后漂移（PEAD）</strong></td></tr><tr><td><strong>4. 样本规模忽视与代表性偏差</strong></td><td>Sample Size Neglect &amp; Representativeness</td><td>忽视样本量大小，<strong>理所当然地认为小样本能够代表总体</strong></td><td>仅凭某基金经理连续 2 年业绩优秀，就认定其具有卓越投资能力</td></tr></tbody></table></div>
+<div class="callout warn"><p><strong>易错避坑</strong>：对比<strong>预测错误 / 代表性偏差</strong>与<strong>保守偏差</strong>——前者是对短期新近信息<strong>反应过度（Overreaction）</strong>，后者是对新信息<strong>反应不足（Underreaction）</strong>！</p></div>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点6：行为偏误（Behavioral Biases）</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <p><strong>核心含义</strong>：即使信息处理过程完全正确，人们在<strong>利用信息做决策</strong>时仍会系统性偏离理性。</p>
+<h4>1. 前三种核心行为偏误</h4>
+<div class="table-wrap"><table><thead><tr><th>具体类型</th><th>英文原名</th><th>核心定义与机制</th><th>课件经典案例 / 考试情境</th></tr></thead><tbody><tr><td><strong>1. 框定偏差</strong></td><td>(Psychological) Framing</td><td>决策受到<strong>选项描述（呈现）方式</strong>的影响</td><td>贷款合同写成<strong>货币条款（5% 利息）</strong>与写成<strong>实物条款（3% 利息 + 通胀率）</strong>，即便通胀为 2%，人们感受与决策仍不同</td></tr><tr><td><strong>2. 心理账户</strong></td><td>Mental Accounting</td><td>框定偏差的一种特殊形式，人们将资金与决策<strong>人为分割到不同心理隔间</strong></td><td><strong>UME 电影票案例</strong>：花 80 元买两张 40 元电影票在路上弄丢，多数人<strong>不愿</strong>再花 80 元重买；但若预约取票付款、到现场发现丢了 80 元现金，多数人<strong>愿意</strong>再掏 80 元买票（把“电影票账户”与“现金账户”分开）。投资中表现为“只愿花股息，不愿动本金”</td></tr><tr><td><strong>3. 后悔规避</strong></td><td>Regret Avoidance</td><td><strong>不依惯例</strong>进行决策并导致不利结果时，会比按惯例决策亏钱<strong>更后悔、更自责</strong></td><td>买知名大蓝筹亏钱容易原谅自己（“大家都买”），买冷门小盘股亏钱则追悔莫及 → 助长<strong>羊群效应</strong>、不愿割肉卖出亏损股票（处置效应）</td></tr></tbody></table></div>
+<h4>2. 前景理论（Prospect Theory，Kahneman &amp; Tversky, 1979）</h4>
+<p><strong>核心贡献</strong>：修正了传统金融理论中对“理性风险厌恶型投资者”的描述，做了两大核心替代：</p>
+<ol>
+<li><strong>用“价值函数（Value Function）”替代传统“效用函数（Utility Function）”</strong>：</li>
+<ul>
+<li>传统效用函数以<strong>最终财富水平 <span class="math-inline">W</span></strong> 为自变量，全程凹形（边际效用递减，处处风险厌恶）。</li>
+<li>前景理论的价值函数以<strong>参考点（Reference Point，如买入成本价）</strong>为中心，关注的是<strong>相对收益与损失</strong>：</li>
+<ul>
+<li><strong>收益区（参考点右侧）</strong>：曲线呈<strong>凹形（Concave）</strong> <span class="math-inline">⇒</span> 投资者表现为<strong>风险厌恶（见好就收）</strong>；</li>
+<li><strong>损失区（参考点左侧）</strong>：曲线呈<strong>凸形（Convex）</strong> <span class="math-inline">⇒</span> 投资者表现为<strong>风险偏好（亏了想搏一把回本）</strong>；</li>
+<li><strong>损失厌恶（Loss Aversion）</strong>：在参考点附近，<strong>损失区的斜率远陡于收益区</strong>，即损失一单位带来的痛苦远大于获得同等收益带来的快乐，整体呈不对称的 <strong>S 型曲线</strong>。</li>
+</ul>
+</ul>
+<li><strong>用“权重函数（Weighting Function）”替代客观“概率”</strong>：</li>
+<ul>
+<li>人们在思维中会<strong>扭曲客观概率</strong>，心理上往往只倾向于区分三类概率：<strong>不可能发生（Can't happen）</strong>、<strong>可能发生（Might happen）</strong>、<strong>必然发生（Certain to happen）</strong>。</li>
+<li>具体表现为：<strong>高估极小概率事件</strong>（如买彩票、买航空意外险），同时对中等及高概率事件赋予过低权重，对“100% 确定性”赋予极高溢价。</li>
+</ul>
+<li><strong>阿莱悖论（Allais Paradox）——违背期望效用理论的经典实证</strong>：</li>
+<ul>
+<li><strong>实验 1</strong>：A（25% 概率赢 \<span class="math-inline">3,000，期望值</span>\<span class="math-inline">750</span>） vs B（20% 概率赢 \<span class="math-inline">4,000，期望值</span>\<span class="math-inline">800</span>） <span class="math-inline">⇒</span> 多数人选 <strong>B</strong>。</li>
+<li><strong>实验 2</strong>：C（100% 概率赢 \<span class="math-inline">3,000，期望值</span>\<span class="math-inline">3,000</span>） vs D（80% 概率赢 \<span class="math-inline">4,000，期望值</span>\<span class="math-inline">3,200</span>） <span class="math-inline">⇒</span> 多数人选 <strong>C</strong>。</li>
+<li><strong>矛盾与解释</strong>：实验 2 只是将实验 1 中两个选项的获奖概率同时放大了 4 倍，按传统期望效用理论（独立性公理），选 B 者必选 D。但现实中人们却转向选 C，说明<strong>人在决策时对“结果确定（100%）”的现象过度重视</strong>（确定性效应），这正是权重函数扭曲概率的体现。</li>
+</ul>
+</ol>
+</article>
+<article class="card kp-card" data-stars="3">
+  <div class="card-header">
+    <h2>考点7：套利的限制（Limits to Arbitrage）与行为金融评价</h2>
+    <span class="star-badge s3">★★★ 基础掌握</span>
+  </div>
+  <h4>1. 套利的三大限制（为何理性套利者无法消除错配？）</h4>
+<p>即使理性套利者一眼看穿市场存在错误定价，以下三大限制也会阻止其通过套利让价格立刻回归基本面：</p>
+<ol>
+<li><strong>基本面风险（Fundamental Risk）</strong>：股票价格回归真实价值可能需要<strong>相当长的时间</strong>，在此期间公司基本面可能恶化（或者市场继续非理性偏离，即“市场保持非理性的时间可能长于你保持偿付能力的时间”）。</li>
+<li><strong>执行成本（Implementation Costs）</strong>：高昂的<strong>交易成本、卖空限制与卖空期限约束</strong>（如融券难、借券成本高、被迫平仓）会严重限制套利活动。</li>
+<li><strong>模型风险（Model Risk）</strong>：套利者可能使用了<strong>错误的估值模型</strong>，导致其误判了资产的真实内在价值。</li>
+</ol>
+<h4>2. 行为金融学的客观评价（课件第 13 页）</h4>
+<ul>
+<li><strong>泡沫与行为经济学</strong>：资产泡沫往往在<strong>破灭之后</strong>才更容易被识别，事前很难精准定价与做空；</li>
+<li><strong>缺乏统一框架</strong>：实证结果并<strong>不支持某单一类型的非理性行为假说</strong>，不同偏差甚至可能推出相反预测（如过度自信推导出反应过度，保守偏差推导出反应不足）；</li>
+<li><strong>学科定位</strong>：行为金融学仍是<strong>相对较新的领域</strong>，对传统 EMH 是重要补充而非完全替代。</li>
+</ul>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-tab5">
+<div class="quiz-toolbar">
+  <span>点击每题下方按钮显示或收起答案</span>
+  <button class="btn-outline" id="toggleAllAnswers" type="button">全部展开答案</button>
+</div>
+<article class="qa-item mcq">
+  <div class="qa-meta"><span class="qa-type">单选题 1 · 随机漫步与有效市场</span></div>
+  <div class="qa-question"><p>如果某股票市场被证实符合有效市场假说（EMH），则关于未来股票价格变动的说法，最准确的是（ ）。</p>
+<p>A. 股价变动呈现明显的周期性，可通过历史 K 线图精准预测 B. 股价变动服从随机漫步，只对不可预测的新信息作出迅速反应 C. 股价长期收益率必然为零，投资者无法获得正收益 D. 任何投资者都无法在单笔交易中获得超过市场平均水平的收益</p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>答案：B</strong> <strong>解析</strong>：有效市场中，所有已知信息已即刻反映在当前股价中，股价仅随不可预测的新信息波动，因此呈现<strong>随机漫步</strong>（B 正确）。A 违背弱式有效；C 混淆了“超额收益为零”与“总收益为零”（投资者仍可获得与风险匹配的正常收益）；D 错误，有效市场允许凭运气在单笔交易中跑赢大盘，只是无法<strong>持续、系统地</strong>利用已有信息获取超额收益。</p></div>
+</article>
+<article class="qa-item mcq">
+  <div class="qa-meta"><span class="qa-type">单选题 2 · 格罗斯曼-斯蒂格里茨悖论</span></div>
+  <div class="qa-question"><p>课堂讨论“马路上有没有 100 元可捡”时，如果有人回答：“不知道，因为如果人人都相信有效市场而认定地上没钱、从不低头看，说不定真有 100 元钱。”这一观点最贴近下列哪项理论？（ ）</p>
+<p>A. 阿莱悖论 B. 格罗斯曼-斯蒂格里茨悖论 C. 道氏理论 D. 理性预期理论</p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>答案：B</strong> <strong>解析</strong>：<strong>格罗斯曼-斯蒂格里茨悖论（Grossman-Stiglitz Paradox）</strong>指出：有效市场的成立以一定程度的无效性为前提；如果市场绝对有效，就无人愿意耗费成本去搜集和分析信息，而一旦无人挖掘信息，市场就不可能保持有效。</p></div>
+</article>
+<article class="qa-item mcq">
+  <div class="qa-meta"><span class="qa-type">单选题 3 · 有效市场形态情境判断 1</span></div>
+  <div class="qa-question"><p>某投资者通过深入研究上市公司公开披露的年报、宏观利率政策与行业竞争格局，持续获得了显著的风险调整后超额收益。这一现象直接违背了（ ）。</p>
+<p>A. 仅违背弱式有效市场假说 B. 违背半强式有效和强式有效市场假说，但不一定违背弱式有效 C. 仅违背强式有效市场假说 D. 违背弱式有效，但不违背半强式有效</p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>答案：B</strong> <strong>解析</strong>：年报、宏观政策和行业格局均属于<strong>公开可用信息（基本面分析）</strong>。利用公开信息持续获利，直接违背<strong>半强式有效</strong>；又因为强式有效必然包含半强式有效，因此也违背<strong>强式有效</strong>。由于该策略未使用历史交易价量规律，不一定违背弱式有效。</p></div>
+</article>
+<article class="qa-item mcq">
+  <div class="qa-meta"><span class="qa-type">单选题 4 · 有效市场形态情境判断 2</span></div>
+  <div class="qa-question"><p>某上市公司董事长在重大并购重组消息正式公告前，暗中买入本公司股票并在公告后大赚一笔。这一事实最直接地违背了（ ）。</p>
+<p>A. 弱式有效市场假说 B. 半强式有效市场假说 C. 强式有效市场假说 D. 随机漫步假说</p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>答案：C</strong> <strong>解析</strong>：董事长利用的是尚未公开的<strong>内幕信息</strong>，凭内幕信息获取超额收益直接违背<strong>强式有效市场假说</strong>，但并不违背弱式有效或半强式有效市场假说。</p></div>
+</article>
+<article class="qa-item mcq">
+  <div class="qa-meta"><span class="qa-type">单选题 5 · 市场异象与有效市场</span></div>
+  <div class="qa-question"><p>下列市场异象中，主要用来检验并挑战<strong>弱式有效市场假说</strong>的是（ ）。</p>
+<p>A. 盈余公告后漂移（PEAD） B. 内部人交易获取超额利润 C. 短期动量效应与一月效应 D. 公司更名效应与账面市值比效应</p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>答案：C</strong> <strong>解析</strong>：短期动量效应、长期反转效应、周一效应与一月效应均基于<strong>历史价格/收益率时间序列规律</strong>，属于<strong>弱式有效</strong>检验；A、D 基于公开信息，属于半强式有效检验；B 基于非公开内幕信息，属于强式有效检验。</p></div>
+</article>
+<article class="qa-item mcq">
+  <div class="qa-meta"><span class="qa-type">单选题 6 · 信息处理误差精准辨析</span></div>
+  <div class="qa-question"><p>某科技公司发布了一份远超市场预期的季度盈利公告，但许多投资者固守对该公司的旧有印象，迟迟不愿上调盈利预期，导致该公司股价在公告后数月内持续缓慢上涨（PEAD）。从行为金融学的角度看，这主要源于投资者的（ ）。</p>
+<p>A. 过度自信（Overconfidence） B. 保守偏差（Conservatism） C. 样本规模忽视（Sample Size Neglect） D. 后悔规避（Regret Avoidance）</p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>答案：B</strong> <strong>解析</strong>：<strong>保守偏差</strong>属于信息处理误差，指投资者对新信息、新事件的反应过慢、信念更新不足，正是解释盈余公告后漂移（PEAD）的经典行为金融机制。</p></div>
+</article>
+<article class="qa-item mcq">
+  <div class="qa-meta"><span class="qa-type">单选题 7 · 行为偏误与前景理论辨析</span></div>
+  <div class="qa-question"><p>某投资者以 20 元买入一只股票，当股价涨到 24 元时，他担心利润回吐便急忙落袋为安；而另一只同样 20 元买入的股票跌到 16 元时，他却拒绝止损，宁愿冒更大风险继续持有以期回本。这种“赚了怕风险、亏了爱赌博”的行为最符合下列哪项理论？（ ）</p>
+<p>A. 前景理论（Prospect Theory） B. 样本代表性偏差（Representativeness） C. 框定偏差中的货币幻觉 D. 过度自信（Overconfidence）</p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>答案：A</strong> <strong>解析</strong>：<strong>前景理论</strong>的价值函数以买入成本为<strong>参考点</strong>：在<strong>收益区（凹形）表现为风险厌恶</strong>（见好就收），在<strong>损失区（凸形）表现为风险偏好</strong>（亏了赌回本），完美解释了题干中的不对称风险态度。</p></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">简答题 1 · 有效市场假说核心逻辑与三种形态</span></div>
+  <div class="qa-question"><p>请简述有效市场假说（EMH）的核心含义，说明为什么“股价呈随机漫步”反而是市场有效的佐证，并阐述有效市场的三种形态及其与技术分析、基本面分析和内幕交易的关系。</p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案与采分点</strong>：</p>
+<ol>
+<li><strong>EMH 核心含义（2 分）</strong>：证券价格已经<strong>充分、迅速地反映了所有可得信息</strong>，市场价格代表证券真实内在价值，投资者无法凭借已有信息持续获得超额收益。</li>
+<li><strong>为何股价随机漫步是市场有效的佐证（3 分）</strong>：</li>
+<ul>
+<li>若股价存在可预测的规律，竞争性市场中的投资者会立刻蜂拥买入或卖出，使价格瞬间调整到位，赚钱机会消失；</li>
+<li>因此，所有可预测的已知信息都已反映在当前价格中，股价未来变动只能由<strong>新到达的信息</strong>驱动；</li>
+<li>新信息必然是不可预测的（否则就是已知信息），故股价随新信息随机变动、呈现<strong>随机漫步</strong>。这恰恰证明了市场对信息反应极快、高度有效。</li>
+</ul>
+<li><strong>三种有效市场形态及与投资分析的关系（5 分）</strong>：</li>
+<ul>
+<li><strong>弱式有效</strong>：股价反映所有<strong>历史交易信息</strong>（价格、成交量等） <span class="math-inline">⇒</span> <strong>技术分析无效</strong>，基本面分析与内幕信息可能有效；</li>
+<li><strong>半强式有效</strong>：股价反映所有<strong>公开可用信息</strong>（历史交易 + 财报、公告、宏观政策等） <span class="math-inline">⇒</span> <strong>技术分析与基本面分析均无效</strong>，仅内幕信息可能有效；</li>
+<li><strong>强式有效</strong>：股价反映所有<strong>公开信息及非公开内幕信息</strong> <span class="math-inline">⇒</span> <strong>技术分析、基本面分析与内幕交易均无效</strong>；</li>
+<li><strong>包含关系</strong>：强式有效 <span class="math-inline">\subset</span> 半强式有效 <span class="math-inline">\subset</span> 弱式有效（强式成立必然推出半强式与弱式成立）。</li>
+</ul>
+</ol></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">简答题 2 · 行为金融的非理性来源与套利限制</span></div>
+  <div class="qa-question"><p>行为金融学从哪两个层面挑战了传统有效市场假说？请分别列举投资者非理性的两大来源（及其具体表现）以及套利的三大限制。</p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案与采分点</strong>：</p>
+<ol>
+<li><strong>挑战的两个核心层面（2 分）</strong>：① 投资者并非完全理性（击破 EMH 第一、二道防线）；② 现实中存在套利限制，理性套利者无法彻底消除非理性定价偏差（击破 EMH 第三道防线）。</li>
+<li><strong>投资者非理性的两大来源（5 分）</strong>：</li>
+<ul>
+<li><strong>信息处理误差（无法正确推断未来收益的概率分布）</strong>：① <strong>预测错误</strong>（过度依赖近期经历做出极端预测）；② <strong>过度自信</strong>（高估自身预测准确性与能力）；③ <strong>保守偏差</strong>（对新信息更新过慢）；④ <strong>样本规模忽视与代表性偏差</strong>（误把小样本代表总体）。</li>
+<li><strong>行为偏误（即使信息处理完美，决策仍不理性）</strong>：① <strong>框定偏差</strong>（决策受选项描述方式影响）；② <strong>心理账户</strong>（将资金与决策人为分割，如丢电影票 vs 丢现金）；③ <strong>后悔规避</strong>（不依惯例决策失败时更后悔）；④ <strong>前景理论</strong>（以参考点为中心的 S 型价值函数：收益区风险厌恶、损失区风险偏好、损失厌恶；以及扭曲概率的权重函数）。</li>
+</ul>
+<li><strong>套利的三大限制（3 分）</strong>：</li>
+<ul>
+<li><strong>基本面风险</strong>：价格回归真实价值可能耗时极长，期间基本面可能发生变化；</li>
+<li><strong>执行成本</strong>：交易成本、卖空限制与卖空期限阻碍套利；</li>
+<li><strong>模型风险</strong>：套利者可能使用了错误的估值模型而误判错配。</li>
+</ul>
+</ol></div>
+</article>
+</section>
+<section class="section" id="section-raw-materials">
+<div class="pdf-block">
+  <div class="pdf-head">
+    <div class="pdf-name">📄 第十一章 有效市场假说（原始课件）</div>
+    <div class="pdf-actions">
+      <a class="pdf-btn" href="../%E8%AF%BE%E4%BB%B6%E5%8E%9F%E4%BB%B6/11%20Market%20Efficiency%20and%20Behavioral%20Finance.pdf" target="_blank" rel="noopener">↗ 新窗口打开</a>
+      <a class="pdf-btn primary" href="../%E8%AF%BE%E4%BB%B6%E5%8E%9F%E4%BB%B6/11%20Market%20Efficiency%20and%20Behavioral%20Finance.pdf" download="11 Market Efficiency and Behavioral Finance.pdf">↓ 下载 PDF</a>
+    </div>
+  </div>
+  <iframe class="pdf-viewer" data-src="../%E8%AF%BE%E4%BB%B6%E5%8E%9F%E4%BB%B6/11%20Market%20Efficiency%20and%20Behavioral%20Finance.pdf" title="第十一章 有效市场假说（原始课件）"></iframe>
+</div>
+<div class="pdf-block">
+  <div class="pdf-head">
+    <div class="pdf-name">📄 第十一章 行为金融（原始课件）</div>
+    <div class="pdf-actions">
+      <a class="pdf-btn" href="../%E8%AF%BE%E4%BB%B6%E5%8E%9F%E4%BB%B6/11%20Behavioral%20Finance.pdf" target="_blank" rel="noopener">↗ 新窗口打开</a>
+      <a class="pdf-btn primary" href="../%E8%AF%BE%E4%BB%B6%E5%8E%9F%E4%BB%B6/11%20Behavioral%20Finance.pdf" download="11 Behavioral Finance.pdf">↓ 下载 PDF</a>
+    </div>
+  </div>
+  <iframe class="pdf-viewer" data-src="../%E8%AF%BE%E4%BB%B6%E5%8E%9F%E4%BB%B6/11%20Behavioral%20Finance.pdf" title="第十一章 行为金融（原始课件）"></iframe>
+</div>
+</section>
+  </main>
+
+  <footer class="chapter-footer">
+    <div class="review-bar">
+      <button class="review-btn" id="markReviewedBtn" type="button">☐ 标记本章已复习完成</button>
+    </div>
+  </footer>
+
+  <script src="../vendor/mermaid.min.js"></script>
+  <script src="../unit.js"></script>
+</body>
+</html>

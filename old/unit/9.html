@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>资本资产定价模型 · 投资学复习资料</title>
+<style>
+
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;600&display=swap');
+  :root {
+    --ink:#1a1410; --red:#c0392b; --red-light:#f9edec;
+    --gold:#a07800; --gold-light:#fdf8e8;
+    --blue:#1a4a7a; --blue-light:#eaf1f8;
+    --green:#1a5c3a; --green-light:#eaf5ef;
+    --border:#d4c8b8; --bg:#faf8f4; --paper:#fffefb;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Noto Sans SC','PingFang SC',sans-serif; background:var(--bg); color:var(--ink); font-size:15px; line-height:1.85; }
+  .header { background:linear-gradient(135deg,#1a3a5c 0%,#1a4a7a 60%,#2a5a8a 100%); color:#fff; padding:44px 48px 34px; position:relative; overflow:hidden; }
+  .header::before { content:''; position:absolute; top:-50px; right:-50px; width:260px; height:260px; border-radius:50%; background:rgba(255,255,255,.05); }
+  .header::after { content:''; position:absolute; bottom:-70px; left:80px; width:180px; height:180px; border-radius:50%; background:rgba(255,255,255,.04); }
+  .header .chapter-tag { font-size:11px; letter-spacing:4px; color:rgba(255,255,255,.6); margin-bottom:11px; text-transform:uppercase; }
+  .header h1 { font-family:'Noto Serif SC',serif; font-size:29px; font-weight:700; letter-spacing:2px; position:relative; }
+  .header .subtitle { margin-top:9px; color:rgba(255,255,255,.68); font-size:13px; letter-spacing:1px; position:relative; }
+  .nav { display:flex; background:var(--paper); border-bottom:2px solid var(--border); padding:0 30px; overflow-x:auto; gap:2px; position:sticky; top:0; z-index:20; }
+  .nav-tab { padding:13px 17px; font-size:13px; font-weight:500; color:#999; cursor:pointer; border-bottom:3px solid transparent; white-space:nowrap; transition:color .2s,border-color .2s; margin-bottom:-2px; user-select:none; }
+  .nav-tab:hover { color:var(--blue); }
+  .nav-tab.active { color:var(--blue); border-bottom-color:var(--red); font-weight:600; }
+  .main { max-width:960px; margin:0 auto; padding:34px 24px 100px; }
+  .section { display:none; }
+  .section.active { display:block; }
+  .sec-title { font-family:'Noto Serif SC',serif; font-size:18px; font-weight:700; color:var(--blue); border-left:4px solid var(--red); padding-left:14px; margin:34px 0 16px; }
+  .sec-title:first-child { margin-top:0; }
+  .sub-title { font-size:14px; font-weight:600; color:var(--ink); margin:18px 0 9px; padding-left:10px; border-left:3px solid var(--gold); }
+  p { margin:9px 0; font-size:14px; line-height:1.9; }
+  .lead { font-size:14.5px; color:#444; background:var(--blue-light); border-left:4px solid var(--blue); border-radius:0 6px 6px 0; padding:13px 17px; margin:14px 0 20px; }
+  .card { background:var(--paper); border:1px solid var(--border); border-radius:8px; padding:18px 22px; margin-bottom:15px; }
+  .card-title { font-weight:600; font-size:15px; margin-bottom:10px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .badge { display:inline-block; padding:2px 9px; border-radius:20px; font-size:11px; font-weight:600; letter-spacing:.3px; flex-shrink:0; }
+  .badge-red { background:var(--red-light); color:var(--red); }
+  .badge-gold { background:var(--gold-light); color:var(--gold); }
+  .badge-blue { background:var(--blue-light); color:var(--blue); }
+  .badge-green { background:var(--green-light); color:var(--green); }
+  .badge-grey { background:#eeeae4; color:#6b6257; }
+  .concept-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:16px; }
+  .concept-item { background:var(--paper); border:1px solid var(--border); border-radius:6px; padding:13px 16px; }
+  .concept-item .term { font-weight:600; color:var(--blue); font-size:13.5px; margin-bottom:5px; }
+  .concept-item .def { font-size:13px; color:#555; line-height:1.78; }
+  .concept-item .def em { color:var(--red); font-style:normal; font-weight:600; }
+  .keypoint { display:flex; gap:12px; margin-bottom:11px; align-items:flex-start; }
+  .keypoint-num { flex-shrink:0; width:24px; height:24px; background:var(--red); color:#fff; border-radius:50%; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  .keypoint-num.blue { background:var(--blue); } .keypoint-num.gold { background:var(--gold); } .keypoint-num.green { background:var(--green); }
+  .keypoint-body { flex:1; font-size:14px; line-height:1.8; }
+  .keypoint-body strong { color:var(--red); }
+  .formula-box { background:#f2f6fb; border:1px solid #c2d3e8; border-left:4px solid var(--blue); border-radius:6px; padding:13px 17px; margin:12px 0; }
+  .formula-name { font-size:11px; color:var(--blue); font-weight:700; letter-spacing:1.3px; margin-bottom:6px; }
+  .formula-body { font-family:'Noto Serif SC','Courier New',serif; font-size:14.5px; color:var(--ink); line-height:2; white-space:pre-wrap; }
+  .formula-note { font-size:12.5px; color:#666; margin-top:7px; line-height:1.8; }
+  pre.eq { font-family:Consolas,'Courier New',monospace; font-size:13px; line-height:1.85; background:#f7f9fc; border:1px dashed #c2d3e8; border-radius:6px; padding:12px 15px; overflow-x:auto; margin:10px 0; color:#1a3550; }
+  .alert { border-radius:6px; padding:12px 16px; margin:12px 0; font-size:13.5px; line-height:1.85; }
+  .alert-red { background:var(--red-light); border-left:4px solid var(--red); color:#7a1c12; }
+  .alert-gold { background:var(--gold-light); border-left:4px solid var(--gold); color:#6a4f00; }
+  .alert-green { background:var(--green-light); border-left:4px solid var(--green); color:#0f3d25; }
+  .alert-blue { background:var(--blue-light); border-left:4px solid var(--blue); color:#0f2f54; }
+  table { width:100%; border-collapse:collapse; font-size:13.5px; margin:12px 0; }
+  th { background:var(--blue); color:#fff; padding:9px 12px; text-align:left; font-weight:600; }
+  td { padding:8px 12px; border-bottom:1px solid #e8e0d8; vertical-align:top; line-height:1.75; }
+  tr:nth-child(even) td { background:#f8f7f4; }
+  tr:hover td { background:var(--blue-light); }
+  table.matrix { width:auto; min-width:60%; font-family:Consolas,'Courier New',monospace; text-align:center; }
+  table.matrix th, table.matrix td { text-align:center; padding:6px 10px; }
+  table.matrix th { background:#e6edf5; color:var(--blue); }
+  ul.styled { padding-left:20px; font-size:14px; line-height:1.95; margin:8px 0; }
+  ul.styled li::marker { color:var(--red); }
+  ol.styled { padding-left:22px; font-size:14px; line-height:1.95; margin:8px 0; }
+  ol.styled li::marker { color:var(--blue); font-weight:600; }
+  .qa-item { border:1px solid var(--border); border-radius:8px; margin-bottom:11px; overflow:hidden; }
+  .qa-q { background:#f5f3ef; padding:12px 16px; font-weight:600; font-size:13.5px; cursor:pointer; display:flex; align-items:flex-start; gap:10px; }
+  .qa-q:hover { background:var(--blue-light); }
+  .qa-q::before { content:'Q'; flex-shrink:0; width:22px; height:22px; background:var(--red); color:#fff; border-radius:4px; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; margin-top:1px; }
+  .qa-a { padding:13px 17px; font-size:13.5px; line-height:1.9; color:#333; border-top:1px solid var(--border); background:var(--paper); display:none; }
+  .qa-a.open { display:block; }
+  .qa-a strong { color:var(--blue); }
+  .pq-item { border:1px solid var(--border); border-radius:7px; margin-bottom:10px; overflow:hidden; }
+  .pq-q { padding:11px 15px; font-size:13.5px; cursor:pointer; display:flex; align-items:flex-start; gap:10px; background:#f7f5f1; }
+  .pq-q:hover { background:var(--blue-light); }
+  .pq-q > div:nth-child(2) { flex:1; min-width:0; }
+  .pq-q::after { content:'+'; margin-left:auto; flex-shrink:0; width:20px; height:20px; border:1px solid var(--border); border-radius:4px; background:var(--paper); color:var(--blue); font-size:14px; font-weight:700; line-height:18px; text-align:center; }
+  .pq-item.open .pq-q::after { content:'−'; background:var(--blue); border-color:var(--blue); color:#fff; }
+  .pq-num { flex-shrink:0; min-width:26px; height:22px; background:var(--blue); color:#fff; border-radius:4px; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; padding:0 4px; }
+  .pq-a { padding:10px 16px 12px 52px; font-size:13px; color:#333; border-top:1px dashed var(--border); background:var(--paper); display:none; line-height:1.85; }
+  .pq-a.open { display:block; }
+  .pq-a .ans-tag { display:inline-block; background:var(--green); color:#fff; font-size:11px; font-weight:700; padding:1px 8px; border-radius:3px; margin-right:6px; }
+  .mindmap { background:var(--paper); border:1px solid var(--border); border-radius:8px; padding:20px; margin-bottom:16px; }
+  .mindmap-center { text-align:center; font-family:'Noto Serif SC',serif; font-size:17px; font-weight:700; color:var(--blue); padding-bottom:13px; border-bottom:2px solid var(--border); margin-bottom:16px; }
+  .mindmap-branches { display:grid; grid-template-columns:1fr 1fr; gap:13px; }
+  .branch { border:1px solid var(--border); border-radius:6px; overflow:hidden; }
+  .branch-head { padding:8px 13px; font-weight:600; font-size:13px; }
+  .branch-head.red { background:var(--red); color:#fff; } .branch-head.blue { background:var(--blue); color:#fff; }
+  .branch-head.gold { background:var(--gold); color:#fff; } .branch-head.green { background:var(--green); color:#fff; }
+  .branch-body { padding:9px 13px; font-size:12.5px; color:#444; line-height:1.9; }
+  .branch-body li { list-style:none; padding:1px 0; } .branch-body li::before { content:'› '; color:var(--red); font-weight:700; }
+  .compare-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin:12px 0; }
+  .compare-card { border:1px solid var(--border); border-radius:6px; overflow:hidden; }
+  .compare-head { padding:8px 12px; font-size:13px; font-weight:600; }
+  .compare-head.r { background:var(--red); color:#fff; } .compare-head.b { background:var(--blue); color:#fff; } .compare-head.g { background:var(--green); color:#fff; }
+  .compare-body { padding:10px 12px; font-size:12.5px; color:#444; line-height:1.85; }
+  .compare-body li { list-style:none; padding:1px 0; } .compare-body li::before { content:'· '; color:#999; }
+  .steps { counter-reset:st; margin:12px 0; }
+  .step { position:relative; padding:11px 14px 11px 48px; background:var(--paper); border:1px solid var(--border); border-radius:6px; margin-bottom:8px; font-size:13.5px; line-height:1.8; }
+  .step::before { counter-increment:st; content:counter(st); position:absolute; left:12px; top:11px; width:24px; height:24px; background:var(--blue); color:#fff; border-radius:50%; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  .flow { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:14px 0; }
+  .flow span { background:var(--blue-light); border:1px solid #c2d3e8; color:var(--blue); border-radius:5px; padding:5px 11px; font-size:12.5px; font-weight:600; }
+  .flow i { color:var(--red); font-style:normal; font-weight:700; }
+  .timeline { border-left:3px solid var(--border); margin:14px 0 18px 8px; padding-left:20px; }
+  .tl-item { position:relative; margin-bottom:15px; }
+  .tl-item::before { content:''; position:absolute; left:-27px; top:7px; width:11px; height:11px; background:var(--red); border:2px solid var(--paper); border-radius:50%; box-shadow:0 0 0 1px var(--red); }
+  .tl-date { font-size:12px; font-weight:700; color:var(--red); letter-spacing:.5px; }
+  .tl-body { font-size:13.5px; line-height:1.8; }
+  .layer { display:flex; align-items:stretch; gap:10px; margin-bottom:9px; }
+  .layer-tag { flex-shrink:0; width:92px; background:var(--blue); color:#fff; border-radius:5px; display:flex; align-items:center; justify-content:center; font-size:12.5px; font-weight:600; text-align:center; padding:8px 4px; }
+  .layer-tag.l2 { background:#2a5a8a; } .layer-tag.l3 { background:#4a7aa8; } .layer-tag.l4 { background:#6f96bb; }
+  .layer-body { flex:1; border:1px solid var(--border); border-radius:5px; background:var(--paper); padding:9px 14px; font-size:13.5px; line-height:1.8; }
+  .src-note { margin-top:38px; padding-top:14px; border-top:1px dashed var(--border); font-size:12px; color:#8a8073; line-height:1.8; }
+  code.inline { font-family:Consolas,'Courier New',monospace; background:#f0f2f5; border-radius:3px; padding:1px 5px; font-size:12.5px; color:#1a4a7a; }
+  /* ── 原件预览 ── */
+  .pdf-block { margin-bottom:28px; }
+  .pdf-head { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    background:var(--paper); border:1px solid var(--border); border-radius:8px 8px 0 0; padding:11px 16px; }
+  .pdf-name { font-weight:600; font-size:14.5px; color:var(--blue); }
+  .pdf-meta { font-size:12px; color:#888; margin-top:2px; line-height:1.6; }
+  .pdf-actions { display:flex; gap:8px; flex-wrap:wrap; }
+  .pdf-btn { display:inline-flex; align-items:center; padding:6px 13px; border:1px solid var(--border);
+    border-radius:5px; color:var(--blue); text-decoration:none; font-size:12.5px; background:var(--bg); white-space:nowrap; }
+  .pdf-btn:hover { background:var(--blue-light); }
+  .pdf-btn.primary { background:var(--red); border-color:var(--red); color:#fff; }
+  .pdf-btn.primary:hover { background:#a83224; }
+  .pdf-viewer { display:block; width:100%; height:78vh; min-height:600px;
+    border:1px solid var(--border); border-top:none; border-radius:0 0 8px 8px; background:var(--paper); }
+  .pdf-slot { width:100%; height:78vh; min-height:600px; border:1px dashed var(--border); border-top:none;
+    border-radius:0 0 8px 8px; background:var(--paper); display:flex; align-items:center; justify-content:center;
+    color:#999; font-size:13px; letter-spacing:.5px; }
+  .pdf-slot::before { content:'📄 加载中…'; }
+  .pdf-slot.loaded { border:none; padding:0; box-shadow:none; }
+  .pdf-slot.loaded::before { content:none; }
+  .dl-only { background:var(--paper); border:1px solid var(--border); border-left:4px solid var(--gold);
+    border-radius:6px; padding:11px 16px; margin-bottom:12px; display:flex; align-items:center;
+    justify-content:space-between; gap:12px; flex-wrap:wrap; }
+  @media (max-width:640px) {
+    .header { padding:26px 18px 20px; } .header h1 { font-size:21px; }
+    .nav { padding:0 8px; } .main { padding:22px 12px 60px; }
+    .concept-grid, .mindmap-branches, .compare-grid { grid-template-columns:1fr; }
+    .layer { flex-direction:column; } .layer-tag { width:100%; padding:5px; }
+    .pdf-viewer, .pdf-slot { height:60vh; min-height:400px; }
+    .pdf-head { flex-direction:column; align-items:flex-start; }
+  }
+
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="chapter-tag">Investment · Chapter 9</div>
+  <h1>资本资产定价模型</h1>
+  <div class="subtitle">模型假设 · 市场组合 · 证券市场线 · β 与 α · 模型扩展</div>
+</div>
+<div class="nav">
+  <div class="nav-tab active" data-tab="overview" onclick="switchTab('overview')">📋 知识框架</div>
+  <div class="nav-tab" data-tab="concepts" onclick="switchTab('concepts')">📖 核心概念</div>
+  <div class="nav-tab" data-tab="topics" onclick="switchTab('topics')">🔍 专题内容</div>
+  <div class="nav-tab" data-tab="qa" onclick="switchTab('qa')">❓ 重点问答</div>
+  <div class="nav-tab" data-tab="practice" onclick="switchTab('practice')">✏️ 练习题</div>
+  <div class="nav-tab" data-tab="key" onclick="switchTab('key')">⭐ 重难点</div>
+  <div class="nav-tab" data-tab="pdf" onclick="switchTab('pdf')">📄 原始讲义</div>
+</div>
+<div class="main">
+<div class="section active" id="section-overview">
+
+<div class="sec-title">本章知识框架</div>
+  <div class="mindmap"><div class="mindmap-center">CAPM</div>
+    <div class="mindmap-branches">
+      <div class="branch"><div class="branch-head red">一、基本假设</div><ul class="branch-body">
+        <li>大量价格接受者、单一投资期限</li>
+        <li>仅公开交易金融资产、可无限分割</li>
+        <li>无税收与交易成本、信息免费</li>
+        <li>均值—方差优化、同质期望</li>
+        <li>可按无风险利率无限制借贷</li>
+      </ul></div>
+      <div class="branch"><div class="branch-head blue">二、市场组合</div><ul class="branch-body">
+        <li>包含市场上所有证券</li>
+        <li>权重为市值比例</li>
+        <li>夏普比率最大、CML 相切于 M</li>
+        <li>实践中用指数近似</li>
+      </ul></div>
+      <div class="branch"><div class="branch-head gold">三、证券市场线</div><ul class="branch-body">
+        <li>β_i = Cov(r_i, r_M) ÷ σ²_M</li>
+        <li>E(r_i) = r_f + β_i[E(r_M) − r_f]</li>
+        <li>风险价格与风险数量</li>
+        <li>α 与低估、高估判定</li>
+      </ul></div>
+      <div class="branch"><div class="branch-head green">四、扩展与检验</div><ul class="branch-body">
+        <li>零贝塔 CAPM、非交易资产</li>
+        <li>跨期多要素、消费 CAPM</li>
+        <li>税收与流动性</li>
+        <li>低 β 正 α、高 β 负 α</li>
+      </ul></div>
+    </div>
+  </div>
+  <div class="lead">CAPM 是市场均衡模型，刻画均衡状态下资产风险与期望收益之间的关系：只有系统风险获得补偿，非系统风险与收益无关。</div>
+
+</div>
+
+<div class="section" id="section-concepts">
+
+<div class="sec-title">核心概念卡片</div>
+  <div class="concept-grid">
+    <div class="concept-item"><div class="term">市场组合 M</div><div class="def">均衡状态下由市场上所有证券构成、权重为<em>市值比例</em>的组合；风险有效分散，方差即整个市场的系统风险。</div></div>
+    <div class="concept-item"><div class="term">证券市场线 SML</div><div class="def">E(r_i) = r_f + β_i[E(r_M) − r_f]，描述任意证券或组合的期望收益与系统风险的线性关系。</div></div>
+    <div class="concept-item"><div class="term">β 系数</div><div class="def">β_i = Cov(r_i, r_M) ÷ σ²_M = ρ_im σ_i ÷ σ_M，测度证券超额收益与市场组合超额收益的同步变动程度。</div></div>
+    <div class="concept-item"><div class="term">α 系数</div><div class="def">实际期望收益减去 CAPM 给出的正常期望收益；α &gt; 0 表示低估应买入，α &lt; 0 表示高估。</div></div>
+    <div class="concept-item"><div class="term">风险价格</div><div class="def">[E(r_M) − r_f] ÷ σ²_M，单位协方差风险所要求的补偿；风险数量为 σ_im。</div></div>
+    <div class="concept-item"><div class="term">同质期望</div><div class="def">所有投资者获得相同信息、用同一方法估计，得到相同的期望收益、方差与协方差。</div></div>
+    <div class="concept-item"><div class="term">零贝塔组合</div><div class="def">与市场组合协方差为 0 的组合，位于最小方差集下半部，在零贝塔 CAPM 中替代无风险资产。</div></div>
+    <div class="concept-item"><div class="term">流动性折价</div><div class="def">资产以公平市价快速出售的难易程度所带来的价格折让，可能导致较高的必要回报率。</div></div>
+  </div>
+
+</div>
+
+<div class="section" id="section-topics">
+
+<div class="sec-title">一、CAL、CML 与夏普比率</div>
+  <div class="formula-box"><div class="formula-name">资本配置线与资本市场线</div><div class="formula-body">CAL: E(r_C) = r_f + [(E(r_P) − r_f) ÷ σ_P] × σ_C
+CML: E(r_C) = r_f + [(E(r_M) − r_f) ÷ σ_M] × σ_C
+S_P = [E(r_P) − r_f] ÷ σ_P</div><div class="formula-note">CAL 针对任意风险组合 P，CML 针对市场组合 M；单只证券不可能落在 CML 上，需要证券市场线刻画。</div></div>
+  <div class="sec-title">二、SML 推导要点</div>
+  <div class="card"><ol class="styled">
+    <li>均衡市场上只有系统风险得到补偿，有效组合的非系统风险已被完全分散。</li>
+    <li>单个证券总风险中只有对市场组合方差有贡献的部分获得收益回报，即 σ_im = Cov(r_i, r_M)。</li>
+    <li>构造组合 G = x·M + (1−x)·i，曲线 iM 与有效集必相切于 M 点。</li>
+    <li>令曲线 iM 在 x = 1 处的斜率等于 CML 斜率 [E(r_M) − r_f] ÷ σ_M，解出 SML。</li>
+  </ol></div>
+  <div class="formula-box"><div class="formula-name">证券市场线与组合 β</div><div class="formula-body">E(r_i) = r_f + β_i [E(r_M) − r_f]
+β_i = σ_im ÷ σ²_M = ρ_im σ_i ÷ σ_M
+β_P = Σ w_i β_i ，  E(r_P) = r_f + β_P [E(r_M) − r_f]</div><div class="formula-note">具有相同协方差的证券必位于 SML 上同一位置，应提供相同期望收益率；组合 β 是各证券 β 的加权平均。</div></div>
+  <div class="card"><p>β &lt; 1 称防御性证券，β = 1 为中性，β &gt; 1 为攻击性（激进）证券。SML 纵轴截距为 r_f，市场组合对应 β = 1、收益 E(r_M)。</p></div>
+  <div class="sec-title">三、CML 与 SML 对比</div>
+  <table><tr><th>比较项</th><th>资本市场线 CML</th><th>证券市场线 SML</th></tr>
+    <tr><td>横轴风险</td><td>标准差 σ（总风险）</td><td>β（系统风险）</td></tr>
+    <tr><td>描述对象</td><td>无风险资产与市场组合构成的有效组合</td><td>任意单个证券与任意组合</td></tr>
+    <tr><td>位置</td><td>只有有效组合落在线上，单只证券在线下</td><td>均衡时所有证券与组合都落在线上</td></tr>
+    <tr><td>斜率</td><td>[E(r_M) − r_f] ÷ σ_M</td><td>E(r_M) − r_f</td></tr>
+    <tr><td>截距</td><td>r_f</td><td>r_f</td></tr>
+  </table>
+  <div class="sec-title">四、α 与定价判定</div>
+  <div class="formula-box"><div class="formula-name">正常期望收益与 α</div><div class="formula-body">E(r_正) = r_f + β_i [E(r_M) − r_f]
+α_i = E(r_实) − E(r_正)</div><div class="formula-note">α &gt; 0 低估应买入；α &lt; 0 高估应剔除；α = 0 正确定价，位于 SML 上。均衡状态下所有证券 α = 0。</div></div>
+  <div class="sec-title">五、数值例题</div>
+  <div class="card"><div class="card-title">例题一：求 β 与 SML 期望收益</div>
+    <p>r_f = 6%，E(r_M) = 12%，σ_M = 12%；证券 A 与市场的相关系数 0.9、标准差 20%；证券 B 相关系数 0.8、标准差 9%。</p>
+    <p>β_A = 0.9 × 0.20 ÷ 0.12 = 1.5；β_B = 0.8 × 0.09 ÷ 0.12 = 0.6。</p>
+    <p>SML：E(r_i) = 0.06 + 0.06β_i；E(r_A) = 0.06 + 0.06 × 1.5 = 15%；E(r_B) = 0.06 + 0.06 × 0.6 = 9.6%。</p>
+  </div>
+  <div class="card"><div class="card-title">例题二：用 SML 求 α</div>
+    <p>市场组合收益率 14%、r_f = 6%、β = 1.2：E(r_正) = 0.06 + 0.08 × 1.2 = 15.6%。若判断实际收益率为 17%，则 α = 17% − 15.6% = 1.4%，价格被低估。</p>
+  </div>
+  <div class="card"><div class="card-title">例题三：两只股票定价判定</div>
+    <p>r_f = 5%、E(r_M) = 11.5%、β_F = 1.5、β_G = 0.8；预测收益 F = 13.25%、G = 11.25%。</p>
+    <p>E(r_F) = 0.05 + 0.065 × 1.5 = 14.75%，α_F = 13.25% − 14.75% = −1.5%（高估）；E(r_G) = 0.05 + 0.065 × 0.8 = 10.2%，α_G = 11.25% − 10.2% = +1.05%（低估）。</p>
+  </div>
+  <div class="card"><div class="card-title">例题四：XYZ 与 ABC</div>
+    <p>E(r_M) = 11%、r_f = 5%；XYZ 期望收益 12%、β = 1；ABC 期望收益 13%、β = 1.5。</p>
+    <p>SML：E(r_i) = 0.05 + 0.06β_i；E(r_XYZ) = 11%、α_XYZ = +1%（低估）；E(r_ABC) = 14%、α_ABC = −1%（高估）；应选择被低估的 XYZ。</p>
+  </div>
+  <div class="card"><div class="card-title">例题五：投资决策与要求收益率</div>
+    <p>r_f = 8%、E(r_M) = 16%、项目 β = 1.3：要求收益率 = 0.08 + 0.08 × 1.3 = 18.4%。项目预期 IRR = 19% &gt; 18.4%，可以投资；IRR 小于或等于 18.4% 的项目应拒绝。</p>
+  </div>
+  <div class="sec-title">六、CAPM 与指数模型的关系</div>
+  <div class="card"><p>CAPM 要求市场组合为均值—方差有效组合，指数模型不限定市场状态。两者 β 完全相同；单指数模型多出截距 α_i，可看作证券在一般市场状态下的期望收益与均衡状态下的期望收益之差。当 α_i = 0 时两者一致，因此 <strong>CAPM 是单指数模型在市场均衡状态下的特例</strong>。</p></div>
+  <div class="sec-title">七、主要扩展形式</div>
+  <table><tr><th>扩展</th><th>放松的假设与结论</th></tr>
+    <tr><td>零贝塔 CAPM（Black, 1972）</td><td>不存在无风险资产；E(r_i) = E(r_m) + β_iM[E(r_M) − E(r_m)]，r_m 为伴随零贝塔组合收益</td></tr>
+    <tr><td>非交易资产（Mayers, 1972）</td><td>引入人力资本价值 P_H 与人力资本超额回报 R_H，均衡关系含 Cov(R_i, R_H) 项</td></tr>
+    <tr><td>跨期多要素 CAPM（Merton）</td><td>加入未来收入、物价等 K 个风险源：E(R_i) = β_im E(R_M) + Σ β_ij E(R_j)</td></tr>
+    <tr><td>基于消费的 CAPM</td><td>以消费组合替代市场组合：E(r_i) = r_f + β_iC[E(r_C) − r_f]</td></tr>
+    <tr><td>存在税收的 CAPM</td><td>分红税率高于资本利得税，SML 加入股息率与税收负担 λ 项</td></tr>
+    <tr><td>流动性与 CAPM</td><td>非流动性折价导致较高收益率；Amihud 与 Mendelson 发现流动性最差股票年收益平均高出 8.5 个百分点</td></tr>
+  </table>
+  <div class="alert alert-blue">实证检验总体呈现「低 β 值证券有正的 α 值，高 β 值证券有负的 α 值」。Miller 和 Scholes 证明，即使 CAPM 完全成立，计量问题也可能导致人们拒绝 CAPM。</div>
+
+</div>
+
+<div class="section" id="section-qa">
+
+<div class="sec-title">重点问答</div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">为什么市场组合必定是均值—方差有效的？</div><div class="qa-a"><span class="ans-tag">参考答案</span>均衡状态下所有投资者按同质期望持有相同的风险资产组合，且该组合包含所有证券、权重为市值比例。若它不是切点组合，就会存在夏普比率更高的组合，与「所有人都持有 M」的均衡结论矛盾，因此 CML 与风险资产有效集必相切于 M。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">CML 与 SML 的根本区别是什么？</div><div class="qa-a"><span class="ans-tag">参考答案</span>CML 以总风险 σ 为横轴，只描述无风险资产与市场组合构成的有效组合；SML 以系统风险 β 为横轴，适用于任意单个证券与组合。单只证券只能位于 CML 之下，但均衡时应落在 SML 上。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">为什么衡量单只证券风险要用协方差而不是标准差？</div><div class="qa-a"><span class="ans-tag">参考答案</span>市场组合方差等于所有证券与市场组合协方差的加权平均；非系统风险可通过分散化消除，不获得收益补偿。因此只有对有效组合标准差有贡献的协方差部分才应被定价，总风险高的证券未必有高期望收益。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">α 为正为什么意味着价格被低估？</div><div class="qa-a"><span class="ans-tag">参考答案</span>α = 实际期望收益 − CAPM 正常期望收益。α &gt; 0 说明该证券在相同 β 下能提供超出均衡水平的收益，即当前价格偏低；买入后价格上升、超额收益下降，直至 α 回到 0 达到均衡。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">CAPM 与单指数模型是什么关系？</div><div class="qa-a"><span class="ans-tag">参考答案</span>两者 β 计算相同；指数模型多一个截距 α_i，描述均衡或非均衡的一般市场状态。当 α_i = 0 时两者完全一致，故 CAPM 是单指数模型在市场均衡状态下的特例。</div></div>
+
+</div>
+
+<div class="section" id="section-practice">
+
+<div class="sec-title">练习题</div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">1</div><div>r_f = 5%、E(r_M) = 11%、β = 1.4，按 CAPM 计算的期望收益率是多少？</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>E(r) = 5% + 1.4 × (11% − 5%) = 13.4%。风险溢价与 β 成正比。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">2</div><div>某股票与市场组合的相关系数 0.75、标准差 24%，市场组合标准差 16%。β 是多少？</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>β = 0.75 × 0.24 ÷ 0.16 = 1.125。β 同时取决于相关系数、自身波动与市场波动。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">3</div><div>组合由权重 60% 的 β = 1.2 与权重 40% 的 β = 0.7 两只证券构成，组合 β 是多少？</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>β_P = 0.6 × 1.2 + 0.4 × 0.7 = 1.0。组合 β 是各证券 β 的加权平均。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">4</div><div>r_f = 4%、市场风险溢价 7%、某股票 β = 1.3，分析师预测收益 14%。α 是多少，应如何操作？</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>正常收益 = 4% + 1.3 × 7% = 13.1%；α = 14% − 13.1% = 0.9% &gt; 0，价格被低估，应买入。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">5</div><div>「β = 0 的证券期望收益等于 0」是否正确？</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>不正确。β = 0 时 E(r) = r_f，证券仍获得无风险收益率；只有超额风险溢价为零。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">6</div><div>项目 β = 1.5、r_f = 6%、E(r_M) = 12%，项目 IRR = 14%。是否投资？</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>要求收益率 = 6% + 1.5 × 6% = 15%；IRR 14% 低于 15%，应拒绝。CAPM 要求收益率是项目 IRR 的最低门槛。</div></div>
+
+</div>
+
+<div class="section" id="section-key">
+
+<div class="sec-title">高频考点</div>
+  <div class="card"><ul class="styled">
+    <li>SML 方程、β 的三种写法、组合 β 加权平均。</li>
+    <li>α 判定：大于 0 低估、小于 0 高估、等于 0 均衡。</li>
+    <li>CML 与 SML 的横轴、对象、斜率差异。</li>
+    <li>要求收益率与项目 IRR 的投资决策边界。</li>
+  </ul></div>
+  <div class="sec-title">易错辨析</div>
+  <div class="alert alert-red"><strong>总风险高不等于期望收益高。</strong>只有与市场组合的协方差部分被定价。</div>
+  <div class="alert alert-gold"><strong>CML 不能给单只证券定价。</strong>单只证券含非系统风险，只能位于 CML 之下。</div>
+  <div class="alert alert-blue"><strong>「实证拒绝 CAPM」不等于模型无用。</strong>市场组合替代指标、计量偏差都会影响检验结论，CAPM 仍是广泛使用的定价基准。</div>
+
+</div>
+
+<div class="section" id="section-pdf">
+
+<div class="sec-title">原始资料</div>
+<div class="pdf-block">
+  <div class="pdf-head">
+    <div class="pdf-name">📄 Capital Asset Pricing Model</div>
+    <div class="pdf-actions">
+      <a class="pdf-btn" href="../../课件原件/9%20Capital%20Asset%20Pricing%20Model.pdf" target="_blank" rel="noopener">↗ 新窗口打开</a>
+      <a class="pdf-btn primary" href="../../课件原件/9%20Capital%20Asset%20Pricing%20Model.pdf" download="9 Capital Asset Pricing Model.pdf">↓ 下载 PDF</a>
+    </div>
+  </div>
+  <div class="pdf-slot" data-pdf="../../课件原件/9%20Capital%20Asset%20Pricing%20Model.pdf" data-title="Capital Asset Pricing Model"></div>
+</div>
+
+</div>
+</div>
+<script>
+
+  // 按需创建预览框架，避免一次性加载全部文件
+  function ensurePdfLoaded(sectionEl){
+    if(!sectionEl) return;
+    sectionEl.querySelectorAll('.pdf-slot').forEach(function(slot){
+      if(slot.classList.contains('loaded')) return;
+      var src = slot.dataset.pdf;
+      if(!src) return;
+      var f = document.createElement('iframe');
+      f.className = 'pdf-viewer';
+      f.src = src;
+      f.title = slot.dataset.title || 'PDF 预览';
+      f.loading = 'lazy';
+      slot.appendChild(f);
+      slot.classList.add('loaded');
+    });
+  }
+  function switchTab(id){
+    document.querySelectorAll('.section').forEach(function(s){ s.classList.toggle('active', s.id === 'section-'+id); });
+    document.querySelectorAll('.nav-tab').forEach(function(t){ t.classList.toggle('active', t.dataset.tab === id); });
+    ensurePdfLoaded(document.getElementById('section-'+id));
+    window.scrollTo(0,0);
+    try { parent.postMessage({type:'unitTab', tab:id}, '*'); } catch(e) {}
+  }
+  document.addEventListener('DOMContentLoaded', function(){
+    var s = document.querySelector('.section.active');
+    if(s) ensurePdfLoaded(s);
+  });
+  function toggleAns(el){
+    var a = el.nextElementSibling;
+    if(!a) return;
+    var open = a.classList.toggle('open');
+    if(el.parentElement) el.parentElement.classList.toggle('open', open);
+  }
+
+</script>
+</body>
+</html>

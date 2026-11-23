@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>宏观·行业与财务报表分析 · 投资学复习资料</title>
+<style>
+
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;600&display=swap');
+  :root {
+    --ink:#1a1410; --red:#c0392b; --red-light:#f9edec;
+    --gold:#a07800; --gold-light:#fdf8e8;
+    --blue:#1a4a7a; --blue-light:#eaf1f8;
+    --green:#1a5c3a; --green-light:#eaf5ef;
+    --border:#d4c8b8; --bg:#faf8f4; --paper:#fffefb;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Noto Sans SC','PingFang SC',sans-serif; background:var(--bg); color:var(--ink); font-size:15px; line-height:1.85; }
+  .header { background:linear-gradient(135deg,#1a3a5c 0%,#1a4a7a 60%,#2a5a8a 100%); color:#fff; padding:44px 48px 34px; position:relative; overflow:hidden; }
+  .header::before { content:''; position:absolute; top:-50px; right:-50px; width:260px; height:260px; border-radius:50%; background:rgba(255,255,255,.05); }
+  .header::after { content:''; position:absolute; bottom:-70px; left:80px; width:180px; height:180px; border-radius:50%; background:rgba(255,255,255,.04); }
+  .header .chapter-tag { font-size:11px; letter-spacing:4px; color:rgba(255,255,255,.6); margin-bottom:11px; text-transform:uppercase; }
+  .header h1 { font-family:'Noto Serif SC',serif; font-size:29px; font-weight:700; letter-spacing:2px; position:relative; }
+  .header .subtitle { margin-top:9px; color:rgba(255,255,255,.68); font-size:13px; letter-spacing:1px; position:relative; }
+  .nav { display:flex; background:var(--paper); border-bottom:2px solid var(--border); padding:0 30px; overflow-x:auto; gap:2px; position:sticky; top:0; z-index:20; }
+  .nav-tab { padding:13px 17px; font-size:13px; font-weight:500; color:#999; cursor:pointer; border-bottom:3px solid transparent; white-space:nowrap; transition:color .2s,border-color .2s; margin-bottom:-2px; user-select:none; }
+  .nav-tab:hover { color:var(--blue); }
+  .nav-tab.active { color:var(--blue); border-bottom-color:var(--red); font-weight:600; }
+  .main { max-width:960px; margin:0 auto; padding:34px 24px 100px; }
+  .section { display:none; }
+  .section.active { display:block; }
+  .sec-title { font-family:'Noto Serif SC',serif; font-size:18px; font-weight:700; color:var(--blue); border-left:4px solid var(--red); padding-left:14px; margin:34px 0 16px; }
+  .sec-title:first-child { margin-top:0; }
+  .sub-title { font-size:14px; font-weight:600; color:var(--ink); margin:18px 0 9px; padding-left:10px; border-left:3px solid var(--gold); }
+  p { margin:9px 0; font-size:14px; line-height:1.9; }
+  .lead { font-size:14.5px; color:#444; background:var(--blue-light); border-left:4px solid var(--blue); border-radius:0 6px 6px 0; padding:13px 17px; margin:14px 0 20px; }
+  .card { background:var(--paper); border:1px solid var(--border); border-radius:8px; padding:18px 22px; margin-bottom:15px; }
+  .card-title { font-weight:600; font-size:15px; margin-bottom:10px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .badge { display:inline-block; padding:2px 9px; border-radius:20px; font-size:11px; font-weight:600; letter-spacing:.3px; flex-shrink:0; }
+  .badge-red { background:var(--red-light); color:var(--red); }
+  .badge-gold { background:var(--gold-light); color:var(--gold); }
+  .badge-blue { background:var(--blue-light); color:var(--blue); }
+  .badge-green { background:var(--green-light); color:var(--green); }
+  .badge-grey { background:#eeeae4; color:#6b6257; }
+  .concept-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:16px; }
+  .concept-item { background:var(--paper); border:1px solid var(--border); border-radius:6px; padding:13px 16px; }
+  .concept-item .term { font-weight:600; color:var(--blue); font-size:13.5px; margin-bottom:5px; }
+  .concept-item .def { font-size:13px; color:#555; line-height:1.78; }
+  .concept-item .def em { color:var(--red); font-style:normal; font-weight:600; }
+  .keypoint { display:flex; gap:12px; margin-bottom:11px; align-items:flex-start; }
+  .keypoint-num { flex-shrink:0; width:24px; height:24px; background:var(--red); color:#fff; border-radius:50%; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  .keypoint-num.blue { background:var(--blue); } .keypoint-num.gold { background:var(--gold); } .keypoint-num.green { background:var(--green); }
+  .keypoint-body { flex:1; font-size:14px; line-height:1.8; }
+  .keypoint-body strong { color:var(--red); }
+  .formula-box { background:#f2f6fb; border:1px solid #c2d3e8; border-left:4px solid var(--blue); border-radius:6px; padding:13px 17px; margin:12px 0; }
+  .formula-name { font-size:11px; color:var(--blue); font-weight:700; letter-spacing:1.3px; margin-bottom:6px; }
+  .formula-body { font-family:'Noto Serif SC','Courier New',serif; font-size:14.5px; color:var(--ink); line-height:2; white-space:pre-wrap; }
+  .formula-note { font-size:12.5px; color:#666; margin-top:7px; line-height:1.8; }
+  pre.eq { font-family:Consolas,'Courier New',monospace; font-size:13px; line-height:1.85; background:#f7f9fc; border:1px dashed #c2d3e8; border-radius:6px; padding:12px 15px; overflow-x:auto; margin:10px 0; color:#1a3550; }
+  .alert { border-radius:6px; padding:12px 16px; margin:12px 0; font-size:13.5px; line-height:1.85; }
+  .alert-red { background:var(--red-light); border-left:4px solid var(--red); color:#7a1c12; }
+  .alert-gold { background:var(--gold-light); border-left:4px solid var(--gold); color:#6a4f00; }
+  .alert-green { background:var(--green-light); border-left:4px solid var(--green); color:#0f3d25; }
+  .alert-blue { background:var(--blue-light); border-left:4px solid var(--blue); color:#0f2f54; }
+  table { width:100%; border-collapse:collapse; font-size:13.5px; margin:12px 0; }
+  th { background:var(--blue); color:#fff; padding:9px 12px; text-align:left; font-weight:600; }
+  td { padding:8px 12px; border-bottom:1px solid #e8e0d8; vertical-align:top; line-height:1.75; }
+  tr:nth-child(even) td { background:#f8f7f4; }
+  tr:hover td { background:var(--blue-light); }
+  table.matrix { width:auto; min-width:60%; font-family:Consolas,'Courier New',monospace; text-align:center; }
+  table.matrix th, table.matrix td { text-align:center; padding:6px 10px; }
+  table.matrix th { background:#e6edf5; color:var(--blue); }
+  ul.styled { padding-left:20px; font-size:14px; line-height:1.95; margin:8px 0; }
+  ul.styled li::marker { color:var(--red); }
+  ol.styled { padding-left:22px; font-size:14px; line-height:1.95; margin:8px 0; }
+  ol.styled li::marker { color:var(--blue); font-weight:600; }
+  .qa-item { border:1px solid var(--border); border-radius:8px; margin-bottom:11px; overflow:hidden; }
+  .qa-q { background:#f5f3ef; padding:12px 16px; font-weight:600; font-size:13.5px; cursor:pointer; display:flex; align-items:flex-start; gap:10px; }
+  .qa-q:hover { background:var(--blue-light); }
+  .qa-q::before { content:'Q'; flex-shrink:0; width:22px; height:22px; background:var(--red); color:#fff; border-radius:4px; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; margin-top:1px; }
+  .qa-a { padding:13px 17px; font-size:13.5px; line-height:1.9; color:#333; border-top:1px solid var(--border); background:var(--paper); display:none; }
+  .qa-a.open { display:block; }
+  .qa-a strong { color:var(--blue); }
+  .pq-item { border:1px solid var(--border); border-radius:7px; margin-bottom:10px; overflow:hidden; }
+  .pq-q { padding:11px 15px; font-size:13.5px; cursor:pointer; display:flex; align-items:flex-start; gap:10px; background:#f7f5f1; }
+  .pq-q:hover { background:var(--blue-light); }
+  .pq-q > div:nth-child(2) { flex:1; min-width:0; }
+  .pq-q::after { content:'+'; margin-left:auto; flex-shrink:0; width:20px; height:20px; border:1px solid var(--border); border-radius:4px; background:var(--paper); color:var(--blue); font-size:14px; font-weight:700; line-height:18px; text-align:center; }
+  .pq-item.open .pq-q::after { content:'−'; background:var(--blue); border-color:var(--blue); color:#fff; }
+  .pq-num { flex-shrink:0; min-width:26px; height:22px; background:var(--blue); color:#fff; border-radius:4px; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; padding:0 4px; }
+  .pq-a { padding:10px 16px 12px 52px; font-size:13px; color:#333; border-top:1px dashed var(--border); background:var(--paper); display:none; line-height:1.85; }
+  .pq-a.open { display:block; }
+  .pq-a .ans-tag { display:inline-block; background:var(--green); color:#fff; font-size:11px; font-weight:700; padding:1px 8px; border-radius:3px; margin-right:6px; }
+  .mindmap { background:var(--paper); border:1px solid var(--border); border-radius:8px; padding:20px; margin-bottom:16px; }
+  .mindmap-center { text-align:center; font-family:'Noto Serif SC',serif; font-size:17px; font-weight:700; color:var(--blue); padding-bottom:13px; border-bottom:2px solid var(--border); margin-bottom:16px; }
+  .mindmap-branches { display:grid; grid-template-columns:1fr 1fr; gap:13px; }
+  .branch { border:1px solid var(--border); border-radius:6px; overflow:hidden; }
+  .branch-head { padding:8px 13px; font-weight:600; font-size:13px; }
+  .branch-head.red { background:var(--red); color:#fff; } .branch-head.blue { background:var(--blue); color:#fff; }
+  .branch-head.gold { background:var(--gold); color:#fff; } .branch-head.green { background:var(--green); color:#fff; }
+  .branch-body { padding:9px 13px; font-size:12.5px; color:#444; line-height:1.9; }
+  .branch-body li { list-style:none; padding:1px 0; } .branch-body li::before { content:'› '; color:var(--red); font-weight:700; }
+  .compare-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin:12px 0; }
+  .compare-card { border:1px solid var(--border); border-radius:6px; overflow:hidden; }
+  .compare-head { padding:8px 12px; font-size:13px; font-weight:600; }
+  .compare-head.r { background:var(--red); color:#fff; } .compare-head.b { background:var(--blue); color:#fff; } .compare-head.g { background:var(--green); color:#fff; }
+  .compare-body { padding:10px 12px; font-size:12.5px; color:#444; line-height:1.85; }
+  .compare-body li { list-style:none; padding:1px 0; } .compare-body li::before { content:'· '; color:#999; }
+  .steps { counter-reset:st; margin:12px 0; }
+  .step { position:relative; padding:11px 14px 11px 48px; background:var(--paper); border:1px solid var(--border); border-radius:6px; margin-bottom:8px; font-size:13.5px; line-height:1.8; }
+  .step::before { counter-increment:st; content:counter(st); position:absolute; left:12px; top:11px; width:24px; height:24px; background:var(--blue); color:#fff; border-radius:50%; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  .flow { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:14px 0; }
+  .flow span { background:var(--blue-light); border:1px solid #c2d3e8; color:var(--blue); border-radius:5px; padding:5px 11px; font-size:12.5px; font-weight:600; }
+  .flow i { color:var(--red); font-style:normal; font-weight:700; }
+  .timeline { border-left:3px solid var(--border); margin:14px 0 18px 8px; padding-left:20px; }
+  .tl-item { position:relative; margin-bottom:15px; }
+  .tl-item::before { content:''; position:absolute; left:-27px; top:7px; width:11px; height:11px; background:var(--red); border:2px solid var(--paper); border-radius:50%; box-shadow:0 0 0 1px var(--red); }
+  .tl-date { font-size:12px; font-weight:700; color:var(--red); letter-spacing:.5px; }
+  .tl-body { font-size:13.5px; line-height:1.8; }
+  .layer { display:flex; align-items:stretch; gap:10px; margin-bottom:9px; }
+  .layer-tag { flex-shrink:0; width:92px; background:var(--blue); color:#fff; border-radius:5px; display:flex; align-items:center; justify-content:center; font-size:12.5px; font-weight:600; text-align:center; padding:8px 4px; }
+  .layer-tag.l2 { background:#2a5a8a; } .layer-tag.l3 { background:#4a7aa8; } .layer-tag.l4 { background:#6f96bb; }
+  .layer-body { flex:1; border:1px solid var(--border); border-radius:5px; background:var(--paper); padding:9px 14px; font-size:13.5px; line-height:1.8; }
+  .src-note { margin-top:38px; padding-top:14px; border-top:1px dashed var(--border); font-size:12px; color:#8a8073; line-height:1.8; }
+  code.inline { font-family:Consolas,'Courier New',monospace; background:#f0f2f5; border-radius:3px; padding:1px 5px; font-size:12.5px; color:#1a4a7a; }
+  /* ── 原件预览 ── */
+  .pdf-block { margin-bottom:28px; }
+  .pdf-head { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    background:var(--paper); border:1px solid var(--border); border-radius:8px 8px 0 0; padding:11px 16px; }
+  .pdf-name { font-weight:600; font-size:14.5px; color:var(--blue); }
+  .pdf-meta { font-size:12px; color:#888; margin-top:2px; line-height:1.6; }
+  .pdf-actions { display:flex; gap:8px; flex-wrap:wrap; }
+  .pdf-btn { display:inline-flex; align-items:center; padding:6px 13px; border:1px solid var(--border);
+    border-radius:5px; color:var(--blue); text-decoration:none; font-size:12.5px; background:var(--bg); white-space:nowrap; }
+  .pdf-btn:hover { background:var(--blue-light); }
+  .pdf-btn.primary { background:var(--red); border-color:var(--red); color:#fff; }
+  .pdf-btn.primary:hover { background:#a83224; }
+  .pdf-viewer { display:block; width:100%; height:78vh; min-height:600px;
+    border:1px solid var(--border); border-top:none; border-radius:0 0 8px 8px; background:var(--paper); }
+  .pdf-slot { width:100%; height:78vh; min-height:600px; border:1px dashed var(--border); border-top:none;
+    border-radius:0 0 8px 8px; background:var(--paper); display:flex; align-items:center; justify-content:center;
+    color:#999; font-size:13px; letter-spacing:.5px; }
+  .pdf-slot::before { content:'📄 加载中…'; }
+  .pdf-slot.loaded { border:none; padding:0; box-shadow:none; }
+  .pdf-slot.loaded::before { content:none; }
+  .dl-only { background:var(--paper); border:1px solid var(--border); border-left:4px solid var(--gold);
+    border-radius:6px; padding:11px 16px; margin-bottom:12px; display:flex; align-items:center;
+    justify-content:space-between; gap:12px; flex-wrap:wrap; }
+  @media (max-width:640px) {
+    .header { padding:26px 18px 20px; } .header h1 { font-size:21px; }
+    .nav { padding:0 8px; } .main { padding:22px 12px 60px; }
+    .concept-grid, .mindmap-branches, .compare-grid { grid-template-columns:1fr; }
+    .layer { flex-direction:column; } .layer-tag { width:100%; padding:5px; }
+    .pdf-viewer, .pdf-slot { height:60vh; min-height:400px; }
+    .pdf-head { flex-direction:column; align-items:flex-start; }
+  }
+
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="chapter-tag">Investment · Chapter 7</div>
+  <h1>宏观·行业与财务报表分析</h1>
+  <div class="subtitle">自上而下框架 · 经济周期 · 行业结构 · 三大报表 · 杜邦与 EVA</div>
+</div>
+<div class="nav">
+  <div class="nav-tab active" data-tab="overview" onclick="switchTab('overview')">📋 知识框架</div>
+  <div class="nav-tab" data-tab="concepts" onclick="switchTab('concepts')">📖 核心概念</div>
+  <div class="nav-tab" data-tab="topics" onclick="switchTab('topics')">🔍 专题内容</div>
+  <div class="nav-tab" data-tab="qa" onclick="switchTab('qa')">❓ 重点问答</div>
+  <div class="nav-tab" data-tab="practice" onclick="switchTab('practice')">✏️ 练习题</div>
+  <div class="nav-tab" data-tab="key" onclick="switchTab('key')">⭐ 重难点</div>
+  <div class="nav-tab" data-tab="pdf" onclick="switchTab('pdf')">📄 原始讲义</div>
+</div>
+<div class="main">
+<div class="section active" id="section-overview">
+
+<div class="sec-title">本章知识框架</div>
+  <div class="mindmap"><div class="mindmap-center">自上而下的证券分析</div>
+    <div class="mindmap-branches">
+      <div class="branch"><div class="branch-head red">一、宏观层</div><ul class="branch-body">
+        <li>GDP、就业、通胀、利率、赤字、信心</li>
+        <li>需求冲击与供给冲击</li>
+        <li>财政与货币政策传导</li>
+        <li>经济周期与美林时钟</li>
+      </ul></div>
+      <div class="branch"><div class="branch-head blue">二、行业层</div><ul class="branch-body">
+        <li>需求敏感性、经营杠杆、财务杠杆</li>
+        <li>波特五力</li>
+        <li>行业生命周期四阶段</li>
+        <li>景气与板块轮动</li>
+      </ul></div>
+      <div class="branch"><div class="branch-head gold">三、公司层</div><ul class="branch-body">
+        <li>三大报表勾稽关系</li>
+        <li>会计盈余与经济盈余</li>
+        <li>杜邦分解、ROA、ROE</li>
+        <li>EVA 与盈利质量红旗</li>
+      </ul></div>
+      <div class="branch"><div class="branch-head green">四、估值层</div><ul class="branch-body">
+        <li>P = D ÷ r 永续贴现</li>
+        <li>P/E、P/B、P/S 相对估值</li>
+        <li>内在价值与安全边际</li>
+        <li>生命周期适配估值方法</li>
+      </ul></div>
+    </div>
+  </div>
+  <div class="flow"><span>宏观定估值倍数</span><i>×</i><span>行业定盈利弹性</span><i>×</i><span>公司定竞争优势</span><i>→</i><span>价格与内在价值比较</span></div>
+  <div class="lead">股价 = 盈利水平 × 估值倍数。利率与通胀是估值的分母，GDP 与就业是盈利的分子；分子决定企业赚多少，分母决定市场愿意给多少倍。</div>
+
+</div>
+
+<div class="section" id="section-concepts">
+
+<div class="sec-title">核心概念卡片</div>
+  <div class="concept-grid">
+    <div class="concept-item"><div class="term">需求冲击 / 供给冲击</div><div class="def">前者来自总需求变化（减税、降息、战争支出），GDP 与通胀同向；后者来自生产能力或成本变化（油价暴涨、疫情封控、芯片短缺），产出下降却物价上升。</div></div>
+    <div class="concept-item"><div class="term">经营杠杆</div><div class="def">固定经营成本使销售变化对息税前利润产生放大作用，固定成本占比越高放大越强。</div></div>
+    <div class="concept-item"><div class="term">财务杠杆</div><div class="def">债务和利息支出使经营成果变化进一步影响股东收益，高负债公司在下行期被利息进一步压垮。</div></div>
+    <div class="concept-item"><div class="term">杜邦分析</div><div class="def">将 ROE 拆解为净利率、总资产周转率和权益乘数，辨别回报来自盈利、效率还是杠杆。</div></div>
+    <div class="concept-item"><div class="term">经济增加值（EVA）</div><div class="def">从税后经营利润中扣除投入资本的机会成本，衡量企业是否创造<em>超过资本成本</em>的价值。</div></div>
+    <div class="concept-item"><div class="term">会计盈余 / 经济盈余</div><div class="def">前者按准则确认的账面利润，受一次性损益与会计估计影响；后者是可持续、可重复的真实盈利能力。</div></div>
+    <div class="concept-item"><div class="term">安全边际</div><div class="def">买入价格相对内在价值的折让，用于应对预测误差与不确定性。</div></div>
+    <div class="concept-item"><div class="term">领先 / 同步 / 滞后指标</div><div class="def">领先指标先于经济转向（股指、M2、新订单），同步指标确认当前阶段（GDP、工业生产），滞后指标确认趋势（失业率、通胀）。</div></div>
+  </div>
+
+</div>
+
+<div class="section" id="section-topics">
+
+<div class="sec-title">一、六个宏观变量</div>
+  <table><tr><th>变量</th><th>对市场的作用</th></tr>
+    <tr><td>国内生产总值 GDP</td><td>经济总产出增速，高增长通常对应企业盈利整体向好</td></tr>
+    <tr><td>失业率</td><td>下降改善消费与收入预期，顺周期</td></tr>
+    <tr><td>通货膨胀</td><td>温和利好，失控则侵蚀估值、迫使加息</td></tr>
+    <tr><td>利率水平</td><td>贴现率分母，利率上升压低未来现金流现值</td></tr>
+    <tr><td>政府预算赤字</td><td>扩大则发债增多，挤压私人部门利率</td></tr>
+    <tr><td>消费者信心</td><td>预期驱动消费，属领先指标</td></tr>
+  </table>
+  <div class="card"><div class="card-title">美国 CPI 通胀率与短期名义利率年代均值（%）</div>
+  <table><tr><th>年代</th><th>1950s</th><th>1960s</th><th>1970s</th><th>1980s</th><th>1990s</th><th>2000s</th><th>2010s</th><th>2020s</th></tr>
+    <tr><td>CPI 通胀率</td><td>2</td><td>2.5</td><td>7.1</td><td>5.6</td><td>3</td><td>2.6</td><td>1.8</td><td>4.1</td></tr>
+    <tr><td>短期利率</td><td>2</td><td>4</td><td>6.8</td><td>9.8</td><td>5</td><td>3.1</td><td>0.6</td><td>3.5</td></tr>
+  </table></div>
+  <div class="formula-box"><div class="formula-name">跨境投资收益与永续估值</div><div class="formula-body">r_外币 = (1 + r_本币)(1 + r_汇率) − 1
+P = D ÷ r</div><div class="formula-note">r_本币 为标的市场以本币计的收益率，r_汇率 为汇率变动率；P 为固定派息 D、贴现率 r 下的合理价格。</div></div>
+  <div class="card"><p>例题：股票本币涨幅 +10%，本币兑美元贬值 8%，美元口径实际收益 = 1.10 × 0.92 − 1 = 1.2%。</p>
+    <p>例题：永续分红每年 5 元，贴现率 8% 时合理价格 62.5 元，9% 时 55.6 元，10% 时 50.0 元；加息周期中成长股现金流更靠后，对贴现率最敏感。</p></div>
+  <div class="sec-title">二、政策传导与经济周期</div>
+  <div class="card"><p>货币政策传导链：政策利率 → 市场利率 → 投资消费 → 总需求 → 估值。三条渠道为利率渠道、信贷渠道、汇率渠道。财政政策工具包括政府支出、税收与转移支付，代价是挤出效应与时滞。</p></div>
+  <div class="card"><div class="card-title">美林时钟</div>
+  <table><tr><th>阶段</th><th>宏观特征</th><th>占优资产与行业</th></tr>
+    <tr><td>复苏期</td><td>增长升、通胀低、货币宽</td><td>股票尤佳；券商、可选消费、成长</td></tr>
+    <tr><td>过热期</td><td>增长高、通胀升、货币紧</td><td>商品、能源、原材料、工业</td></tr>
+    <tr><td>滞胀期</td><td>增长降、通胀高</td><td>现金、必选消费、公用事业、医药</td></tr>
+    <tr><td>衰退期</td><td>增长降、通胀低、货币松</td><td>债券最佳；高股息、公用事业</td></tr>
+  </table></div>
+  <div class="sec-title">三、行业结构与杠杆</div>
+  <div class="formula-box"><div class="formula-name">经营杠杆与总杠杆</div><div class="formula-body">DOL = (ΔEBIT ÷ EBIT) ÷ (ΔQ ÷ Q) = 边际贡献 ÷ EBIT = Q(P − V) ÷ [Q(P − V) − F]
+DTL = DOL × DFL = 边际贡献 ÷ (EBIT − I)</div><div class="formula-note">Q 为销量，P 为单价，V 为单位变动成本，F 为固定成本，I 为固定利息支出；EBIT 接近 0 时 DOL 趋向无穷大。</div></div>
+  <div class="card"><div class="card-title">例题：两家公司初始营收均为 100</div>
+  <table><tr><th>项目</th><th>A 钢铁（重资产）</th><th>B 软件（轻资产）</th></tr>
+    <tr><td>固定成本</td><td>40</td><td>10</td></tr>
+    <tr><td>初始 EBIT</td><td>20</td><td>30</td></tr>
+    <tr><td>经营杠杆 DOL</td><td>3.0</td><td>1.33</td></tr>
+    <tr><td>营收 −10% 后 EBIT</td><td>14（−30%）</td><td>26（−13%）</td></tr>
+  </table>
+  <p>沿用钢铁厂 F = 40、单位边际贡献 2：景气时 EBIT = 60、DOL = 1.7，销量降 10% 利润降 17%；衰退接近盈亏点时 EBIT = 5、DOL = 9.0，利润降 90%。</p></div>
+  <div class="card"><div class="card-title">行业生命周期四阶段</div>
+  <table><tr><th>阶段</th><th>销售增速</th><th>竞争格局</th><th>利润率</th></tr>
+    <tr><td>导入期</td><td>缓慢起步，不确定性高</td><td>厂商少、技术未定</td><td>低或亏损</td></tr>
+    <tr><td>成长期</td><td>高速扩张，远超 GDP</td><td>大量进入者</td><td>高且上升</td></tr>
+    <tr><td>成熟期</td><td>增速接近 GDP</td><td>洗牌后寡头稳定</td><td>高但趋稳</td></tr>
+    <tr><td>衰退期</td><td>萎缩、负增长</td><td>产能过剩、退出</td><td>低且压缩</td></tr>
+  </table></div>
+  <div class="card"><p>波特五力包括现有竞争、潜在进入者、替代品、供应商议价能力、购买者议价能力。以航空业为例：现有竞争很强、潜在进入者弱、替代品中等、供应商议价很强、购买者议价强，三力偏强使行业结构天然压缩利润。</p></div>
+  <div class="sec-title">四、三大报表与盈余质量</div>
+  <div class="card"><ul class="styled">
+    <li>资产负债表是时点存量：资产 = 负债 + 股东权益。</li>
+    <li>利润表记录期间经营成果，按权责发生制，可被会计估计调节。</li>
+    <li>现金流量表说明现金如何产生和使用，是收付实现制，最难造假。</li>
+    <li>勾稽关系：净利润扣除分红后进入留存收益；现金流量表解释货币资金变动。</li>
+    <li>长期净利润必须与经营现金流匹配，否则利润有水分。</li>
+  </ul></div>
+  <div class="sec-title">五、杜邦分解、EVA 与估值</div>
+  <div class="formula-box"><div class="formula-name">ROE 三因素与五因素分解</div><div class="formula-body">ROE = 净利率 × 总资产周转率 × 权益乘数
+ROE = (净利润 ÷ 税前利润) × (税前利润 ÷ EBIT) × (EBIT ÷ 销售收入) × (销售收入 ÷ 总资产) × (总资产 ÷ 权益)</div><div class="formula-note">三因素分辨盈利、效率与杠杆；五因素进一步剥离税负负担与利息负担。</div></div>
+  <div class="formula-box"><div class="formula-name">经济增加值与市场增加值</div><div class="formula-body">EVA = (ROIC − WACC) × 投入资本 = NOPAT − WACC × 投入资本
+MVA = 市值 − 投入资本</div><div class="formula-note">ROIC 高于 WACC 时创造正的经济增加值；账面净利润为正但 ROIC 低于资本成本，公司仍在毁灭股东价值。</div></div>
+  <div class="card"><div class="card-title">例题：三家公司 ROE 均为 15%，来源截然不同</div>
+  <table><tr><th>公司类型</th><th>净利率</th><th>资产周转率</th><th>权益乘数</th><th>质量评价</th></tr>
+    <tr><td>高端品牌型</td><td>20%</td><td>0.6</td><td>1.25</td><td>最优：靠定价权，低杠杆</td></tr>
+    <tr><td>零售效率型</td><td>3%</td><td>2.0</td><td>2.5</td><td>良好：靠运营效率，利薄</td></tr>
+    <tr><td>高杠杆金融型</td><td>10%</td><td>0.3</td><td>5.0</td><td>警惕：靠杠杆，衰退期危险</td></tr>
+  </table>
+  <p>验算：20%×0.6×1.25 = 3%×2.0×2.5 = 10%×0.3×5.0 = 15%。</p></div>
+  <div class="card"><p>例题：A、B 两公司投入资本均为 1000 亿元、WACC = 8%（资本费用 80 亿元）。A 公司 NOPAT 120 亿元，EVA = +40 亿元；B 公司 NOPAT 60 亿元，EVA = −20 亿元，账面盈利却在毁灭价值。</p></div>
+  <div class="sec-title">六、盈利质量四个红旗</div>
+  <div class="card"><ol class="styled">
+    <li>利润与现金流长期背离：净利润持续为正，经营现金流长期为负或远低于利润。</li>
+    <li>应收与存货异常膨胀：增速远超收入增速，货可能压在渠道里。</li>
+    <li>频繁变更会计估计：拉长折旧年限、降低减值计提以美化当期利润。</li>
+    <li>非经常性损益占比过高：利润靠卖资产、政府补贴、投资收益支撑。</li>
+  </ol></div>
+  <div class="card"><p>康美药业案例呈现「存贷双高」「利润与现金背离」「中药材存货畸高」三个信号，最终被查实虚增货币资金近 300 亿元。会计利润只扣债务成本，EVA 把股东的机会成本补上。</p></div>
+
+</div>
+
+<div class="section" id="section-qa">
+
+<div class="sec-title">重点问答</div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">宏观经济如何影响股票的预期回报？</div><div class="qa-a"><span class="ans-tag">参考答案</span>宏观变量既影响企业收入、成本和融资条件，也影响利率与贴现率。增长预期可能推高盈利预期，利率上升则可能压低未来现金流现值；行业对周期、汇率和政策的敏感度不同，影响方向并不一致。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">分析行业时为什么要结合生命周期和竞争结构？</div><div class="qa-a"><span class="ans-tag">参考答案</span>生命周期帮助判断需求增长、进入退出和利润率可能如何变化；竞争结构分析识别议价能力、替代品、潜在进入者和竞争强度。两者共同说明行业利润能否持续，而不只是市场规模是否增长。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">三大财务报表如何互相验证？</div><div class="qa-a"><span class="ans-tag">参考答案</span>资产负债表展示某时点资产、负债和权益；利润表记录期间经营成果；现金流量表追踪现金来源和使用。利润增长应与应收、存货、负债和经营现金流相互印证，长期「有利润无现金」需要进一步检查。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">杜邦分析和 EVA 分别回答什么问题？</div><div class="qa-a"><span class="ans-tag">参考答案</span>杜邦分析把 ROE 拆为净利率、资产周转率和权益乘数，解释股东回报来自盈利、效率还是杠杆；EVA 将税后经营利润与投入资本成本比较，判断企业是否创造超过资金机会成本的经济价值。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">为什么「好公司」不必然等于「好股票」？</div><div class="qa-a"><span class="ans-tag">参考答案</span>股票投资回报还取决于买入价格相对于未来现金流和风险是否合理。市场价格若已经反映过高预期，即使公司经营优秀，投资者仍可能获得偏低回报。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">需求冲击与供给冲击下的政策选择有何不同？</div><div class="qa-a"><span class="ans-tag">参考答案</span>需求扩张使产出与物价同向上升，政策可逆向收紧；供给成本冲击压低产出却推高物价，收紧加剧衰退、放松推高通胀，形成滞胀困境，是股票最难做的宏观环境。</div></div>
+
+</div>
+
+<div class="section" id="section-practice">
+
+<div class="sec-title">练习题</div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">1</div><div>某公司净利率 6%，总资产周转率 1.5，权益乘数 2。按杜邦分解，ROE 是多少？</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>ROE = 6% × 1.5 × 2 = 18%。杜邦分解把股东权益回报拆为利润率、资产效率和财务杠杆；权益乘数较高时还应检查负债风险。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">2</div><div>公司 NOPAT 为 120 万元，投入资本 1000 万元，WACC 为 10%。EVA 是多少？</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>EVA = 120 − 1000 × 10% = 20 万元。资本费用为 100 万元，经营利润超过资本费用 20 万元，EVA 为正。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">3</div><div>公司净利润显著增长，但应收账款和存货增速远高于收入，经营现金流持续为负。投资分析中应如何处理？</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>暂不直接把利润增长视为高质量增长；应检查收入确认、回款周期、库存减值、销售政策和现金流转换能力，并与附注、同行及后续期间数据交叉验证。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">4</div><div>某永续分红股每年固定派息 5 元，贴现率由 8% 上升到 10%，合理价格变化多少？</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>8% 时 P = 5 ÷ 0.08 = 62.5 元；10% 时 P = 5 ÷ 0.10 = 50 元，下降 12.5 元即 −20%。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">5</div><div>某公司边际贡献 60、EBIT 20，经营杠杆系数是多少？销量下降 10% 时 EBIT 下降多少？</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>DOL = 60 ÷ 20 = 3.0；EBIT 下降 3.0 × 10% = 30%，由 20 降到 14。固定成本占比越高，利润对销量越敏感。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">6</div><div>股票本币涨幅 10%、本币贬值 8%，外币口径收益是多少？</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>(1 + 10%)(1 − 8%) − 1 = 1.2%。股价上涨的收益大部分被汇率贬值吞掉。</div></div>
+
+</div>
+
+<div class="section" id="section-key">
+
+<div class="sec-title">六个核心判断</div>
+  <div class="card"><ol class="styled">
+    <li>股价 = 盈利（分子）× 估值倍数（分母）。</li>
+    <li>宏观同时影响分子与分母；好公司买错时机仍亏。</li>
+    <li>先分清需求冲击与供给冲击，再判断政策方向。</li>
+    <li>ROE 要拆：靠利润率和周转率的好，靠杠杆的要警惕。</li>
+    <li>利润要和经营现金流对照；正利润未必创造价值。</li>
+    <li>周期拐点不可精确预测，永远留安全边际。</li>
+  </ol></div>
+  <div class="sec-title">易错辨析</div>
+  <div class="alert alert-red"><strong>看到通胀就加息，在供给冲击下是危险的。</strong>供给冲击下收紧会加剧衰退，放松会推高通胀。</div>
+  <div class="alert alert-gold"><strong>高 ROE 不等于高质量。</strong>权益乘数撑起来的 ROE 在衰退期会反向放大亏损。</div>
+  <div class="alert alert-blue"><strong>报表分析回答「公司好不好」，不回答「现在便不便宜」。</strong>后者还需结合估值与宏观，比率要与历史、与同业双重比较。</div>
+
+</div>
+
+<div class="section" id="section-pdf">
+
+<div class="sec-title">原始资料</div>
+<div class="pdf-block">
+  <div class="pdf-head">
+    <div class="pdf-name">📄 宏观经济分析、行业分析、财务报表分析</div>
+    <div class="pdf-actions">
+      <a class="pdf-btn" href="../../课件原件/7.%E5%AE%8F%E8%A7%82%E7%BB%8F%E6%B5%8E%E5%88%86%E6%9E%90%E3%80%81%E8%A1%8C%E4%B8%9A%E5%88%86%E6%9E%90%C2%B7%E8%B4%A2%E5%8A%A1%E6%8A%A5%E8%A1%A8%E5%88%86%E6%9E%90.pdf" target="_blank" rel="noopener">↗ 新窗口打开</a>
+      <a class="pdf-btn primary" href="../../课件原件/7.%E5%AE%8F%E8%A7%82%E7%BB%8F%E6%B5%8E%E5%88%86%E6%9E%90%E3%80%81%E8%A1%8C%E4%B8%9A%E5%88%86%E6%9E%90%C2%B7%E8%B4%A2%E5%8A%A1%E6%8A%A5%E8%A1%A8%E5%88%86%E6%9E%90.pdf" download="7.宏观经济分析、行业分析·财务报表分析.pdf">↓ 下载 PDF</a>
+    </div>
+  </div>
+  <div class="pdf-slot" data-pdf="../../课件原件/7.%E5%AE%8F%E8%A7%82%E7%BB%8F%E6%B5%8E%E5%88%86%E6%9E%90%E3%80%81%E8%A1%8C%E4%B8%9A%E5%88%86%E6%9E%90%C2%B7%E8%B4%A2%E5%8A%A1%E6%8A%A5%E8%A1%A8%E5%88%86%E6%9E%90.pdf" data-title="宏观经济分析、行业分析、财务报表分析"></div>
+</div>
+
+</div>
+</div>
+<script>
+
+  // 按需创建预览框架，避免一次性加载全部文件
+  function ensurePdfLoaded(sectionEl){
+    if(!sectionEl) return;
+    sectionEl.querySelectorAll('.pdf-slot').forEach(function(slot){
+      if(slot.classList.contains('loaded')) return;
+      var src = slot.dataset.pdf;
+      if(!src) return;
+      var f = document.createElement('iframe');
+      f.className = 'pdf-viewer';
+      f.src = src;
+      f.title = slot.dataset.title || 'PDF 预览';
+      f.loading = 'lazy';
+      slot.appendChild(f);
+      slot.classList.add('loaded');
+    });
+  }
+  function switchTab(id){
+    document.querySelectorAll('.section').forEach(function(s){ s.classList.toggle('active', s.id === 'section-'+id); });
+    document.querySelectorAll('.nav-tab').forEach(function(t){ t.classList.toggle('active', t.dataset.tab === id); });
+    ensurePdfLoaded(document.getElementById('section-'+id));
+    window.scrollTo(0,0);
+    try { parent.postMessage({type:'unitTab', tab:id}, '*'); } catch(e) {}
+  }
+  document.addEventListener('DOMContentLoaded', function(){
+    var s = document.querySelector('.section.active');
+    if(s) ensurePdfLoaded(s);
+  });
+  function toggleAns(el){
+    var a = el.nextElementSibling;
+    if(!a) return;
+    var open = a.classList.toggle('open');
+    if(el.parentElement) el.parentElement.classList.toggle('open', open);
+  }
+
+</script>
+</body>
+</html>

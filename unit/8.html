@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>第八章 指数模型（Index Models）</title>
+  <link rel="stylesheet" href="../unit.css">
+</head>
+<body data-unit-id="8">
+  <header class="chapter-hero">
+    <div class="chapter-hero-inner">
+      <div class="hero-top-row">
+        <span class="chapter-kicker">第八章 · 证券市场均衡与组合构建</span>
+        <span class="hero-star-pill s5">★★★★★ 核心定价与组合章</span>
+      </div>
+      <h1>第八章 指数模型（Index Models）</h1>
+      <div class="hero-tags"><span class="hero-tag">单指数模型</span>
+        <span class="hero-tag">风险分解</span>
+        <span class="hero-tag">证券特征线SCL</span>
+        <span class="hero-tag">Treynor-Black模型</span></div>
+    </div>
+  </header>
+
+  <div class="nav-bar-wrap">
+    <div class="nav-bar-inner">
+      <div class="nav-tabs">
+        <button class="nav-tab active" type="button" data-target="tab1">📋 核心考点总览</button>
+<button class="nav-tab" type="button" data-target="tab2">📐 单因素与单指数模型</button>
+<button class="nav-tab" type="button" data-target="tab3">📈 证券特征线（SCL）与实证估计</button>
+<button class="nav-tab" type="button" data-target="tab4">🧩 最优组合构建与实务应用</button>
+<button class="nav-tab" type="button" data-target="tab5">✏️ 模拟自测题</button>
+<button class="nav-tab" type="button" data-target="raw-materials">📄 原始课件</button>
+      </div>
+      <div class="star-filter" aria-label="按重要程度筛选考点">
+        <span class="star-filter-label">星级筛选：</span>
+        <button class="filter-btn active" type="button" data-min="0">全部考点</button>
+        <button class="filter-btn" type="button" data-min="4">★★★★+</button>
+        <button class="filter-btn" type="button" data-min="5">★★★★★</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="page-wrap">
+    <section class="section active" id="section-tab1">
+<article class="card">
+  <div class="card-header">
+    <h2>全章知识框架导图</h2>
+  </div>
+  <div class="mermaid-wrap"><div class="mermaid">flowchart LR
+    R[&quot;第八章 指数模型 Index Models&quot;] --&gt; A[&quot;8.1 单因素模型&quot;]
+    R --&gt; B[&quot;8.2 单指数模型&quot;]
+    R --&gt; C[&quot;8.3 参数估计与SCL&quot;]
+    R --&gt; D[&quot;8.4 最优组合构建 Treynor-Black&quot;]
+    R --&gt; E[&quot;8.5 实务应用与β调整&quot;]
+
+    A --&gt; A1[&quot;马科维茨三大缺陷与估计量对比&quot;]
+    A --&gt; A2[&quot;系统风险 vs 非系统风险&quot;]
+
+    B --&gt; B1[&quot;超额收益方程 R_i = α_i + β_i R_M + e_i&quot;]
+    B --&gt; B2[&quot;总风险分解与协方差公式&quot;]
+    B --&gt; B3[&quot;组合分散化极限 σ²(e_P) → 0&quot;]
+
+    C --&gt; C1[&quot;证券特征线 SCL 回归与斜率截距&quot;]
+    C --&gt; C2[&quot;决定系数 R² 与方差分析 TSS=ESS+RSS&quot;]
+    C --&gt; C3[&quot;α 值选股判断：低估/合理/高估&quot;]
+
+    D --&gt; D1[&quot;主动组合 A + 被动指数 M&quot;]
+    D --&gt; D2[&quot;信息比率 IR 与夏普比率最大化&quot;]
+    D --&gt; D3[&quot;初始权重 w_A^0 与 β 修正权重 w_A*&quot;]
+
+    E --&gt; E1[&quot;单指数模型 vs 全协方差模型&quot;]
+    E --&gt; E2[&quot;行业版本做法与 β 向 1 均值回归&quot;]
+
+    classDef root fill:#1e3a8a,stroke:#1e40af,color:#ffffff,font-weight:bold
+    classDef s5 fill:#fef2f2,stroke:#dc2626,color:#991b1b,font-weight:bold
+    classDef s4 fill:#fffbeb,stroke:#d97706,color:#92400e
+    classDef s3 fill:#f0f9ff,stroke:#0284c7,color:#075985
+
+    class R root
+    class B,B1,B2,B3,C,C1,C3,D,D1,D2,D3 s5
+    class A,A1,A2,C2 s4
+    class E,E1,E2 s3</div></div>
+</article>
+<article class="card">
+  <div class="card-header">
+    <h2>本章考情定位与核心公式速查</h2>
+  </div>
+  <div class="callout exam"><p><strong>考情提示</strong>：本章是《投资学》承上启下的<strong>五星核心章</strong>——向上简化了第 6 章马科维茨均值-方差组合优化的庞大估计量，向下直接引出第 9 章 CAPM 资本资产定价模型。期末高频覆盖<strong>单选、简答与计算大题</strong>，其中<strong>参数估计量对比（<span class="math-inline">3n+2</span> vs <span class="math-inline">n(n+3)/2</span>）</strong>、<strong>总风险分解与协方差计算</strong>、<strong>证券特征线（SCL）与 <span class="math-inline">α</span> 值选股判断</strong>、<strong>特雷诺-布莱克（Treynor-Black）主动-被动最优组合权重计算</strong>为绝对必考点！</p></div>
+<div class="table-wrap"><table><thead><tr><th>核心模块</th><th>必背公式</th><th>考试题型与关键提醒</th></tr></thead><tbody><tr><td><strong>参数估计量对比</strong></td><td>马科维茨：<span class="math-inline">(n(n+3)) ÷ (2)</span>；单指数：<span class="math-inline">3n+2</span></td><td>单选/简答高频，务必记住 <span class="math-inline">n=50</span> 时为 <span class="math-inline">1325</span> vs <span class="math-inline">152</span></td></tr><tr><td><strong>单指数回归方程</strong></td><td><span class="math-inline">R<sub>i</sub> = α<sub>i</sub> + β<sub>i</sub> R<sub>M</sub> + e<sub>i</sub></span></td><td><span class="math-inline">R<sub>i</sub> = r<sub>i</sub> - r<sub>f</sub></span>，<span class="math-inline">R<sub>M</sub> = r<sub>M</sub> - r<sub>f</sub></span> 均为<strong>超额收益率</strong></td></tr><tr><td><strong>总风险分解</strong></td><td><span class="math-inline">\sigma<sub>i</sub><sup>2</sup> = β<sub>i</sub><sup>2</sup> \sigma<sub>M</sub><sup>2</sup> + \sigma<sup>2</sup>(e<sub>i</sub>)</span></td><td>计算大题必考，注意<strong>方差可加、标准差不可直接相加</strong></td></tr><tr><td><strong>协方差与相关系数</strong></td><td><span class="math-inline">Cov(R<sub>i</sub>, R<sub>j</sub>) = β<sub>i</sub> β<sub>j</sub> \sigma<sub>M</sub><sup>2</sup></span>；<span class="math-inline">\rho<sub>ij</sub> = \rho<sub>iM</sub>\rho<sub>jM</sub></span></td><td>与指数的协方差：<span class="math-inline">Cov(R<sub>i</sub>, R<sub>M</sub>) = β<sub>i</sub> \sigma<sub>M</sub><sup>2</sup></span></td></tr><tr><td><strong>决定系数 <span class="math-inline">R<sup>2</sup></span></strong></td><td><span class="math-inline">R<sup>2</sup> = (β<sub>i</sub><sup>2</sup> \sigma<sub>M</sub><sup>2</sup>) ÷ (\sigma<sub>i</sub><sup>2</sup>) = (ESS) ÷ (TSS) = \rho<sub>iM</sub><sup>2</sup></span></td><td>度量<strong>系统风险占总风险的比重</strong></td></tr><tr><td><strong><span class="math-inline">α</span> 值选股</strong></td><td><span class="math-inline">α<sub>i</sub> = E(R<sub>i</sub>) - β<sub>i</sub> E(R<sub>M</sub>)</span></td><td><span class="math-inline">α &gt; 0</span> 低估买入；<span class="math-inline">α &lt; 0</span> 高估卖空/剔除；<span class="math-inline">α = 0</span> 合理</td></tr><tr><td><strong>信息比率与夏普比率</strong></td><td><span class="math-inline">IR<sub>A</sub> = (α<sub>A</sub>) ÷ (\sigma(e<sub>A</sub>))</span>；<span class="math-inline">S<sub>H</sub><sup>2</sup> = S<sub>M</sub><sup>2</sup> + IR<sub>A</sub><sup>2</sup></span></td><td>衡量积极组合对整体夏普比率的边际贡献</td></tr><tr><td><strong>Treynor-Black 权重</strong></td><td><span class="math-inline">w<sub>A</sub><sup>0</sup> = (α<sub>A</sub> / \sigma<sup>2</sup>(e<sub>A</sub>)) ÷ (E(R<sub>M</sub>) / \sigma<sub>M</sub><sup>2</sup>)</span>；<span class="math-inline">w<sub>A</sub>^* = (w<sub>A</sub><sup>0</sup>) ÷ (1 + (1 - β<sub>A</sub>)w<sub>A</sub><sup>0</sup>)</span></td><td><span class="math-inline">w<sub>M</sub>^<em> = 1 - w<sub>A</sub>^</em></span>；积极组合内 <span class="math-inline">w<sub>i</sub> = (α<sub>i</sub>/\sigma<sup>2</sup>(e<sub>i</sub>)) ÷ (Σ α<sub>j</sub>/\sigma<sup>2</sup>(e<sub>j</sub>))</span></td></tr></tbody></table></div>
+</article>
+</section>
+<section class="section" id="section-tab2">
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点1：为何引入因素模型——马科维茨模型的三大缺陷与估计量缩减</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <p>马科维茨（Markowitz）均值-方差模型在理论上严谨优美，但在大规模证券投资组合的实务应用中面临<strong>三大核心缺陷</strong>：</p>
+<ol>
+<li><strong>估计量与计算量极其庞大</strong>：构建由 <span class="math-inline">n</span> 种风险资产组成的投资组合，需要估计 <span class="math-inline">n</span> 个期望收益率、<span class="math-inline">n</span> 个方差（或标准差）以及 <span class="math-inline">(n(n-1)) ÷ (2)</span> 个协方差（或相关系数），总估计量高达：<br><span class="math-inline">n + n + (n(n-1)) ÷ (2) = (n(n+3)) ÷ (2)</span></li>
+<li><strong>相关系数矩阵的估计误差可能导致荒谬结果</strong>：独立估计成百上千个两两相关系数时，极易出现逻辑自相矛盾（矩阵非半正定），进而算出<strong>负方差</strong>等毫无意义的结果。</li>
+<ul>
+<li><strong>课件经典反例</strong>：假设资产 <span class="math-inline">A, B, C</span> 的标准差均为 <span class="math-inline">20\%</span>，估计的相关系数为 <span class="math-inline">\rho<sub>AB</sub>=0.90</span>、<span class="math-inline">\rho<sub>AC</sub>=0.90</span>、<span class="math-inline">\rho<sub>BC</sub>=0.00</span>。若构建组合 <span class="math-inline">r<sub>p</sub> = -r<sub>A</sub> + r<sub>B</sub> + r<sub>C</sub></span>，则组合方差为：<br><span class="math-inline">\sigma<sub>p</sub><sup>2</sup> = 0.2<sup>2</sup> + 0.2<sup>2</sup> + 0.2<sup>2</sup> - 2(0.9)(0.2)(0.2) - 2(0.9)(0.2)(0.2) + 2(0)(0.2)(0.2) = 0.12 - 0.144 = -0.024 &lt; 0</span><br>方差不可能为负，说明全协方差矩阵的自由估计存在严重的相容性风险。</li>
+</ul>
+<li><strong>缺乏风险溢价的预测机制</strong>：马科维茨模型只能依赖历史样本数据求解最优权重，<strong>无法提供证券风险溢价的预测方法</strong>，也难以将宏观研究与个股研究分工协作。</li>
+</ol>
+<h4>马科维茨模型 vs 单指数模型参数估计量对比</h4>
+<p>引入单指数模型后，只需估计每只证券的 3 个参数（<span class="math-inline">α<sub>i</sub></span>、<span class="math-inline">β<sub>i</sub></span>、残差方差 <span class="math-inline">\sigma<sup>2</sup>(e<sub>i</sub>)</span>）以及市场指数的 2 个参数（<span class="math-inline">E(R<sub>M</sub>)</span>、<span class="math-inline">\sigma<sub>M</sub><sup>2</sup></span>），总估计量骤降为 <strong><span class="math-inline">3n + 2</span></strong>：</p>
+<div class="table-wrap"><table><thead><tr><th>股票数量 <span class="math-inline">n</span></th><th>马科维茨模型估计量 <span class="math-inline">(n(n+3)) ÷ (2)</span></th><th>单指数模型估计量 <span class="math-inline">3n+2</span></th><th>估计量缩减幅度</th></tr></thead><tbody><tr><td><span class="math-inline">n = 50</span>（课件例题）</td><td><span class="math-inline">50 + 50 + 1225 = \mathbf{1325}</span></td><td><span class="math-inline">3 × 50 + 2 = \mathbf{152}</span></td><td>减少 <span class="math-inline">88.5\%</span></td></tr><tr><td><span class="math-inline">n = 100</span></td><td><span class="math-inline">100 + 100 + 4950 = \mathbf{5150}</span></td><td><span class="math-inline">3 × 100 + 2 = \mathbf{302}</span></td><td>减少 <span class="math-inline">94.1\%</span></td></tr><tr><td><span class="math-inline">n = 500</span></td><td><span class="math-inline">500 + 500 + 124750 = \mathbf{125750}</span></td><td><span class="math-inline">3 × 500 + 2 = \mathbf{1502}</span></td><td>减少 <span class="math-inline">98.8\%</span></td></tr></tbody></table></div>
+<div class="callout exam"><p><strong>考情提示</strong>：单指数模型的<strong>两大核心优点</strong>（课件第 23 页）：① <strong>大幅降低构建分散化组合所需的输入参数数量</strong>（从 <span class="math-inline">O(n<sup>2</sup>)</span> 降至 <span class="math-inline">O(n)</span>）；② <strong>便于证券分析师专业化分工</strong>（宏观团队专攻市场指数 <span class="math-inline">E(R<sub>M</sub>)</span> 与 <span class="math-inline">\sigma<sub>M</sub></span>，行业/个股研究员专攻各自股票的 <span class="math-inline">α<sub>i</sub>, β<sub>i</sub>, \sigma(e<sub>i</sub>)</span>）。</p></div>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点2：单因素模型与单指数模型方程</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <h4>1. 因素模型的基本思想与两类风险</h4>
+<p><strong>因素模型（Factor Models）</strong>认为，不同证券收益率之间之所以存在相关性，是因为它们共同受到某些外部宏观经济因素的影响。据此，可将证券风险划分为两大类：</p>
+<div class="table-wrap"><table><thead><tr><th>风险类别</th><th>英文与同义称谓</th><th>风险来源（举例）</th><th>能否通过分散化消除</th></tr></thead><tbody><tr><td><strong>系统风险</strong></td><td><em>Market risk / Systematic risk / Non-diversifiable risk</em>（市场风险、不可分散风险）</td><td>影响整个经济体的共同宏观因素：经济周期、通货膨胀、自然资源成本、利率与汇率变动等</td><td><strong>不能</strong>（即使充分分散化后仍然存在）</td></tr><tr><td><strong>非系统风险</strong></td><td><em>Unique risk / Firm-specific risk / Diversifiable risk</em>（个体风险、企业特定风险、可分散风险）</td><td>仅影响特定公司的事件：新产品研发成败、高管人事变动、专利诉讼、工厂事故等</td><td><strong>能</strong>（通过多只证券分散化投资趋近于 0）</td></tr></tbody></table></div>
+<h4>2. 从单因素模型到单指数模型</h4>
+<ul>
+<li><strong>单因素模型（Single-Factor Model）</strong>：假定仅有一个共同的<strong>非预期宏观经济因素</strong> <span class="math-inline">F</span>（满足 <span class="math-inline">E(F)=0</span>）影响全市场，证券 <span class="math-inline">i</span> 的收益率可写为：<br><span class="math-inline">r<sub>i</sub> = E(r<sub>i</sub>) + β<sub>i</sub> F + e<sub>i</sub></span><br>其中，<span class="math-inline">β<sub>i</sub></span> 为证券 <span class="math-inline">i</span> 对宏观因素 <span class="math-inline">F</span> 的<strong>敏感系数（贝塔系数）</strong>，<span class="math-inline">e<sub>i</sub></span> 为非预期企业特定事件的影响。</li>
+<li><strong>单指数模型（Single-Index Model）</strong>：由于抽象的宏观因素 <span class="math-inline">F</span> 难以直接观测，实务中用宽基<strong>股票市场指数</strong>（如 <em>S&amp;P 500</em>、沪深 300）的收益率作为共同因素的代理变量。将收益率改写为<strong>超额收益率（风险溢价）</strong>形式：令 <span class="math-inline">R<sub>i</sub> = r<sub>i</sub> - r<sub>f</sub></span>，<span class="math-inline">R<sub>M</sub> = r<sub>M</sub> - r<sub>f</sub></span>，则得到本章最核心的回归方程：<br><span class="math-inline">R<sub>i</sub> = α<sub>i</sub> + β<sub>i</sub> R<sub>M</sub> + e<sub>i</sub></span></li>
+</ul>
+<h4>3. 单指数模型各项经济含义与三大经典假设</h4>
+<ul>
+<li><strong><span class="math-inline">α<sub>i</sub></span>（阿尔法）</strong>：当市场超额收益为零（<span class="math-inline">R<sub>M</sub> = 0</span>）时，证券 <span class="math-inline">i</span> 的<strong>期望超额收益率</strong>（代表独立于市场波动的超额回报）。</li>
+<li><strong><span class="math-inline">β<sub>i</sub> R<sub>M</sub></span></strong>：由于市场指数变动所带来的证券收益部分，其中 <span class="math-inline">β<sub>i</sub> = (Cov(R<sub>i</sub>, R<sub>M</sub>)) ÷ (\sigma<sub>M</sub><sup>2</sup>)</span> 度量证券对市场变动的敏感程度。</li>
+<li><strong><span class="math-inline">e<sub>i</sub></span>（残差项）</strong>：除市场指数变动之外，由<strong>企业特定因素</strong>带来的意外收益。</li>
+<li><strong>三大核心统计假设</strong>（所有风险分解与协方差公式的推导前提）：</li>
+<ol>
+<li><strong>零均值假设</strong>：<span class="math-inline">E(e<sub>i</sub>) = 0</span>，因此期望超额收益为 <span class="math-inline">E(R<sub>i</sub>) = α<sub>i</sub> + β<sub>i</sub> E(R<sub>M</sub>)</span>。</li>
+<li><strong>残差与市场独立假设</strong>：<span class="math-inline">Cov(R<sub>M</sub>, e<sub>i</sub>) = 0</span>（企业特有事件与宏观市场无关）。</li>
+<li><strong>残差两两不相关假设</strong>：<span class="math-inline">Cov(e<sub>i</sub>, e<sub>j</sub>) = 0 \ (i ≠ j)</span>（不同公司的特有风险相互独立；证券间关联<strong>完全</strong>通过共同市场因素 <span class="math-inline">R<sub>M</sub></span> 传递）。</li>
+</ol>
+</ul>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点3：总风险分解、协方差与分散化效应</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <h4>1. 单只证券的风险分解与相关性公式</h4>
+<p>基于上述三大统计假设，对 <span class="math-inline">R<sub>i</sub> = α<sub>i</sub> + β<sub>i</sub> R<sub>M</sub> + e<sub>i</sub></span> 两边取方差与协方差，直接得到<strong>必考公式组</strong>：</p>
+<ul>
+<li><strong>总风险（方差）分解</strong>：<br><span class="math-inline">\sigma<sub>i</sub><sup>2</sup> = \underbrace{β<sub>i</sub><sup>2</sup> \sigma<sub>M</sub><sup>2</sup>}<sub>系统性方差（市场风险）</sub> + \underbrace{\sigma<sup>2</sup>(e<sub>i</sub>)}<sub>非系统性方差（公司特有风险）</sub></span></li>
+<li><strong>证券 <span class="math-inline">i</span> 与市场指数 <span class="math-inline">M</span> 的协方差</strong>：<br><span class="math-inline">Cov(R<sub>i</sub>, R<sub>M</sub>) = β<sub>i</sub> \sigma<sub>M</sub><sup>2</sup></span></li>
+<li><strong>任意两只证券 <span class="math-inline">i, j</span> 之间的协方差</strong>（<span class="math-inline">i ≠ j</span>）：<br><span class="math-inline">Cov(R<sub>i</sub>, R<sub>j</sub>) = β<sub>i</sub> β<sub>j</sub> \sigma<sub>M</sub><sup>2</sup></span></li>
+<li><strong>证券与市场的相关系数、决定系数与两只证券的相关系数</strong>：<br><span class="math-inline">\rho<sub>iM</sub> = (Cov(R<sub>i</sub>, R<sub>M</sub>)) ÷ (\sigma<sub>i</sub> \sigma<sub>M</sub>) = (β<sub>i</sub> \sigma<sub>M</sub>) ÷ (\sigma<sub>i</sub>), \qquad R<sub>i</sub><sup>2</sup> = \rho<sub>iM</sub><sup>2</sup> = (β<sub>i</sub><sup>2</sup> \sigma<sub>M</sub><sup>2</sup>) ÷ (\sigma<sub>i</sub><sup>2</sup>)</span><br><span class="math-inline">\rho<sub>ij</sub> = (Cov(R<sub>i</sub>, R<sub>j</sub>)) ÷ (\sigma<sub>i</sub> \sigma<sub>j</sub>) = (β<sub>i</sub> β<sub>j</sub> \sigma<sub>M</sub><sup>2</sup>) ÷ (\sigma<sub>i</sub> \sigma<sub>j</sub>) = ≤ft((β<sub>i</sub> \sigma<sub>M</sub>) ÷ (\sigma<sub>i</sub>)\right)≤ft((β<sub>j</sub> \sigma<sub>M</sub>) ÷ (\sigma<sub>j</sub>)\right) = \rho<sub>iM</sub> · \rho<sub>jM</sub></span></li>
+</ul>
+<div class="callout warn"><p><strong>易错避坑</strong>：</p>
+<ol>
+<li>风险分解必须在<strong>方差（平方）</strong>层面相加，绝不能写成 <span class="math-inline">\sigma<sub>i</sub> = β<sub>i</sub> \sigma<sub>M</sub> + \sigma(e<sub>i</sub>)</span>！</li>
+<li>计算标准差时，必须先求方差 <span class="math-inline">\sigma<sub>i</sub><sup>2</sup> = β<sub>i</sub><sup>2</sup> \sigma<sub>M</sub><sup>2</sup> + \sigma<sup>2</sup>(e<sub>i</sub>)</span>，再开平方 <span class="math-inline">\sigma<sub>i</sub> = \sqrt{\sigma<sub>i</sub><sup>2</sup>}</span>。</li>
+</ol></div>
+<h4>2. 证券组合的指数模型与分散化极限</h4>
+<p>对于由 <span class="math-inline">n</span> 只证券按权重 <span class="math-inline">w<sub>i</sub></span>（<span class="math-inline">Σ<sub>i=1</sub>^n w<sub>i</sub> = 1</span>）构成的组合 <span class="math-inline">P</span>： <span class="math-inline">R<sub>P</sub> = Σ<sub>i=1</sub>^n w<sub>i</sub> R<sub>i</sub> = α<sub>P</sub> + β<sub>P</sub> R<sub>M</sub> + e<sub>P</sub></span> 其中： <span class="math-inline">α<sub>P</sub> = Σ<sub>i=1</sub>^n w<sub>i</sub> α<sub>i</sub>, \qquad β<sub>P</sub> = Σ<sub>i=1</sub>^n w<sub>i</sub> β<sub>i</sub>, \qquad e<sub>P</sub> = Σ<sub>i=1</sub>^n w<sub>i</sub> e<sub>i</sub></span></p>
+<ul>
+<li><strong>组合期望超额收益</strong>：<span class="math-inline">E(R<sub>P</sub>) = α<sub>P</sub> + β<sub>P</sub> E(R<sub>M</sub>)</span></li>
+<li><strong>组合总方差分解</strong>：由于各股票残差两两不相关（<span class="math-inline">Cov(e<sub>i</sub>, e<sub>j</sub>) = 0</span>），组合方差为：<br><span class="math-inline">\sigma<sub>P</sub><sup>2</sup> = β<sub>P</sub><sup>2</sup> \sigma<sub>M</sub><sup>2</sup> + \sigma<sup>2</sup>(e<sub>P</sub>) = ≤ft(Σ<sub>i=1</sub>^n w<sub>i</sub> β<sub>i</sub>\right)<sup>2</sup> \sigma<sub>M</sub><sup>2</sup> + Σ<sub>i=1</sub>^n w<sub>i</sub><sup>2</sup> \sigma<sup>2</sup>(e<sub>i</sub>)</span></li>
+<li><strong>等权重分散化极限</strong>（设 <span class="math-inline">w<sub>i</sub> = (1) ÷ (n)</span>，记各股平均非系统方差为 <span class="math-inline">\bar{\sigma}<sup>2</sup>(e) = (1) ÷ (n)Σ<sub>i=1</sub>^n \sigma<sup>2</sup>(e<sub>i</sub>)</span>）：<br><span class="math-inline">\sigma<sup>2</sup>(e<sub>P</sub>) = Σ<sub>i=1</sub>^n ≤ft((1) ÷ (n)\right)<sup>2</sup> \sigma<sup>2</sup>(e<sub>i</sub>) = (1) ÷ (n) \bar{\sigma}<sup>2</sup>(e) \xrightarrow{n → \infty} 0</span><br><span class="math-inline">\lim<sub>n → \infty</sub> \sigma<sub>P</sub><sup>2</sup> = β<sub>P</sub><sup>2</sup> \sigma<sub>M</sub><sup>2</sup></span><br><strong>结论</strong>：随着组合中证券数量 <span class="math-inline">n</span> 不断增加，<strong>非系统风险 <span class="math-inline">\sigma<sup>2</sup>(e<sub>P</sub>)</span> 以 <span class="math-inline">1/n</span> 的速率趋近于 0</strong>；而<strong>系统风险 <span class="math-inline">β<sub>P</sub><sup>2</sup> \sigma<sub>M</sub><sup>2</sup></span> 无法通过分散化消除</strong>，最终成为充分分散化组合的唯一风险来源。</li>
+</ul>
+<h4>3. 课件核心例题精讲（概念检查 8-1 &amp; 8-2）</h4>
+<div class="callout tip"><p><strong>课件例题 · 概念检查 8-1（第 30–32 页）</strong>： 某由 3 只股票组成的市场满足单指数模型，市场组合标准差 <span class="math-inline">\sigma<sub>M</sub> = 25\%</span>。已知：</p>
+<ul>
+<li>股票 A：市值 <span class="math-inline">3000</span>，平均超额收益 <span class="math-inline">10\%</span>，<span class="math-inline">β<sub>A</sub> = 1.0</span>；</li>
+<li>股票 B：市值 <span class="math-inline">1940</span>，平均超额收益 <span class="math-inline">2\%</span>，标准差 <span class="math-inline">\sigma<sub>B</sub> = 30\%</span>，<span class="math-inline">β<sub>B</sub> = 0.2</span>；</li>
+<li>股票 C：市值 <span class="math-inline">1360</span>，平均超额收益 <span class="math-inline">17\%</span>。</li>
+</ul>
+<p><strong>精解与验算</strong>：</p>
+<ol>
+<li><strong>市场指数平均超额收益</strong>：总市值 <span class="math-inline">= 3000 + 1940 + 1360 = 6300</span>，市值权重 <span class="math-inline">w<sub>A</sub> = (3000) ÷ (6300) = 47.62\%</span>，<span class="math-inline">w<sub>B</sub> = (1940) ÷ (6300) = 30.79\%</span>，<span class="math-inline">w<sub>C</sub> = (1360) ÷ (6300) = 21.59\%</span>。<br><span class="math-inline">E(R<sub>M</sub>) = 47.62\% × 10\% + 30.79\% × 2\% + 21.59\% × 17\% = \mathbf{9.05\%}</span></li>
+<li><strong>股票 B 与市场指数的协方差</strong>：<span class="math-inline">Cov(R<sub>B</sub>, R<sub>M</sub>) = β<sub>B</sub> \sigma<sub>M</sub><sup>2</sup> = 0.2 × 0.25<sup>2</sup> = \mathbf{0.0125}</span>。</li>
+<li><strong>股票 A 与股票 B 的协方差</strong>：<span class="math-inline">Cov(R<sub>A</sub>, R<sub>B</sub>) = β<sub>A</sub> β<sub>B</sub> \sigma<sub>M</sub><sup>2</sup> = 1.0 × 0.2 × 0.25<sup>2</sup> = \mathbf{0.0125}</span>。</li>
+<li><strong>股票 B 的风险分解</strong>：总方差 <span class="math-inline">\sigma<sub>B</sub><sup>2</sup> = 0.30<sup>2</sup> = 0.0900</span>；系统风险 <span class="math-inline">β<sub>B</sub><sup>2</sup> \sigma<sub>M</sub><sup>2</sup> = 0.2<sup>2</sup> × 0.25<sup>2</sup> = \mathbf{0.0025}</span>；公司特有风险 <span class="math-inline">\sigma<sup>2</sup>(e<sub>B</sub>) = 0.0900 - 0.0025 = \mathbf{0.0875}</span>。</li>
+</ol></div>
+<div class="callout tip"><p><strong>课件例题 · 概念检查 8-2（第 36–37 页）</strong>： 已知单指数模型估计结果为 <span class="math-inline">R<sub>A</sub> = 1.0\% + 0.9 R<sub>M</sub> + e<sub>A</sub></span>，<span class="math-inline">R<sub>B</sub> = -2.0\% + 1.1 R<sub>M</sub> + e<sub>B</sub></span>，且 <span class="math-inline">\sigma<sub>M</sub> = 20\%</span>，<span class="math-inline">\sigma(e<sub>A</sub>) = 30\%</span>，<span class="math-inline">\sigma(e<sub>B</sub>) = 10\%</span>。</p>
+<p><strong>精解与验算</strong>：</p>
+<ol>
+<li><strong>个股标准差与协方差</strong>：</li>
+<ul>
+<li><span class="math-inline">\sigma<sub>A</sub><sup>2</sup> = 0.9<sup>2</sup> × 0.20<sup>2</sup> + 0.30<sup>2</sup> = 0.0324 + 0.0900 = 0.1224 ⇒ \sigma<sub>A</sub> = \mathbf{34.99\%}</span>（约 <span class="math-inline">35\%</span>）；</li>
+<li><span class="math-inline">\sigma<sub>B</sub><sup>2</sup> = 1.1<sup>2</sup> × 0.20<sup>2</sup> + 0.10<sup>2</sup> = 0.0484 + 0.0100 = 0.0584 ⇒ \sigma<sub>B</sub> = \mathbf{24.17\%}</span>（约 <span class="math-inline">24\%</span>）；</li>
+<li><span class="math-inline">Cov(R<sub>A</sub>, R<sub>B</sub>) = 0.9 × 1.1 × 0.20<sup>2</sup> = \mathbf{0.0396}</span>。</li>
+</ul>
+<li><strong>等权重组合（<span class="math-inline">w<sub>A</sub> = w<sub>B</sub> = 0.5</span>）的风险分解</strong>：</li>
+<ul>
+<li>组合贝塔 <span class="math-inline">β<sub>P</sub> = 0.5 × 0.9 + 0.5 × 1.1 = 1.0</span>，系统风险 <span class="math-inline">= 1.0<sup>2</sup> × 0.20<sup>2</sup> = \mathbf{0.0400}</span>；</li>
+<li>非系统风险 <span class="math-inline">\sigma<sup>2</sup>(e<sub>P</sub>) = 0.5<sup>2</sup> × 0.30<sup>2</sup> + 0.5<sup>2</sup> × 0.10<sup>2</sup> = 0.0225 + 0.0025 = \mathbf{0.0250}</span>，对应非系统标准差 <span class="math-inline">\sigma(e<sub>P</sub>) = \sqrt{0.0250} = \mathbf{15.81\%}</span>。</li>
+</ul>
+</ol></div>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-tab3">
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点4：证券特征线（SCL）与 OLS 参数估计</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <h4>1. 证券特征线（SCL）的定义与几何含义</h4>
+<p>将单指数模型写成时间序列回归方程： <span class="math-inline">R<sub>i</sub>(t) = α<sub>i</sub> + β<sub>i</sub> R<sub>M</sub>(t) + e<sub>i</sub>(t)</span> 以<strong>市场指数超额收益率 <span class="math-inline">R<sub>M</sub></span> 为横轴</strong>、<strong>个股超额收益率 <span class="math-inline">R<sub>i</sub></span> 为纵轴</strong>，利用历史样本数据通过<strong>普通最小二乘法（OLS）</strong>拟合出的回归直线，称为<strong>证券特征线（SCL, Security Characteristic Line）</strong>：</p>
+<ul>
+<li><strong>纵轴截距 = <span class="math-inline">α<sub>i</sub></span></strong>：表示市场超额收益为 <span class="math-inline">0</span> 时，该证券的期望超额收益（超额定价偏差）。</li>
+<li><strong>直线斜率 = <span class="math-inline">β<sub>i</sub></span></strong>：表示市场超额收益每变动 <span class="math-inline">1\%</span> 时，证券超额收益平均变动的百分比（系统风险敏感度）。</li>
+<li><strong>散点到直线的垂直距离 = 残差 <span class="math-inline">e<sub>i</sub>(t)</span></strong>：代表各期由公司特有因素导致的意外收益，残差越分散，非系统风险 <span class="math-inline">\sigma<sup>2</sup>(e<sub>i</sub>)</span> 越大。</li>
+</ul>
+<div class="callout term"><p><strong>术语对照</strong>：务必区分投资学中三条高频直线，切勿混淆横纵轴！</p>
+<ul>
+<li><strong>CAL（资本配置线）</strong>：横轴 <span class="math-inline">\sigma<sub>P</sub></span>（总风险），纵轴 <span class="math-inline">E(r<sub>P</sub>)</span>，斜率为夏普比率。</li>
+<li><strong>SML（证券市场线，第 9 章 CAPM）</strong>：横轴 <span class="math-inline">β<sub>i</sub></span>，纵轴 <span class="math-inline">E(r<sub>i</sub>)</span>，斜率为市场风险溢价 <span class="math-inline">E(r<sub>M</sub>) - r<sub>f</sub></span>。</li>
+<li><strong>SCL（证券特征线，本章）</strong>：横轴 <strong><span class="math-inline">R<sub>M</sub></span></strong>（市场超额收益），纵轴 <strong><span class="math-inline">R<sub>i</sub></span></strong>（个股超额收益），斜率为 <strong><span class="math-inline">β<sub>i</sub></span></strong>，截距为 <strong><span class="math-inline">α<sub>i</sub></span></strong>。</li>
+</ul></div>
+<h4>2. OLS 回归结果与方差分析（课件惠普 HP 实证案例）</h4>
+<p>课件第 40–48 页以 2001 年 4 月至 2006 年 3 月（<span class="math-inline">n = 60</span> 个月度观测值）标普 500 指数（S&amp;P 500）与惠普（HP）股票的超额收益为例，演示了 SCL 的回归估计与解读： <span class="math-inline">\hat{R}<sub>HP</sub>(t) = 0.0086 + 2.0348 \, R<sub>S\&amp;P500</sub>(t)</span></p>
+<div class="table-wrap"><table><thead><tr><th>统计指标</th><th>惠普（HP）回归值</th><th>公式与统计/经济含义解读</th></tr></thead><tbody><tr><td><strong>截距 <span class="math-inline">\hat{α}<sub>HP</sub></span></strong></td><td><span class="math-inline">0.0086</span>（月度 <span class="math-inline">0.86\%</span>）</td><td>标准误 <span class="math-inline">S<sub>\hat{α</sub>} = 0.0099</span>，<span class="math-inline">t<sub>\hat{α</sub>} = 0.8719</span>（不显著异于 0，说明 HP 在统计上未显著获得超额 <span class="math-inline">α</span>）</td></tr><tr><td><strong>斜率 <span class="math-inline">\hat{β}<sub>HP</sub></span></strong></td><td><span class="math-inline">2.0348</span></td><td><span class="math-inline">t<sub>\hat{β</sub>} = 7.9888<sup>***</sup></span>（高度显著，IT 板块波动性大，HP 系统风险约为市场的 2 倍）</td></tr><tr><td><strong>总离差平方和 <span class="math-inline">TSS</span></strong></td><td><span class="math-inline">0.7162</span></td><td><span class="math-inline">TSS = Σ (R<sub>HP</sub> - \bar{R}<sub>HP</sub>)<sup>2</sup></span>，对应总风险 <span class="math-inline">\sigma<sub>HP</sub><sup>2</sup></span></td></tr><tr><td><strong>回归平方和 <span class="math-inline">ESS</span></strong></td><td><span class="math-inline">0.3752</span></td><td><span class="math-inline">ESS = Σ (\hat{R}<sub>HP</sub> - \bar{R}<sub>HP</sub>)<sup>2</sup></span>，对应<strong>系统风险</strong> <span class="math-inline">β<sub>HP</sub><sup>2</sup> \sigma<sub>M</sub><sup>2</sup></span>（自由度 <span class="math-inline">df=1</span>）</td></tr><tr><td><strong>残差平方和 <span class="math-inline">RSS</span></strong></td><td><span class="math-inline">0.3410</span></td><td><span class="math-inline">RSS = Σ (R<sub>HP</sub> - \hat{R}<sub>HP</sub>)<sup>2</sup></span>，对应<strong>非系统风险</strong> <span class="math-inline">\sigma<sup>2</sup>(e<sub>HP</sub>)</span>（自由度 <span class="math-inline">df = n-2 = 58</span>）</td></tr><tr><td><strong>决定系数 <span class="math-inline">R<sup>2</sup></span></strong></td><td><span class="math-inline">0.5239</span></td><td><span class="math-inline">R<sup>2</sup> = (ESS) ÷ (TSS) = 1 - (RSS) ÷ (TSS) = \frac{β<sub>HP</sub><sup>2</sup> \sigma<sub>M</sub><sup>2</sup>}{\sigma<sub>HP</sub><sup>2</sup>}</span>，表示标普 500 指数变动可解释 HP 方差的 <strong><span class="math-inline">52.39\%</span></strong></td></tr><tr><td><strong>调整决定系数 <span class="math-inline">\bar{R}<sup>2</sup></span></strong></td><td><span class="math-inline">0.5157</span></td><td><span class="math-inline">\bar{R}<sup>2</sup> = 1 - (1 - R<sup>2</sup>)(n-1) ÷ (n-k-1) = 1 - (1 - 0.5239)(59) ÷ (58) = 0.5157</span>（<span class="math-inline">k=1</span> 为自变量个数）</td></tr></tbody></table></div>
+<div class="callout exam"><p><strong>考情提示</strong>：记住方差分解与回归分析的对应关系——<strong><span class="math-inline">TSS = ESS + RSS</span> 正好对应 <span class="math-inline">\sigma<sub>i</sub><sup>2</sup> = β<sub>i</sub><sup>2</sup> \sigma<sub>M</sub><sup>2</sup> + \sigma<sup>2</sup>(e<sub>i</sub>)</span></strong>；因此可决系数 <strong><span class="math-inline">R<sup>2</sup></span> 就是系统风险占总风险的比例</strong>，<span class="math-inline">1 - R<sup>2</sup></span> 则是公司特有风险占总风险的比例。</p></div>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点5：<span class="math-inline">α</span> 值的经济含义与选股决策</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <p>在积极组合管理中，证券分析的核心目标就是寻找具有<strong>非零 <span class="math-inline">α</span> 值</strong>的错误定价证券。</p>
+<h4>1. <span class="math-inline">α</span> 值的推导：公共信息 vs 私有信息</h4>
+<p>将证券 <span class="math-inline">i</span> 的期望超额收益拆解为两部分（课件第 66–67 页）： <span class="math-inline">E(R<sub>i</sub>) = \underbrace{β<sub>i</sub> E(R<sub>M</sub>)}<sub>市场驱动期望收益（公共信息）</sub> + \underbrace{α<sub>i</sub>}<sub>增量风险溢价（企业私有信息）</sub></span> 移项即得 <span class="math-inline">α</span> 值的核心计算公式： <span class="math-inline">α<sub>i</sub> = E(R<sub>i</sub>) - β<sub>i</sub> E(R<sub>M</sub>)</span></p>
+<ul>
+<li><strong><span class="math-inline">β<sub>i</sub> E(R<sub>M</sub>)</span></strong>：在不进行特定证券分析时，仅根据市场指数风险溢价和个股 <span class="math-inline">β<sub>i</sub></span> 算出的<strong>基准期望超额收益</strong>（基于所有证券的共同信息）。</li>
+<li><strong><span class="math-inline">E(R<sub>i</sub>)</span></strong>：证券分析师通过基本面估值模型严密分析后，预测出的<strong>特定证券期望超额收益</strong>。</li>
+<li><strong><span class="math-inline">α<sub>i</sub></span></strong>：代表来源于<strong>企业私有信息或错误定价</strong>的<strong>增量风险溢价</strong>，直接用于判断证券是否值得购买。</li>
+</ul>
+<h4>2. <span class="math-inline">α</span> 值选股判断标准（高频必考！）</h4>
+<div class="table-wrap"><table><thead><tr><th><span class="math-inline">α</span> 值符号</th><th>预期收益与基准收益比较</th><th>定价状态判断</th><th>投资决策与组合头寸</th></tr></thead><tbody><tr><td><strong><span class="math-inline">α<sub>i</sub> &gt; 0</span></strong></td><td><span class="math-inline">E(R<sub>i</sub>) &gt; β<sub>i</sub> E(R<sub>M</sub>)</span></td><td>证券被<strong>低估（Underpriced）</strong></td><td><strong>值得购买</strong>，在积极组合中建立<strong>多头（Long）</strong>头寸</td></tr><tr><td><strong><span class="math-inline">α<sub>i</sub> = 0</span></strong></td><td><span class="math-inline">E(R<sub>i</sub>) = β<sub>i</sub> E(R<sub>M</sub>)</span></td><td>证券<strong>定价合理（均衡）</strong></td><td>不纳入积极组合（权重为 <span class="math-inline">0</span>），仅通过被动市场指数持有</td></tr><tr><td><strong><span class="math-inline">α<sub>i</sub> &lt; 0</span></strong></td><td><span class="math-inline">E(R<sub>i</sub>) &lt; β<sub>i</sub> E(R<sub>M</sub>)</span></td><td>证券被<strong>高估（Overpriced）</strong></td><td><strong>不值得购买</strong>；若允许卖空则建立<strong>空头（Short）</strong>；若禁止卖空则<strong>剔除（权重设为 <span class="math-inline">0</span>）</strong></td></tr></tbody></table></div>
+<div class="callout exam"><p><strong>考情提示</strong>：若市场上<strong>所有证券的 <span class="math-inline">α<sub>i</sub> = 0</span></strong>，则积极组合中没有任何证券，<strong>市场指数组合 <span class="math-inline">M</span> 本身就是最优的有效风险投资组合</strong>（这正是第 9 章 CAPM 均衡状态的直接预告！）。</p></div>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-tab4">
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点6：特雷诺-布莱克（Treynor-Black）最优风险组合构建</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <p>在单指数模型框架下，如何将宏观指数投资与个股主动选股结合，构建<strong>夏普比率（Sharpe Ratio）最大化</strong>的最优风险资产组合 <span class="math-inline">H</span>？课件第 52–64 页系统推导了经典的<strong>特雷诺-布莱克（Treynor-Black）模型</strong>。</p>
+<h4>1. 核心架构：主动组合 <span class="math-inline">A</span> + 被动市场指数 <span class="math-inline">M</span></h4>
+<p>将最优风险组合 <span class="math-inline">H</span> 分解为两部分：</p>
+<ul>
+<li><strong>被动组合 <span class="math-inline">M</span></strong>：市场指数组合（<span class="math-inline">α<sub>M</sub> = 0, \ β<sub>M</sub> = 1, \ \sigma<sup>2</sup>(e<sub>M</sub>) = 0</span>），目的是实现充分分散化、获取市场风险溢价。</li>
+<li><strong>主动（积极）组合 <span class="math-inline">A</span></strong>：由 <span class="math-inline">n</span> 只经过证券分析发现具有非零 <span class="math-inline">α</span> 的股票构成，目的是博取超额收益 <span class="math-inline">α<sub>A</sub></span>，但同时引入了非系统风险 <span class="math-inline">\sigma<sup>2</sup>(e<sub>A</sub>)</span>。</li>
+</ul>
+<p>组合 <span class="math-inline">H</span> 的超额收益为 <span class="math-inline">R<sub>H</sub> = w<sub>A</sub> R<sub>A</sub> + w<sub>M</sub> R<sub>M</sub></span>（其中 <span class="math-inline">w<sub>M</sub> = 1 - w<sub>A</sub></span>）。</p>
+<h4>2. 信息比率（IR）与夏普比率最大化定理</h4>
+<p>通过最大化组合 <span class="math-inline">H</span> 的夏普比率 <span class="math-inline">S<sub>H</sub> = (E(R<sub>H</sub>)) ÷ (\sigma<sub>H</sub>)</span>，可推导出优美的<strong>夏普比率平方可加定理</strong>： <span class="math-inline">S<sub>H</sub><sup>2</sup> = S<sub>M</sub><sup>2</sup> + ≤ft[(α<sub>A</sub>) ÷ (\sigma(e<sub>A</sub>))\right]<sup>2</sup> = S<sub>M</sub><sup>2</sup> + IR<sub>A</sub><sup>2</sup></span> 其中，<strong>信息比率（Information Ratio, <span class="math-inline">IR</span>）</strong>定义为积极组合的 <span class="math-inline">α</span> 值与其残差标准差之比： <span class="math-inline">IR<sub>A</sub> = (α<sub>A</sub>) ÷ (\sigma(e<sub>A</sub>))</span></p>
+<ul>
+<li><strong>核心管理启示</strong>：由于市场指数的夏普比率 <span class="math-inline">S<sub>M</sub> = (E(R<sub>M</sub>)) ÷ (\sigma<sub>M</sub>)</span> 是既定的，<strong>最大化整体组合 <span class="math-inline">H</span> 的夏普比率，等价于最大化积极组合 <span class="math-inline">A</span> 的信息比率 <span class="math-inline">IR<sub>A</sub></span></strong>。</li>
+<li>在积极组合内部，将每只证券的权重设为与 <span class="math-inline">(α<sub>i</sub>) ÷ (\sigma<sup>2</sup>(e<sub>i</sub>))</span> 成正比时，可使积极组合信息比率达到最大，且满足：<br><span class="math-inline">IR<sub>A</sub><sup>2</sup> = Σ<sub>i=1</sub>^n ≤ft[(α<sub>i</sub>) ÷ (\sigma(e<sub>i</sub>))\right]<sup>2</sup> = Σ<sub>i=1</sub>^n IR<sub>i</sub><sup>2</sup></span><br>这表明：<strong>某只证券加入积极组合的正面作用是提高 <span class="math-inline">α</span>（增大信息比率），负面作用是增加公司特有风险 <span class="math-inline">\sigma<sup>2</sup>(e<sub>i</sub>)</span></strong>；因此每只股票的权重与 <span class="math-inline">α<sub>i</sub></span> 成正比、与残差方差 <span class="math-inline">\sigma<sup>2</sup>(e<sub>i</sub>)</span> 成反比。</li>
+</ul>
+<h4>3. 基于单指数模型构建最优风险组合的完整步骤（必背计算流程！）</h4>
+<div class="mermaid-wrap"><div class="mermaid">flowchart TD
+    S1[&quot;第1步：证券分析获取参数 E(R_M), σ_M 及各股 α_i, β_i, σ²(e_i)&quot;] --&gt; S2[&quot;第2步：计算积极组合内各股原始头寸 w_i^0 = α_i / σ²(e_i)&quot;]
+    S2 --&gt; S3[&quot;第3步：归一化得积极组合内权重 w_i = w_i^0 / Σw_j^0&quot;]
+    S3 --&gt; S4[&quot;第4步：计算积极组合 A 的 α_A, β_A 与残差方差 σ²(e_A)&quot;]
+    S4 --&gt; S5[&quot;第5步：计算积极组合初始权重 w_A^0 = [α_A/σ²(e_A)] / [E(R_M)/σ_M²]&quot;]
+    S5 --&gt; S6[&quot;第6步：按 β_A 修正得最优权重 w_A* = w_A^0 / [1 + (1 - β_A)w_A^0]&quot;]
+    S6 --&gt; S7[&quot;第7步：得最终权重 w_M* = 1 - w_A*，个股总权重 w_i* = w_A* · w_i&quot;]
+
+    classDef s5 fill:#fef2f2,stroke:#dc2626,color:#991b1b,font-weight:bold
+    classDef s4 fill:#fffbeb,stroke:#d97706,color:#92400e
+
+    class S2,S3,S5,S6 s5
+    class S1,S4,S7 s4</div></div>
+<p><strong>逐步公式明细（对应课件第 63–64 页）</strong>：</p>
+<ol>
+<li><strong>积极组合内部原始头寸</strong>：<br><span class="math-inline">w<sub>i</sub><sup>0</sup> = (α<sub>i</sub>) ÷ (\sigma<sup>2</sup>(e<sub>i</sub>)), \quad i = 1, 2, …, n</span></li>
+<li><strong>积极组合内部标准化权重</strong>（使 <span class="math-inline">Σ w<sub>i</sub> = 1</span>）：<br><span class="math-inline">w<sub>i</sub> = (w<sub>i</sub><sup>0</sup>) ÷ (Σ<sub>j=1)^n w<sub>j</sub><sup>0</sup></sub> = (α<sub>i</sub> / \sigma<sup>2</sup>(e<sub>i</sub>)) ÷ (Σ<sub>j=1)^n α<sub>j</sub> / \sigma<sup>2</sup>(e<sub>j</sub>)</sub></span></li>
+<li><strong>积极组合 <span class="math-inline">A</span> 的三大特征参数</strong>：<br><span class="math-inline">α<sub>A</sub> = Σ<sub>i=1</sub>^n w<sub>i</sub> α<sub>i</sub>, \qquad β<sub>A</sub> = Σ<sub>i=1</sub>^n w<sub>i</sub> β<sub>i</sub>, \qquad \sigma<sup>2</sup>(e<sub>A</sub>) = Σ<sub>i=1</sub>^n w<sub>i</sub><sup>2</sup> \sigma<sup>2</sup>(e<sub>i</sub>)</span></li>
+<li><strong>积极组合 <span class="math-inline">A</span> 的初始权重 <span class="math-inline">w<sub>A</sub><sup>0</sup></span></strong>（假定 <span class="math-inline">β<sub>A</sub> = 1</span> 时的最优头寸）：<br><span class="math-inline">w<sub>A</sub><sup>0</sup> = (α<sub>A</sub> / \sigma<sup>2</sup>(e<sub>A</sub>)) ÷ (E(R<sub>M</sub>) / \sigma<sub>M</sub><sup>2</sup>)</span></li>
+<li>**引入真实 <span class="math-inline">β<sub>A</sub></span> 后的修正权重 <span class="math-inline">w<sub>A</sub>^*</span>**：<br><span class="math-inline">w<sub>A</sub>^<em> = (w<sub>A</sub><sup>0</sup>) ÷ (1 + (1 - β<sub>A</sub>) w<sub>A</sub><sup>0</sup>), \qquad w<sub>M</sub>^</em> = 1 - w<sub>A</sub>^*</span></li>
+<li><strong>最优风险组合 <span class="math-inline">H</span> 中各资产最终权重</strong>：</li>
+<ul>
+<li>市场指数权重：<span class="math-inline">w<sub>M</sub>^<em> = 1 - w<sub>A</sub>^</em></span></li>
+<li>积极组合中第 <span class="math-inline">i</span> 只股票的总权重：<span class="math-inline">w<sub>i</sub>^<em> = w<sub>A</sub>^</em> · w<sub>i</sub></span></li>
+</ul>
+<li><strong>最优风险组合 <span class="math-inline">H</span> 的风险溢价与总方差</strong>：<br><span class="math-inline">E(R<sub>H</sub>) = w<sub>A</sub>^<em> α<sub>A</sub> + (w<sub>M</sub>^</em> + w<sub>A</sub>^<em> β<sub>A</sub>) E(R<sub>M</sub>) = w<sub>A</sub>^</em> α<sub>A</sub> + β<sub>H</sub> E(R<sub>M</sub>)</span><br><span class="math-inline">\sigma<sub>H</sub><sup>2</sup> = (w<sub>M</sub>^<em> + w<sub>A</sub>^</em> β<sub>A</sub>)<sup>2</sup> \sigma<sub>M</sub><sup>2</sup> + (w<sub>A</sub>^<em>)<sup>2</sup> \sigma<sup>2</sup>(e<sub>A</sub>) = β<sub>H</sub><sup>2</sup> \sigma<sub>M</sub><sup>2</sup> + (w<sub>A</sub>^</em>)<sup>2</sup> \sigma<sup>2</sup>(e<sub>A</sub>)</span></li>
+</ol>
+<div class="callout warn"><p><strong>易错避坑</strong>：</p>
+<ol>
+<li>计算 <span class="math-inline">w<sub>i</sub><sup>0</sup></span> 和 <span class="math-inline">w<sub>A</sub><sup>0</sup></span> 时，分母使用的是<strong>残差方差 <span class="math-inline">\sigma<sup>2</sup>(e<sub>i</sub>)</span> 和市场方差 <span class="math-inline">\sigma<sub>M</sub><sup>2</sup></span></strong>（都是平方！），而信息比率 <span class="math-inline">IR<sub>A</sub> = (α<sub>A</sub>) ÷ (\sigma(e<sub>A</sub>))</span> 分母是<strong>残差标准差</strong>（不平方！），千万不要混用！</li>
+<li>计算修正权重 <span class="math-inline">w<sub>A</sub>^*</span> 时，分母是 <span class="math-inline">1 + (1 - β<sub>A</sub>) w<sub>A</sub><sup>0</sup></span>：</li>
+<ul>
+<li>若 <span class="math-inline">β<sub>A</sub> = 1</span>，则 <span class="math-inline">w<sub>A</sub>^* = w<sub>A</sub><sup>0</sup></span>；</li>
+<li>若 <span class="math-inline">β<sub>A</sub> &gt; 1</span>（且 <span class="math-inline">w<sub>A</sub><sup>0</sup> &gt; 0</span>），则分母小于 <span class="math-inline">1</span>，<span class="math-inline">w<sub>A</sub>^* &gt; w<sub>A</sub><sup>0</sup></span>；</li>
+<li>若 <span class="math-inline">β<sub>A</sub> &lt; 1</span>（且 <span class="math-inline">w<sub>A</sub><sup>0</sup> &gt; 0</span>），则分母大于 <span class="math-inline">1</span>，<span class="math-inline">w<sub>A</sub>^* &lt; w<sub>A</sub><sup>0</sup></span>。</li>
+</ul>
+<li><strong>卖空限制处理</strong>：若某证券 <span class="math-inline">α<sub>i</sub> &lt; 0</span>，允许卖空时其权重为负；<strong>若市场禁止卖空，则应将该证券从积极组合中剔除（令 <span class="math-inline">w<sub>i</sub> = 0</span>）</strong>。</li>
+</ol></div>
+</article>
+<article class="card kp-card" data-stars="3">
+  <div class="card-header">
+    <h2>考点7：单指数模型的实务应用与 <span class="math-inline">β</span> 值调整</h2>
+    <span class="star-badge s3">★★★ 基础掌握</span>
+  </div>
+  <h4>1. 指数模型真的比全协方差马科维茨模型差吗？（课件第 71 页）</h4>
+<div class="table-wrap"><table><thead><tr><th>比较维度</th><th>全协方差马科维茨模型</th><th>单指数模型</th></tr></thead><tbody><tr><td><strong>理论精确度</strong></td><td>理论上更优（不强制要求残差两两不相关，可捕捉行业共同冲击）</td><td>存在一定的模型简化误差（假设证券间仅通过市场指数关联）</td></tr><tr><td><strong>样本估计风险</strong></td><td><strong>极高</strong>：需估计成千上万个协方差，<strong>累积估计误差</strong>可能导致样本外组合表现反而不如单指数模型</td><td><strong>较低</strong>：仅需估计 <span class="math-inline">3n+2</span> 个参数，估计稳健性更强</td></tr><tr><td><strong>实务组织分工</strong></td><td>难以拆分宏观分析与个股分析</td><td><strong>高度实用</strong>：完美分解了宏观经济分析与证券基本面分析</td></tr></tbody></table></div>
+<h4>2. 指数模型的行业版本（如美林、彭博实务做法，课件第 72 页）</h4>
+<p>金融信息服务机构在实务中估计 <span class="math-inline">β</span> 值时，常采用以下 4 项简化惯例：</p>
+<ol>
+<li><strong>样本长度</strong>：采用最近 <strong>60 个月</strong>（5 年）的月度价格数据作为观测样本；</li>
+<li><strong>市场代理</strong>：通常使用 <strong>S&amp;P 500 指数</strong>作为市场组合 <span class="math-inline">M</span> 的代理变量；</li>
+<li><strong>收益口径</strong>：计算总收益率时常常<strong>忽略股利分配</strong>（仅用价格涨跌幅近似）；</li>
+<li><strong>回归形式</strong>：不使用超额收益率，而是直接用总收益率做市场模型回归：<br><span class="math-inline">r<sub>i</sub> = a<sub>i</sub> + b<sub>i</sub> r<sub>M</sub> + e<sub>i</sub></span><br>（当无风险利率 <span class="math-inline">r<sub>f</sub></span> 在样本期内波动较小时，总收益回归的斜率 <span class="math-inline">b<sub>i</sub></span> 与超额收益回归的 <span class="math-inline">β<sub>i</sub></span> 几乎一致）。</li>
+</ol>
+<h4>3. 为何实务中要对历史 <span class="math-inline">β</span> 值进行向 1 调整？（课件第 73 页）</h4>
+<p>实务机构（如美林、Bloomberg）通常会把历史回归得到的 <span class="math-inline">\hat{β}</span> 向 <span class="math-inline">1</span> 收缩（例如经典经验公式 <span class="math-inline">β<sub>adjusted</sub> = (2) ÷ (3)\hat{β}<sub>historical</sub> + (1) ÷ (3) × 1</span>），原因有二：</p>
+<ol>
+<li><strong>统计均值回归特性</strong>：全市场所有证券的平均 <span class="math-inline">β</span> 值为 <strong><span class="math-inline">1</span></strong>；历史样本估计存在抽样误差，极端高于 <span class="math-inline">1</span> 或低于 <span class="math-inline">1</span> 的 <span class="math-inline">\hat{β}</span> 往往高估/低估了真实 <span class="math-inline">β</span>，向 <span class="math-inline">1</span> 收缩可降低预测误差。</li>
+<li><strong>企业生命周期演化</strong>：随着公司逐渐成长、多元化经营并变得越来越“典型”（<em>typical</em>），其业务结构更接近整体经济，<strong>真实 <span class="math-inline">β</span> 值本身也会随时间趋向于 <span class="math-inline">1</span></strong>。</li>
+</ol>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-tab5">
+<div class="quiz-toolbar">
+  <span>点击每题下方按钮显示或收起答案</span>
+  <button class="btn-outline" id="toggleAllAnswers" type="button">全部展开答案</button>
+</div>
+<article class="qa-item mcq">
+  <div class="qa-meta"><span class="qa-type">单选题</span></div>
+  <div class="qa-question"><p><strong>1. 某基金经理计划从 100 只备选股票中构建最优风险投资组合。若分别采用马科维茨全协方差模型和单指数模型，需要估计的参数总数分别为（ ）。</strong> A. 5050 个和 300 个 B. 5150 个和 302 个 C. 5150 个和 300 个 D. 4950 个和 302 个</p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>答案：B</strong> <strong>解析</strong>：</p>
+<ul>
+<li>马科维茨模型需估计 <span class="math-inline">n</span> 个期望收益、<span class="math-inline">n</span> 个方差和 <span class="math-inline">(n(n-1)) ÷ (2)</span> 个协方差，总计 <span class="math-inline">(n(n+3)) ÷ (2) = (100 × 103) ÷ (2) = \mathbf{5150}</span> 个。</li>
+<li>单指数模型需估计 <span class="math-inline">n</span> 个 <span class="math-inline">α<sub>i</sub></span>、<span class="math-inline">n</span> 个 <span class="math-inline">β<sub>i</sub></span>、<span class="math-inline">n</span> 个残差方差 <span class="math-inline">\sigma<sup>2</sup>(e<sub>i</sub>)</span>，外加市场指数的 <span class="math-inline">E(R<sub>M</sub>)</span> 与 <span class="math-inline">\sigma<sub>M</sub><sup>2</sup></span> 共 2 个参数，总计 <span class="math-inline">3n + 2 = 3 × 100 + 2 = \mathbf{302}</span> 个。</li>
+</ul></div>
+</article>
+<article class="qa-item mcq">
+  <div class="qa-meta"><span class="qa-type">单选题</span></div>
+  <div class="qa-question"><p><strong>2. 在单指数模型 <span class="math-inline">R<sub>i</sub> = α<sub>i</sub> + β<sub>i</sub> R<sub>M</sub> + e<sub>i</sub></span> 中，已知股票 A 的 <span class="math-inline">β<sub>A</sub> = 1.2</span>，市场指数标准差 <span class="math-inline">\sigma<sub>M</sub> = 20\%</span>，股票 A 的总标准差 <span class="math-inline">\sigma<sub>A</sub> = 30\%</span>，则股票 A 的非系统性方差 <span class="math-inline">\sigma<sup>2</sup>(e<sub>A</sub>)</span> 和决定系数 <span class="math-inline">R<sup>2</sup></span> 分别为（ ）。</strong> A. <span class="math-inline">0.0324</span> 和 <span class="math-inline">64\%</span> B. <span class="math-inline">0.0576</span> 和 <span class="math-inline">36\%</span> C. <span class="math-inline">0.0324</span> 和 <span class="math-inline">36\%</span> D. <span class="math-inline">0.0576</span> 和 <span class="math-inline">64\%</span></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>答案：A</strong> <strong>解析</strong>：</p>
+<ul>
+<li>总方差：<span class="math-inline">\sigma<sub>A</sub><sup>2</sup> = 0.30<sup>2</sup> = 0.0900</span>；</li>
+<li>系统性方差：<span class="math-inline">β<sub>A</sub><sup>2</sup> \sigma<sub>M</sub><sup>2</sup> = 1.2<sup>2</sup> × 0.20<sup>2</sup> = 1.44 × 0.04 = 0.0576</span>；</li>
+<li>非系统性方差：<span class="math-inline">\sigma<sup>2</sup>(e<sub>A</sub>) = \sigma<sub>A</sub><sup>2</sup> - β<sub>A</sub><sup>2</sup> \sigma<sub>M</sub><sup>2</sup> = 0.0900 - 0.0576 = \mathbf{0.0324}</span>；</li>
+<li>决定系数：<span class="math-inline">R<sup>2</sup> = (β<sub>A</sub><sup>2</sup> \sigma<sub>M</sub><sup>2</sup>) ÷ (\sigma<sub>A</sub><sup>2</sup>) = (0.0576) ÷ (0.0900) = \mathbf{64\%}</span>。</li>
+</ul></div>
+</article>
+<article class="qa-item mcq">
+  <div class="qa-meta"><span class="qa-type">单选题</span></div>
+  <div class="qa-question"><p><strong>3. 关于证券特征线（SCL, Security Characteristic Line），下列说法正确的是（ ）。</strong> A. SCL 以证券的 <span class="math-inline">β</span> 值为横轴，以期望收益率为纵轴 B. SCL 的斜率代表市场风险溢价 <span class="math-inline">E(r<sub>M</sub>) - r<sub>f</sub></span> C. SCL 的纵轴截距为 <span class="math-inline">α<sub>i</sub></span>，若某证券 <span class="math-inline">α<sub>i</sub> &gt; 0</span>，说明该证券被市场低估，值得买入 D. 散点距离 SCL 越远，说明该证券的系统性风险越大</p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>答案：C</strong> <strong>解析</strong>：</p>
+<ul>
+<li>A、B 项描述的是第 9 章的证券市场线（SML）；SCL 以市场超额收益 <span class="math-inline">R<sub>M</sub></span> 为横轴、个股超额收益 <span class="math-inline">R<sub>i</sub></span> 为纵轴，斜率为 <span class="math-inline">β<sub>i</sub></span>，截距为 <span class="math-inline">α<sub>i</sub></span>。</li>
+<li>C 项正确：<span class="math-inline">α<sub>i</sub> = E(R<sub>i</sub>) - β<sub>i</sub> E(R<sub>M</sub>) &gt; 0</span> 表明预期超额收益高于市场基准回报，证券被低估，值得买入。</li>
+<li>D 项错误：散点偏离 SCL 的垂直距离是残差 <span class="math-inline">e<sub>i</sub></span>，越分散说明<strong>非系统风险（公司特有风险）</strong>越大，而非系统风险越大。</li>
+</ul></div>
+</article>
+<article class="qa-item mcq">
+  <div class="qa-meta"><span class="qa-type">单选题</span></div>
+  <div class="qa-question"><p><strong>4. 在特雷诺-布莱克（Treynor-Black）模型中，最优风险组合 <span class="math-inline">H</span> 由主动组合 <span class="math-inline">A</span> 和被动市场指数 <span class="math-inline">M</span> 构成。若市场夏普比率 <span class="math-inline">S<sub>M</sub> = 0.40</span>，主动组合 <span class="math-inline">A</span> 的 <span class="math-inline">α<sub>A</sub> = 3\%</span>，残差标准差 <span class="math-inline">\sigma(e<sub>A</sub>) = 10\%</span>，则最优风险组合 <span class="math-inline">H</span> 的最大夏普比率 <span class="math-inline">S<sub>H</sub></span> 为（ ）。</strong> A. <span class="math-inline">0.40</span> B. <span class="math-inline">0.50</span> C. <span class="math-inline">0.70</span> D. <span class="math-inline">0.25</span></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>答案：B</strong> <strong>解析</strong>：</p>
+<ul>
+<li>主动组合的信息比率：<span class="math-inline">IR<sub>A</sub> = (α<sub>A</sub>) ÷ (\sigma(e<sub>A</sub>)) = (3\%) ÷ (10\%) = 0.30</span>；</li>
+<li>根据夏普比率平方可加定理：<span class="math-inline">S<sub>H</sub><sup>2</sup> = S<sub>M</sub><sup>2</sup> + IR<sub>A</sub><sup>2</sup> = 0.40<sup>2</sup> + 0.30<sup>2</sup> = 0.16 + 0.09 = 0.25</span>；</li>
+<li>故 <span class="math-inline">S<sub>H</sub> = \sqrt{0.25} = \mathbf{0.50}</span>。</li>
+</ul></div>
+</article>
+<article class="qa-item mcq">
+  <div class="qa-meta"><span class="qa-type">单选题</span></div>
+  <div class="qa-question"><p><strong>5. 在基于单指数模型构建最优风险组合时，如果市场</strong>不允许卖空<strong>，且分析师发现某只股票的 <span class="math-inline">α<sub>i</sub> = -1.5\%</span>，则正确的处理方式是（ ）。</strong> A. 仍然按 <span class="math-inline">α<sub>i</sub> / \sigma<sup>2</sup>(e<sub>i</sub>)</span> 给予正权重，以利用其分散化效应 B. 将该股票在积极组合中的权重设为 <span class="math-inline">0</span>（从积极组合中剔除） C. 做空该股票，并将卖空所得资金全部投入无风险资产 D. 只要其 <span class="math-inline">β<sub>i</sub> &lt; 1</span>，就应当买入该股票以降低组合系统风险</p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>答案：B</strong> <strong>解析</strong>：</p>
+<ul>
+<li><span class="math-inline">α<sub>i</sub> &lt; 0</span> 表明证券被高估。在允许卖空时，该证券在积极组合中应持有空头（负权重）；当<strong>禁止卖空</strong>时，应将其从最优积极组合中剔除，使其权重为 <span class="math-inline">0</span>（课件第 61 页明确强调）。</li>
+</ul></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">简答题</span></div>
+  <div class="qa-question"><p><strong>1. 简述单指数模型如何解决马科维茨均值-方差模型的参数估计难题，并说明单指数模型是如何将证券与组合的总风险进行分解的。</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案（采分点）</strong>：</p>
+<ol>
+<li><strong>减少参数估计量（解决维度灾难）</strong>：</li>
+<ul>
+<li>马科维茨模型构建 <span class="math-inline">n</span> 只股票组合需要估计 <span class="math-inline">n</span> 个期望收益、<span class="math-inline">n</span> 个方差和 <span class="math-inline">(n(n-1)) ÷ (2)</span> 个协方差，总计 <span class="math-inline">(n(n+3)) ÷ (2)</span> 个参数；且独立估计大量相关系数易产生逻辑矛盾（如算出负方差）。</li>
+<li>单指数模型假定所有证券仅通过共同的市场指数 <span class="math-inline">R<sub>M</sub></span> 产生关联（<span class="math-inline">Cov(e<sub>i</sub>, e<sub>j</sub>) = 0</span>），只需估计每只股票的 <span class="math-inline">α<sub>i</sub>, β<sub>i</sub>, \sigma<sup>2</sup>(e<sub>i</sub>)</span> 以及市场指数的 <span class="math-inline">E(R<sub>M</sub>), \sigma<sub>M</sub><sup>2</sup></span>，总参数量骤降为 <strong><span class="math-inline">3n + 2</span></strong>（如 <span class="math-inline">n=50</span> 时从 <span class="math-inline">1325</span> 降至 <span class="math-inline">152</span>），同时实现了宏观分析与个股分析的专业分工。</li>
+</ul>
+<li><strong>个股总风险分解</strong>：</li>
+<ul>
+<li>由 <span class="math-inline">R<sub>i</sub> = α<sub>i</sub> + β<sub>i</sub> R<sub>M</sub> + e<sub>i</sub></span> 及 <span class="math-inline">Cov(R<sub>M</sub>, e<sub>i</sub>) = 0</span>，个股总方差分解为：<br><span class="math-inline">\sigma<sub>i</sub><sup>2</sup> = β<sub>i</sub><sup>2</sup> \sigma<sub>M</sub><sup>2</sup> + \sigma<sup>2</sup>(e<sub>i</sub>)</span></li>
+<li>其中，<span class="math-inline">β<sub>i</sub><sup>2</sup> \sigma<sub>M</sub><sup>2</sup></span> 为<strong>系统风险（市场风险、不可分散风险）</strong>，<span class="math-inline">\sigma<sup>2</sup>(e<sub>i</sub>)</span> 为<strong>非系统风险（公司特有风险、可分散风险）</strong>；决定系数 <span class="math-inline">R<sup>2</sup> = (β<sub>i</sub><sup>2</sup> \sigma<sub>M</sub><sup>2</sup>) ÷ (\sigma<sub>i</sub><sup>2</sup>)</span> 衡量系统风险占总风险的比例。</li>
+</ul>
+<li><strong>组合总风险分解与分散化效应</strong>：</li>
+<ul>
+<li>对 <span class="math-inline">n</span> 只证券构成的组合 <span class="math-inline">P</span>，总方差为 <span class="math-inline">\sigma<sub>P</sub><sup>2</sup> = β<sub>P</sub><sup>2</sup> \sigma<sub>M</sub><sup>2</sup> + Σ<sub>i=1</sub>^n w<sub>i</sub><sup>2</sup> \sigma<sup>2</sup>(e<sub>i</sub>)</span>。</li>
+<li>随着分散化程度提高（如等权 <span class="math-inline">w<sub>i</sub> = 1/n</span> 且 <span class="math-inline">n → \infty</span>），组合非系统风险 <span class="math-inline">\sigma<sup>2</sup>(e<sub>P</sub>) = (1) ÷ (n)\bar{\sigma}<sup>2</sup>(e) → 0</span>，最终只剩下无法分散的系统风险 <span class="math-inline">β<sub>P</sub><sup>2</sup> \sigma<sub>M</sub><sup>2</sup></span>。</li>
+</ul>
+</ol></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">简答题</span></div>
+  <div class="qa-question"><p><strong>2. 什么是证券特征线（SCL）？请说明其斜率、截距和残差的含义，并阐述如何利用 <span class="math-inline">α</span> 值进行选股决策。</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案（采分点）</strong>：</p>
+<ol>
+<li><strong>证券特征线（SCL）的定义</strong>：</li>
+<ul>
+<li>证券特征线是风险溢价形式单指数模型 <span class="math-inline">R<sub>i</sub> = α<sub>i</sub> + β<sub>i</sub> R<sub>M</sub> + e<sub>i</sub></span> 的时间序列回归直线，以<strong>市场指数超额收益率 <span class="math-inline">R<sub>M</sub></span> 为横轴</strong>、<strong>个股超额收益率 <span class="math-inline">R<sub>i</sub></span> 为纵轴</strong>绘制。</li>
+</ul>
+<li><strong>几何与统计含义</strong>：</li>
+<ul>
+<li><strong>斜率 <span class="math-inline">β<sub>i</sub></span></strong>：度量证券超额收益对市场超额收益变动的敏感度，反映单位系统风险水平（<span class="math-inline">β<sub>i</sub> = (Cov(R<sub>i</sub>, R<sub>M</sub>)) ÷ (\sigma<sub>M</sub><sup>2</sup>)</span>）。</li>
+<li><strong>纵轴截距 <span class="math-inline">α<sub>i</sub></span></strong>：表示当市场超额收益 <span class="math-inline">R<sub>M</sub> = 0</span> 时证券的期望超额收益，代表独立于市场波动的超额定价回报。</li>
+<li><strong>残差 <span class="math-inline">e<sub>i</sub></span></strong>：样本散点到回归直线的垂直偏离，反映企业特有事件带来的非系统性波动，其方差 <span class="math-inline">\sigma<sup>2</sup>(e<sub>i</sub>)</span> 度量公司特有风险。</li>
+</ul>
+<li><strong><span class="math-inline">α</span> 值选股逻辑</strong>：</li>
+<ul>
+<li>由 <span class="math-inline">α<sub>i</sub> = E(R<sub>i</sub>) - β<sub>i</sub> E(R<sub>M</sub>)</span> 可知，<span class="math-inline">α<sub>i</sub></span> 是分析师预测的证券期望超额收益 <span class="math-inline">E(R<sub>i</sub>)</span> 超出市场基准期望收益 <span class="math-inline">β<sub>i</sub> E(R<sub>M</sub>)</span> 的部分，体现了私有信息带来的增量风险溢价：</li>
+<ul>
+<li><strong><span class="math-inline">α<sub>i</sub> &gt; 0</span></strong>：证券被<strong>低估</strong>，预期收益高于其风险对应的基准回报，<strong>值得购买</strong>（做多）；</li>
+<li><strong><span class="math-inline">α<sub>i</sub> &lt; 0</span></strong>：证券被<strong>高估</strong>，<strong>不值得购买</strong>（允许卖空时做空，禁止卖空时剔除）；</li>
+<li><strong><span class="math-inline">α<sub>i</sub> = 0</span></strong>：证券<strong>定价合理</strong>（处于均衡状态），无需主动超配，仅通过被动指数持有即可。</li>
+</ul>
+</ul>
+</ol></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">计算题</span></div>
+  <div class="qa-question"><p><strong>1.（单指数模型风险分解、协方差与组合方差）假设证券市场满足单指数模型，市场指数的期望超额收益率 <span class="math-inline">E(R<sub>M</sub>) = 8\%</span>，标准差 <span class="math-inline">\sigma<sub>M</sub> = 20\%</span>。现有股票 <span class="math-inline">X</span> 和股票 <span class="math-inline">Y</span>，其回归参数如下：</strong></p>
+<ul>
+<li>股票 <span class="math-inline">X</span>：<span class="math-inline">α<sub>X</sub> = 2\%</span>，<span class="math-inline">β<sub>X</sub> = 1.2</span>，<span class="math-inline">\sigma(e<sub>X</sub>) = 30\%</span>；</li>
+<li>股票 <span class="math-inline">Y</span>：<span class="math-inline">α<sub>Y</sub> = -1\%</span>，<span class="math-inline">β<sub>Y</sub> = 0.8</span>，<span class="math-inline">\sigma(e<sub>Y</sub>) = 25\%</span>。</li>
+</ul>
+<p><strong>求：</strong></p>
+<ol>
+<li>分别计算股票 <span class="math-inline">X</span> 和股票 <span class="math-inline">Y</span> 的系统风险、非系统风险、总方差、总标准差以及决定系数 <span class="math-inline">R<sup>2</sup></span>；</li>
+<li>计算股票 <span class="math-inline">X</span> 与股票 <span class="math-inline">Y</span> 之间的协方差 <span class="math-inline">Cov(R<sub>X</sub>, R<sub>Y</sub>)</span> 及相关系数 <span class="math-inline">\rho<sub>XY</sub></span>（并验证 <span class="math-inline">\rho<sub>XY</sub> = \rho<sub>XM</sub>\rho<sub>YM</sub></span>）；</li>
+<li>若将 <span class="math-inline">60\%</span> 的资金投资于股票 <span class="math-inline">X</span>、<span class="math-inline">40\%</span> 的资金投资于股票 <span class="math-inline">Y</span> 构成组合 <span class="math-inline">P</span>，求组合 <span class="math-inline">P</span> 的 <span class="math-inline">α<sub>P</sub></span>、<span class="math-inline">β<sub>P</sub></span>、期望超额收益率 <span class="math-inline">E(R<sub>P</sub>)</span>、系统方差、非系统方差及总标准差 <span class="math-inline">\sigma<sub>P</sub></span>。</li>
+</ol></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案与分步解析</strong>：</p>
+<p><strong>（1）个股风险分解与决定系数 <span class="math-inline">R<sup>2</sup></span></strong>（已知 <span class="math-inline">\sigma<sub>M</sub><sup>2</sup> = 0.20<sup>2</sup> = 0.04</span>）：</p>
+<ul>
+<li><strong>股票 <span class="math-inline">X</span></strong>：</li>
+<ul>
+<li>系统性方差：<span class="math-inline">β<sub>X</sub><sup>2</sup> \sigma<sub>M</sub><sup>2</sup> = 1.2<sup>2</sup> × 0.04 = \mathbf{0.0576}</span></li>
+<li>非系统性方差：<span class="math-inline">\sigma<sup>2</sup>(e<sub>X</sub>) = 0.30<sup>2</sup> = \mathbf{0.0900}</span></li>
+<li>总方差：<span class="math-inline">\sigma<sub>X</sub><sup>2</sup> = 0.0576 + 0.0900 = \mathbf{0.1476}</span></li>
+<li>总标准差：<span class="math-inline">\sigma<sub>X</sub> = \sqrt{0.1476} ≈ \mathbf{38.42\%}</span></li>
+<li>决定系数：<span class="math-inline">R<sub>X</sub><sup>2</sup> = (0.0576) ÷ (0.1476) ≈ \mathbf{39.02\%}</span></li>
+</ul>
+<li><strong>股票 <span class="math-inline">Y</span></strong>：</li>
+<ul>
+<li>系统性方差：<span class="math-inline">β<sub>Y</sub><sup>2</sup> \sigma<sub>M</sub><sup>2</sup> = 0.8<sup>2</sup> × 0.04 = \mathbf{0.0256}</span></li>
+<li>非系统性方差：<span class="math-inline">\sigma<sup>2</sup>(e<sub>Y</sub>) = 0.25<sup>2</sup> = \mathbf{0.0625}</span></li>
+<li>总方差：<span class="math-inline">\sigma<sub>Y</sub><sup>2</sup> = 0.0256 + 0.0625 = \mathbf{0.0881}</span></li>
+<li>总标准差：<span class="math-inline">\sigma<sub>Y</sub> = \sqrt{0.0881} ≈ \mathbf{29.68\%}</span></li>
+<li>决定系数：<span class="math-inline">R<sub>Y</sub><sup>2</sup> = (0.0256) ÷ (0.0881) ≈ \mathbf{29.06\%}</span></li>
+</ul>
+</ul>
+<p><strong>（2）股票 <span class="math-inline">X</span> 与 <span class="math-inline">Y</span> 的协方差与相关系数</strong>：</p>
+<ul>
+<li>协方差：<br><span class="math-inline">Cov(R<sub>X</sub>, R<sub>Y</sub>) = β<sub>X</sub> β<sub>Y</sub> \sigma<sub>M</sub><sup>2</sup> = 1.2 × 0.8 × 0.04 = \mathbf{0.0384}</span></li>
+<li>相关系数：<br><span class="math-inline">\rho<sub>XY</sub> = (Cov(R<sub>X</sub>, R<sub>Y</sub>)) ÷ (\sigma<sub>X</sub> \sigma<sub>Y</sub>) = (0.0384) ÷ (0.3842 × 0.2968) ≈ \mathbf{0.3367}</span></li>
+<li>验证 <span class="math-inline">\rho<sub>XY</sub> = \rho<sub>XM</sub> · \rho<sub>YM</sub></span>：<br><span class="math-inline">\rho<sub>XM</sub> = (β<sub>X</sub> \sigma<sub>M</sub>) ÷ (\sigma<sub>X</sub>) = (1.2 × 0.20) ÷ (0.3842) ≈ 0.6247, \qquad \rho<sub>YM</sub> = (β<sub>Y</sub> \sigma<sub>M</sub>) ÷ (\sigma<sub>Y</sub>) = (0.8 × 0.20) ÷ (0.2968) ≈ 0.5391</span><br><span class="math-inline">\rho<sub>XM</sub> · \rho<sub>YM</sub> = 0.6247 × 0.5391 ≈ \mathbf{0.3367} = \rho<sub>XY</sub> \quad (验证一致)</span></li>
+</ul>
+<p><strong>（3）组合 <span class="math-inline">P</span>（<span class="math-inline">w<sub>X</sub> = 0.6, \ w<sub>Y</sub> = 0.4</span>）的收益与风险</strong>：</p>
+<ul>
+<li>组合 <span class="math-inline">α<sub>P</sub></span> 与 <span class="math-inline">β<sub>P</sub></span>：<br><span class="math-inline">α<sub>P</sub> = 0.6 × 2\% + 0.4 × (-1\%) = \mathbf{0.80\%}</span><br><span class="math-inline">β<sub>P</sub> = 0.6 × 1.2 + 0.4 × 0.8 = 0.72 + 0.32 = \mathbf{1.04}</span></li>
+<li>期望超额收益率：<br><span class="math-inline">E(R<sub>P</sub>) = α<sub>P</sub> + β<sub>P</sub> E(R<sub>M</sub>) = 0.80\% + 1.04 × 8\% = \mathbf{9.12\%}</span></li>
+<li>组合系统性方差：<br><span class="math-inline">β<sub>P</sub><sup>2</sup> \sigma<sub>M</sub><sup>2</sup> = 1.04<sup>2</sup> × 0.04 = 1.0816 × 0.04 = \mathbf{0.043264} ≈ \mathbf{0.0433}</span></li>
+<li>组合非系统性方差：<br><span class="math-inline">\sigma<sup>2</sup>(e<sub>P</sub>) = w<sub>X</sub><sup>2</sup> \sigma<sup>2</sup>(e<sub>X</sub>) + w<sub>Y</sub><sup>2</sup> \sigma<sup>2</sup>(e<sub>Y</sub>) = 0.6<sup>2</sup> × 0.0900 + 0.4<sup>2</sup> × 0.0625 = 0.0324 + 0.0100 = \mathbf{0.0424}</span></li>
+<li>组合总方差与总标准差：<br><span class="math-inline">\sigma<sub>P</sub><sup>2</sup> = 0.043264 + 0.0424 = \mathbf{0.085664}, \qquad \sigma<sub>P</sub> = \sqrt{0.085664} ≈ \mathbf{29.27\%}</span></li>
+</ul></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">计算题</span></div>
+  <div class="qa-question"><p><strong>2.（基于单指数模型的 Treynor-Black 最优风险组合构建）某投资机构使用单指数模型构建最优风险资产组合 <span class="math-inline">H</span>（由被动市场指数 <span class="math-inline">M</span> 与主动组合 <span class="math-inline">A</span> 构成）。已知市场指数的期望超额收益率 <span class="math-inline">E(R<sub>M</sub>) = 8\%</span>，标准差 <span class="math-inline">\sigma<sub>M</sub> = 20\%</span>。分析师筛选出两只被低估的股票 1 和股票 2，参数如下：</strong></p>
+<ul>
+<li>股票 1：<span class="math-inline">α<sub>1</sub> = 2.4\%</span>，<span class="math-inline">β<sub>1</sub> = 1.2</span>，<span class="math-inline">\sigma(e<sub>1</sub>) = 20\%</span>；</li>
+<li>股票 2：<span class="math-inline">α<sub>2</sub> = 2.5\%</span>，<span class="math-inline">β<sub>2</sub> = 0.8</span>，<span class="math-inline">\sigma(e<sub>2</sub>) = 25\%</span>。</li>
+</ul>
+<p><strong>求：</strong></p>
+<ol>
+<li>构建最优积极组合 <span class="math-inline">A</span> 时，股票 1 和股票 2 在积极组合 <span class="math-inline">A</span> 内部的权重 <span class="math-inline">w<sub>1</sub>, w<sub>2</sub></span>，以及积极组合 <span class="math-inline">A</span> 的 <span class="math-inline">α<sub>A</sub></span>、<span class="math-inline">β<sub>A</sub></span>、残差方差 <span class="math-inline">\sigma<sup>2</sup>(e<sub>A</sub>)</span> 和信息比率 <span class="math-inline">IR<sub>A</sub></span>；</li>
+<li>计算积极组合 <span class="math-inline">A</span> 的初始权重 <span class="math-inline">w<sub>A</sub><sup>0</sup></span>、经 <span class="math-inline">β</span> 修正后的最优权重 <span class="math-inline">w<sub>A</sub>^<em></span>，以及最优风险组合 <span class="math-inline">H</span> 中市场指数 <span class="math-inline">M</span>、股票 1、股票 2 的最终配置权重 <span class="math-inline">w<sub>M</sub>^</em>, w<sub>1</sub>^<em>, w<sub>2</sub>^</em></span>；</li>
+<li>计算最优风险组合 <span class="math-inline">H</span> 的期望超额收益 <span class="math-inline">E(R<sub>H</sub>)</span>、总标准差 <span class="math-inline">\sigma<sub>H</sub></span> 和夏普比率 <span class="math-inline">S<sub>H</sub></span>，并用 <span class="math-inline">S<sub>H</sub> = \sqrt{S<sub>M</sub><sup>2</sup> + IR<sub>A</sub><sup>2</sup>}</span> 验证结果。</li>
+</ol></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案与分步解析</strong>：</p>
+<p><strong>（1）构建最优积极组合 <span class="math-inline">A</span></strong>：</p>
+<ul>
+<li><strong>第 1 步：计算原始头寸</strong>（已知 <span class="math-inline">\sigma<sup>2</sup>(e<sub>1</sub>) = 0.20<sup>2</sup> = 0.04</span>，<span class="math-inline">\sigma<sup>2</sup>(e<sub>2</sub>) = 0.25<sup>2</sup> = 0.0625</span>）：<br><span class="math-inline">w<sub>1</sub><sup>0</sup> = (α<sub>1</sub>) ÷ (\sigma<sup>2</sup>(e<sub>1</sub>)) = (0.024) ÷ (0.04) = 0.60, \qquad w<sub>2</sub><sup>0</sup> = (α<sub>2</sub>) ÷ (\sigma<sup>2</sup>(e<sub>2</sub>)) = (0.025) ÷ (0.0625) = 0.40</span></li>
+<li><strong>第 2 步：归一化得积极组合内部权重</strong>（<span class="math-inline">w<sub>1</sub><sup>0</sup> + w<sub>2</sub><sup>0</sup> = 0.60 + 0.40 = 1.00</span>）：<br><span class="math-inline">w<sub>1</sub> = (0.60) ÷ (1.00) = \mathbf{60.00\%}, \qquad w<sub>2</sub> = (0.40) ÷ (1.00) = \mathbf{40.00\%}</span></li>
+<li><strong>第 3 步：计算积极组合 <span class="math-inline">A</span> 的 <span class="math-inline">α<sub>A</sub>, β<sub>A</sub>, \sigma<sup>2</sup>(e<sub>A</sub>)</span> 与信息比率 <span class="math-inline">IR<sub>A</sub></span></strong>：<br><span class="math-inline">α<sub>A</sub> = 0.60 × 2.4\% + 0.40 × 2.5\% = 1.44\% + 1.00\% = \mathbf{2.44\%}</span><br><span class="math-inline">β<sub>A</sub> = 0.60 × 1.2 + 0.40 × 0.8 = 0.72 + 0.32 = \mathbf{1.04}</span><br><span class="math-inline">\sigma<sup>2</sup>(e<sub>A</sub>) = 0.60<sup>2</sup> × 0.04 + 0.40<sup>2</sup> × 0.0625 = 0.0144 + 0.0100 = \mathbf{0.0244}</span><br><span class="math-inline">\sigma(e<sub>A</sub>) = \sqrt{0.0244} ≈ \mathbf{15.62\%}, \qquad IR<sub>A</sub> = (α<sub>A</sub>) ÷ (\sigma(e<sub>A</sub>)) = (0.0244) ÷ (0.156205) ≈ \mathbf{0.1562}</span></li>
+</ul>
+<p><strong>（2）计算积极组合 <span class="math-inline">A</span> 与市场指数 <span class="math-inline">M</span> 的最优配置权重</strong>：</p>
+<ul>
+<li><strong>第 4 步：计算初始权重 <span class="math-inline">w<sub>A</sub><sup>0</sup></span></strong>（已知 <span class="math-inline">\sigma<sub>M</sub><sup>2</sup> = 0.04</span>，故 <span class="math-inline">E(R<sub>M</sub>)/\sigma<sub>M</sub><sup>2</sup> = 0.08/0.04 = 2.0</span>）：<br><span class="math-inline">w<sub>A</sub><sup>0</sup> = (α<sub>A</sub> / \sigma<sup>2</sup>(e<sub>A</sub>)) ÷ (E(R<sub>M</sub>) / \sigma<sub>M</sub><sup>2</sup>) = (0.0244 / 0.0244) ÷ (0.08 / 0.04) = (1.0) ÷ (2.0) = \mathbf{0.5000}</span></li>
+<li>**第 5 步：按 <span class="math-inline">β<sub>A</sub> = 1.04</span> 修正最优权重 <span class="math-inline">w<sub>A</sub>^*</span>**：<br><span class="math-inline">w<sub>A</sub>^* = (w<sub>A</sub><sup>0</sup>) ÷ (1 + (1 - β<sub>A</sub>) w<sub>A</sub><sup>0</sup>) = (0.50) ÷ (1 + (1 - 1.04) × 0.50) = (0.50) ÷ (0.98) ≈ \mathbf{51.02\%}</span></li>
+<li><strong>第 6 步：计算最终资产配置权重</strong>：</li>
+<ul>
+<li>市场指数 <span class="math-inline">M</span>：<span class="math-inline">w<sub>M</sub>^<em> = 1 - w<sub>A</sub>^</em> = 1 - 51.02\% = \mathbf{48.98\%}</span></li>
+<li>股票 1：<span class="math-inline">w<sub>1</sub>^<em> = w<sub>A</sub>^</em> · w<sub>1</sub> = 51.02\% × 60\% = \mathbf{30.61\%}</span></li>
+<li>股票 2：<span class="math-inline">w<sub>2</sub>^<em> = w<sub>A</sub>^</em> · w<sub>2</sub> = 51.02\% × 40\% = \mathbf{20.41\%}</span><br>（检验：<span class="math-inline">48.98\% + 30.61\% + 20.41\% = 100.00\%</span>）</li>
+</ul>
+</ul>
+<p><strong>（3）计算最优风险组合 <span class="math-inline">H</span> 的收益、风险与夏普比率验证</strong>：</p>
+<ul>
+<li>组合 <span class="math-inline">H</span> 的贝塔：<span class="math-inline">β<sub>H</sub> = w<sub>M</sub>^<em> × 1 + w<sub>A</sub>^</em> β<sub>A</sub> = 0.489796 + 0.510204 × 1.04 = \mathbf{1.0204}</span></li>
+<li>组合 <span class="math-inline">H</span> 的期望超额收益：<br><span class="math-inline">E(R<sub>H</sub>) = w<sub>A</sub>^* α<sub>A</sub> + β<sub>H</sub> E(R<sub>M</sub>) = 0.510204 × 2.44\% + 1.020408 × 8\% ≈ \mathbf{9.41\%}</span></li>
+<li>组合 <span class="math-inline">H</span> 的总方差与标准差：<br><span class="math-inline">\sigma<sub>H</sub><sup>2</sup> = β<sub>H</sub><sup>2</sup> \sigma<sub>M</sub><sup>2</sup> + (w<sub>A</sub>^*)<sup>2</sup> \sigma<sup>2</sup>(e<sub>A</sub>) = 1.020408<sup>2</sup> × 0.04 + 0.510204<sup>2</sup> × 0.0244 = 0.041649 + 0.006352 = \mathbf{0.048001}</span><br><span class="math-inline">\sigma<sub>H</sub> = \sqrt{0.048001} ≈ \mathbf{21.91\%}</span></li>
+<li>组合 <span class="math-inline">H</span> 的夏普比率及公式验证：<br><span class="math-inline">S<sub>H</sub> = (E(R<sub>H</sub>)) ÷ (\sigma<sub>H</sub>) = (0.094082) ÷ (0.219091) ≈ \mathbf{0.4294}</span><br>而被动市场夏普比率 <span class="math-inline">S<sub>M</sub> = (8\%) ÷ (20\%) = 0.40</span>，用定理验证：<br><span class="math-inline">\sqrt{S<sub>M</sub><sup>2</sup> + IR<sub>A</sub><sup>2</sup>} = \sqrt{0.40<sup>2</sup> + 0.156205<sup>2</sup>} = \sqrt{0.16 + 0.0244} = \sqrt{0.1844} ≈ \mathbf{0.4294} \quad (完全一致！)</span></li>
+</ul></div>
+</article>
+</section>
+<section class="section" id="section-raw-materials">
+<div class="pdf-block">
+  <div class="pdf-head">
+    <div class="pdf-name">📄 第八章 指数模型（原始课件）</div>
+    <div class="pdf-actions">
+      <a class="pdf-btn" href="../%E8%AF%BE%E4%BB%B6%E5%8E%9F%E4%BB%B6/8%20Index%20Models.pdf" target="_blank" rel="noopener">↗ 新窗口打开</a>
+      <a class="pdf-btn primary" href="../%E8%AF%BE%E4%BB%B6%E5%8E%9F%E4%BB%B6/8%20Index%20Models.pdf" download="8 Index Models.pdf">↓ 下载 PDF</a>
+    </div>
+  </div>
+  <iframe class="pdf-viewer" data-src="../%E8%AF%BE%E4%BB%B6%E5%8E%9F%E4%BB%B6/8%20Index%20Models.pdf" title="第八章 指数模型（原始课件）"></iframe>
+</div>
+</section>
+  </main>
+
+  <footer class="chapter-footer">
+    <div class="review-bar">
+      <button class="review-btn" id="markReviewedBtn" type="button">☐ 标记本章已复习完成</button>
+    </div>
+  </footer>
+
+  <script src="../vendor/mermaid.min.js"></script>
+  <script src="../unit.js"></script>
+</body>
+</html>

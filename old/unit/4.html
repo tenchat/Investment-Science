@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>共同基金与投资公司 · 投资学复习资料</title>
+<style>
+
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;600&display=swap');
+  :root {
+    --ink:#1a1410; --red:#c0392b; --red-light:#f9edec;
+    --gold:#a07800; --gold-light:#fdf8e8;
+    --blue:#1a4a7a; --blue-light:#eaf1f8;
+    --green:#1a5c3a; --green-light:#eaf5ef;
+    --border:#d4c8b8; --bg:#faf8f4; --paper:#fffefb;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Noto Sans SC','PingFang SC',sans-serif; background:var(--bg); color:var(--ink); font-size:15px; line-height:1.85; }
+  .header { background:linear-gradient(135deg,#1a3a5c 0%,#1a4a7a 60%,#2a5a8a 100%); color:#fff; padding:44px 48px 34px; position:relative; overflow:hidden; }
+  .header::before { content:''; position:absolute; top:-50px; right:-50px; width:260px; height:260px; border-radius:50%; background:rgba(255,255,255,.05); }
+  .header::after { content:''; position:absolute; bottom:-70px; left:80px; width:180px; height:180px; border-radius:50%; background:rgba(255,255,255,.04); }
+  .header .chapter-tag { font-size:11px; letter-spacing:4px; color:rgba(255,255,255,.6); margin-bottom:11px; text-transform:uppercase; }
+  .header h1 { font-family:'Noto Serif SC',serif; font-size:29px; font-weight:700; letter-spacing:2px; position:relative; }
+  .header .subtitle { margin-top:9px; color:rgba(255,255,255,.68); font-size:13px; letter-spacing:1px; position:relative; }
+  .nav { display:flex; background:var(--paper); border-bottom:2px solid var(--border); padding:0 30px; overflow-x:auto; gap:2px; position:sticky; top:0; z-index:20; }
+  .nav-tab { padding:13px 17px; font-size:13px; font-weight:500; color:#999; cursor:pointer; border-bottom:3px solid transparent; white-space:nowrap; transition:color .2s,border-color .2s; margin-bottom:-2px; user-select:none; }
+  .nav-tab:hover { color:var(--blue); }
+  .nav-tab.active { color:var(--blue); border-bottom-color:var(--red); font-weight:600; }
+  .main { max-width:960px; margin:0 auto; padding:34px 24px 100px; }
+  .section { display:none; }
+  .section.active { display:block; }
+  .sec-title { font-family:'Noto Serif SC',serif; font-size:18px; font-weight:700; color:var(--blue); border-left:4px solid var(--red); padding-left:14px; margin:34px 0 16px; }
+  .sec-title:first-child { margin-top:0; }
+  .sub-title { font-size:14px; font-weight:600; color:var(--ink); margin:18px 0 9px; padding-left:10px; border-left:3px solid var(--gold); }
+  p { margin:9px 0; font-size:14px; line-height:1.9; }
+  .lead { font-size:14.5px; color:#444; background:var(--blue-light); border-left:4px solid var(--blue); border-radius:0 6px 6px 0; padding:13px 17px; margin:14px 0 20px; }
+  .card { background:var(--paper); border:1px solid var(--border); border-radius:8px; padding:18px 22px; margin-bottom:15px; }
+  .card-title { font-weight:600; font-size:15px; margin-bottom:10px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .badge { display:inline-block; padding:2px 9px; border-radius:20px; font-size:11px; font-weight:600; letter-spacing:.3px; flex-shrink:0; }
+  .badge-red { background:var(--red-light); color:var(--red); }
+  .badge-gold { background:var(--gold-light); color:var(--gold); }
+  .badge-blue { background:var(--blue-light); color:var(--blue); }
+  .badge-green { background:var(--green-light); color:var(--green); }
+  .badge-grey { background:#eeeae4; color:#6b6257; }
+  .concept-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:16px; }
+  .concept-item { background:var(--paper); border:1px solid var(--border); border-radius:6px; padding:13px 16px; }
+  .concept-item .term { font-weight:600; color:var(--blue); font-size:13.5px; margin-bottom:5px; }
+  .concept-item .def { font-size:13px; color:#555; line-height:1.78; }
+  .concept-item .def em { color:var(--red); font-style:normal; font-weight:600; }
+  .keypoint { display:flex; gap:12px; margin-bottom:11px; align-items:flex-start; }
+  .keypoint-num { flex-shrink:0; width:24px; height:24px; background:var(--red); color:#fff; border-radius:50%; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  .keypoint-num.blue { background:var(--blue); } .keypoint-num.gold { background:var(--gold); } .keypoint-num.green { background:var(--green); }
+  .keypoint-body { flex:1; font-size:14px; line-height:1.8; }
+  .keypoint-body strong { color:var(--red); }
+  .formula-box { background:#f2f6fb; border:1px solid #c2d3e8; border-left:4px solid var(--blue); border-radius:6px; padding:13px 17px; margin:12px 0; }
+  .formula-name { font-size:11px; color:var(--blue); font-weight:700; letter-spacing:1.3px; margin-bottom:6px; }
+  .formula-body { font-family:'Noto Serif SC','Courier New',serif; font-size:14.5px; color:var(--ink); line-height:2; white-space:pre-wrap; }
+  .formula-note { font-size:12.5px; color:#666; margin-top:7px; line-height:1.8; }
+  pre.eq { font-family:Consolas,'Courier New',monospace; font-size:13px; line-height:1.85; background:#f7f9fc; border:1px dashed #c2d3e8; border-radius:6px; padding:12px 15px; overflow-x:auto; margin:10px 0; color:#1a3550; }
+  .alert { border-radius:6px; padding:12px 16px; margin:12px 0; font-size:13.5px; line-height:1.85; }
+  .alert-red { background:var(--red-light); border-left:4px solid var(--red); color:#7a1c12; }
+  .alert-gold { background:var(--gold-light); border-left:4px solid var(--gold); color:#6a4f00; }
+  .alert-green { background:var(--green-light); border-left:4px solid var(--green); color:#0f3d25; }
+  .alert-blue { background:var(--blue-light); border-left:4px solid var(--blue); color:#0f2f54; }
+  table { width:100%; border-collapse:collapse; font-size:13.5px; margin:12px 0; }
+  th { background:var(--blue); color:#fff; padding:9px 12px; text-align:left; font-weight:600; }
+  td { padding:8px 12px; border-bottom:1px solid #e8e0d8; vertical-align:top; line-height:1.75; }
+  tr:nth-child(even) td { background:#f8f7f4; }
+  tr:hover td { background:var(--blue-light); }
+  table.matrix { width:auto; min-width:60%; font-family:Consolas,'Courier New',monospace; text-align:center; }
+  table.matrix th, table.matrix td { text-align:center; padding:6px 10px; }
+  table.matrix th { background:#e6edf5; color:var(--blue); }
+  ul.styled { padding-left:20px; font-size:14px; line-height:1.95; margin:8px 0; }
+  ul.styled li::marker { color:var(--red); }
+  ol.styled { padding-left:22px; font-size:14px; line-height:1.95; margin:8px 0; }
+  ol.styled li::marker { color:var(--blue); font-weight:600; }
+  .qa-item { border:1px solid var(--border); border-radius:8px; margin-bottom:11px; overflow:hidden; }
+  .qa-q { background:#f5f3ef; padding:12px 16px; font-weight:600; font-size:13.5px; cursor:pointer; display:flex; align-items:flex-start; gap:10px; }
+  .qa-q:hover { background:var(--blue-light); }
+  .qa-q::before { content:'Q'; flex-shrink:0; width:22px; height:22px; background:var(--red); color:#fff; border-radius:4px; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; margin-top:1px; }
+  .qa-a { padding:13px 17px; font-size:13.5px; line-height:1.9; color:#333; border-top:1px solid var(--border); background:var(--paper); display:none; }
+  .qa-a.open { display:block; }
+  .qa-a strong { color:var(--blue); }
+  .pq-item { border:1px solid var(--border); border-radius:7px; margin-bottom:10px; overflow:hidden; }
+  .pq-q { padding:11px 15px; font-size:13.5px; cursor:pointer; display:flex; align-items:flex-start; gap:10px; background:#f7f5f1; }
+  .pq-q:hover { background:var(--blue-light); }
+  .pq-q > div:nth-child(2) { flex:1; min-width:0; }
+  .pq-q::after { content:'+'; margin-left:auto; flex-shrink:0; width:20px; height:20px; border:1px solid var(--border); border-radius:4px; background:var(--paper); color:var(--blue); font-size:14px; font-weight:700; line-height:18px; text-align:center; }
+  .pq-item.open .pq-q::after { content:'−'; background:var(--blue); border-color:var(--blue); color:#fff; }
+  .pq-num { flex-shrink:0; min-width:26px; height:22px; background:var(--blue); color:#fff; border-radius:4px; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; padding:0 4px; }
+  .pq-a { padding:10px 16px 12px 52px; font-size:13px; color:#333; border-top:1px dashed var(--border); background:var(--paper); display:none; line-height:1.85; }
+  .pq-a.open { display:block; }
+  .pq-a .ans-tag { display:inline-block; background:var(--green); color:#fff; font-size:11px; font-weight:700; padding:1px 8px; border-radius:3px; margin-right:6px; }
+  .mindmap { background:var(--paper); border:1px solid var(--border); border-radius:8px; padding:20px; margin-bottom:16px; }
+  .mindmap-center { text-align:center; font-family:'Noto Serif SC',serif; font-size:17px; font-weight:700; color:var(--blue); padding-bottom:13px; border-bottom:2px solid var(--border); margin-bottom:16px; }
+  .mindmap-branches { display:grid; grid-template-columns:1fr 1fr; gap:13px; }
+  .branch { border:1px solid var(--border); border-radius:6px; overflow:hidden; }
+  .branch-head { padding:8px 13px; font-weight:600; font-size:13px; }
+  .branch-head.red { background:var(--red); color:#fff; } .branch-head.blue { background:var(--blue); color:#fff; }
+  .branch-head.gold { background:var(--gold); color:#fff; } .branch-head.green { background:var(--green); color:#fff; }
+  .branch-body { padding:9px 13px; font-size:12.5px; color:#444; line-height:1.9; }
+  .branch-body li { list-style:none; padding:1px 0; } .branch-body li::before { content:'› '; color:var(--red); font-weight:700; }
+  .compare-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin:12px 0; }
+  .compare-card { border:1px solid var(--border); border-radius:6px; overflow:hidden; }
+  .compare-head { padding:8px 12px; font-size:13px; font-weight:600; }
+  .compare-head.r { background:var(--red); color:#fff; } .compare-head.b { background:var(--blue); color:#fff; } .compare-head.g { background:var(--green); color:#fff; }
+  .compare-body { padding:10px 12px; font-size:12.5px; color:#444; line-height:1.85; }
+  .compare-body li { list-style:none; padding:1px 0; } .compare-body li::before { content:'· '; color:#999; }
+  .steps { counter-reset:st; margin:12px 0; }
+  .step { position:relative; padding:11px 14px 11px 48px; background:var(--paper); border:1px solid var(--border); border-radius:6px; margin-bottom:8px; font-size:13.5px; line-height:1.8; }
+  .step::before { counter-increment:st; content:counter(st); position:absolute; left:12px; top:11px; width:24px; height:24px; background:var(--blue); color:#fff; border-radius:50%; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  .flow { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:14px 0; }
+  .flow span { background:var(--blue-light); border:1px solid #c2d3e8; color:var(--blue); border-radius:5px; padding:5px 11px; font-size:12.5px; font-weight:600; }
+  .flow i { color:var(--red); font-style:normal; font-weight:700; }
+  .timeline { border-left:3px solid var(--border); margin:14px 0 18px 8px; padding-left:20px; }
+  .tl-item { position:relative; margin-bottom:15px; }
+  .tl-item::before { content:''; position:absolute; left:-27px; top:7px; width:11px; height:11px; background:var(--red); border:2px solid var(--paper); border-radius:50%; box-shadow:0 0 0 1px var(--red); }
+  .tl-date { font-size:12px; font-weight:700; color:var(--red); letter-spacing:.5px; }
+  .tl-body { font-size:13.5px; line-height:1.8; }
+  .layer { display:flex; align-items:stretch; gap:10px; margin-bottom:9px; }
+  .layer-tag { flex-shrink:0; width:92px; background:var(--blue); color:#fff; border-radius:5px; display:flex; align-items:center; justify-content:center; font-size:12.5px; font-weight:600; text-align:center; padding:8px 4px; }
+  .layer-tag.l2 { background:#2a5a8a; } .layer-tag.l3 { background:#4a7aa8; } .layer-tag.l4 { background:#6f96bb; }
+  .layer-body { flex:1; border:1px solid var(--border); border-radius:5px; background:var(--paper); padding:9px 14px; font-size:13.5px; line-height:1.8; }
+  .src-note { margin-top:38px; padding-top:14px; border-top:1px dashed var(--border); font-size:12px; color:#8a8073; line-height:1.8; }
+  code.inline { font-family:Consolas,'Courier New',monospace; background:#f0f2f5; border-radius:3px; padding:1px 5px; font-size:12.5px; color:#1a4a7a; }
+  /* ── 原件预览 ── */
+  .pdf-block { margin-bottom:28px; }
+  .pdf-head { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    background:var(--paper); border:1px solid var(--border); border-radius:8px 8px 0 0; padding:11px 16px; }
+  .pdf-name { font-weight:600; font-size:14.5px; color:var(--blue); }
+  .pdf-meta { font-size:12px; color:#888; margin-top:2px; line-height:1.6; }
+  .pdf-actions { display:flex; gap:8px; flex-wrap:wrap; }
+  .pdf-btn { display:inline-flex; align-items:center; padding:6px 13px; border:1px solid var(--border);
+    border-radius:5px; color:var(--blue); text-decoration:none; font-size:12.5px; background:var(--bg); white-space:nowrap; }
+  .pdf-btn:hover { background:var(--blue-light); }
+  .pdf-btn.primary { background:var(--red); border-color:var(--red); color:#fff; }
+  .pdf-btn.primary:hover { background:#a83224; }
+  .pdf-viewer { display:block; width:100%; height:78vh; min-height:600px;
+    border:1px solid var(--border); border-top:none; border-radius:0 0 8px 8px; background:var(--paper); }
+  .pdf-slot { width:100%; height:78vh; min-height:600px; border:1px dashed var(--border); border-top:none;
+    border-radius:0 0 8px 8px; background:var(--paper); display:flex; align-items:center; justify-content:center;
+    color:#999; font-size:13px; letter-spacing:.5px; }
+  .pdf-slot::before { content:'📄 加载中…'; }
+  .pdf-slot.loaded { border:none; padding:0; box-shadow:none; }
+  .pdf-slot.loaded::before { content:none; }
+  .dl-only { background:var(--paper); border:1px solid var(--border); border-left:4px solid var(--gold);
+    border-radius:6px; padding:11px 16px; margin-bottom:12px; display:flex; align-items:center;
+    justify-content:space-between; gap:12px; flex-wrap:wrap; }
+  @media (max-width:640px) {
+    .header { padding:26px 18px 20px; } .header h1 { font-size:21px; }
+    .nav { padding:0 8px; } .main { padding:22px 12px 60px; }
+    .concept-grid, .mindmap-branches, .compare-grid { grid-template-columns:1fr; }
+    .layer { flex-direction:column; } .layer-tag { width:100%; padding:5px; }
+    .pdf-viewer, .pdf-slot { height:60vh; min-height:400px; }
+    .pdf-head { flex-direction:column; align-items:flex-start; }
+  }
+
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="chapter-tag">Investment · Chapter 4</div>
+  <h1>共同基金与投资公司</h1>
+  <div class="subtitle">组织形式 · 份额机制 · 净值计算 · 费用与总回报</div>
+</div>
+<div class="nav">
+  <div class="nav-tab active" data-tab="overview" onclick="switchTab('overview')">📋 知识框架</div>
+  <div class="nav-tab" data-tab="concepts" onclick="switchTab('concepts')">📖 核心概念</div>
+  <div class="nav-tab" data-tab="topics" onclick="switchTab('topics')">🔍 专题内容</div>
+  <div class="nav-tab" data-tab="qa" onclick="switchTab('qa')">❓ 重点问答</div>
+  <div class="nav-tab" data-tab="practice" onclick="switchTab('practice')">✏️ 练习题</div>
+  <div class="nav-tab" data-tab="key" onclick="switchTab('key')">⭐ 重难点</div>
+  <div class="nav-tab" data-tab="pdf" onclick="switchTab('pdf')">📄 原始讲义</div>
+</div>
+<div class="main">
+<div class="section active" id="section-overview">
+
+<div class="sec-title">本章知识框架</div>
+  <div class="mindmap"><div class="mindmap-center">共同基金与投资公司</div>
+    <div class="mindmap-branches">
+      <div class="branch"><div class="branch-head red">一、投资公司功能</div><ul class="branch-body">
+        <li>汇集小额资金形成组合</li>
+        <li>专业管理与资产分散</li>
+        <li>份额可分割、行政记录</li>
+        <li>投资者仍承担组合风险与费用</li>
+      </ul></div>
+      <div class="branch"><div class="branch-head blue">二、组织形式</div><ul class="branch-body">
+        <li>开放式：份额随申赎变化</li>
+        <li>封闭式：份额固定、二级市场交易</li>
+        <li>ETF：一篮子申赎与场内交易</li>
+        <li>LOF：场内交易与场外申赎并存</li>
+      </ul></div>
+      <div class="branch"><div class="branch-head gold">三、净值与申赎</div><ul class="branch-body">
+        <li>NAV = 净资产 ÷ 份额总数</li>
+        <li>未知价原则</li>
+        <li>净申购金额与申购份额</li>
+        <li>分红后净值相应下降</li>
+      </ul></div>
+      <div class="branch"><div class="branch-head green">四、收益与成本</div><ul class="branch-body">
+        <li>净值变化 + 利息股利 + 资本利得分配</li>
+        <li>前端 / 后端申购费、赎回费</li>
+        <li>管理费、销售服务费</li>
+        <li>组合交易成本与跟踪误差</li>
+      </ul></div>
+    </div>
+  </div>
+  <div class="lead">投资公司汇集众多投资者的资金形成证券组合，降低个人直接投资的门槛；投资者仍需理解基金结构、投资政策、净值和费用。</div>
+
+</div>
+
+<div class="section" id="section-concepts">
+
+<div class="sec-title">核心概念卡片</div>
+  <div class="concept-grid">
+    <div class="concept-item"><div class="term">净资产值（NAV）</div><div class="def">基金资产按估值规则计价后扣除负债所得的净资产，除以流通份额即为<em>每份基金净值</em>。</div></div>
+    <div class="concept-item"><div class="term">开放式基金</div><div class="def">按规则向基金申购新份额或赎回份额，份额规模随资金流入流出变化，申赎价格依据基金净值。</div></div>
+    <div class="concept-item"><div class="term">封闭式基金</div><div class="def">发行份额相对固定，投资者通常在交易所彼此交易，市价可能高于或低于净值，形成折价或溢价。</div></div>
+    <div class="concept-item"><div class="term">ETF</div><div class="def">通常跟踪一篮子证券，可在交易所买卖，并通过申购赎回机制与标的组合联系，套利机制影响折溢价。</div></div>
+    <div class="concept-item"><div class="term">LOF</div><div class="def">同时提供场内交易和场外申购赎回的基金，具体转换与申赎规则视基金合同而定。</div></div>
+    <div class="concept-item"><div class="term">指数基金</div><div class="def">按指数规则配置证券，目标是跟踪而非主动战胜相应基准。</div></div>
+    <div class="concept-item"><div class="term">费用率</div><div class="def">衡量持续运营费用对基金资产或投资者回报的影响，长期复利下对净回报侵蚀明显。</div></div>
+    <div class="concept-item"><div class="term">未知价原则</div><div class="def">投资者提交申赎申请时当日最终净值尚未完成估值，按申请日收市后计算并公布的净值结算。</div></div>
+  </div>
+  <div class="sec-title">投资政策分类</div>
+  <div class="card"><p>货币市场基金、股票基金、固定收益基金、全球基金、平衡基金、资产配置基金、指数基金和行业基金的持仓目标与风险来源不同。判断基金应看招募说明书中的策略、基准、限制和风险，而不只是名称。</p></div>
+
+</div>
+
+<div class="section" id="section-topics">
+
+<div class="sec-title">一、开放式与封闭式基金对比</div>
+  <table><tr><th>比较项</th><th>开放式基金</th><th>封闭式基金</th></tr>
+    <tr><td>份额数量</td><td>随申购赎回变化</td><td>发行后相对固定</td></tr>
+    <tr><td>交易对手</td><td>向基金公司申购或赎回</td><td>在二级市场与其他投资者交易</td></tr>
+    <tr><td>价格基础</td><td>基金份额净值</td><td>市场供求形成的市价</td></tr>
+    <tr><td>折溢价</td><td>一般不存在</td><td>市价可偏离净值，出现折价或溢价</td></tr>
+    <tr><td>流动性来源</td><td>基金按规则接受申赎</td><td>二级市场成交活跃度</td></tr>
+  </table>
+  <div class="sec-title">二、净值与总回报公式</div>
+  <div class="formula-box"><div class="formula-name">每份基金净值</div><div class="formula-body">NAV = (基金资产 − 基金负债) ÷ 基金份额总数</div><div class="formula-note">资产按估值规则计价，是基金份额估值和开放式基金申购赎回的基础。</div></div>
+  <div class="formula-box"><div class="formula-name">基金持有期总回报</div><div class="formula-body">总回报 = (期末 NAV − 期初 NAV + 期间分配) ÷ 期初 NAV</div><div class="formula-note">必须把利息、股利和资本利得分配计入，只比较净值变化会低估收益。</div></div>
+  <div class="formula-box"><div class="formula-name">净申购金额</div><div class="formula-body">净申购金额 = 申购金额 ÷ (1 + 申购费率)
+申购份额 = 净申购金额 ÷ 基金单位净值</div><div class="formula-note">前端收费先从申购金额中扣除，剩余部分才用于购买份额。</div></div>
+  <div class="card"><div class="card-title">例题一</div><p>基金资产 1.08 亿元、负债 800 万元、总份额 1 亿份，每份净值 = (1.08 亿 − 800 万) ÷ 1 亿 = 1 元。</p></div>
+  <div class="card"><div class="card-title">例题二</div><p>期初净值 1.20 元、期末净值 1.26 元、每份现金分红 0.03 元，总回报 = (1.26 − 1.20 + 0.03) ÷ 1.20 = 7.5%。若忽略分红，只得到 5%。</p></div>
+  <div class="sec-title">三、费用结构</div>
+  <table><tr><th>费用类型</th><th>发生时点</th><th>影响</th></tr>
+    <tr><td>前端申购费 / 后端申购费</td><td>买入或赎回时</td><td>直接减少实际投入或赎回所得</td></tr>
+    <tr><td>赎回费</td><td>赎回份额时</td><td>短期持有成本更高</td></tr>
+    <tr><td>管理费、销售服务费</td><td>持续从基金资产计提</td><td>长期复利下侵蚀净回报</td></tr>
+    <tr><td>组合交易成本</td><td>基金买卖证券时</td><td>体现在净值中，不易直接观察</td></tr>
+  </table>
+  <div class="sec-title">四、收益构成与净值联动</div>
+  <div class="card"><p>基金回报来自净值变化、利息收入、股利收入和资本利得分配。分配现金后基金资产减少，净值相应下降，因此分红本身不是额外收益；评价时应把现金分红与净值变化合并为总回报。未知价原则避免投资者基于未公布的最终价格进行确定性套利。</p></div>
+  <div class="alert alert-blue">比较基金时不能只看历史收益率，还要结合风险、基准、策略稳定性、费用、跟踪误差、流动性和收益形成过程；较高收益可能来自更高风险或市场风格暴露。</div>
+
+</div>
+
+<div class="section" id="section-qa">
+
+<div class="sec-title">重点问答</div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">开放式基金与封闭式基金在份额和交易价格上有什么不同？</div><div class="qa-a"><span class="ans-tag">参考答案</span>开放式基金按规则申购赎回，份额随资金流入流出变化，申赎价格通常依据基金净值；封闭式基金份额相对固定，投资者主要在二级市场彼此交易，市价会相对净值出现折价或溢价。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">ETF 和 LOF 有什么共同点与区别？</div><div class="qa-a"><span class="ans-tag">参考答案</span>两者都能在场内交易，也与基金净值相关。ETF 通常以一篮子证券申购赎回并跟踪指数，场内交易和套利机制是其重要特征；LOF 可同时提供场内交易与场外申赎，具体转换、申赎规则依基金合同而定。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">为什么开放式基金申购赎回采用「未知价」原则？</div><div class="qa-a"><span class="ans-tag">参考答案</span>投资者提交申请时，当日最终净值往往尚未完成估值，因此按申请日收市后计算并公布的净值结算。该机制避免投资者基于未公布的最终价格进行确定性套利。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">基金分红后净值下降，是否意味着投资者必然亏损？</div><div class="qa-a"><span class="ans-tag">参考答案</span>不必然。基金分红把基金资产的一部分转为投资者现金，除息后净值相应下降；评估收益要把现金分红与净值变化合并计算总回报。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">投资公司提供的服务是否消除了投资风险？</div><div class="qa-a"><span class="ans-tag">参考答案</span>没有。专业管理和分散投资降低了个人直接投资的门槛并减少了公司特有风险，但投资者仍承担组合的市场风险、费用以及管理与跟踪偏差。</div></div>
+
+</div>
+
+<div class="section" id="section-practice">
+
+<div class="sec-title">练习题</div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">1</div><div>基金资产 1.08 亿元、负债 800 万元、总份额 1 亿份。每份基金净值是多少？</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>(1.08 亿元 − 800 万元) ÷ 1 亿份 = 1 元/份。先从资产中扣除负债，再除以基金份额总数，注意单位保持一致。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">2</div><div>某基金期初净值 1.20 元，期末净值 1.26 元，期间每份现金分红 0.03 元。忽略税费，持有期总回报是多少？</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>(1.26 − 1.20 + 0.03) ÷ 1.20 = 7.5%。现金分红必须纳入总回报，不能只用期末与期初净值之差。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">3</div><div>投资者以 10000 元申购某基金，前端申购费率 1.5%，当日净值 1.25 元。可获得的份额是多少？</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>净申购金额 = 10000 ÷ 1.015 = 9852.22 元；份额 = 9852.22 ÷ 1.25 = 7881.78 份。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">4</div><div>长期比较基金时，为什么不能只比较历史收益率？</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>还要结合风险、基准、策略稳定性、费用、跟踪误差、流动性和收益形成过程。历史收益是特定期间的结果，较高收益也可能来自更高风险或市场风格暴露。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">5</div><div>封闭式基金市价低于每份净值，说明什么？</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>出现折价，即二级市场交易价格低于基金净资产对应的份额价值。折价反映供求、流动性、预期与情绪，不能等同于基金资产本身亏损。</div></div>
+
+</div>
+
+<div class="section" id="section-key">
+
+<div class="sec-title">高频考点</div>
+  <div class="card"><ul class="styled">
+    <li>NAV 计算与未知价原则。</li>
+    <li>开放式、封闭式、ETF、LOF 的份额与交易机制差异。</li>
+    <li>总回报公式中现金分配不可遗漏。</li>
+    <li>各类费用对长期净回报的侵蚀。</li>
+  </ul></div>
+  <div class="sec-title">易错辨析</div>
+  <div class="alert alert-red"><strong>把分红当作额外收益。</strong>分红后净值同步下降，只有「净值变化 + 分配」才是完整回报。</div>
+  <div class="alert alert-gold"><strong>混淆基金净值与二级市场交易价格。</strong>封闭式基金、ETF 的市价可偏离净值，二者不是同一个数。</div>
+
+</div>
+
+<div class="section" id="section-pdf">
+
+<div class="sec-title">原始资料</div>
+<div class="pdf-block">
+  <div class="pdf-head">
+    <div class="pdf-name">📄 Mutual Funds and Other Investment Companies</div>
+    <div class="pdf-actions">
+      <a class="pdf-btn" href="../../课件原件/4%20Mutual%20Funds%20and%20Other%20Investment%20Companies.pdf" target="_blank" rel="noopener">↗ 新窗口打开</a>
+      <a class="pdf-btn primary" href="../../课件原件/4%20Mutual%20Funds%20and%20Other%20Investment%20Companies.pdf" download="4 Mutual Funds and Other Investment Companies.pdf">↓ 下载 PDF</a>
+    </div>
+  </div>
+  <div class="pdf-slot" data-pdf="../../课件原件/4%20Mutual%20Funds%20and%20Other%20Investment%20Companies.pdf" data-title="Mutual Funds and Other Investment Companies"></div>
+</div>
+
+</div>
+</div>
+<script>
+
+  // 按需创建预览框架，避免一次性加载全部文件
+  function ensurePdfLoaded(sectionEl){
+    if(!sectionEl) return;
+    sectionEl.querySelectorAll('.pdf-slot').forEach(function(slot){
+      if(slot.classList.contains('loaded')) return;
+      var src = slot.dataset.pdf;
+      if(!src) return;
+      var f = document.createElement('iframe');
+      f.className = 'pdf-viewer';
+      f.src = src;
+      f.title = slot.dataset.title || 'PDF 预览';
+      f.loading = 'lazy';
+      slot.appendChild(f);
+      slot.classList.add('loaded');
+    });
+  }
+  function switchTab(id){
+    document.querySelectorAll('.section').forEach(function(s){ s.classList.toggle('active', s.id === 'section-'+id); });
+    document.querySelectorAll('.nav-tab').forEach(function(t){ t.classList.toggle('active', t.dataset.tab === id); });
+    ensurePdfLoaded(document.getElementById('section-'+id));
+    window.scrollTo(0,0);
+    try { parent.postMessage({type:'unitTab', tab:id}, '*'); } catch(e) {}
+  }
+  document.addEventListener('DOMContentLoaded', function(){
+    var s = document.querySelector('.section.active');
+    if(s) ensurePdfLoaded(s);
+  });
+  function toggleAns(el){
+    var a = el.nextElementSibling;
+    if(!a) return;
+    var open = a.classList.toggle('open');
+    if(el.parentElement) el.parentElement.classList.toggle('open', open);
+  }
+
+</script>
+</body>
+</html>

@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>资产类别与金融工具 · 投资学复习资料</title>
+<style>
+
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;600&display=swap');
+  :root {
+    --ink:#1a1410; --red:#c0392b; --red-light:#f9edec;
+    --gold:#a07800; --gold-light:#fdf8e8;
+    --blue:#1a4a7a; --blue-light:#eaf1f8;
+    --green:#1a5c3a; --green-light:#eaf5ef;
+    --border:#d4c8b8; --bg:#faf8f4; --paper:#fffefb;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Noto Sans SC','PingFang SC',sans-serif; background:var(--bg); color:var(--ink); font-size:15px; line-height:1.85; }
+  .header { background:linear-gradient(135deg,#1a3a5c 0%,#1a4a7a 60%,#2a5a8a 100%); color:#fff; padding:44px 48px 34px; position:relative; overflow:hidden; }
+  .header::before { content:''; position:absolute; top:-50px; right:-50px; width:260px; height:260px; border-radius:50%; background:rgba(255,255,255,.05); }
+  .header::after { content:''; position:absolute; bottom:-70px; left:80px; width:180px; height:180px; border-radius:50%; background:rgba(255,255,255,.04); }
+  .header .chapter-tag { font-size:11px; letter-spacing:4px; color:rgba(255,255,255,.6); margin-bottom:11px; text-transform:uppercase; }
+  .header h1 { font-family:'Noto Serif SC',serif; font-size:29px; font-weight:700; letter-spacing:2px; position:relative; }
+  .header .subtitle { margin-top:9px; color:rgba(255,255,255,.68); font-size:13px; letter-spacing:1px; position:relative; }
+  .nav { display:flex; background:var(--paper); border-bottom:2px solid var(--border); padding:0 30px; overflow-x:auto; gap:2px; position:sticky; top:0; z-index:20; }
+  .nav-tab { padding:13px 17px; font-size:13px; font-weight:500; color:#999; cursor:pointer; border-bottom:3px solid transparent; white-space:nowrap; transition:color .2s,border-color .2s; margin-bottom:-2px; user-select:none; }
+  .nav-tab:hover { color:var(--blue); }
+  .nav-tab.active { color:var(--blue); border-bottom-color:var(--red); font-weight:600; }
+  .main { max-width:960px; margin:0 auto; padding:34px 24px 100px; }
+  .section { display:none; }
+  .section.active { display:block; }
+  .sec-title { font-family:'Noto Serif SC',serif; font-size:18px; font-weight:700; color:var(--blue); border-left:4px solid var(--red); padding-left:14px; margin:34px 0 16px; }
+  .sec-title:first-child { margin-top:0; }
+  .sub-title { font-size:14px; font-weight:600; color:var(--ink); margin:18px 0 9px; padding-left:10px; border-left:3px solid var(--gold); }
+  p { margin:9px 0; font-size:14px; line-height:1.9; }
+  .lead { font-size:14.5px; color:#444; background:var(--blue-light); border-left:4px solid var(--blue); border-radius:0 6px 6px 0; padding:13px 17px; margin:14px 0 20px; }
+  .card { background:var(--paper); border:1px solid var(--border); border-radius:8px; padding:18px 22px; margin-bottom:15px; }
+  .card-title { font-weight:600; font-size:15px; margin-bottom:10px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .badge { display:inline-block; padding:2px 9px; border-radius:20px; font-size:11px; font-weight:600; letter-spacing:.3px; flex-shrink:0; }
+  .badge-red { background:var(--red-light); color:var(--red); }
+  .badge-gold { background:var(--gold-light); color:var(--gold); }
+  .badge-blue { background:var(--blue-light); color:var(--blue); }
+  .badge-green { background:var(--green-light); color:var(--green); }
+  .badge-grey { background:#eeeae4; color:#6b6257; }
+  .concept-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:16px; }
+  .concept-item { background:var(--paper); border:1px solid var(--border); border-radius:6px; padding:13px 16px; }
+  .concept-item .term { font-weight:600; color:var(--blue); font-size:13.5px; margin-bottom:5px; }
+  .concept-item .def { font-size:13px; color:#555; line-height:1.78; }
+  .concept-item .def em { color:var(--red); font-style:normal; font-weight:600; }
+  .keypoint { display:flex; gap:12px; margin-bottom:11px; align-items:flex-start; }
+  .keypoint-num { flex-shrink:0; width:24px; height:24px; background:var(--red); color:#fff; border-radius:50%; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  .keypoint-num.blue { background:var(--blue); } .keypoint-num.gold { background:var(--gold); } .keypoint-num.green { background:var(--green); }
+  .keypoint-body { flex:1; font-size:14px; line-height:1.8; }
+  .keypoint-body strong { color:var(--red); }
+  .formula-box { background:#f2f6fb; border:1px solid #c2d3e8; border-left:4px solid var(--blue); border-radius:6px; padding:13px 17px; margin:12px 0; }
+  .formula-name { font-size:11px; color:var(--blue); font-weight:700; letter-spacing:1.3px; margin-bottom:6px; }
+  .formula-body { font-family:'Noto Serif SC','Courier New',serif; font-size:14.5px; color:var(--ink); line-height:2; white-space:pre-wrap; }
+  .formula-note { font-size:12.5px; color:#666; margin-top:7px; line-height:1.8; }
+  pre.eq { font-family:Consolas,'Courier New',monospace; font-size:13px; line-height:1.85; background:#f7f9fc; border:1px dashed #c2d3e8; border-radius:6px; padding:12px 15px; overflow-x:auto; margin:10px 0; color:#1a3550; }
+  .alert { border-radius:6px; padding:12px 16px; margin:12px 0; font-size:13.5px; line-height:1.85; }
+  .alert-red { background:var(--red-light); border-left:4px solid var(--red); color:#7a1c12; }
+  .alert-gold { background:var(--gold-light); border-left:4px solid var(--gold); color:#6a4f00; }
+  .alert-green { background:var(--green-light); border-left:4px solid var(--green); color:#0f3d25; }
+  .alert-blue { background:var(--blue-light); border-left:4px solid var(--blue); color:#0f2f54; }
+  table { width:100%; border-collapse:collapse; font-size:13.5px; margin:12px 0; }
+  th { background:var(--blue); color:#fff; padding:9px 12px; text-align:left; font-weight:600; }
+  td { padding:8px 12px; border-bottom:1px solid #e8e0d8; vertical-align:top; line-height:1.75; }
+  tr:nth-child(even) td { background:#f8f7f4; }
+  tr:hover td { background:var(--blue-light); }
+  table.matrix { width:auto; min-width:60%; font-family:Consolas,'Courier New',monospace; text-align:center; }
+  table.matrix th, table.matrix td { text-align:center; padding:6px 10px; }
+  table.matrix th { background:#e6edf5; color:var(--blue); }
+  ul.styled { padding-left:20px; font-size:14px; line-height:1.95; margin:8px 0; }
+  ul.styled li::marker { color:var(--red); }
+  ol.styled { padding-left:22px; font-size:14px; line-height:1.95; margin:8px 0; }
+  ol.styled li::marker { color:var(--blue); font-weight:600; }
+  .qa-item { border:1px solid var(--border); border-radius:8px; margin-bottom:11px; overflow:hidden; }
+  .qa-q { background:#f5f3ef; padding:12px 16px; font-weight:600; font-size:13.5px; cursor:pointer; display:flex; align-items:flex-start; gap:10px; }
+  .qa-q:hover { background:var(--blue-light); }
+  .qa-q::before { content:'Q'; flex-shrink:0; width:22px; height:22px; background:var(--red); color:#fff; border-radius:4px; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; margin-top:1px; }
+  .qa-a { padding:13px 17px; font-size:13.5px; line-height:1.9; color:#333; border-top:1px solid var(--border); background:var(--paper); display:none; }
+  .qa-a.open { display:block; }
+  .qa-a strong { color:var(--blue); }
+  .pq-item { border:1px solid var(--border); border-radius:7px; margin-bottom:10px; overflow:hidden; }
+  .pq-q { padding:11px 15px; font-size:13.5px; cursor:pointer; display:flex; align-items:flex-start; gap:10px; background:#f7f5f1; }
+  .pq-q:hover { background:var(--blue-light); }
+  .pq-q > div:nth-child(2) { flex:1; min-width:0; }
+  .pq-q::after { content:'+'; margin-left:auto; flex-shrink:0; width:20px; height:20px; border:1px solid var(--border); border-radius:4px; background:var(--paper); color:var(--blue); font-size:14px; font-weight:700; line-height:18px; text-align:center; }
+  .pq-item.open .pq-q::after { content:'−'; background:var(--blue); border-color:var(--blue); color:#fff; }
+  .pq-num { flex-shrink:0; min-width:26px; height:22px; background:var(--blue); color:#fff; border-radius:4px; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; padding:0 4px; }
+  .pq-a { padding:10px 16px 12px 52px; font-size:13px; color:#333; border-top:1px dashed var(--border); background:var(--paper); display:none; line-height:1.85; }
+  .pq-a.open { display:block; }
+  .pq-a .ans-tag { display:inline-block; background:var(--green); color:#fff; font-size:11px; font-weight:700; padding:1px 8px; border-radius:3px; margin-right:6px; }
+  .mindmap { background:var(--paper); border:1px solid var(--border); border-radius:8px; padding:20px; margin-bottom:16px; }
+  .mindmap-center { text-align:center; font-family:'Noto Serif SC',serif; font-size:17px; font-weight:700; color:var(--blue); padding-bottom:13px; border-bottom:2px solid var(--border); margin-bottom:16px; }
+  .mindmap-branches { display:grid; grid-template-columns:1fr 1fr; gap:13px; }
+  .branch { border:1px solid var(--border); border-radius:6px; overflow:hidden; }
+  .branch-head { padding:8px 13px; font-weight:600; font-size:13px; }
+  .branch-head.red { background:var(--red); color:#fff; } .branch-head.blue { background:var(--blue); color:#fff; }
+  .branch-head.gold { background:var(--gold); color:#fff; } .branch-head.green { background:var(--green); color:#fff; }
+  .branch-body { padding:9px 13px; font-size:12.5px; color:#444; line-height:1.9; }
+  .branch-body li { list-style:none; padding:1px 0; } .branch-body li::before { content:'› '; color:var(--red); font-weight:700; }
+  .compare-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin:12px 0; }
+  .compare-card { border:1px solid var(--border); border-radius:6px; overflow:hidden; }
+  .compare-head { padding:8px 12px; font-size:13px; font-weight:600; }
+  .compare-head.r { background:var(--red); color:#fff; } .compare-head.b { background:var(--blue); color:#fff; } .compare-head.g { background:var(--green); color:#fff; }
+  .compare-body { padding:10px 12px; font-size:12.5px; color:#444; line-height:1.85; }
+  .compare-body li { list-style:none; padding:1px 0; } .compare-body li::before { content:'· '; color:#999; }
+  .steps { counter-reset:st; margin:12px 0; }
+  .step { position:relative; padding:11px 14px 11px 48px; background:var(--paper); border:1px solid var(--border); border-radius:6px; margin-bottom:8px; font-size:13.5px; line-height:1.8; }
+  .step::before { counter-increment:st; content:counter(st); position:absolute; left:12px; top:11px; width:24px; height:24px; background:var(--blue); color:#fff; border-radius:50%; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  .flow { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:14px 0; }
+  .flow span { background:var(--blue-light); border:1px solid #c2d3e8; color:var(--blue); border-radius:5px; padding:5px 11px; font-size:12.5px; font-weight:600; }
+  .flow i { color:var(--red); font-style:normal; font-weight:700; }
+  .timeline { border-left:3px solid var(--border); margin:14px 0 18px 8px; padding-left:20px; }
+  .tl-item { position:relative; margin-bottom:15px; }
+  .tl-item::before { content:''; position:absolute; left:-27px; top:7px; width:11px; height:11px; background:var(--red); border:2px solid var(--paper); border-radius:50%; box-shadow:0 0 0 1px var(--red); }
+  .tl-date { font-size:12px; font-weight:700; color:var(--red); letter-spacing:.5px; }
+  .tl-body { font-size:13.5px; line-height:1.8; }
+  .layer { display:flex; align-items:stretch; gap:10px; margin-bottom:9px; }
+  .layer-tag { flex-shrink:0; width:92px; background:var(--blue); color:#fff; border-radius:5px; display:flex; align-items:center; justify-content:center; font-size:12.5px; font-weight:600; text-align:center; padding:8px 4px; }
+  .layer-tag.l2 { background:#2a5a8a; } .layer-tag.l3 { background:#4a7aa8; } .layer-tag.l4 { background:#6f96bb; }
+  .layer-body { flex:1; border:1px solid var(--border); border-radius:5px; background:var(--paper); padding:9px 14px; font-size:13.5px; line-height:1.8; }
+  .src-note { margin-top:38px; padding-top:14px; border-top:1px dashed var(--border); font-size:12px; color:#8a8073; line-height:1.8; }
+  code.inline { font-family:Consolas,'Courier New',monospace; background:#f0f2f5; border-radius:3px; padding:1px 5px; font-size:12.5px; color:#1a4a7a; }
+  /* ── 原件预览 ── */
+  .pdf-block { margin-bottom:28px; }
+  .pdf-head { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    background:var(--paper); border:1px solid var(--border); border-radius:8px 8px 0 0; padding:11px 16px; }
+  .pdf-name { font-weight:600; font-size:14.5px; color:var(--blue); }
+  .pdf-meta { font-size:12px; color:#888; margin-top:2px; line-height:1.6; }
+  .pdf-actions { display:flex; gap:8px; flex-wrap:wrap; }
+  .pdf-btn { display:inline-flex; align-items:center; padding:6px 13px; border:1px solid var(--border);
+    border-radius:5px; color:var(--blue); text-decoration:none; font-size:12.5px; background:var(--bg); white-space:nowrap; }
+  .pdf-btn:hover { background:var(--blue-light); }
+  .pdf-btn.primary { background:var(--red); border-color:var(--red); color:#fff; }
+  .pdf-btn.primary:hover { background:#a83224; }
+  .pdf-viewer { display:block; width:100%; height:78vh; min-height:600px;
+    border:1px solid var(--border); border-top:none; border-radius:0 0 8px 8px; background:var(--paper); }
+  .pdf-slot { width:100%; height:78vh; min-height:600px; border:1px dashed var(--border); border-top:none;
+    border-radius:0 0 8px 8px; background:var(--paper); display:flex; align-items:center; justify-content:center;
+    color:#999; font-size:13px; letter-spacing:.5px; }
+  .pdf-slot::before { content:'📄 加载中…'; }
+  .pdf-slot.loaded { border:none; padding:0; box-shadow:none; }
+  .pdf-slot.loaded::before { content:none; }
+  .dl-only { background:var(--paper); border:1px solid var(--border); border-left:4px solid var(--gold);
+    border-radius:6px; padding:11px 16px; margin-bottom:12px; display:flex; align-items:center;
+    justify-content:space-between; gap:12px; flex-wrap:wrap; }
+  @media (max-width:640px) {
+    .header { padding:26px 18px 20px; } .header h1 { font-size:21px; }
+    .nav { padding:0 8px; } .main { padding:22px 12px 60px; }
+    .concept-grid, .mindmap-branches, .compare-grid { grid-template-columns:1fr; }
+    .layer { flex-direction:column; } .layer-tag { width:100%; padding:5px; }
+    .pdf-viewer, .pdf-slot { height:60vh; min-height:400px; }
+    .pdf-head { flex-direction:column; align-items:flex-start; }
+  }
+
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="chapter-tag">Investment · Chapter 2</div>
+  <h1>资产类别与金融工具</h1>
+  <div class="subtitle">货币市场 · 债券 · 权益证券 · 股票指数 · 期权与期货</div>
+</div>
+<div class="nav">
+  <div class="nav-tab active" data-tab="overview" onclick="switchTab('overview')">📋 知识框架</div>
+  <div class="nav-tab" data-tab="concepts" onclick="switchTab('concepts')">📖 核心概念</div>
+  <div class="nav-tab" data-tab="topics" onclick="switchTab('topics')">🔍 专题内容</div>
+  <div class="nav-tab" data-tab="qa" onclick="switchTab('qa')">❓ 重点问答</div>
+  <div class="nav-tab" data-tab="practice" onclick="switchTab('practice')">✏️ 练习题</div>
+  <div class="nav-tab" data-tab="key" onclick="switchTab('key')">⭐ 重难点</div>
+  <div class="nav-tab" data-tab="pdf" onclick="switchTab('pdf')">📄 原始讲义</div>
+</div>
+<div class="main">
+<div class="section active" id="section-overview">
+
+<div class="sec-title">本章知识框架</div>
+  <div class="mindmap"><div class="mindmap-center">资产类别与金融工具</div>
+    <div class="mindmap-branches">
+      <div class="branch"><div class="branch-head red">一、货币市场</div><ul class="branch-body">
+        <li>期限一年以内、流动性强</li>
+        <li>国库券、大额存单、商业票据</li>
+        <li>银行承兑汇票、欧洲美元</li>
+        <li>回购、联邦基金、LIBOR</li>
+      </ul></div>
+      <div class="branch"><div class="branch-head blue">二、债券与权益</div><ul class="branch-body">
+        <li>国债、机构债、市政债、公司债</li>
+        <li>抵押支持证券与利率风险</li>
+        <li>普通股：剩余索取权与有限责任</li>
+        <li>优先股：固定股利、优先偿付</li>
+      </ul></div>
+      <div class="branch"><div class="branch-head gold">三、股票指数</div><ul class="branch-body">
+        <li>价格加权与除数调整</li>
+        <li>市值加权指数</li>
+        <li>等权重指数</li>
+        <li>点位不可跨指数直接比较</li>
+      </ul></div>
+      <div class="branch"><div class="branch-head green">四、衍生证券</div><ul class="branch-body">
+        <li>看涨、看跌期权的权利与义务</li>
+        <li>期权到期收益与净利润</li>
+        <li>期货多空盈亏</li>
+        <li>附权债券：可赎回、可转换</li>
+      </ul></div>
+    </div>
+  </div>
+  <div class="lead">比较金融工具时，除预期收益外还要辨别期限、信用风险、利率风险、流动性、税收处理，以及收益与标的资产之间的关系。</div>
+
+</div>
+
+<div class="section" id="section-concepts">
+
+<div class="sec-title">核心概念卡片</div>
+  <div class="concept-grid">
+    <div class="concept-item"><div class="term">回购协议（Repo）</div><div class="def">以政府证券作担保的短期融资安排：交易商卖出证券并约定次日以略高价格买回，<em>价差即回购利息</em>，信用风险很低。</div></div>
+    <div class="concept-item"><div class="term">欧洲美元</div><div class="def">存放在外国银行或美国银行国外分支机构的以美元计价存款；其大额存单流动性较差、风险较高，因而支付较高利息。</div></div>
+    <div class="concept-item"><div class="term">市政债券</div><div class="def">州和地方政府发行的债券，利息收入免联邦税、有时免州与地方税；分一般责任债券与收益债券。</div></div>
+    <div class="concept-item"><div class="term">价格加权指数</div><div class="def">以成份股价格之和除以除数计算，等价于「各持一股」的组合；高价股权重更大，拆股需调低除数。</div></div>
+    <div class="concept-item"><div class="term">市值加权指数</div><div class="def">按当前总市值与基期总市值之比计算，权重由市场价值决定，<em>不受股票拆分影响</em>。</div></div>
+    <div class="concept-item"><div class="term">看涨 / 看跌期权</div><div class="def">看涨期权给予按行权价买入标的的权利，看跌期权给予卖出的权利；买方支付期权费，卖方承担对应义务。</div></div>
+    <div class="concept-item"><div class="term">期货</div><div class="def">约定在交割日按期货价格买入或卖出标的资产的合约；多头承诺买入，空头承诺卖出，双方均承担履约义务。</div></div>
+    <div class="concept-item"><div class="term">衍生证券</div><div class="def">收益取决于其他资产价格（商品、债券、股票、市场指数）的证券，与收益仅取决于发行人财务状况的原生证券相对。</div></div>
+  </div>
+  <div class="sec-title">货币市场工具清单</div>
+  <table><tr><th>工具</th><th>关键特征</th></tr>
+    <tr><td>国库券 T-bills</td><td>初始期限 28、91、182 或 364 天；变现能力最强；利息免州与地方税</td></tr>
+    <tr><td>大额定期存单 CDs</td><td>到期一次还本付息；面额超过 100000 美元通常可转让；短期 CDs 变现能力很强</td></tr>
+    <tr><td>商业票据</td><td>大型企业发行的短期无担保债务凭证；通常 1 至 2 个月，最长 270 天</td></tr>
+    <tr><td>银行承兑汇票</td><td>客户向银行发出的未来付款指令，通常 6 个月以内；以银行信用替代客户信用</td></tr>
+    <tr><td>欧洲美元</td><td>境外以美元计价存款，多为 6 个月以下定期存款</td></tr>
+    <tr><td>回购与逆回购</td><td>以政府证券作抵押的隔夜或定期融资，中央银行借此进行公开市场操作</td></tr>
+    <tr><td>联邦基金</td><td>银行在联邦储备银行储备账户资金的隔夜拆借，利率为联邦基金利率</td></tr>
+    <tr><td>经纪人拆借</td><td>经纪人向银行借入资金支付购买股票，银行要求时立即归还；利率通常比短期国库券高约 1%</td></tr>
+    <tr><td>LIBOR</td><td>伦敦大型银行之间相互拆借的利率，是欧洲货币市场主要短期参考利率</td></tr>
+  </table>
+
+</div>
+
+<div class="section" id="section-topics">
+
+<div class="sec-title">一、债券分类与风险来源</div>
+  <table><tr><th>类别</th><th>细分与特征</th></tr>
+    <tr><td>中长期国债</td><td>中央政府发行，含通胀保值国债；利率上升会压低既有固定利率债券价格</td></tr>
+    <tr><td>联邦机构债、国际债券</td><td>欧洲债券以发行所在国以外的货币标价；外国债券以发行所在国货币计价</td></tr>
+    <tr><td>市政债券</td><td>一般责任债券以发行者完全信任和信用为支撑；收益债券以项目运营收益还款；期限可达 30 年</td></tr>
+    <tr><td>公司债券</td><td>每半年付息，违约风险高于政府证券；按担保分担保债券、无担保债券、次级无担保债券</td></tr>
+    <tr><td>抵押支持证券</td><td>把一组贷款现金流打包证券化，代表对资产池的部分所有权；可调整利率抵押贷款利率随市场变动</td></tr>
+  </table>
+  <div class="sec-title">二、应税等价收益率</div>
+  <div class="formula-box"><div class="formula-name">免税与应税收益的可比换算</div><div class="formula-body">应税等价收益率 = 免税收益率 ÷ (1 − 边际税率)
+边际税率 = 1 − 免税收益率 ÷ 应税收益率</div><div class="formula-note">把免税市政债券收益换算成税前应税收益，以便在相同风险条件下比较。</div></div>
+  <div class="card"><div class="card-title">例题：税率 28%，选择 6% 应税债券还是 4% 免税市政债券？</div>
+    <p>6% 应税债券税后收益率 = 6% × (1 − 28%) = 4.32%，高于 4%，应购买应税债券。</p>
+    <p>与 4% 免税收益等价的应税收益率 = 4% ÷ (1 − 28%) = 5.56%，低于实际可获得的 6%，结论一致。</p>
+  </div>
+  <div class="sec-title">三、股票指数编制</div>
+  <div class="formula-box"><div class="formula-name">价格加权平均指数</div><div class="formula-body">p_av = (1 / n) × Σ p_i</div><div class="formula-note">p_i 为第 i 只成份股价格，n 为成份股数量；拆股、更换成份或股票股利后须调低除数 δ，使 Σ p_it ÷ δ = p_av 保持不变。</div></div>
+  <div class="formula-box"><div class="formula-name">市值加权指数</div><div class="formula-body">I = (Σ Q_it p_it) ÷ (Σ Q_i0 p_i0) × I_0</div><div class="formula-note">Q 为发行在外股数，p 为价格，I_0 为基期指数；股票拆分不改变总市值，因此指数不受影响。</div></div>
+  <table><tr><th>Stock</th><th>期初价</th><th>期末价</th><th>股数（百万）</th><th>期初市值</th><th>期末市值</th></tr>
+    <tr><td>ABC</td><td>25</td><td>30</td><td>20</td><td>500</td><td>600</td></tr>
+    <tr><td>XYZ</td><td>100</td><td>90</td><td>1</td><td>100</td><td>90</td></tr>
+    <tr><td>合计</td><td>—</td><td>—</td><td>—</td><td>600</td><td>690</td></tr>
+  </table>
+  <div class="card"><p>价格加权指数：期初 (25 + 100) ÷ 2 = 62.5，期末 (30 + 90) ÷ 2 = 60，跌幅 4%。若 XYZ 一拆为二，期初价格变为 50，新除数 d = (25 + 50) ÷ 62.5 = 1.2；期末 (30 + 45) ÷ 1.2 = 62.5，指数不变。</p>
+    <p>市值加权指数：690 ÷ 600 × 100 = 115，拆分前后均为 115。到 2010 年为止，计算道琼斯工业平均指数的除数已降至 0.132。</p></div>
+  <div class="alert alert-gold">2022 年 11 月 7 日上证综指 3077.82、深证成指 11207.73，不能据此比较两市总值涨幅：两者基期、基点、样本范围与权数均不同。</div>
+  <div class="sec-title">四、除权除息基准价</div>
+  <div class="formula-box"><div class="formula-name">除权除息参考价</div><div class="formula-body">P_基准 = (股权登记日收盘价 + 配股比例 × 配股价 − 每股所派现金) ÷ (1 + 送股比例 + 配股比例)</div><div class="formula-note">各比例按每股折算，例如「每 10 股送 1 股」为 0.1。例题：10 派 5 送 1 配 2、登记日收盘价 15 元、配股价 10 元，代入得 (15 + 0.2×10 − 0.5) ÷ (1 + 0.1 + 0.2)。</div></div>
+  <div class="sec-title">五、期权与期货到期损益</div>
+  <table><tr><th>头寸</th><th>到期收益 Payoff</th><th>净利润 Profit</th></tr>
+    <tr><td>看涨期权持有人</td><td>max(S_T − X, 0)</td><td>max(S_T − X, 0) − C</td></tr>
+    <tr><td>看涨期权立权人</td><td>−max(S_T − X, 0)</td><td>−max(S_T − X, 0) + C</td></tr>
+    <tr><td>看跌期权持有人</td><td>max(X − S_T, 0)</td><td>max(X − S_T, 0) − C</td></tr>
+    <tr><td>看跌期权立权人</td><td>−max(X − S_T, 0)</td><td>−max(X − S_T, 0) + C</td></tr>
+    <tr><td>期货多头</td><td>S_T − F_0</td><td>S_T − F_0</td></tr>
+    <tr><td>期货空头</td><td>F_0 − S_T</td><td>F_0 − S_T</td></tr>
+  </table>
+  <div class="card"><div class="card-title">例题：行权价 48 美元、期权费 3 美元的看涨期权</div>
+    <p>到期股价 40 或 45 美元：不行权，利润 −3 美元；股价 50 美元：50 − 48 − 3 = −1 美元；股价 55 美元：55 − 48 − 3 = 4 美元。</p>
+  </div>
+  <div class="alert alert-blue">看涨期权是<strong>买入的权利</strong>，须支付期权费；期货多头是<strong>买入的义务</strong>，签订合约不需要成本。看跌期权与期货空头的区别同理。</div>
+
+</div>
+
+<div class="section" id="section-qa">
+
+<div class="sec-title">重点问答</div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">货币市场与资本市场的主要区别是什么？</div><div class="qa-a"><span class="ans-tag">参考答案</span>货币市场主要交易期限较短、流动性较高的债务工具，常用于短期融资和流动性管理；资本市场主要提供长期债务和权益融资，价格对期限、信用、利率和预期增长更敏感。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">债券、普通股和衍生证券分别代表什么权利或风险？</div><div class="qa-a"><span class="ans-tag">参考答案</span>债券约定利息和本金偿付顺序，持有人是债权人；普通股代表剩余索取权，收益随公司经营变化；期权、期货等衍生证券的价值取决于标的资产或约定变量，可用于套期保值，也会引入杠杆和交易对手风险。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">债券价格与市场利率通常为何反向变化？</div><div class="qa-a"><span class="ans-tag">参考答案</span>固定票息和本金形成的未来现金流，在市场贴现率上升时现值下降；贴现率下降时现值上升。因此其他条件相同时，利率与债券价格反向变动，期限越长、现金流越靠后，价格通常越敏感。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">市值加权指数与价格加权指数的权重逻辑有什么不同？</div><div class="qa-a"><span class="ans-tag">参考答案</span>市值加权指数按成分公司的市场价值决定影响力，价格加权指数按每股价格决定影响力。两者对拆股、增发和高价股的敏感方式不同，读指数时应先理解其编制方法。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">为什么价格加权指数在拆股后必须调整除数？</div><div class="qa-a"><span class="ans-tag">参考答案</span>拆股只是把一股拆成多股并同比例降低价格，并不改变股东财富；若除数不变，价格之和下降会使指数虚假下跌。调低除数后指数维持原值，保证指数连续性。</div></div>
+
+</div>
+
+<div class="section" id="section-practice">
+
+<div class="sec-title">练习题</div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">1</div><div>某债券年票息 60 元，当前市场价格 960 元。按当前收益率定义，其当前收益率是多少？</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>60 ÷ 960 = 6.25%。当前收益率只用年度票息除以当前价格，不等于到期收益率，不包含资本利得或损失。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">2</div><div>一项资产期初价格为 100 元，期末价格为 108 元，期间收到现金收入 3 元。持有期收益率是多少？</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>(108 − 100 + 3) ÷ 100 = 11%。持有期收益同时计入价格变化和现金收入，分母为期初投入。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">3</div><div>市场利率上升、固定现金流不变时，普通固定利率债券的价格通常会如何变化？<br>A. 上升　B. 下降　C. 保持不变　D. 必然变成面值</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>B。贴现率提高会降低未来固定现金流的现值；实际幅度取决于期限、票息和信用利差。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">4</div><div>投资者边际税率 25%，某免税市政债券收益率 4.5%。与之等价的应税收益率是多少？</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>4.5% ÷ (1 − 25%) = 6%。若应税债券收益率高于 6%，选应税债券；低于 6%，选免税债券。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">5</div><div>看涨期权行权价 50 元、期权费 4 元，到期标的价格 58 元。买方到期收益与净利润各是多少？</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>到期收益 max(58 − 50, 0) = 8 元；净利润 8 − 4 = 4 元。到期收益不扣期权费，净利润必须扣除。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">6</div><div>两只成份股价格从 25、100 变为 30、90，价格加权指数期初 62.5。若高价股一拆为二，新除数是多少？拆分后期末指数是多少？</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>新除数 d = (25 + 50) ÷ 62.5 = 1.2；期末指数 (30 + 45) ÷ 1.2 = 62.5，指数不变。拆股不改变持有人财富，因此指数不应变化。</div></div>
+
+</div>
+
+<div class="section" id="section-key">
+
+<div class="sec-title">高频考点</div>
+  <div class="card"><ul class="styled">
+    <li>货币市场九类工具的名称、期限与风险特征。</li>
+    <li>应税等价收益率换算与债券选择判定。</li>
+    <li>价格加权指数的除数调整、市值加权指数不受拆分影响。</li>
+    <li>四种期权头寸的到期收益与净利润，期货多空盈亏。</li>
+  </ul></div>
+  <div class="sec-title">易错辨析</div>
+  <div class="alert alert-red"><strong>期权「收益」与「利润」混淆。</strong>题目问 payoff 不扣期权费，问 profit 必须扣除 C；卖方符号与买方完全相反。</div>
+  <div class="alert alert-gold"><strong>当前收益率不等于到期收益率。</strong>前者只用年度票息除以市价，忽略买入价与面值之间的资本损益。</div>
+  <div class="alert alert-blue"><strong>不同指数点位不可直接比较。</strong>基期、基点、样本与加权方式不同，点位高低没有经济含义。</div>
+
+</div>
+
+<div class="section" id="section-pdf">
+
+<div class="sec-title">原始资料</div>
+<div class="pdf-block">
+  <div class="pdf-head">
+    <div class="pdf-name">📄 资产类别和金融工具</div>
+    <div class="pdf-actions">
+      <a class="pdf-btn" href="../../课件原件/2%20%E8%B5%84%E4%BA%A7%E7%B1%BB%E5%88%AB%E5%92%8C%E9%87%91%E8%9E%8D%E5%B7%A5%E5%85%B7.pdf" target="_blank" rel="noopener">↗ 新窗口打开</a>
+      <a class="pdf-btn primary" href="../../课件原件/2%20%E8%B5%84%E4%BA%A7%E7%B1%BB%E5%88%AB%E5%92%8C%E9%87%91%E8%9E%8D%E5%B7%A5%E5%85%B7.pdf" download="2 资产类别和金融工具.pdf">↓ 下载 PDF</a>
+    </div>
+  </div>
+  <div class="pdf-slot" data-pdf="../../课件原件/2%20%E8%B5%84%E4%BA%A7%E7%B1%BB%E5%88%AB%E5%92%8C%E9%87%91%E8%9E%8D%E5%B7%A5%E5%85%B7.pdf" data-title="资产类别和金融工具"></div>
+</div>
+
+</div>
+</div>
+<script>
+
+  // 按需创建预览框架，避免一次性加载全部文件
+  function ensurePdfLoaded(sectionEl){
+    if(!sectionEl) return;
+    sectionEl.querySelectorAll('.pdf-slot').forEach(function(slot){
+      if(slot.classList.contains('loaded')) return;
+      var src = slot.dataset.pdf;
+      if(!src) return;
+      var f = document.createElement('iframe');
+      f.className = 'pdf-viewer';
+      f.src = src;
+      f.title = slot.dataset.title || 'PDF 预览';
+      f.loading = 'lazy';
+      slot.appendChild(f);
+      slot.classList.add('loaded');
+    });
+  }
+  function switchTab(id){
+    document.querySelectorAll('.section').forEach(function(s){ s.classList.toggle('active', s.id === 'section-'+id); });
+    document.querySelectorAll('.nav-tab').forEach(function(t){ t.classList.toggle('active', t.dataset.tab === id); });
+    ensurePdfLoaded(document.getElementById('section-'+id));
+    window.scrollTo(0,0);
+    try { parent.postMessage({type:'unitTab', tab:id}, '*'); } catch(e) {}
+  }
+  document.addEventListener('DOMContentLoaded', function(){
+    var s = document.querySelector('.section.active');
+    if(s) ensurePdfLoaded(s);
+  });
+  function toggleAns(el){
+    var a = el.nextElementSibling;
+    if(!a) return;
+    var open = a.classList.toggle('open');
+    if(el.parentElement) el.parentElement.classList.toggle('open', open);
+  }
+
+</script>
+</body>
+</html>

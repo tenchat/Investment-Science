@@ -1,0 +1,398 @@
+\documentclass[a4paper,12pt,fontset=fandol]{ctexart}
+\input{preamble.tex}
+
+\fancyhead[L]{Investments (CQU)}
+\fancyhead[R]{Mock Exam B Solutions}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries 重庆大学《投资学》期末模拟试卷（B 卷 $\cdot$ 核心卷）参考答案与评分标准}\\[4pt]
+  {\small 数值结果均已通过 Python 精确验算 \quad（已验算 2026-11-23）}
+\end{center}
+
+% ==============================================================================
+\section*{一、单项选择题（共 20 题，每题 2 分，共 40 分）}
+
+\begin{mybox}{单项选择题速查表}
+\begin{center}
+\begin{tabular}{cccccccccc}
+\toprule
+1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\
+\textbf{B} & \textbf{C} & \textbf{C} & \textbf{B} & \textbf{C} & \textbf{B} & \textbf{C} & \textbf{C} & \textbf{B} & \textbf{D} \\
+\midrule
+11 & 12 & 13 & 14 & 15 & 16 & 17 & 18 & 19 & 20 \\
+\textbf{D} & \textbf{B} & \textbf{A} & \textbf{B} & \textbf{B} & \textbf{A} & \textbf{C} & \textbf{B} & \textbf{B} & \textbf{B} \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{mybox}
+
+\subsection*{逐题详细解析}
+\begin{enumerate}[label=\arabic*., leftmargin=2em, itemsep=6pt]
+
+\item \textbf{答案：B}。\\
+\textbf{正确理由}：代入效用函数 $U = E(r) - \frac{1}{2}A\sigma^2 = 0.14 - \frac{1}{2}\times 4 \times (0.20)^2 = 0.14 - 0.08 = 0.06 = 6.00\%$（已验算 2026-11-23）。\\
+\textbf{排错分析}：A 项（$4.00\%$）错误，系误将公式中 $\frac{1}{2}$ 漏乘或误算风险惩罚项为 $10\%$；C 项（$8.00\%$）为风险惩罚项本身 $\frac{1}{2}A\sigma^2 = 0.08$，而非最终效用值；D 项（$10.00\%$）系误将 $\sigma^2$ 算成 $\sigma$ 或系数代入错误。
+
+\item \textbf{答案：C}。\\
+\textbf{正确理由}：对于风险厌恶投资者（$A>0$），由 $E(r) = U + \frac{1}{2}A\sigma^2$ 可知，在 $E(r)-\sigma$ 平面上无差异曲线呈向右上方倾斜的抛物线（下凸），同等风险下期望收益越高（越往左上方）效用越大。\\
+\textbf{排错分析}：A 项错误，$A$ 越大，要求的风险补偿越多，无差异曲线越陡峭而非越平缓；B 项错误，同一投资者的两条不同效用水平的无差异曲线绝不能相交，否则违背偏好传递性；D 项错误，风险中性者（$A=0$）满足 $E(r)=U$，无差异曲线是一组平行于横轴的水平直线，而非垂直线。
+
+\item \textbf{答案：C}。\\
+\textbf{正确理由}：资本配置线（CAL）的斜率 $S = \frac{E(r_P) - r_f}{\sigma_P}$ 度量每单位总风险（标准差）所获得的超额期望收益率，定义为夏普比率（Sharpe Ratio，又称报酬—波动率比率）。\\
+\textbf{排错分析}：A 项特雷诺比率的分母是系统性风险 $\beta_P$ 而非总风险 $\sigma_P$；B 项詹森阿尔法度量的是组合实际超额收益与 CAPM 均衡超额收益之差，是截距而非斜率；D 项信息比率的分母是主动跟踪误差 $\sigma(e_P)$，度量主动管理能力。
+
+\item \textbf{答案：B}。\\
+\textbf{正确理由}：当 $r_B > r_f$ 时，贷出段（$0\le y \le 1$）斜率为 $\frac{E(r_P)-r_f}{\sigma_P}$，借入段（$y>1$）斜率为 $\frac{E(r_P)-r_B}{\sigma_P}$；因 $r_B > r_f$，故借入段斜率严格小于贷出段斜率，CAL 在 $y=1$ 处向下弯折。\\
+\textbf{排错分析}：A 项与推导结论完全相反；C 项错误，风险厌恶系数 $A$ 足够小的激进投资者仍可能在借入段找到切点并选择杠杆借入（$y>1$）；D 项错误，弯折点即 $100\%$ 投资于组合 $P$ 的点，其期望收益率恒等于 $E(r_P)$，与个人 $A$ 无关。
+
+\item \textbf{答案：C}。\\
+\textbf{正确理由}：当 $\rho_{AB} = -1$ 时，组合标准差 $\sigma_P = |w_A \sigma_A - (1-w_A)\sigma_B|$，令其为零得 $w_A = \frac{\sigma_B}{\sigma_A + \sigma_B} = \frac{18\%}{12\% + 18\%} = 60\%$（已验算 2026-11-23）。\\
+\textbf{排错分析}：A 项（$40\%$）是将分子误写为 $\sigma_A$（即算成了资产 $B$ 的权重 $w_B$）；B 项（$50\%$）误认为完全负相关时等权即可消除风险，但仅当 $\sigma_A=\sigma_B$ 时才成立；D 项（$75\%$）无公式依据。
+
+\item \textbf{答案：B}。\\
+\textbf{正确理由}：由 $\sigma_P^2 = w_A^2\sigma_A^2 + w_B^2\sigma_B^2 + 2w_Aw_B\rho\sigma_A\sigma_B < (w_A\sigma_A + w_B\sigma_B)^2$（当 $\rho < 1$ 且 $w_A, w_B > 0$）可知，只要两风险资产非完全正相关（$\rho<1$），组合标准差严格小于权重加权平均标准差，即存在分散化效应。\\
+\textbf{排错分析}：A 项错误，有效前沿是最小方差前沿中位于全局最小方差组合（GMVP）的上方分支；C 项错误，在不允许卖空（$w_i \ge 0$）条件下，组合期望收益是各资产期望收益的凸组合，不可能超过单个资产的最大期望收益；D 项错误，非系统性风险可分散消除，但系统性风险（资产间平均协方差）不可消除，总方差不会趋近于零。
+
+\item \textbf{答案：C}。\\
+\textbf{正确理由}：在引入无风险资产后，投资者的目标是寻找使资本配置线（CAL）斜率（即夏普比率）最大的风险组合，几何上正是从 $(0, r_f)$ 出发向风险资产有效前沿所作切线的切点 $P^*$。\\
+\textbf{排错分析}：A 项仅追求最高收益未考虑风险，并非夏普比率最大点；B 项全局最小方差组合点位于有效前沿最左端，其 CAL 斜率通常小于切点组合；D 项无差异曲线是与最优 CAL 相切以决定完整组合 $C$，而非直接与风险资产有效前沿相切（除非没有无风险资产）。
+
+\item \textbf{答案：C}。\\
+\textbf{正确理由}：等权组合方差公式为 $\sigma_P^2 = \frac{1}{n}\bar{\sigma}^2 + \frac{n-1}{n}\overline{\mathrm{Cov}}$。当 $n \to \infty$ 时，$\frac{1}{n}\bar{\sigma}^2 \to 0$，$\frac{n-1}{n} \to 1$，因此 $\sigma_P^2 \to \overline{\mathrm{Cov}}$。\\
+\textbf{排错分析}：A 项错误，仅当所有资产间相互独立（$\overline{\mathrm{Cov}}=0$）时组合方差才趋近于 $0$；B 项错误，$\bar{\sigma}^2$ 是单个资产的平均方差，忽略了分散化效果；D 项错误，$\bar{\sigma}^2 - \overline{\mathrm{Cov}}$ 代表被分散掉的非系统性风险部分，而非剩余的系统性风险。
+
+\item \textbf{答案：B}。\\
+\textbf{正确理由}：马科维茨模型需估计 $n$ 个期望收益、$n$ 个方差及 $\frac{n(n-1)}{2}$ 个协方差，合计 $\frac{n(n+3)}{2} = \frac{100\times 103}{2} = 5150$ 个参数；单指数模型需估计每只股票的 $\alpha_i, \beta_i, \sigma^2(e_i)$ 共 $3n$ 个，外加市场指数的 $E(R_M)$ 与 $\sigma_M^2$ 共 $2$ 个，合计 $3n + 2 = 302$ 个参数（已验算 2026-11-23）。\\
+\textbf{排错分析}：A 项漏算了马科维茨模型的 $n$ 个期望收益（或方差）以及单指数模型的 2 个市场参数；C 项将单指数模型参数误算为 $2n+2$（漏了残差方差 $\sigma^2(e_i)$）；D 项将协方差矩阵重复计算（未除以 2）。
+
+\item \textbf{答案：D}。\\
+\textbf{正确理由}：系统性风险方差 $= \beta_i^2 \sigma_M^2 = (1.2 \times 0.20)^2 = 0.0576$，非系统性风险方差 $= \sigma^2(e_i) = 0.18^2 = 0.0324$，总方差 $= 0.0576 + 0.0324 = 0.0900$，故 $R^2 = \frac{0.0576}{0.0900} = 64.00\%$（已验算 2026-11-23）。\\
+\textbf{排错分析}：A 项（$36.00\%$）为非系统性风险占比 $1 - R^2$；B 项（$48.00\%$）无正确公式推导依据；C 项（$57.14\%$）系误将标准差直接相加求比值 $\frac{0.24}{0.24+0.18}$，忽略了方差的平方可加性。
+
+\item \textbf{答案：D}。\\
+\textbf{正确理由}：本题选“说法错误”的一项。SCL 的回归方程为 $R_i = \alpha_i + \beta_i R_M + e_i$，其斜率 $\beta_i$ 度量的是证券对市场波动的敏感度（系统性风险），而非总风险 $\sigma_i$，故 D 项错误。\\
+\textbf{排错分析}：A 项正确，$\beta_i$ 为 SCL 斜率；B 项正确，$\alpha_i$ 为 SCL 纵轴截距；C 项正确，观测点到回归线的垂直偏离即为特质残差 $e_i$。
+
+\item \textbf{答案：B}。\\
+\textbf{正确理由}：由 $R_i = \alpha_i + \beta_i R_M + e_i$ 和 $R_j = \alpha_j + \beta_j R_M + e_j$，结合 $\mathrm{Cov}(R_M, e_i) = \mathrm{Cov}(e_i, e_j) = 0$，得 $\mathrm{Cov}(R_i, R_j) = \mathrm{Cov}(\beta_i R_M, \beta_j R_M) = \beta_i \beta_j \sigma_M^2$。\\
+\textbf{排错分析}：A 项漏掉了市场方差的平方，误写为标准差 $\sigma_M$；C 项错误，常数项 $\alpha_i, \alpha_j$ 不影响协方差；D 项错误，单指数模型假设不同股票的残差项互不相关，故不存在 $\sigma(e_i)\sigma(e_j)$ 项。
+
+\item \textbf{答案：A}。\\
+\textbf{正确理由}：按 SML 计算均衡期望收益率 $E(r)_{\text{SML}} = 3\% + 1.5 \times (11\% - 3\%) = 15.0\%$。分析师预测收益率为 $13.5\%$，故 $\alpha = 13.5\% - 15.0\% = -1.5\% < 0$。实际预期收益低于均衡要求收益，该股票位于 SML 下方，价格被高估（应卖出）。\\
+\textbf{排错分析}：B 项符号计算相反（误用 SML 收益减预测收益）；C 项将“SML 下方”与“价格被低估”混淆（收益低对应当前买价偏高，即高估）；D 项数值计算错误。
+
+\item \textbf{答案：B}。\\
+\textbf{正确理由}：在 CAPM 中，$0 < \beta < 1$ 的证券称为防御型（Defensive）证券，其对市场系统性波动的敏感度低于市场平均水平（$\beta_M = 1$）。\\
+\textbf{排错分析}：A 项攻击型（激进型）股票对应 $\beta > 1$；C 项无风险证券的 $\beta = 0$，而非 $0.65$；D 项负相关对冲证券要求 $\beta < 0$，而 $0.65 > 0$ 仍与市场同向波动。
+
+\item \textbf{答案：B}。\\
+\textbf{正确理由}：CML 横轴为总风险 $\sigma$，仅适用于由无风险资产与市场组合构成的有效投资组合；SML 横轴为系统性风险 $\beta$，在市场均衡时适用于所有单个证券和任意投资组合。\\
+\textbf{排错分析}：A 项将两条线的横轴完全颠倒；C 项将两条线的斜率完全颠倒（CML 斜率为市场夏普比率 $\frac{E(r_M)-r_f}{\sigma_M}$，SML 斜率为市场风险溢价 $E(r_M)-r_f$）；D 项错误，单个证券含有非系统性风险，在均衡时位于 SML 上，但位于 CML 下方。
+
+\item \textbf{答案：A}。\\
+\textbf{正确理由}：组合的 $\beta$ 等于各资产 $\beta$ 的市值加权平均。卖出 $200$ 万元（权重 $20\%$）的股票 $X$ 前，剩余 $800$ 万元（权重 $80\%$）资产对组合 $\beta$ 的贡献为 $1.10 - 0.20 \times 1.50 = 0.80$。买入 $200$ 万元国库券（$\beta = 0$）的贡献为 $0.20 \times 0 = 0$，故新组合 $\beta = 0.80 + 0 = 0.80$（已验算 2026-11-23）。\\
+\textbf{排错分析}：B 项（$0.88$）误按 $1.10 \times 0.80$ 计算，未考虑被卖出的股票 $X$ 的 $\beta$（$1.50$）高于原组合均值；C 项与 D 项均为权重或算术错误。
+
+\item \textbf{答案：C}。\\
+\textbf{正确理由}：商业票据是大型信用优良企业发行的短期无担保本票，期限通常在 $270$ 天以内，属于典型的货币市场工具。\\
+\textbf{排错分析}：A 项 10 年期国债属于长期固定收益资本市场工具；B 项公司普通股与 D 项优先股均无固定到期日，属于权益类资本市场工具。
+
+\item \textbf{答案：B}。\\
+\textbf{正确理由}：初始买入总市值 $= 40 \times 1000 = 40000$ 元，初始保证金 $50\%$ 即自有资金 $20000$ 元，借入资金 $20000$ 元（每股借款 $20$ 元）。设触发追加保证金的股价为 $P$，由维持保证金公式 $\frac{1000P - 20000}{1000P} = 20\%$，解得 $0.8P = 20 \implies P = 25.00$ 元（已验算 2026-11-23）。\\
+\textbf{排错分析}：A 项（$20.00$ 元）是保证金降为 $0\%$ 时的爆仓价；C 项（$28.57$ 元）系将维持保证金误代入为 $30\%$ 所得（$20/0.7$）；D 项（$30.00$ 元）计算错误。
+
+\item \textbf{答案：B}。\\
+\textbf{正确理由}：封闭式基金在发行后份额固定，投资者不能向基金公司申购或赎回，只能在证券交易所二级市场相互买卖，因此交易价格由市场供求决定，经常相对单位净值（NAV）出现溢价或折价。\\
+\textbf{排错分析}：A 项混淆了开放式与封闭式基金，传统开放式基金按每日收盘后的 NAV 直接向基金公司申赎，不在二级市场出现大幅折价；C 项错误，开放式基金才需要保留一定现金头寸应对日常赎回，封闭式基金无赎回压力；D 项错误，开放式基金每个交易日收盘后必须计算并公布 NAV。
+
+\item \textbf{答案：B}。\\
+\textbf{正确理由}：半强式有效市场假说认为，证券当前价格已经充分反映了所有公开可得的信息，不仅包括历史量价数据（弱式信息集），还包括财报、公告、宏观经济与行业新闻等一切公开信息，因此基本面分析无法持续获得超额收益。\\
+\textbf{排错分析}：A 项对应弱式有效市场；C 项对应强式有效市场（包含未公开内幕信息）；D 项违背有效市场假说的基本定义。
+
+\end{enumerate}
+
+% ==============================================================================
+\newpage
+\section*{二、简答与分析题（共 4 题，每题 5 分，共 20 分）}
+
+\begin{enumerate}[label=\arabic*., leftmargin=2em, itemsep=8pt]
+
+\item \textbf{分离定理（Separation Property）（5 分）}
+\begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+  \item \textbf{核心定义（1 分）}：分离定理是指，在存在无风险资产的均值—方差框架下，资产配置决策可以完全分离为两个相互独立的步骤：第一步确定最优风险资产组合 $P^*$，第二步确定无风险资产与 $P^*$ 之间的资本配置比例 $y^*$。
+  \item \textbf{第一步：技术性任务——构建最优风险组合 $P^*$（2 分）}：
+  找出使资本配置线（CAL）斜率（夏普比率）最大的风险资产切点组合 $P^*$。该步骤\textbf{仅取决于风险资产的期望收益、方差、协方差矩阵以及无风险利率 $r_f$}，属于纯客观技术问题，\textbf{与投资者的个人风险厌恶程度 $A$ 无关}；所有具有同质预期的投资者都会持有完全相同的最优风险组合 $P^*$。
+  \item \textbf{第二步：个人化决策——资本配置（2 分）}：
+  根据个人效用最大化公式 $y^* = \frac{E(r_{P^*}) - r_f}{A\sigma_{P^*}^2}$，决定将多少比例的资金投入 $P^*$，多少比例投入无风险资产。该步骤\textbf{取决于投资者的个人风险偏好（风险厌恶系数 $A$）}。
+\end{itemize}
+
+\item \textbf{CAL、CML、SML 与 SCL 四线示意图及区别（5 分）}
+
+\textbf{【标准矢量答案图】}（共 2.5 分：三图坐标轴、截距、关键点与曲线形态清晰准确）
+
+\begin{center}
+\begin{tikzpicture}[scale=0.78, >=Stealth]
+  % ---- 图1：CAL 与 CML ----
+  \begin{scope}[xshift=0cm]
+    \draw[->, thick] (0,0) -- (4.8,0) node[right] {\small $\sigma$};
+    \draw[->, thick] (0,0) -- (0,4.2) node[above] {\small $E(r)$};
+    % 有效前沿（双曲线右支上半部分）
+    \draw[thick, inkGray] plot[smooth] coordinates {(1.4,1.2) (1.2,1.8) (1.5,2.4) (2.3,3.0) (3.6,3.5)};
+    % CML（切线过 M）
+    \draw[thick, inkDark] (0,1.0) -- (4.2,3.94) node[right] {\scriptsize CML};
+    % 一般 CAL（过内部/次优组合 P）
+    \draw[dashed, inkAccent] (0,1.0) -- (4.2,2.85) node[right] {\scriptsize CAL};
+    % 点
+    \fill[inkDark] (0,1.0) circle (2pt) node[left] {\scriptsize $r_f$};
+    \fill[inkDark] (2.3,2.61) circle (2pt);
+    \node[above left, inkDark] at (2.3,2.65) {\scriptsize $M$（市场组合）};
+    \fill[inkAccent] (2.5,2.10) circle (2pt) node[below right, inkAccent] {\scriptsize $P$};
+    \node[below] at (2.2,-0.55) {\small (a) CAL 与 CML（$E(r)-\sigma$ 平面）};
+  \end{scope}
+
+  % ---- 图2：SML ----
+  \begin{scope}[xshift=6.6cm]
+    \draw[->, thick] (0,0) -- (4.6,0) node[right] {\small $\beta$};
+    \draw[->, thick] (0,0) -- (0,4.2) node[above] {\small $E(r)$};
+    \draw[thick, inkDark] (0,1.0) -- (4.1,3.87) node[above right] {\scriptsize SML};
+    \fill[inkDark] (0,1.0) circle (2pt) node[left] {\scriptsize $r_f$};
+    % M 点 beta=1
+    \draw[dashed, inkGray] (2.0,0) -- (2.0,2.4) -- (0,2.4);
+    \fill[inkDark] (2.0,2.4) circle (2pt) node[below right] {\scriptsize $M$};
+    \node[below] at (2.0,0) {\scriptsize $1.0$};
+    \node[left] at (0,2.4) {\scriptsize $E(r_M)$};
+    % alpha > 0 点
+    \fill[inkAccent] (3.0,3.65) circle (2pt) node[left, inkAccent] {\scriptsize 低估($\alpha>0$)};
+    \draw[<->, inkAccent] (3.0,3.10) -- (3.0,3.60);
+    \node[below] at (2.2,-0.55) {\small (b) SML（$E(r)-\beta$ 平面）};
+  \end{scope}
+
+  % ---- 图3：SCL ----
+  \begin{scope}[xshift=13.2cm]
+    \draw[->, thick] (-0.8,1.6) -- (4.2,1.6) node[right] {\small $R_M$};
+    \draw[->, thick] (1.2,0) -- (1.2,4.2) node[above] {\small $R_i$};
+    % 回归线 SCL
+    \draw[thick, inkDark] (-0.4,0.6) -- (3.8,3.96) node[right] {\scriptsize SCL};
+    % 截距 alpha_i
+    \fill[inkDark] (1.2,1.88) circle (2pt) node[above left] {\scriptsize $\alpha_i$};
+    % 散点
+    \fill[inkGray] (0.2,1.35) circle (1.5pt);
+    \fill[inkGray] (0.8,1.25) circle (1.5pt);
+    \fill[inkGray] (1.9,2.85) circle (1.5pt);
+    \fill[inkGray] (2.6,2.60) circle (1.5pt);
+    \fill[inkGray] (3.2,3.85) circle (1.5pt);
+    % 残差标注
+    \draw[<->, inkAccent] (1.9,2.44) -- (1.9,2.82) node[midway, right] {\scriptsize $e_i$};
+    \node[below] at (1.7,-0.55) {\small (c) SCL（$R_i-R_M$ 平面）};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\textbf{【四线核心区别对比】}（共 2.5 分：准确答出横纵轴、斜率与适用对象即可得满分）
+
+\medskip
+\begin{center}
+\small
+\begin{tabular}{lcccc}
+\toprule
+直线 & 横轴 & 纵轴 & 斜率 & 适用对象与经济含义 \\
+\midrule
+CAL & 总风险 $\sigma$ & $E(r)$ & $\dfrac{E(r_P)-r_f}{\sigma_P}$（夏普比率） & 无风险资产与\textbf{任意风险组合 $P$} 的线性组合 \\
+CML & 总风险 $\sigma$ & $E(r)$ & $\dfrac{E(r_M)-r_f}{\sigma_M}$（市场夏普比率） & 仅适用于\textbf{有效投资组合}（CAL 的特例，切点为 $M$） \\
+SML & 系统风险 $\beta$ & $E(r)$ & $E(r_M)-r_f$（市场风险溢价） & 均衡时适用于\textbf{所有单个证券与任意组合}（定价基准） \\
+SCL & 市场超额收益 $R_M$ & 证券超额收益 $R_i$ & $\beta_i$（系统风险敏感度） & \textbf{单个证券或组合}的历史回归线，截距为 $\alpha_i$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\medskip
+
+\item \textbf{CAPM 与单指数模型的联系与主要区别（5 分）}
+\begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+  \item \textbf{内在联系（2 分）}：
+  （1）两者都将证券收益与风险的核心驱动因素归结为市场因子，并用贝塔系数 $\beta_i$ 度量系统性风险；
+  （2）单指数模型中的回归方程 $E(R_i) = \alpha_i + \beta_i E(R_M)$ 在施加市场均衡条件（即所有证券 $\alpha_i = 0$，且用市场组合 $M$ 替代市场指数）后，即退化为 CAPM 的期望收益—贝塔关系 $E(R_i) = \beta_i E(R_M)$。
+  \item \textbf{主要区别（3 分）}：
+  （1）\textbf{理论定位不同}：CAPM 是描述资本市场一般均衡的\textbf{事前（ex ante）期望收益定价理论}；单指数模型是用于简化参数估计的\textbf{统计因子/计量回归模型}，可直接用\textbf{事后（ex post）历史数据}估计。
+  （2）\textbf{市场基准不同}：CAPM 中的市场组合 $M$ 理论上包含全部风险资产（现实中不可完全观测）；单指数模型使用可观测的股票市场指数（如沪深 300、标普 500）作为代理变量。
+  （3）\textbf{对 $\alpha_i$ 与残差的要求不同}：CAPM 认为均衡状态下所有证券的 $\alpha_i = 0$，不要求不同证券残差不相关；单指数模型允许证券存在非零 $\alpha_i$（用于主动选股），但强假设不同证券的公司特有残差项互不相关（$\mathrm{Cov}(e_i, e_j) = 0$）。
+\end{itemize}
+
+\item \textbf{ETF 一二级市场溢价套利与折价套利流程及原理（5 分）}
+\begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+  \item \textbf{溢价套利（当二级市场价格 $P_{\text{ETF}} > \text{IOPV/NAV}$ 时，2 分）}：
+  套利者在二级市场\textbf{买入一篮子成分股} $\to$ 在一级市场用该篮子股票向基金公司\textbf{申购 ETF 份额} $\to$ 立即在二级市场\textbf{卖出 ETF 份额}，锁定“$P_{\text{ETF}} - \text{一篮子股票成本}$”的无风险价差（扣除交易费用）。
+  \item \textbf{折价套利（当二级市场价格 $P_{\text{ETF}} < \text{IOPV/NAV}$ 时，2 分）}：
+  套利者在二级市场\textbf{低价买入 ETF 份额} $\to$ 在一级市场向基金公司\textbf{赎回一篮子成分股} $\to$ 立即在二级市场\textbf{卖出该篮子成分股}，锁定“$\text{一篮子股票卖价} - P_{\text{ETF}}$”的无风险价差。
+  \item \textbf{价格回归原理（1 分）}：
+  溢价套利中大量卖出 ETF（增加供给）并买入成分股（推高净值），促使 $P_{\text{ETF}}$ 下降、NAV 上升；折价套利中大量买入 ETF（增加需求）并卖出成分股（压低净值），促使 $P_{\text{ETF}}$ 上升、NAV 下降。这一实物申赎套利机制将 ETF 二级市场交易价格紧密锚定在单位净值附近，避免了封闭式基金长期大幅折溢价的现象。
+\end{itemize}
+
+\end{enumerate}
+
+% ==============================================================================
+\newpage
+\section*{三、计算题（共 4 题，每题 10 分，共 40 分）}
+
+\begin{enumerate}[label=\arabic*., leftmargin=2em, itemsep=10pt]
+
+\item \textbf{（Ch5：情景分析、资本配置线与弯折 CAL，10 分，已验算 2026-11-23）}
+
+\textbf{(1) 期望收益率、方差与标准差（3 分）：}
+\begin{align*}
+  E(r_P) &= \sum p_s r_P(s) = 0.25 \times 28\% + 0.50 \times 16\% + 0.25 \times (-20\%) \\
+         &= 7\% + 8\% - 5\% = 10.00\% \qquad \text{（1 分）}\\
+  \sigma_P^2 &= \sum p_s \big[r_P(s) - E(r_P)\big]^2 \\
+             &= 0.25 \times (0.28 - 0.10)^2 + 0.50 \times (0.16 - 0.10)^2 + 0.25 \times (-0.20 - 0.10)^2 \\
+             &= 0.25 \times 0.0324 + 0.50 \times 0.0036 + 0.25 \times 0.0900 \\
+             &= 0.0081 + 0.0018 + 0.0225 = 0.0324 \qquad \text{（1 分）}\\
+  \sigma_P &= \sqrt{0.0324} = 0.18 = 18.00\% \qquad \text{（1 分）}
+\end{align*}
+
+\textbf{(2) 无借贷利率差异下的 CAL 与投资者甲最优配置（4 分）：}
+\begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+  \item CAL 斜率（夏普比率）：
+  \[
+    S_P = \frac{E(r_P) - r_f}{\sigma_P} = \frac{10\% - 4\%}{18\%} = \frac{1}{3} \approx 0.3333 \qquad \text{（1 分）}
+  \]
+  \item 最优风险资产配置比例 $y^*$：
+  \[
+    y^* = \frac{E(r_P) - r_f}{A_{\text{甲}}\sigma_P^2} = \frac{0.10 - 0.04}{2.5 \times 0.0324} = \frac{0.06}{0.081} \approx 0.7407 \quad (\text{即 } 74.07\%) \qquad \text{（1 分）}
+  \]
+  （$74.07\%$ 投资于风险组合 $P$，$25.93\%$ 投资于无风险资产。）
+  \item 最优完整组合 $C$ 的收益、风险与效用：
+  \begin{align*}
+    E(r_C) &= r_f + y^*[E(r_P) - r_f] = 4\% + 0.74074 \times 6\% = 8.44\% \qquad \text{（1 分）}\\
+    \sigma_C &= y^* \sigma_P = 0.74074 \times 18\% = 13.33\% \\
+    U_C &= E(r_C) - \frac{1}{2}A_{\text{甲}}\sigma_C^2 = 0.084444 - \frac{1}{2}\times 2.5 \times (0.133333)^2 = 0.062222 \approx 6.22\% \qquad \text{（1 分）}
+  \end{align*}
+\end{itemize}
+
+\textbf{(3) 借贷利率不等时的弯折 CAL 与投资者乙最优决策（3 分）：}
+\begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+  \item 分别检验贷出段（$r_f = 4\%$，适用 $0 \le y \le 1$）与借入段（$r_B = 7\%$，适用 $y > 1$）的理论最优比例：
+  \[
+    y_{\text{贷出}} = \frac{0.10 - 0.04}{1.2 \times 0.0324} = \frac{0.06}{0.03888} \approx 1.5432 > 1 \quad (\text{超出贷出段可行域}) \qquad \text{（1 分）}
+  \]
+  \[
+    y_{\text{借入}} = \frac{0.10 - 0.07}{1.2 \times 0.0324} = \frac{0.03}{0.03888} \approx 0.7716 < 1 \quad (\text{超出借入段可行域}) \qquad \text{（1 分）}
+  \]
+  \item \textbf{结论}：由于 $y_{\text{贷出}} > 1$ 且 $y_{\text{借入}} < 1$，投资者乙的最优配置点恰好位于 CAL 的\textbf{弯折点 $y_{\text{乙}}^* = 1.00$}（即 $100\%$ 投资于风险组合 $P$，既不借入也不贷出）。
+  \item 此时效用值为：
+  \[
+    U_{\text{乙}} = E(r_P) - \frac{1}{2}A_{\text{乙}}\sigma_P^2 = 0.10 - \frac{1}{2}\times 1.2 \times 0.0324 = 0.10 - 0.01944 = 0.08056 \approx 8.06\% \qquad \text{（1 分）}
+  \]
+\end{itemize}
+
+\newpage
+\item \textbf{（Ch6：两风险资产最优组合与最终资产配置，10 分，已验算 2026-11-23）}
+
+先计算两基金收益率的协方差与方差：
+\[
+  \sigma_D^2 = 0.12^2 = 0.0144,\quad \sigma_E^2 = 0.25^2 = 0.0625,\quad \mathrm{Cov}(r_D, r_E) = \rho_{DE}\sigma_D\sigma_E = 0.20 \times 0.12 \times 0.25 = 0.0060
+\]
+
+\textbf{(1) 最小方差组合（3 分）：}
+\begin{align*}
+  w_D^{\min} &= \frac{\sigma_E^2 - \mathrm{Cov}(r_D, r_E)}{\sigma_D^2 + \sigma_E^2 - 2\mathrm{Cov}(r_D, r_E)} = \frac{0.0625 - 0.0060}{0.0144 + 0.0625 - 2\times 0.0060} = \frac{0.0565}{0.0649} \approx 0.8706 \quad (87.06\%) \qquad \text{（1 分）}\\
+  w_E^{\min} &= 1 - 0.8706 = 0.1294 \quad (12.94\%) \\
+  E(r_{\min}) &= 0.87057 \times 8\% + 0.12943 \times 15\% = 8.91\% \qquad \text{（1 分）}\\
+  \sigma_{\min} &= \sqrt{0.87057^2(0.0144) + 0.12943^2(0.0625) + 2(0.87057)(0.12943)(0.0060)} \\
+                &= \sqrt{0.013313} \approx 0.1154 = 11.54\% \qquad \text{（1 分）}
+\end{align*}
+
+\textbf{(2) 切点最优风险组合 $P^*$（4 分）：}
+令超额期望收益 $R_D = 8\% - 4\% = 4\%$，$R_E = 15\% - 4\% = 11\%$：
+\begin{align*}
+  w_D^* &= \frac{R_D \sigma_E^2 - R_E \mathrm{Cov}(r_D, r_E)}{R_D \sigma_E^2 + R_E \sigma_D^2 - (R_D + R_E)\mathrm{Cov}(r_D, r_E)} \\
+        &= \frac{0.04 \times 0.0625 - 0.11 \times 0.0060}{0.04 \times 0.0625 + 0.11 \times 0.0144 - (0.04 + 0.11) \times 0.0060} \\
+        &= \frac{0.0025 - 0.00066}{0.0025 + 0.001584 - 0.0009} = \frac{0.00184}{0.003184} \approx 0.5779 \quad (57.79\%) \qquad \text{（1.5 分）}\\
+  w_E^* &= 1 - 0.5779 = 0.4221 \quad (42.21\%) \qquad \text{（0.5 分）}\\
+  E(r_{P^*}) &= 0.57789 \times 8\% + 0.42211 \times 15\% = 10.95\% \qquad \text{（1 分）}\\
+  \sigma_{P^*}^2 &= 0.57789^2(0.0144) + 0.42211^2(0.0625) + 2(0.57789)(0.42211)(0.0060) = 0.018872 \\
+  \sigma_{P^*} &= \sqrt{0.018872} \approx 0.1374 = 13.74\% \\
+  S_{P^*} &= \frac{E(r_{P^*}) - r_f}{\sigma_{P^*}} = \frac{0.109548 - 0.04}{0.137376} \approx 0.5063 \qquad \text{（1 分）}
+\end{align*}
+
+\textbf{(3) 结合 $A=4$ 的最终资产配置（3 分）：}
+\begin{align*}
+  y^* &= \frac{E(r_{P^*}) - r_f}{A\sigma_{P^*}^2} = \frac{0.109548 - 0.04}{4 \times 0.018872} \approx 0.9213 \quad (92.13\%) \qquad \text{（1 分）}
+\end{align*}
+三类资产占总资金的最终比例：
+\begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+  \item 无风险国库券：$1 - y^* = 7.87\%$
+  \item 债券基金 $D$：$y^* w_D^* = 0.9213 \times 0.5779 = 53.24\%$
+  \item 股票基金 $E$：$y^* w_E^* = 0.9213 \times 0.4221 = 38.89\%$ \qquad \text{（三比例合计 $100.00\%$，1 分）}
+\end{itemize}
+完整组合的期望收益率与标准差：
+\[
+  E(r_C) = 4\% + 0.9213 \times (10.9548\% - 4\%) = 10.41\%,\qquad \sigma_C = 0.9213 \times 13.74\% = 12.66\% \qquad \text{（1 分）}
+\]
+
+\newpage
+\item \textbf{（Ch8：单指数模型与风险分解，10 分，已验算 2026-11-23）}
+
+已知市场方差 $\sigma_M^2 = (0.20)^2 = 0.0400$。
+
+\textbf{(1) 股票 $A$ 与股票 $B$ 的风险分解及 $R^2$（4 分，每只股票 2 分）：}
+\begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+  \item \textbf{股票 $A$}：
+  \begin{align*}
+    \text{系统性风险方差} &= \beta_A^2 \sigma_M^2 = 1.2^2 \times 0.04 = 0.0576 \\
+    \text{非系统性风险方差} &= \sigma^2(e_A) = 0.25^2 = 0.0625 \\
+    \text{总方差 } \sigma_A^2 &= 0.0576 + 0.0625 = 0.1201 \implies \sigma_A = \sqrt{0.1201} \approx 34.66\% \\
+    R_A^2 &= \frac{0.0576}{0.1201} \approx 47.96\%
+  \end{align*}
+  \item \textbf{股票 $B$}：
+  \begin{align*}
+    \text{系统性风险方差} &= \beta_B^2 \sigma_M^2 = 0.8^2 \times 0.04 = 0.0256 \\
+    \text{非系统性风险方差} &= \sigma^2(e_B) = 0.15^2 = 0.0225 \\
+    \text{总方差 } \sigma_B^2 &= 0.0256 + 0.0225 = 0.0481 \implies \sigma_B = \sqrt{0.0481} \approx 21.93\% \\
+    R_B^2 &= \frac{0.0256}{0.0481} \approx 53.22\%
+  \end{align*}
+\end{itemize}
+
+\textbf{(2) 协方差与相关系数（2 分）：}
+\begin{align*}
+  \mathrm{Cov}(R_A, R_B) &= \beta_A \beta_B \sigma_M^2 = 1.2 \times 0.8 \times 0.04 = 0.0384 \qquad \text{（1 分）}\\
+  \rho_{AB} &= \frac{\mathrm{Cov}(R_A, R_B)}{\sigma_A \sigma_B} = \frac{0.0384}{0.34655 \times 0.21932} \approx 0.5052 \qquad \text{（1 分）}
+\end{align*}
+
+\textbf{(3) 等权组合 $P$（$w_A = w_B = 0.5$）的参数与总风险（4 分）：}
+\begin{align*}
+  \alpha_P &= 0.5 \alpha_A + 0.5 \alpha_B = 0.5(2\%) + 0.5(-1\%) = 0.50\% \qquad \text{（0.5 分）}\\
+  \beta_P &= 0.5 \beta_A + 0.5 \beta_B = 0.5(1.2) + 0.5(0.8) = 1.00 \qquad \text{（0.5 分）}\\
+  E(R_P) &= \alpha_P + \beta_P E(R_M) = 0.50\% + 1.00 \times 8\% = 8.50\% \qquad \text{（1 分）}\\
+  \sigma_P^2 &= \beta_P^2 \sigma_M^2 + w_A^2 \sigma^2(e_A) + w_B^2 \sigma^2(e_B) \\
+             &= 1.00^2 \times 0.04 + 0.5^2 \times 0.0625 + 0.5^2 \times 0.0225 \\
+             &= 0.0400 + 0.015625 + 0.005625 = 0.06125 \qquad \text{（1 分）}\\
+  \sigma_P &= \sqrt{0.06125} \approx 0.2475 = 24.75\% \qquad \text{（1 分）}
+\end{align*}
+
+\item \textbf{（Ch9：CAPM、$\alpha$ 选股与组合 $\beta$ 调整，10 分，已验算 2026-11-23）}
+
+\textbf{(1) 股票 $X$ 的 $\beta_X$ 与 SML 均衡期望收益率（3 分）：}
+\begin{align*}
+  \beta_X &= \frac{\mathrm{Cov}(r_X, r_M)}{\sigma_M^2} = \rho_{X,M}\frac{\sigma_X}{\sigma_M} = 0.80 \times \frac{30\%}{20\%} = 1.20 \qquad \text{（1.5 分）}\\
+  E(r_X)_{\text{SML}} &= r_f + \beta_X [E(r_M) - r_f] = 4\% + 1.20 \times (12\% - 4\%) = 13.60\% \qquad \text{（1.5 分）}
+\end{align*}
+
+\textbf{(2) 预测期望收益率、$\alpha_X$ 与投资建议（4 分）：}
+\begin{align*}
+  E(r_X)_{\text{预测}} &= \frac{D_1 + P_1 - P_0}{P_0} = \frac{2 + 56 - 50}{50} = \frac{8}{50} = 16.00\% \qquad \text{（1.5 分）}\\
+  \alpha_X &= E(r_X)_{\text{预测}} - E(r_X)_{\text{SML}} = 16.00\% - 13.60\% = +2.40\% \qquad \text{（1.5 分）}
+\end{align*}
+\textbf{判断与投资建议}：因 $\alpha_X = +2.40\% > 0$，股票 $X$ 位于证券市场线（SML）\textbf{上方}，说明其当前市场价格\textbf{被低估}，能够提供正的超额收益，因此应给出\textbf{买入（做多）}的投资建议。（1 分）
+
+\textbf{(3) 新组合的 $\beta_{\text{new}}$ 与均衡期望收益率（3 分）：}
+新组合总市值为 $80 + 20 = 100$ 万元，原组合 $Q$ 权重 $w_Q = 0.80$，股票 $X$ 权重 $w_X = 0.20$：
+\begin{align*}
+  \beta_{\text{new}} &= w_Q \beta_Q + w_X \beta_X = 0.80 \times 0.90 + 0.20 \times 1.20 = 0.72 + 0.24 = 0.96 \qquad \text{（1.5 分）}\\
+  E(r_{\text{new}})_{\text{SML}} &= r_f + \beta_{\text{new}}[E(r_M) - r_f] = 4\% + 0.96 \times (12\% - 4\%) = 11.68\% \qquad \text{（1.5 分）}
+\end{align*}
+（注：若考生按分析师预测收益率计算 $X$、按 SML 计算 $Q$，得组合预测期望收益率为 $0.80 \times 11.20\% + 0.20 \times 16.00\% = 12.16\%$，并指出组合 $\alpha_{\text{new}} = +0.48\%$，同样正确给满分。）
+
+\end{enumerate}
+
+\end{document}

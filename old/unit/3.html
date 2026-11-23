@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>证券交易机制 · 投资学复习资料</title>
+<style>
+
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;600&display=swap');
+  :root {
+    --ink:#1a1410; --red:#c0392b; --red-light:#f9edec;
+    --gold:#a07800; --gold-light:#fdf8e8;
+    --blue:#1a4a7a; --blue-light:#eaf1f8;
+    --green:#1a5c3a; --green-light:#eaf5ef;
+    --border:#d4c8b8; --bg:#faf8f4; --paper:#fffefb;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Noto Sans SC','PingFang SC',sans-serif; background:var(--bg); color:var(--ink); font-size:15px; line-height:1.85; }
+  .header { background:linear-gradient(135deg,#1a3a5c 0%,#1a4a7a 60%,#2a5a8a 100%); color:#fff; padding:44px 48px 34px; position:relative; overflow:hidden; }
+  .header::before { content:''; position:absolute; top:-50px; right:-50px; width:260px; height:260px; border-radius:50%; background:rgba(255,255,255,.05); }
+  .header::after { content:''; position:absolute; bottom:-70px; left:80px; width:180px; height:180px; border-radius:50%; background:rgba(255,255,255,.04); }
+  .header .chapter-tag { font-size:11px; letter-spacing:4px; color:rgba(255,255,255,.6); margin-bottom:11px; text-transform:uppercase; }
+  .header h1 { font-family:'Noto Serif SC',serif; font-size:29px; font-weight:700; letter-spacing:2px; position:relative; }
+  .header .subtitle { margin-top:9px; color:rgba(255,255,255,.68); font-size:13px; letter-spacing:1px; position:relative; }
+  .nav { display:flex; background:var(--paper); border-bottom:2px solid var(--border); padding:0 30px; overflow-x:auto; gap:2px; position:sticky; top:0; z-index:20; }
+  .nav-tab { padding:13px 17px; font-size:13px; font-weight:500; color:#999; cursor:pointer; border-bottom:3px solid transparent; white-space:nowrap; transition:color .2s,border-color .2s; margin-bottom:-2px; user-select:none; }
+  .nav-tab:hover { color:var(--blue); }
+  .nav-tab.active { color:var(--blue); border-bottom-color:var(--red); font-weight:600; }
+  .main { max-width:960px; margin:0 auto; padding:34px 24px 100px; }
+  .section { display:none; }
+  .section.active { display:block; }
+  .sec-title { font-family:'Noto Serif SC',serif; font-size:18px; font-weight:700; color:var(--blue); border-left:4px solid var(--red); padding-left:14px; margin:34px 0 16px; }
+  .sec-title:first-child { margin-top:0; }
+  .sub-title { font-size:14px; font-weight:600; color:var(--ink); margin:18px 0 9px; padding-left:10px; border-left:3px solid var(--gold); }
+  p { margin:9px 0; font-size:14px; line-height:1.9; }
+  .lead { font-size:14.5px; color:#444; background:var(--blue-light); border-left:4px solid var(--blue); border-radius:0 6px 6px 0; padding:13px 17px; margin:14px 0 20px; }
+  .card { background:var(--paper); border:1px solid var(--border); border-radius:8px; padding:18px 22px; margin-bottom:15px; }
+  .card-title { font-weight:600; font-size:15px; margin-bottom:10px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .badge { display:inline-block; padding:2px 9px; border-radius:20px; font-size:11px; font-weight:600; letter-spacing:.3px; flex-shrink:0; }
+  .badge-red { background:var(--red-light); color:var(--red); }
+  .badge-gold { background:var(--gold-light); color:var(--gold); }
+  .badge-blue { background:var(--blue-light); color:var(--blue); }
+  .badge-green { background:var(--green-light); color:var(--green); }
+  .badge-grey { background:#eeeae4; color:#6b6257; }
+  .concept-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:16px; }
+  .concept-item { background:var(--paper); border:1px solid var(--border); border-radius:6px; padding:13px 16px; }
+  .concept-item .term { font-weight:600; color:var(--blue); font-size:13.5px; margin-bottom:5px; }
+  .concept-item .def { font-size:13px; color:#555; line-height:1.78; }
+  .concept-item .def em { color:var(--red); font-style:normal; font-weight:600; }
+  .keypoint { display:flex; gap:12px; margin-bottom:11px; align-items:flex-start; }
+  .keypoint-num { flex-shrink:0; width:24px; height:24px; background:var(--red); color:#fff; border-radius:50%; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  .keypoint-num.blue { background:var(--blue); } .keypoint-num.gold { background:var(--gold); } .keypoint-num.green { background:var(--green); }
+  .keypoint-body { flex:1; font-size:14px; line-height:1.8; }
+  .keypoint-body strong { color:var(--red); }
+  .formula-box { background:#f2f6fb; border:1px solid #c2d3e8; border-left:4px solid var(--blue); border-radius:6px; padding:13px 17px; margin:12px 0; }
+  .formula-name { font-size:11px; color:var(--blue); font-weight:700; letter-spacing:1.3px; margin-bottom:6px; }
+  .formula-body { font-family:'Noto Serif SC','Courier New',serif; font-size:14.5px; color:var(--ink); line-height:2; white-space:pre-wrap; }
+  .formula-note { font-size:12.5px; color:#666; margin-top:7px; line-height:1.8; }
+  pre.eq { font-family:Consolas,'Courier New',monospace; font-size:13px; line-height:1.85; background:#f7f9fc; border:1px dashed #c2d3e8; border-radius:6px; padding:12px 15px; overflow-x:auto; margin:10px 0; color:#1a3550; }
+  .alert { border-radius:6px; padding:12px 16px; margin:12px 0; font-size:13.5px; line-height:1.85; }
+  .alert-red { background:var(--red-light); border-left:4px solid var(--red); color:#7a1c12; }
+  .alert-gold { background:var(--gold-light); border-left:4px solid var(--gold); color:#6a4f00; }
+  .alert-green { background:var(--green-light); border-left:4px solid var(--green); color:#0f3d25; }
+  .alert-blue { background:var(--blue-light); border-left:4px solid var(--blue); color:#0f2f54; }
+  table { width:100%; border-collapse:collapse; font-size:13.5px; margin:12px 0; }
+  th { background:var(--blue); color:#fff; padding:9px 12px; text-align:left; font-weight:600; }
+  td { padding:8px 12px; border-bottom:1px solid #e8e0d8; vertical-align:top; line-height:1.75; }
+  tr:nth-child(even) td { background:#f8f7f4; }
+  tr:hover td { background:var(--blue-light); }
+  table.matrix { width:auto; min-width:60%; font-family:Consolas,'Courier New',monospace; text-align:center; }
+  table.matrix th, table.matrix td { text-align:center; padding:6px 10px; }
+  table.matrix th { background:#e6edf5; color:var(--blue); }
+  ul.styled { padding-left:20px; font-size:14px; line-height:1.95; margin:8px 0; }
+  ul.styled li::marker { color:var(--red); }
+  ol.styled { padding-left:22px; font-size:14px; line-height:1.95; margin:8px 0; }
+  ol.styled li::marker { color:var(--blue); font-weight:600; }
+  .qa-item { border:1px solid var(--border); border-radius:8px; margin-bottom:11px; overflow:hidden; }
+  .qa-q { background:#f5f3ef; padding:12px 16px; font-weight:600; font-size:13.5px; cursor:pointer; display:flex; align-items:flex-start; gap:10px; }
+  .qa-q:hover { background:var(--blue-light); }
+  .qa-q::before { content:'Q'; flex-shrink:0; width:22px; height:22px; background:var(--red); color:#fff; border-radius:4px; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; margin-top:1px; }
+  .qa-a { padding:13px 17px; font-size:13.5px; line-height:1.9; color:#333; border-top:1px solid var(--border); background:var(--paper); display:none; }
+  .qa-a.open { display:block; }
+  .qa-a strong { color:var(--blue); }
+  .pq-item { border:1px solid var(--border); border-radius:7px; margin-bottom:10px; overflow:hidden; }
+  .pq-q { padding:11px 15px; font-size:13.5px; cursor:pointer; display:flex; align-items:flex-start; gap:10px; background:#f7f5f1; }
+  .pq-q:hover { background:var(--blue-light); }
+  .pq-q > div:nth-child(2) { flex:1; min-width:0; }
+  .pq-q::after { content:'+'; margin-left:auto; flex-shrink:0; width:20px; height:20px; border:1px solid var(--border); border-radius:4px; background:var(--paper); color:var(--blue); font-size:14px; font-weight:700; line-height:18px; text-align:center; }
+  .pq-item.open .pq-q::after { content:'−'; background:var(--blue); border-color:var(--blue); color:#fff; }
+  .pq-num { flex-shrink:0; min-width:26px; height:22px; background:var(--blue); color:#fff; border-radius:4px; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; padding:0 4px; }
+  .pq-a { padding:10px 16px 12px 52px; font-size:13px; color:#333; border-top:1px dashed var(--border); background:var(--paper); display:none; line-height:1.85; }
+  .pq-a.open { display:block; }
+  .pq-a .ans-tag { display:inline-block; background:var(--green); color:#fff; font-size:11px; font-weight:700; padding:1px 8px; border-radius:3px; margin-right:6px; }
+  .mindmap { background:var(--paper); border:1px solid var(--border); border-radius:8px; padding:20px; margin-bottom:16px; }
+  .mindmap-center { text-align:center; font-family:'Noto Serif SC',serif; font-size:17px; font-weight:700; color:var(--blue); padding-bottom:13px; border-bottom:2px solid var(--border); margin-bottom:16px; }
+  .mindmap-branches { display:grid; grid-template-columns:1fr 1fr; gap:13px; }
+  .branch { border:1px solid var(--border); border-radius:6px; overflow:hidden; }
+  .branch-head { padding:8px 13px; font-weight:600; font-size:13px; }
+  .branch-head.red { background:var(--red); color:#fff; } .branch-head.blue { background:var(--blue); color:#fff; }
+  .branch-head.gold { background:var(--gold); color:#fff; } .branch-head.green { background:var(--green); color:#fff; }
+  .branch-body { padding:9px 13px; font-size:12.5px; color:#444; line-height:1.9; }
+  .branch-body li { list-style:none; padding:1px 0; } .branch-body li::before { content:'› '; color:var(--red); font-weight:700; }
+  .compare-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin:12px 0; }
+  .compare-card { border:1px solid var(--border); border-radius:6px; overflow:hidden; }
+  .compare-head { padding:8px 12px; font-size:13px; font-weight:600; }
+  .compare-head.r { background:var(--red); color:#fff; } .compare-head.b { background:var(--blue); color:#fff; } .compare-head.g { background:var(--green); color:#fff; }
+  .compare-body { padding:10px 12px; font-size:12.5px; color:#444; line-height:1.85; }
+  .compare-body li { list-style:none; padding:1px 0; } .compare-body li::before { content:'· '; color:#999; }
+  .steps { counter-reset:st; margin:12px 0; }
+  .step { position:relative; padding:11px 14px 11px 48px; background:var(--paper); border:1px solid var(--border); border-radius:6px; margin-bottom:8px; font-size:13.5px; line-height:1.8; }
+  .step::before { counter-increment:st; content:counter(st); position:absolute; left:12px; top:11px; width:24px; height:24px; background:var(--blue); color:#fff; border-radius:50%; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  .flow { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:14px 0; }
+  .flow span { background:var(--blue-light); border:1px solid #c2d3e8; color:var(--blue); border-radius:5px; padding:5px 11px; font-size:12.5px; font-weight:600; }
+  .flow i { color:var(--red); font-style:normal; font-weight:700; }
+  .timeline { border-left:3px solid var(--border); margin:14px 0 18px 8px; padding-left:20px; }
+  .tl-item { position:relative; margin-bottom:15px; }
+  .tl-item::before { content:''; position:absolute; left:-27px; top:7px; width:11px; height:11px; background:var(--red); border:2px solid var(--paper); border-radius:50%; box-shadow:0 0 0 1px var(--red); }
+  .tl-date { font-size:12px; font-weight:700; color:var(--red); letter-spacing:.5px; }
+  .tl-body { font-size:13.5px; line-height:1.8; }
+  .layer { display:flex; align-items:stretch; gap:10px; margin-bottom:9px; }
+  .layer-tag { flex-shrink:0; width:92px; background:var(--blue); color:#fff; border-radius:5px; display:flex; align-items:center; justify-content:center; font-size:12.5px; font-weight:600; text-align:center; padding:8px 4px; }
+  .layer-tag.l2 { background:#2a5a8a; } .layer-tag.l3 { background:#4a7aa8; } .layer-tag.l4 { background:#6f96bb; }
+  .layer-body { flex:1; border:1px solid var(--border); border-radius:5px; background:var(--paper); padding:9px 14px; font-size:13.5px; line-height:1.8; }
+  .src-note { margin-top:38px; padding-top:14px; border-top:1px dashed var(--border); font-size:12px; color:#8a8073; line-height:1.8; }
+  code.inline { font-family:Consolas,'Courier New',monospace; background:#f0f2f5; border-radius:3px; padding:1px 5px; font-size:12.5px; color:#1a4a7a; }
+  /* ── 原件预览 ── */
+  .pdf-block { margin-bottom:28px; }
+  .pdf-head { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    background:var(--paper); border:1px solid var(--border); border-radius:8px 8px 0 0; padding:11px 16px; }
+  .pdf-name { font-weight:600; font-size:14.5px; color:var(--blue); }
+  .pdf-meta { font-size:12px; color:#888; margin-top:2px; line-height:1.6; }
+  .pdf-actions { display:flex; gap:8px; flex-wrap:wrap; }
+  .pdf-btn { display:inline-flex; align-items:center; padding:6px 13px; border:1px solid var(--border);
+    border-radius:5px; color:var(--blue); text-decoration:none; font-size:12.5px; background:var(--bg); white-space:nowrap; }
+  .pdf-btn:hover { background:var(--blue-light); }
+  .pdf-btn.primary { background:var(--red); border-color:var(--red); color:#fff; }
+  .pdf-btn.primary:hover { background:#a83224; }
+  .pdf-viewer { display:block; width:100%; height:78vh; min-height:600px;
+    border:1px solid var(--border); border-top:none; border-radius:0 0 8px 8px; background:var(--paper); }
+  .pdf-slot { width:100%; height:78vh; min-height:600px; border:1px dashed var(--border); border-top:none;
+    border-radius:0 0 8px 8px; background:var(--paper); display:flex; align-items:center; justify-content:center;
+    color:#999; font-size:13px; letter-spacing:.5px; }
+  .pdf-slot::before { content:'📄 加载中…'; }
+  .pdf-slot.loaded { border:none; padding:0; box-shadow:none; }
+  .pdf-slot.loaded::before { content:none; }
+  .dl-only { background:var(--paper); border:1px solid var(--border); border-left:4px solid var(--gold);
+    border-radius:6px; padding:11px 16px; margin-bottom:12px; display:flex; align-items:center;
+    justify-content:space-between; gap:12px; flex-wrap:wrap; }
+  @media (max-width:640px) {
+    .header { padding:26px 18px 20px; } .header h1 { font-size:21px; }
+    .nav { padding:0 8px; } .main { padding:22px 12px 60px; }
+    .concept-grid, .mindmap-branches, .compare-grid { grid-template-columns:1fr; }
+    .layer { flex-direction:column; } .layer-tag { width:100%; padding:5px; }
+    .pdf-viewer, .pdf-slot { height:60vh; min-height:400px; }
+    .pdf-head { flex-direction:column; align-items:flex-start; }
+  }
+
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="chapter-tag">Investment · Chapter 3</div>
+  <h1>证券交易机制</h1>
+  <div class="subtitle">发行与承销 · 委托指令 · 竞价成交 · 保证金与卖空 · 成本与监管</div>
+</div>
+<div class="nav">
+  <div class="nav-tab active" data-tab="overview" onclick="switchTab('overview')">📋 知识框架</div>
+  <div class="nav-tab" data-tab="concepts" onclick="switchTab('concepts')">📖 核心概念</div>
+  <div class="nav-tab" data-tab="topics" onclick="switchTab('topics')">🔍 专题内容</div>
+  <div class="nav-tab" data-tab="qa" onclick="switchTab('qa')">❓ 重点问答</div>
+  <div class="nav-tab" data-tab="practice" onclick="switchTab('practice')">✏️ 练习题</div>
+  <div class="nav-tab" data-tab="key" onclick="switchTab('key')">⭐ 重难点</div>
+  <div class="nav-tab" data-tab="pdf" onclick="switchTab('pdf')">📄 原始讲义</div>
+</div>
+<div class="main">
+<div class="section active" id="section-overview">
+
+<div class="sec-title">本章知识框架</div>
+  <div class="mindmap"><div class="mindmap-center">证券交易机制</div>
+    <div class="mindmap-branches">
+      <div class="branch"><div class="branch-head red">一、发行市场</div><ul class="branch-body">
+        <li>一级市场融资、二级市场转手</li>
+        <li>审批制 / 核准制 / 注册制</li>
+        <li>包销与代销、承销辛迪加</li>
+        <li>路演、询价、抑价、绿鞋期权</li>
+      </ul></div>
+      <div class="branch"><div class="branch-head blue">二、委托与成交</div><ul class="branch-body">
+        <li>市价、限价、止损、停止限价</li>
+        <li>价格优先、时间优先</li>
+        <li>集合竞价与连续竞价</li>
+        <li>清算、交收、登记过户</li>
+      </ul></div>
+      <div class="branch"><div class="branch-head gold">三、杠杆与成本</div><ul class="branch-body">
+        <li>初始保证金与维持保证金</li>
+        <li>追缴保证金触发价</li>
+        <li>卖空的收益与风险不对称</li>
+        <li>佣金、过户费、印花税与价差</li>
+      </ul></div>
+      <div class="branch"><div class="branch-head green">四、结构与监管</div><ul class="branch-body">
+        <li>直接搜索、经纪、交易商、拍卖市场</li>
+        <li>做市商与柜台市场</li>
+        <li>信息披露、内幕交易约束</li>
+        <li>熔断机制与外部监管模式</li>
+      </ul></div>
+    </div>
+  </div>
+  <div class="lead">理解一笔交易，不仅要看买卖价格，还要看订单如何进入市场、以何种规则成交、承担哪些成本与杠杆风险。</div>
+
+</div>
+
+<div class="section" id="section-concepts">
+
+<div class="sec-title">核心概念卡片</div>
+  <div class="concept-grid">
+    <div class="concept-item"><div class="term">一级市场</div><div class="def">发行人通过承销中介首次或再次发行证券、<em>筹集资金</em>的市场，资金流向发行人。</div></div>
+    <div class="concept-item"><div class="term">二级市场</div><div class="def">投资者之间转让已发行证券的市场，提供流动性与持续定价，发行企业不从中获得资金。</div></div>
+    <div class="concept-item"><div class="term">市价委托</div><div class="def">不规定具体价格、随行就市，成交迅速且把握性大，但成交价格不确定。</div></div>
+    <div class="concept-item"><div class="term">限价委托</div><div class="def">买入限定最高价、卖出限定最低价，价格可控但<em>不保证成交</em>。</div></div>
+    <div class="concept-item"><div class="term">止损委托</div><div class="def">股价触及给定上下限价格时自动转为市价委托；停止损失买进价高于当时市价，卖出价低于当前市价。</div></div>
+    <div class="concept-item"><div class="term">保证金比例</div><div class="def">账户净权益与持仓市值之比；低于维持保证金要求时收到追加保证金通知。</div></div>
+    <div class="concept-item"><div class="term">卖空</div><div class="def">借入证券后卖出，未来再买回归还；价格下跌获利，上涨造成损失，理论损失没有固定上限。</div></div>
+    <div class="concept-item"><div class="term">做市商</div><div class="def">持续给出买入报价与卖出报价、以自有账户买卖维持流动性的交易商，收入来自买卖价差。</div></div>
+    <div class="concept-item"><div class="term">清算与交收</div><div class="def">清算计算应收应付，交收完成证券和资金的实际转移，登记过户变更证券持有人。</div></div>
+    <div class="concept-item"><div class="term">绿鞋期权</div><div class="def">超额配售选择权，允许承销商在市场好时按发行价增加发行一定数量股票以稳定上市后价格。</div></div>
+  </div>
+
+</div>
+
+<div class="section" id="section-topics">
+
+<div class="sec-title">一、发行制度比较</div>
+  <table><tr><th>比较项</th><th>审批制</th><th>核准制</th><th>注册制</th></tr>
+    <tr><td>发行指标和额度</td><td>有</td><td>有指标无额度</td><td>无</td></tr>
+    <tr><td>主要推荐人</td><td>政府或行业主管部门</td><td>中介机构</td><td>中介机构</td></tr>
+    <tr><td>实质判断主体</td><td>证监会和政府</td><td>中介机构和证监会</td><td>中介机构</td></tr>
+    <tr><td>发行监管</td><td>证监会实质性审核</td><td>分担实质性审核职责</td><td>证监会形式审核，中介机构实质审核</td></tr>
+    <tr><td>市场化程度</td><td>行政体制</td><td>逐步市场化</td><td>完全市场化</td></tr>
+  </table>
+  <div class="card"><p>审批制于 1999 年 7 月 1 日前实行，核心是两级审批、额度控制和行政干预的发行定价；1993、1994、1996、1997 四年发行额度分别为 50 亿元、55 亿元、150 亿元、300 亿元。核准制自 1999 年 7 月 1 日起实施，注册制于 2023 年 3 月起在主板、科创板、创业板、北交所全面落地。</p></div>
+  <div class="sec-title">二、IPO 定价</div>
+  <div class="formula-box"><div class="formula-name">市盈率法与市净率法</div><div class="formula-body">新股发行参考价格 = 每股税后利润 × 同类上市公司平均市盈率
+新股发行参考价格 = 每股净资产 × 同类上市公司平均市净率</div><div class="formula-note">要求上市公司经营业绩稳定。P/E = 股价 ÷ 每股收益，P/B = 股价 ÷ 每股净资产。</div></div>
+  <div class="formula-box"><div class="formula-name">每股收益两种算法</div><div class="formula-body">完全摊薄法：每股税后利润 = 全年利润总额 ÷ 总股本
+加权平均法：每股税后利润 = 税后利润总额 ÷ [发行前总股本 + 本次公开发行股本数 × (12 − 发行月份 + 1) ÷ 12]</div></div>
+  <div class="card"><div class="card-title">例题：2026 年 8 月发行新股 4000 万股，原股本 1 亿股，预测税后利润 5000 万元，市盈率 20 倍</div>
+    <p>完全摊薄法：5000 ÷ 14000 = 0.36 元，发行价 0.36 × 20 = 7.2 元。</p>
+    <p>加权平均法：5000 ÷ [10000 + 4000 × (12 − 8 + 1) ÷ 12] = 0.4286 元，发行价 0.4286 × 20 = 8.57 元。</p>
+  </div>
+  <div class="card"><p>竞价发行分荷兰式（单一价格，以中标最低价为发行价）与美国式（多种价格，以各自出价为发行价）。中国石油 2007 年 10 月 IPO 初步询价区间 15—16.7 元、最终发行价 16.7 元、发行市盈率 22.44 倍；中国南车 2008 年 8 月询价区间 2.1—2.18 元、最终 2.18 元、市盈率 15 倍。</p>
+  <p>VA Linux 1999 年 12 月 IPO 发行价 30 美元，上市首日收盘 239.25 美元，日收益率 698%；IPO 显性发行成本约为筹资额的 7%，抑价造成的隐性成本更高。</p></div>
+  <div class="sec-title">三、集合竞价与成交规则</div>
+  <div class="card"><p>集合竞价成交价依次满足三条：可实现最大成交量；高于该价的买入申报与低于该价的卖出申报全部成交；与该价相同的买方或卖方至少有一方全部成交。两个以上价格符合时，深交所取距上一交易日收盘价最近的价位，上交所取使未成交量最小的申报价格。</p></div>
+  <table><tr><th>累计买盘（手）</th><th>价格（元）</th><th>累计卖盘（手）</th><th>最大可成交量（手）</th></tr>
+    <tr><td>0</td><td>10.50</td><td>1400</td><td>0</td></tr>
+    <tr><td>0</td><td>10.40</td><td>1300</td><td>0</td></tr>
+    <tr><td>150</td><td>10.30</td><td>1100</td><td>150</td></tr>
+    <tr><td>300</td><td>10.20</td><td>800</td><td>300</td></tr>
+    <tr><td>500</td><td>10.10</td><td>300</td><td>300</td></tr>
+    <tr><td>800</td><td>10.00</td><td>100</td><td>100</td></tr>
+    <tr><td>1300</td><td>9.90</td><td>0</td><td>0</td></tr>
+  </table>
+  <div class="card"><p>上例中 10.20 元与 10.10 元均可实现最大成交量 300 手。上一交易日收盘价 10.13 元时，深交所取 10.10 元，上交所按未成交量最小也取 10.10 元，两所结果相同；若收盘价改为 10.18 元，结果会不同。</p></div>
+  <div class="sec-title">四、保证金与卖空计算</div>
+  <div class="formula-box"><div class="formula-name">融资买入保证金比例</div><div class="formula-body">保证金比例 = 权益 ÷ 证券市值 = (N × P − 借入资金) ÷ (N × P)</div><div class="formula-note">N 为股数，P 为股价；初始保证金 50%—100%，维持保证金是权益价值的最低要求。</div></div>
+  <div class="card"><div class="card-title">例题：X Corp 股价 70 美元，初始保证金 50%，维持保证金 40%，买入 1000 股</div>
+    <p>初始市值 70000 美元、借款 35000 美元、权益 35000 美元。股价跌到 60 美元时权益 25000 美元、保证金比例 41.67%、收益率 −28.57%；若全用自有资金，收益率仅 −14.28%。</p>
+    <p>追缴保证金触发价：(1000P − 35000) ÷ 1000P = 40%，解得 P = 58.33 美元。</p>
+  </div>
+  <div class="formula-box"><div class="formula-name">卖空保证金比例</div><div class="formula-body">净权益 = 初始保证金 − (所借股票市值 − 卖出收益)
+保证金比例 = 净权益 ÷ 所借股票市值</div></div>
+  <div class="card"><p>例题：Z Corp 卖空 100 股，初始价 100 美元，初始保证金 50%、维持保证金 30%。卖出收益 10000 美元、保证金 5000 美元，抵押在券商处共 15000 美元。股价升到 110 美元时权益 4000 美元、保证金比例 36%、收益率 −20%；追缴触发价由 (15000 − 100P) ÷ 100P = 30% 解得 P = 115.38 美元。</p></div>
+  <div class="sec-title">五、交易成本与保本卖出价</div>
+  <div class="card"><p>显性成本包括佣金、过户费、印花税；隐性成本包括买卖价差、市场冲击与延迟成交损失。A 股佣金不得高于成交金额的 3‰，每笔不足 5 元按 5 元收取；上交所 A 股过户费为成交面额 1‰、起点 1 元，深交所免收；印花税基本税率 0.1% 且单向征收。</p></div>
+  <div class="card"><div class="card-title">例题：12 元买入 A 股 10000 股，佣金 2‰、卖方印花税 1‰、过户费按面额 1‰</div>
+    <p>卖出收入 = 10000P − 10000P(0.002 + 0.001) − 10000 × 0.001 = 9970P − 10；买入支出 = 120000 + 120000 × 0.002 + 10 = 120250。</p>
+    <p>保本条件 9970P − 10 − 120250 ≥ 0，解得 P ≥ 12.0622，即 12.07 元。</p>
+  </div>
+  <div class="sec-title">六、熔断机制</div>
+  <table><tr><th>DJIA 跌幅</th><th>措施</th><th>时间条件</th></tr>
+    <tr><td>10%</td><td>暂停交易 1 小时</td><td>下午 2:00 前</td></tr>
+    <tr><td>10%</td><td>暂停交易 0.5 小时</td><td>下午 2:00—2:30</td></tr>
+    <tr><td>20%</td><td>暂停交易 2 小时</td><td>下午 1:00 前</td></tr>
+    <tr><td>20%</td><td>暂停交易 1 小时</td><td>下午 1:00—2:00 或 2:00 后</td></tr>
+    <tr><td>30%</td><td>闭市</td><td>不论时间</td></tr>
+  </table>
+
+</div>
+
+<div class="section" id="section-qa">
+
+<div class="sec-title">重点问答</div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">一级市场和二级市场分别解决什么问题？</div><div class="qa-a"><span class="ans-tag">参考答案</span>一级市场是发行人首次或后续发行证券、筹集资金的市场；二级市场让投资者之间转让已发行证券，提供流动性和持续价格发现。二级市场活跃有助于发行，但成交款通常支付给卖方而非发行人。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">市价单与限价单如何取舍？</div><div class="qa-a"><span class="ans-tag">参考答案</span>市价单优先追求尽快成交，但成交价格可能偏离下单时看到的报价；限价单限定可接受价格，控制价格但不能保证成交。选择取决于流动性、时效和价格敏感度。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">保证金交易为什么会放大收益和损失？</div><div class="qa-a"><span class="ans-tag">参考答案</span>投资者只投入部分自有资金，却承担更大名义头寸的价格变化。资产上涨时权益回报被放大；下跌时自有权益更快减少，并可能触发追加保证金或被强制平仓。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">卖空需要哪些条件，风险有什么特点？</div><div class="qa-a"><span class="ans-tag">参考答案</span>卖空需借入证券后卖出，未来再买回归还。价格下跌可获利，价格上涨则需更高成本买回，理论损失可能持续扩大；还要考虑借券成本、可借数量与强制召回。</div></div>
+  <div class="qa-item"><div class="qa-q" onclick="toggleAns(this)">止损委托与限价委托在执行条件上有何区别？</div><div class="qa-a"><span class="ans-tag">参考答案</span>限价买入价低于当前市价、限价卖出价高于当前市价；止损买入价高于当前市价、止损卖出价低于当前市价。止损触发后转为市价单，实际成交价仍可能偏离触发价。</div></div>
+
+</div>
+
+<div class="section" id="section-practice">
+
+<div class="sec-title">练习题</div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">1</div><div>投资者以 50 元买入 100 股，初始保证金比例 50%，忽略费用。初始自有资金和借款各是多少？</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>头寸价值 5000 元；自有资金 2500 元，借款 2500 元。股价每变动 1 元，账户净值变动 100 元，约为初始自有资金的 4%。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">2</div><div>希望限制最高买入价格、并接受订单可能无法成交，应选择哪类指令？<br>A. 市价买单　B. 限价买单　C. 卖空指令　D. 止损卖单</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>B。买入限价单将成交价限制在限价或更低，但市场价格未达到限价时可能不成交。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">3</div><div>说明为什么交易成本不仅是佣金。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>交易成本还包括买卖价差、市场冲击、税费和信息或执行成本；大额或低流动性订单可能因价格冲击付出明显成本。分析净收益时应把显性费用与隐性价格损失一并纳入。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">4</div><div>以 70 美元融资买入 1000 股，借款 35000 美元，维持保证金 40%。追缴保证金的触发价是多少？</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>由 (1000P − 35000) ÷ 1000P = 40% 解得 P = 58.33 美元。股价跌破该价位即收到追加保证金通知。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">5</div><div>某公司 8 月发行新股 4000 万股，原股本 1 亿股，预测税后利润 5000 万元，市盈率 20 倍。用加权平均法计算发行价。</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>加权平均股本 = 10000 + 4000 × 5 ÷ 12 = 11666.67 万股；每股税后利润 = 5000 ÷ 11666.67 = 0.4286 元；发行价 = 0.4286 × 20 = 8.57 元。</div></div>
+  <div class="pq-item"><div class="pq-q" onclick="toggleAns(this)"><div class="pq-num">6</div><div>某股票集合竞价中，10.20 元与 10.10 元均可实现最大成交量，上一交易日收盘价 10.13 元。深交所成交价定为多少？</div></div><div class="pq-a"><span class="ans-tag">参考答案</span>10.10 元。两个以上价格满足前三条规则时，深交所取距上一交易日收盘价最近的价位。</div></div>
+
+</div>
+
+<div class="section" id="section-key">
+
+<div class="sec-title">高频考点</div>
+  <div class="card"><ul class="styled">
+    <li>一级市场与二级市场的资金流向差异。</li>
+    <li>市价、限价、止损三类指令的成交条件与触发方向。</li>
+    <li>融资保证金比例与追缴触发价的计算。</li>
+    <li>集合竞价三条规则与两所的取舍差异。</li>
+  </ul></div>
+  <div class="sec-title">易错辨析</div>
+  <div class="alert alert-red"><strong>卖空的最大损失没有上限。</strong>价格上涨时买回成本随之上升，与买入股票「最多亏完本金」完全不同。</div>
+  <div class="alert alert-gold"><strong>止损指令不保证成交价。</strong>触发后转为市价单，暴跌时实际成交价可能远低于指定价。</div>
+  <div class="alert alert-blue"><strong>保本卖出价必须计入双边费用。</strong>买入佣金、卖出佣金、印花税、过户费都要纳入，否则会低估保本价。</div>
+
+</div>
+
+<div class="section" id="section-pdf">
+
+<div class="sec-title">原始资料</div>
+<div class="pdf-block">
+  <div class="pdf-head">
+    <div class="pdf-name">📄 How Securities Are Traded</div>
+    <div class="pdf-actions">
+      <a class="pdf-btn" href="../../课件原件/3%20How%20Securities%20Are%20Traded.pdf" target="_blank" rel="noopener">↗ 新窗口打开</a>
+      <a class="pdf-btn primary" href="../../课件原件/3%20How%20Securities%20Are%20Traded.pdf" download="3 How Securities Are Traded.pdf">↓ 下载 PDF</a>
+    </div>
+  </div>
+  <div class="pdf-slot" data-pdf="../../课件原件/3%20How%20Securities%20Are%20Traded.pdf" data-title="How Securities Are Traded"></div>
+</div>
+
+</div>
+</div>
+<script>
+
+  // 按需创建预览框架，避免一次性加载全部文件
+  function ensurePdfLoaded(sectionEl){
+    if(!sectionEl) return;
+    sectionEl.querySelectorAll('.pdf-slot').forEach(function(slot){
+      if(slot.classList.contains('loaded')) return;
+      var src = slot.dataset.pdf;
+      if(!src) return;
+      var f = document.createElement('iframe');
+      f.className = 'pdf-viewer';
+      f.src = src;
+      f.title = slot.dataset.title || 'PDF 预览';
+      f.loading = 'lazy';
+      slot.appendChild(f);
+      slot.classList.add('loaded');
+    });
+  }
+  function switchTab(id){
+    document.querySelectorAll('.section').forEach(function(s){ s.classList.toggle('active', s.id === 'section-'+id); });
+    document.querySelectorAll('.nav-tab').forEach(function(t){ t.classList.toggle('active', t.dataset.tab === id); });
+    ensurePdfLoaded(document.getElementById('section-'+id));
+    window.scrollTo(0,0);
+    try { parent.postMessage({type:'unitTab', tab:id}, '*'); } catch(e) {}
+  }
+  document.addEventListener('DOMContentLoaded', function(){
+    var s = document.querySelector('.section.active');
+    if(s) ensurePdfLoaded(s);
+  });
+  function toggleAns(el){
+    var a = el.nextElementSibling;
+    if(!a) return;
+    var open = a.classList.toggle('open');
+    if(el.parentElement) el.parentElement.classList.toggle('open', open);
+  }
+
+</script>
+</body>
+</html>

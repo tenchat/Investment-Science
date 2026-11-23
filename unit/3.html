@@ -1,0 +1,665 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>第3章 证券如何交易（How Securities Are Traded）</title>
+  <link rel="stylesheet" href="../unit.css">
+</head>
+<body data-unit-id="3">
+  <header class="chapter-hero">
+    <div class="chapter-hero-inner">
+      <div class="hero-top-row">
+        <span class="chapter-kicker">第3章 · 第一篇 绪论与市场机制</span>
+        <span class="hero-star-pill s5">★★★★★ 必考计算大题章</span>
+      </div>
+      <h1>第3章 证券如何交易（How Securities Are Traded）</h1>
+      <div class="hero-tags"><span class="hero-tag">注册制与IPO</span>
+        <span class="hero-tag">委托指令与竞价</span>
+        <span class="hero-tag">保证金交易计算</span>
+        <span class="hero-tag">交易成本测算</span></div>
+    </div>
+  </header>
+
+  <div class="nav-bar-wrap">
+    <div class="nav-bar-inner">
+      <div class="nav-tabs">
+        <button class="nav-tab active" type="button" data-target="tab1">📋 核心考点总览</button>
+<button class="nav-tab" type="button" data-target="tab2">🏢 企业证券发行（一级市场）</button>
+<button class="nav-tab" type="button" data-target="tab3">🏛️ 证券交易机制、指令与成本</button>
+<button class="nav-tab" type="button" data-target="tab4">💰 保证金交易与市场监管</button>
+<button class="nav-tab" type="button" data-target="tab5">✏️ 模拟自测题</button>
+<button class="nav-tab" type="button" data-target="raw-materials">📄 原始课件</button>
+      </div>
+      <div class="star-filter" aria-label="按重要程度筛选考点">
+        <span class="star-filter-label">星级筛选：</span>
+        <button class="filter-btn active" type="button" data-min="0">全部考点</button>
+        <button class="filter-btn" type="button" data-min="4">★★★★+</button>
+        <button class="filter-btn" type="button" data-min="5">★★★★★</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="page-wrap">
+    <section class="section active" id="section-tab1">
+<article class="card">
+  <div class="card-header">
+    <h2>全章知识框架导图</h2>
+  </div>
+  <div class="mermaid-wrap"><div class="mermaid">flowchart LR
+  R[&quot;第3章 证券如何交易&quot;]:::root
+
+  R --&gt; M1[&quot;3.1 企业证券发行（一级市场）&quot;]:::s4
+  M1 --&gt; M1a[&quot;一级市场 vs 二级市场&quot;]:::s4
+  M1 --&gt; M1b[&quot;发行制度：审批制→核准制→注册制&quot;]:::s5
+  M1 --&gt; M1c[&quot;投行角色、包销/代销、IPO抑价与定价&quot;]:::s4
+
+  R --&gt; M2[&quot;3.2 证券交易机制与成本&quot;]:::s5
+  M2 --&gt; M2a[&quot;四类市场与场外/三/四市场&quot;]:::s4
+  M2 --&gt; M2b[&quot;四类委托指令（市价/限价/止损/止损限价）&quot;]:::s5
+  M2 --&gt; M2c[&quot;集合竞价 vs 连续竞价（时间与撮合）&quot;]:::s5
+  M2 --&gt; M2d[&quot;交易费用（佣金/过户费/印花税）保本测算&quot;]:::s4
+
+  R --&gt; M3[&quot;3.3 保证金交易（必考计算大题）&quot;]:::s5
+  M3 --&gt; M3a[&quot;融资买入：追保触发价与杠杆收益率&quot;]:::s5
+  M3 --&gt; M3b[&quot;融券卖空：追保触发价与杠杆收益率&quot;]:::s5
+
+  R --&gt; M4[&quot;3.4 证券市场监管&quot;]:::s3
+  M4 --&gt; M4a[&quot;政府监管、自我约束、熔断与内幕交易（了解）&quot;]:::s3
+
+  classDef root fill:#1e3a5f,stroke:#1e3a5f,color:#ffffff,font-weight:bold
+  classDef s5 fill:#fee2e2,stroke:#dc2626,color:#7f1d1d,font-weight:bold
+  classDef s4 fill:#fef3c7,stroke:#d97706,color:#78350f
+  classDef s3 fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e</div></div>
+<div class="callout exam"><p><strong>考情提示</strong>：本章是全书<strong>必考计算大题章（★★★★★）</strong>！老师在期末划重点中明确强调六大核心板块：</p>
+<ol>
+<li><strong>我国现行证券发行制度为注册制</strong>（审批制 → 核准制 → 注册制，高频选择题）；</li>
+<li><strong>四类证券交易市场</strong>与<strong>四类委托指令</strong>在不同情境下的选用；</li>
+<li><strong>集合竞价与连续竞价</strong>的时间界限、成交原则与撮合例题；</li>
+<li><strong>佣金、过户费、印花税</strong>的买卖双边/单边征收规则与保本价测算；</li>
+<li><strong>保证金交易（融资买入与融券卖空）必考计算大题</strong>，务必牢记统一核心逻辑：<code class="inline-code">保证金比率 = 自有净权益 / 当前证券市值</code>；</li>
+<li><strong>证券市场监管</strong>仅需一般了解（★★），不作重点要求。</li>
+</ol></div>
+</article>
+<article class="card">
+  <div class="card-header">
+    <h2>全章高频核心公式速查</h2>
+  </div>
+  <div class="table-wrap"><table><thead><tr><th>考点模块</th><th>核心公式</th><th>关键变量与考场速记</th></tr></thead><tbody><tr><td><strong>IPO 市盈率定价</strong></td><td><span class="math-inline">P = EPS × 同类平均  P/E</span></td><td><strong>加权平均法</strong>分母为：原股本 <span class="math-inline">+ 新股 × (12 - 发行月份 + 1) ÷ (12)</span></td></tr><tr><td><strong>融资买入保证金比率</strong></td><td><span class="math-inline">保证金比率 = (Q · P - L) ÷ (Q · P)</span></td><td><span class="math-inline">Q</span> 为股数，<span class="math-inline">P</span> 为现价，<span class="math-inline">L</span> 为<strong>借入资金</strong>（含利息时用 <span class="math-inline">L(1+r)</span>）</td></tr><tr><td><strong>融资追保触发价</strong></td><td><span class="math-inline">P^*<sub>融资</sub> = (L) ÷ (Q(1 - m))</span></td><td><span class="math-inline">m</span> 为<strong>维持保证金比率</strong>；股价<strong>跌破</strong> <span class="math-inline">P^*</span> 触发催缴</td></tr><tr><td><strong>融券卖空保证金比率</strong></td><td><span class="math-inline">保证金比率 = (S<sub>0</sub> + M<sub>0</sub> - Q · P) ÷ (Q · P)</span></td><td><span class="math-inline">S<sub>0</sub></span> 为卖出所得，<span class="math-inline">M<sub>0</sub></span> 为初始保证金，<span class="math-inline">S<sub>0</sub> + M<sub>0</sub></span> 为抵押总资金</td></tr><tr><td><strong>融券追保触发价</strong></td><td><span class="math-inline">P^*<sub>融券</sub> = (S<sub>0</sub> + M<sub>0</sub>) ÷ (Q(1 + m))</span></td><td>股价<strong>涨破</strong> <span class="math-inline">P^*</span> 触发催缴；注意分母是 <span class="math-inline">(1+m)</span></td></tr><tr><td><strong>杠杆收益率（融资）</strong></td><td><span class="math-inline">r = (Q · P<sub>1</sub> + D - L(1 + r<sub>L</sub>) - E<sub>0</sub>) ÷ (E<sub>0</sub>)</span></td><td>分子为<strong>净收益</strong>（含股利 <span class="math-inline">D</span>、扣利息 <span class="math-inline">L · r<sub>L</sub></span>），分母为<strong>自有初始资金 <span class="math-inline">E<sub>0</sub></span></strong></td></tr><tr><td><strong>A股交易保本卖出价</strong></td><td><span class="math-inline">卖出净收入 ≥ 买入总支出</span></td><td><strong>佣金</strong>双向、<strong>过户费</strong>沪市双向、<strong>印花税</strong>仅<strong>卖方单边</strong>；结果向上取分</td></tr></tbody></table></div>
+</article>
+</section>
+<section class="section" id="section-tab2">
+<article class="card kp-card" data-stars="4">
+  <div class="card-header">
+    <h2>考点1：一级市场与二级市场</h2>
+    <span class="star-badge s4">★★★★ 高频重点</span>
+  </div>
+  <div class="callout term"><p><strong>术语对照</strong>：<em>Primary Market</em>（一级市场/发行市场）；<em>Secondary Market</em>（二级市场/交易市场）；<em>IPOs</em>（<em>Initial Public Offerings</em>，首次公开发行）；<em>Private Placement</em>（私募发行）。</p></div>
+<div class="table-wrap"><table><thead><tr><th>比较维度</th><th>一级市场（发行市场）</th><th>二级市场（交易市场）</th></tr></thead><tbody><tr><td><strong>核心定义</strong></td><td>企业通过投资银行等承销中介向公众或机构<strong>发行新证券</strong>的场所</td><td>投资者之间交易<strong>已经发行证券</strong>的场所</td></tr><tr><td><strong>发行人是否获资</strong></td><td><strong>是</strong>（关键因素：发行人直接获取股权或债权融资资金）</td><td><strong>否</strong>（发行人不获取资金，也不直接介入交易）</td></tr><tr><td><strong>证券总量变化</strong></td><td><strong>增加</strong>已发行证券数量</td><td><strong>不变</strong>，仅发生证券所有权在投资者之间的转移</td></tr><tr><td><strong>主要功能</strong></td><td>筹集资金（融资功能）</td><td>提供<strong>流动性</strong>与<strong>价格发现</strong>（二级市场流动性反哺一级市场发行）</td></tr></tbody></table></div>
+<ul>
+<li><strong>普通股在一级市场的两种发行方式</strong>：</li>
+<ol>
+<li><strong>首次公开发行（IPOs）</strong>：未上市公司首次向社会公众发行股票并上市的行为。</li>
+<li><strong>再次发行（增发）</strong>：已上市公司再次发行股票的行为。</li>
+</ol>
+<li><strong>债券在一级市场的两种发行方式</strong>：</li>
+<ol>
+<li><strong>公开发行（Public Offering）</strong>：面向广大投资者发行新债券，发行后可在二级市场流通交易。</li>
+<li><strong>私募发行（Private Placement）</strong>：向有限的一家或几家机构投资者发行新债券，<strong>无须注册保护</strong>，一般不在二级市场交易，由机构投资者<strong>持有至到期日</strong>。</li>
+</ol>
+<li><strong>我国债券按发行主体分类</strong>：<strong>政府债券</strong>（国债和地方债；国债分记账式、凭证式和储蓄国债）、<strong>金融债券</strong>、<strong>公司债券</strong>。</li>
+</ul>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点2：我国证券发行制度演变（审批制→核准制→注册制）</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <div class="callout exam"><p><strong>考情提示</strong>：老师划重点明确点名<strong>高频选择题</strong>！务必牢记演变顺序：<strong>审批制 → 核准制 → 注册制</strong>，以及<strong>我国现行全面实行的是注册制（2023年3月起全面落地）</strong>。</p></div>
+<ol>
+<li><strong>审批制（1999年7月1日前）</strong>：完全计划发行模式，核心是<strong>两级审批、额度控制、行政干预定价</strong>（实质审查）。</li>
+<li><strong>核准制（1999年7月1日起）</strong>：不再需要各级政府行政额度，但需由<strong>证监会发审委</strong>在上市指标范围内进行实质审核，选出“优秀企业”上市。</li>
+<li><strong>注册制（现行制度，2023年3月起全面落地）</strong>：主板、科创板、创业板、北交所全部实行注册制。核心是<strong>以信息披露为核心</strong>，发行人依法完整、真实、准确披露公司情况即可，无须发审委实质背书。</li>
+<ul>
+<li><strong>注册制四步流程</strong>：① <strong>交易所审核</strong>申报材料并问询，判断信息披露是否完整合规 → ② 交易所审核通过报送证监会 → ③ <strong>证监会进行注册</strong>（主要核查程序合规，不重审一遍）→ ④ 取得注册批文后发行股票。</li>
+<li><strong>易错纠偏</strong>：注册制<strong>不等于“随便上市”</strong>，若信息造假或隐瞒重大问题，依然会被否决、事后追责甚至<strong>强制退市</strong>。</li>
+</ul>
+</ol>
+<div class="table-wrap"><table><thead><tr><th>比较内容</th><th>审批制</th><th>核准制</th><th>注册制（现行）</th></tr></thead><tbody><tr><td><strong>发行指标和额度</strong></td><td>有</td><td>有指标无额度</td><td><strong>无</strong></td></tr><tr><td><strong>发行上市标准</strong></td><td>有</td><td>有</td><td>有</td></tr><tr><td><strong>主要推（保）荐人</strong></td><td>政府或行业主管部门</td><td>中介机构</td><td>中介机构</td></tr><tr><td><strong>实质判断主体</strong></td><td>证监会和政府</td><td>中介机构和证监会</td><td><strong>中介机构</strong>（及市场投资者）</td></tr><tr><td><strong>发行监管制度</strong></td><td>证监会实质性审核</td><td>中介机构与证监会分担实质审核</td><td><strong>证监会形式审核，中介机构实质审核</strong></td></tr><tr><td><strong>市场化程度</strong></td><td>行政体制</td><td>逐步市场化</td><td><strong>完全市场化</strong></td></tr></tbody></table></div>
+<div class="callout tip"><p><strong>课堂思考题：为什么我国要实施注册制改革？</strong></p>
+<ol>
+<li><strong>提升资源配置效率</strong>：打破行政指标和盈利硬门槛束缚，让市场而非政府决定企业估值与融资，支持硬科技和成长型企业直接融资。</li>
+<li><strong>厘清监管边界</strong>：证监会从“替投资者判断公司好坏”的实质审核转向<strong>以信息披露为核心</strong>的形式审核与事后严监管，强化中介机构“看门人”责任。</li>
+<li><strong>倒逼优胜劣汰</strong>：畅通入口的同时严格退市制度，形成成熟、透明的现代资本市场生态。</li>
+</ol></div>
+<ul>
+<li><strong>我国股票 IPO 上市基本条件（了解差异）</strong>：</li>
+<ul>
+<li>符合国家产业政策；普通股限于一种，<strong>同股同权</strong>。</li>
+<li>发起人认购不少于拟发行股本总额的 <strong>35%</strong>（仅针对募集设立）。</li>
+<li>向社会公众发行部分不少于股本总额的 <strong>25%</strong>；若总股本超过 <strong>4亿元</strong>，公开发行比例最低不少于 <strong>10%</strong>。</li>
+<li>发起人近三年无重大违法行为；不存在同业竞争；具有独立经营能力（注：原核准制下的“净资产占总资产≥30%、无形资产≤20%、关联交易≤30%”等硬性比例在注册制下已不再作为硬门槛，重点强调信息披露与独立经营论证）。</li>
+</ul>
+</ul>
+</article>
+<article class="card kp-card" data-stars="4">
+  <div class="card-header">
+    <h2>考点3：投资银行角色、承销方式与 IPO 定价</h2>
+    <span class="star-badge s4">★★★★ 高频重点</span>
+  </div>
+  <h4>1. 投资银行（我国称证券公司）的三大角色</h4>
+<ul>
+<li><strong>承销商（Underwriter）</strong>：在一级市场为发行公司提供定价、时机、利率建议并包销/代销证券。大型发行通常组成<strong>承销辛迪加（Underwriting Syndicate）</strong>（以主承销商牵头、多家投行联合分担承销风险）。</li>
+<ul>
+<li><strong>初步募股说明书（Preliminary Prospectus）</strong>：又称<strong>“红鲱鱼（Red Herring）”</strong>，因印有红字声明“在获得证监会批准前不出售证券”而得名。</li>
+<li><strong>募股说明书（Prospectus）</strong>：获批后的终稿，此后正式公布发行价格。</li>
+</ul>
+<li><strong>经纪人（Broker）</strong>：作为中介接受投资者委托，代理买卖证券，赚取<strong>佣金</strong>。</li>
+<li><strong>自营商（Dealer）</strong>：以<strong>自有账户</strong>买卖证券，自负盈亏。</li>
+</ul>
+<div class="callout tip"><p><strong>课堂思考题：券商自营业务与为投资者理财（经纪/资管）业务之间会产生冲突吗？</strong> <strong>会，且极易引发道德风险</strong>。例如：利用客户资金为自营盘抬轿或接盘、<strong>老鼠仓（抢先交易）</strong>、泄露客户委托信息等。因此监管要求建立严格的<strong>信息隔离墙（防火墙）</strong>制度，将自营与经纪/资管在人员、账户、资金与信息上严格隔离。</p></div>
+<h4>2. 两种证券承销方式</h4>
+<div class="table-wrap"><table><thead><tr><th>承销方式</th><th>英文术语</th><th>是否买断/全额筹资承诺</th><th>发行失败（滞销）风险承担方</th></tr></thead><tbody><tr><td><strong>包销</strong></td><td><em>Underwritten (Firm Commitment)</em></td><td><strong>是</strong>（投行先买下证券再转售公众）</td><td><strong>投资银行（承销商）</strong>承担价格与滞销风险</td></tr><tr><td><strong>代销</strong></td><td><em>Best Efforts Agreement</em></td><td><strong>否</strong>（投行仅尽力代售，不购入证券）</td><td><strong>证券发行企业</strong>自行承担未售出风险</td></tr></tbody></table></div>
+<p><em>典型案例</em>：某科技公司以 11.15 元/股配股，因市价在配股价附近波动，公众股东放弃认购，主承销商与副主承销商因采用<strong>包销</strong>方式不得不吃进 95% 以上的配股，成为该公司大股东。</p>
+<h4>3. 路演（Road Shows）与 IPO 抑价现象</h4>
+<ul>
+<li><strong>路演的两大作用</strong>：① 宣传发行信息，吸引潜在投资者；② 收集机构投资者的<strong>购股意愿档案（Book Building，累计投标询价/预约）</strong>，据此修正发行价格与规模。</li>
+<li><strong>IPO 抑价（Underpricing）</strong>：首次公开发行价格<strong>系统性低于</strong>上市首日二级市场收盘价的现象（<em>如 1999 年 VA Linux 发行价 30 美元，首日暴涨 698% 至 239.25 美元</em>）。</li>
+<ul>
+<li><strong>成因</strong>：路演博弈中，承销商为激励大型机构投资者<strong>如实表露</strong>真实需求信息，以较低发行价和更高配售比例作为<strong>信息补偿</strong>。同时，IPO 股票往往呈现<strong>长期投资业绩较差</strong>的特征。</li>
+<li><strong>IPO 抑价的三大负面效应</strong>：</li>
+<ol>
+<li><strong>增加发行公司的隐性发行成本</strong>（<em>“留在桌上的钱”</em>往往远超约 7% 的显性承销成本）。</li>
+<li><strong>造成对中小投资者的歧视</strong>（高溢价新股配售多被机构投资者获取）。</li>
+<li><strong>诱发投行道德风险</strong>（如<em>“自旋（Spinning）”</em>违规配售，将紧俏新股配给目标公司高管作为隐性回扣以换取未来投行业务）。</li>
+</ol>
+</ul>
+</ul>
+<h4>4. IPO 定价方式与计算例题</h4>
+<ul>
+<li><strong>方式一：议价（Negotiated）</strong>——发行人与投行协商定价，常用<strong>市盈率法（P/E）</strong>和<strong>市净率法（P/B）</strong>（要求公司业绩稳定）：<br><span class="math-inline">发行参考价 = 每股税后利润（EPS） × 同类上市公司平均市盈率</span></li>
+<ul>
+<li><strong>全面摊薄法</strong>：<span class="math-inline">EPS = (全年预测税后利润) ÷ (发行后总股本)</span></li>
+<li><strong>加权平均法（更合理）</strong>：<span class="math-inline">EPS = (全年预测税后利润) ÷ (发行前总股本 + 新发行股本 × \frac{12 - 发行月份 + 1){12}}</span></li>
+<li><strong>课件例题</strong>：某公司 2026 年 8 月发行新股 4,000 万股，原有股本 1 亿股，2026 年预测税后利润 5,000 万元，按 20 倍市盈率定价：</li>
+<ul>
+<li>全面摊薄法：<span class="math-inline">EPS = (5000) ÷ (10000+4000) ≈ 0.3571</span>（课件取 0.36）元，发行价 <span class="math-inline">= 0.36 × 20 = 7.20</span> 元（精确值 7.14 元）。</li>
+<li>加权平均法：<span class="math-inline">EPS = (5000) ÷ (10000 + 4000 × \frac{12-8+1){12}} = (5000) ÷ (11666.67) = 0.4286</span> 元，发行价 <span class="math-inline">= 0.4286 × 20 = 8.57</span> 元。</li>
+</ul>
+</ul>
+<li><strong>方式二：竞价（Competitive Bid）</strong>——按报价从高到低配售至售完：</li>
+<ul>
+<li><strong>荷兰式竞价（Dutch Bidding）</strong>：<strong>单一价格</strong>，所有中标者均按<strong>中标的最低价格</strong>成交。</li>
+<li><strong>美国式竞价（American Bidding）</strong>：<strong>多种价格</strong>，各中标者按<strong>各自的投标价格</strong>成交。</li>
+</ul>
+<li><strong>询价制（我国现行市场化询价 + 直接定价）</strong>：分为<strong>初步询价</strong>（确定发行价格区间）和<strong>累计投标询价</strong>（在价格区间内网下累计投标确定最终发行价）。</li>
+<li><strong>绿鞋期权（Green Shoe Option）</strong>：即<strong>超额配售选择权</strong>，发行人授予承销商在市场向好时按发行价超额增发一定比例（如 15%）股票的权利，起到<strong>稳定上市初期股价</strong>的作用（<em>如 2010 年农行 IPO 行使绿鞋期权“脱鞋”</em>）。</li>
+<li><strong>股权分置改革（历史了解）</strong>：2004 年《国九条》启动，非流通股通过向流通股股东支付<strong>“对价”</strong>换取流通权，解决历史遗留的“不同股不同价不同权”问题。</li>
+</ul>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-tab3">
+<article class="card kp-card" data-stars="4">
+  <div class="card-header">
+    <h2>考点4：四类证券交易市场与多层次市场体系</h2>
+    <span class="star-badge s4">★★★★ 高频重点</span>
+  </div>
+  <h4>1. 按组织化程度由低到高的四类市场</h4>
+<div class="table-wrap"><table><thead><tr><th>市场类型</th><th>英文名称</th><th>核心特征与运作机制</th><th>组织化程度</th><th>典型例子</th></tr></thead><tbody><tr><td><strong>直接搜寻市场</strong></td><td><em>Direct Search</em></td><td>买卖双方直接互相搜寻，无中介，搜寻成本最高</td><td>最低（最松散）</td><td>无中介的二手车/二手房市场</td></tr><tr><td><strong>经纪人市场</strong></td><td><em>Brokered</em></td><td>由具备专业估值知识的<strong>经纪人</strong>撮合，收取佣金，不持有存货</td><td>较低</td><td>房地产经纪市场、证券一级发行市场</td></tr><tr><td><strong>交易商市场</strong></td><td><em>Dealer</em></td><td><strong>做市商</strong>以自有账户报出买入价（Bid）和卖出价（Ask），赚取<strong>买卖价差</strong></td><td>较高</td><td><strong>场外市场（OTC）</strong>、传统 NASDAQ、债券二级市场</td></tr><tr><td><strong>拍卖（竞价）市场</strong></td><td><em>Auction</em></td><td>所有交易者集中在同一场所直接匹配价格，<strong>消除买卖价差</strong></td><td><strong>最高</strong></td><td><strong>纽交所（NYSE）、上交所、深交所</strong></td></tr></tbody></table></div>
+<div class="callout warn"><p><strong>易错避坑（做市商报价方向）</strong>：在做市商市场（报价驱动市场）中，报价均站在<strong>做市商（交易商）立场</strong>！</p>
+<ul>
+<li><strong>买入价（Bid Price）</strong>：做市商愿意买入的价格 = <strong>投资者市价卖出的成交价</strong>（较低价）。</li>
+<li><strong>卖出价（Ask Price）</strong>：做市商愿意卖出的价格 = <strong>投资者市价买入的成交价</strong>（较高价）。</li>
+<li><em>课件例题（Fincorp）</em>：做市商报价 Bid = <span class="math-inline">55.25，Ask =</span>55.50。</li>
+<ul>
+<li>投资者<strong>市价买入</strong>：以 <strong>$55.50</strong> 成交；</li>
+<li>投资者<strong>市价卖出</strong>：以 <strong>$55.25</strong> 成交；</li>
+<li>投资者<strong>限价卖出 <span class="math-inline">55.38</strong>：<strong>不能成交</strong>（投资者最低要卖</span>55.38，做市商最高只愿出 $55.25 买）；</li>
+<li>投资者<strong>限价买入 <span class="math-inline">55.38</strong>：<strong>不能成交</strong>（投资者最高只愿出</span>55.38 买，做市商最低要卖 $55.50）。</li>
+</ul>
+</ul></div>
+<h4>2. 证券市场体系拓展概念</h4>
+<ul>
+<li><strong>专家经纪人（Specialist，庄家）</strong>：纽交所制度，为一只或多只股票做市，兼具<strong>经纪人</strong>（代客执行限价单，赚佣金）和<strong>交易商</strong>（用自有账户交易以维持市场流动性与价格连续性，赚买卖价差）双重角色。</li>
+<li><strong>柜台市场（OTC）</strong>：分散的交易商市场，无席位要求、无上市标准，大多数<strong>二级市场债券交易</strong>在此进行。</li>
+<li><strong>NASDAQ</strong>：全球最大的场外股票报价系统（但<strong>有上市标准</strong>），分全国市场和小公司市场。</li>
+<li><strong>第三市场（Third Market）</strong>：<strong>在场外市场交易已在交易所上市的证券</strong>，多为机构大宗交易，仍涉及经纪商/交易商服务。</li>
+<li><strong>第四市场（Fourth Market）</strong>：<strong>机构投资者之间绕开经纪商直接交易上市证券</strong>，借助 <strong>ECN（电子通讯网络）</strong> 实现，特点是<strong>交易迅速、消除买卖价差（节约成本）、匿名交易</strong>。</li>
+</ul>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点5：交易流程、账户类型与四类委托指令</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <h4>1. 证券交易四环节与账户类型</h4>
+<ul>
+<li><strong>交易四要素</strong>：委托人（投资者）、证券经纪商（券商）、证券交易所、证券交易对象。</li>
+<li><strong>交易四流程</strong>：<strong>开户</strong>（证券账户 + 资金账户 + 第三方存管）→ <strong>委托</strong>（柜台/电话/在线，在线为主）→ <strong>成交</strong>（撮合）→ <strong>结算</strong>（清算、交收、登记过户；美国 T+3，通过<strong>清算所 Clearinghouse</strong> 进行净额结算）。</li>
+<li><strong>账户类型</strong>：</li>
+<ul>
+<li><strong>证券账户</strong>：股票账户（A股账户：自然人A字头、机构B字头、券商自营及基金D字头；B股账户C字头）、债券账户、基金账户。</li>
+<li><strong>资金账户</strong>：<strong>现金账户</strong>（现货交易）vs <strong>保证金账户</strong>（融资融券交易）。</li>
+</ul>
+<li><strong>委托指令六要素</strong>：证券账号、日期、品种、买卖方向、数量（<strong>我国仅卖出时允许零数委托</strong>，买入须为整数手）、价格。</li>
+</ul>
+<h4>2. 四类核心委托指令（必考选择与简答！）</h4>
+<div class="callout term"><p><strong>术语对照</strong>：<em>Market Order</em>（市价指令）；<em>Limit Order</em>（限价指令）；<em>Stop-loss / Stop-buy Order</em>（止损卖出/止损买入指令）；<em>Stop-limit Order</em>（止损限价指令）。</p></div>
+<div class="table-wrap"><table><thead><tr><th>委托类型</th><th>含义与触发条件</th><th>优点</th><th>缺点</th><th>典型适用场景</th></tr></thead><tbody><tr><td><strong>市价指令</strong></td><td>不指定具体价格，按当时市场最优价立即成交（我国受涨跌停限制）</td><td><strong>成交迅速、把握性大</strong>（优先于限价单）</td><td>价格波动大时易<strong>高买低卖</strong>，成交价不确定</td><td>急于建仓或<strong>跌势中急于脱手离场</strong></td></tr><tr><td><strong>限价指令</strong></td><td>买入限定<strong>最高价</strong>（<span class="math-inline">≤</span>现价）；卖出限定<strong>最低价</strong>（<span class="math-inline">≥</span>现价）</td><td>锁定理想成交价，可低买高卖</td><td>若限价偏离市价，可能<strong>无法成交</strong>错失良机</td><td>不急于成交、希望控制成本或锁定目标卖价</td></tr><tr><td><strong>止损指令</strong></td><td>股价触及预设止损价时，<strong>自动转为市价指令</strong>执行</td><td><strong>保障既得利润、防止更大亏损</strong></td><td>① 价位设太近易被“洗出”增加成本；② 暴跌/暴涨时实际成交价可能<strong>大幅偏离止损价</strong></td><td>① <strong>止损卖出</strong>（多头防暴跌锁利）；② <strong>止损买入</strong>（空头防暴涨平仓止损）</td></tr><tr><td><strong>止损限价指令</strong></td><td>止损与限价结合：先设<strong>止损触发价</strong>，触发后转为<strong>限价指令</strong>而非市价单</td><td>既控制风险又<strong>防止极端滑点（价差损失）</strong></td><td>极端行情下若跳过限价区间，存在<strong>无法成交</strong>的风险</td><td>既想触发止损，又拒绝接受极端不利成交价</td></tr></tbody></table></div>
+<ul>
+<li><strong>限价指令 vs 止损指令 2×2 终极区分矩阵（极易混淆！）</strong>：</li>
+</ul>
+<div class="table-wrap"><table><thead><tr><th>买卖方向</th><th>设定价格 <strong>低于</strong> 当前市价（<span class="math-inline">P<sub>设</sub> &lt; P<sub>现</sub></span>）</th><th>设定价格 <strong>高于</strong> 当前市价（<span class="math-inline">P<sub>设</sub> &gt; P<sub>现</sub></span>）</th></tr></thead><tbody><tr><td><strong>买入（Buy）</strong></td><td><strong>限价买入（Limit-Buy）</strong>：等跌到低价再逢低吸纳</td><td><strong>止损买入（Stop-Buy）</strong>：防股价上涨（常用于<strong>卖空者锁定利润或止损平仓</strong>）</td></tr><tr><td><strong>卖出（Sell）</strong></td><td><strong>止损卖出（Stop-Loss）</strong>：防股价下跌（常用于<strong>持股者保住既得利润或止损</strong>）</td><td><strong>限价卖出（Limit-Sell）</strong>：等涨到高价再逢高套现</td></tr></tbody></table></div>
+<p><em>课件经典情景示例</em>：</p>
+<ul>
+<li><strong>止损买入</strong>：30 元卖空，现价跌至 20 元（浮盈 10 元），担心反弹可下达“22 元止损买入”，若反弹至 22 元自动市价买回平仓，仍保住约 8 元利润；若继续下跌则赚更多。</li>
+<li><strong>止损卖出</strong>：20 元买入，现价涨至 30 元（浮盈 10 元），可下达“28 元止损卖出”，若跌至 28 元自动市价卖出，锁定约 8 元利润；若继续上涨则继续享受收益。</li>
+<li><strong>止损限价</strong>：指令“买入，22 元止损—24 元限价”，股价涨至 22 元时触发指令，但仅在成交价 <strong><span class="math-inline">≤ 24</span> 元</strong> 时才执行。</li>
+</ul>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点6：竞价原则、集合竞价与连续竞价</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <div class="callout exam"><p><strong>考情提示</strong>：老师明确强调掌握<strong>竞价成交原则</strong>、<strong>集合竞价与连续竞价的时间界限</strong>以及<strong>撮合原则</strong>！</p></div>
+<h4>1. 竞价基本原则与交易时间界限</h4>
+<ul>
+<li><strong>成交原则</strong>：<strong>价格优先</strong>（高买低卖优先）、<strong>时间优先</strong>（同价先报优先）、数量优先（同价同时）。且<strong>市价委托优于限价委托</strong>。</li>
+<li><strong>我国 A 股交易时间界限</strong>：</li>
+<ul>
+<li><strong>开盘集合竞价</strong>：每个交易日 <strong>9:15 — 9:25</strong>（9:25 电脑主机一次性集中撮合，产生当日开盘价）。</li>
+<li><strong>连续竞价</strong>：<strong>9:30 — 11:30</strong>、<strong>13:00 — 15:00</strong>（逐笔连续撮合，也称<strong>订单驱动市场</strong>）。</li>
+<li><strong>收盘价产生</strong>：深交所通过 <strong>14:57 — 15:00 收盘集合竞价</strong>产生；上交所（课件所述规则）为最后一笔交易前 1 分钟所有交易的成交量加权平均价（注：实际交易制度中沪市现也已引入 14:57-15:00 收盘集合竞价，答题以课件表述为主并注明深市 14:57-15:00）。</li>
+</ul>
+</ul>
+<div class="mermaid-wrap"><div class="mermaid">flowchart LR
+  T1[&quot;9:15 - 9:25\n开盘集合竞价\n（集中撮合产生开盘价）&quot;]:::s5 --&gt; T2[&quot;9:30 - 11:30\n上午连续竞价\n（逐笔连续撮合）&quot;]:::s4
+  T2 --&gt; T3[&quot;13:00 - 14:57\n下午连续竞价\n（逐笔连续撮合）&quot;]:::s4
+  T3 --&gt; T4[&quot;14:57 - 15:00\n收盘集合竞价（深市）\n/ 收盘价形成&quot;]:::s5
+
+  classDef s5 fill:#fee2e2,stroke:#dc2626,color:#7f1d1d,font-weight:bold
+  classDef s4 fill:#fef3c7,stroke:#d97706,color:#78350f</div></div>
+<h4>2. 集合竞价的三条确定规则（+ 沪深平局规则）</h4>
+<ol>
+<li><strong>可实现最大成交量</strong>的价格；</li>
+<li><strong>高于该价格的买入申报</strong>与<strong>低于该价格的卖出申报</strong>全部成交；</li>
+<li><strong>与该价格相同的买方或卖方至少有一方全部成交</strong>。</li>
+</ol>
+<ul>
+<li><strong>若有两个以上价格同时满足上述三条</strong>：</li>
+<ul>
+<li><strong>深交所</strong>：取<strong>距上一交易日收盘价最近</strong>的价位；</li>
+<li><strong>上交所</strong>：取<strong>使未成交量最小</strong>的申报价格；若仍相同，取其中间价。</li>
+</ul>
+</ul>
+<p><em>课件撮合例题拆解</em>：昨收 10.13 元，各价位买卖申报统计如下：</p>
+<div class="table-wrap"><table><thead><tr><th>申报价（元）</th><th>买盘（手）</th><th>累计买盘（由高到低）</th><th>卖盘（手）</th><th>累计卖盘（由低到高）</th><th>最大可成交量 <span class="math-inline">\min(累买,累卖)</span></th></tr></thead><tbody><tr><td>10.30</td><td>150</td><td>150</td><td>300</td><td>1100</td><td>150</td></tr><tr><td><strong>10.20</strong></td><td><strong>150</strong></td><td><strong>300</strong></td><td><strong>500</strong></td><td><strong>800</strong></td><td><strong>300（最大）</strong></td></tr><tr><td><strong>10.10</strong></td><td><strong>200</strong></td><td><strong>500</strong></td><td><strong>200</strong></td><td><strong>300</strong></td><td><strong>300（最大）</strong></td></tr><tr><td>10.00</td><td>300</td><td>800</td><td>100</td><td>100</td><td>100</td></tr></tbody></table></div>
+<ul>
+<li><strong>判定</strong>：10.20 元和 10.10 元均可实现最大成交量 <strong>300 手</strong>，且均满足规则 2 与规则 3：</li>
+<ul>
+<li><strong>深交所</strong>：10.10 元距昨收 10.13 元最近 <span class="math-inline">⇒</span> 开盘价 <strong>10.10 元</strong>，成交 300 手。</li>
+<li><strong>上交所</strong>：10.10 元处未成交量 = <span class="math-inline">500 - 300 = 200</span> 手；10.20 元处未成交量 = <span class="math-inline">800 - 300 = 500</span> 手，10.10 元未成交量更小 <span class="math-inline">⇒</span> 开盘价 <strong>10.10 元</strong>，成交 300 手。（若昨收为 10.18 元，则深交所选 10.20 元，上交所仍选 10.10 元！）</li>
+</ul>
+</ul>
+<h4>3. 连续竞价的三条成交规则</h4>
+<ol>
+<li>最高买价 <span class="math-inline">=</span> 最低卖价：以<strong>该价格</strong>成交；</li>
+<li>买入申报价 <span class="math-inline">&gt;</span> 即时最低卖价：以<strong>即时最低卖价</strong>成交（计入<strong>外盘 B</strong>，主动性买盘）；</li>
+<li>卖出申报价 <span class="math-inline">&lt;</span> 即时最高买价：以<strong>即时最高买价</strong>成交（计入<strong>内盘 S</strong>，主动性卖盘）。</li>
+</ol>
+<p><em>接上例</em>：集合竞价后盘口剩余买盘为 10.10 元（200手）、10.00 元（300手）、9.90 元（500手）。此时新进一笔 <strong>9.90 元卖出 900 手</strong>：按价格优先依次吃掉最高买盘，共成交 3 笔——<strong>10.10 元成交 200 手、10.00 元成交 300 手、9.90 元成交 400 手</strong>。</p>
+<h4>4. 盘口常见术语速查</h4>
+<ul>
+<li><strong>委比</strong> <span class="math-inline">= (委买手数 - 委卖手数) ÷ (委买手数 + 委卖手数) × 100\%</span>（<span class="math-inline">&gt;0</span> 买盘强，<span class="math-inline">&lt;0</span> 抛盘强）。</li>
+<li><strong>量比</strong>：当日开市后每分钟平均成交量与过去 5 个交易日每分钟平均成交量之比（<span class="math-inline">&gt;1</span> 放量火爆）。</li>
+<li><strong>特别处理与行情标识</strong>：<strong>ST</strong>（特别处理）、**\*ST<strong>（退市风险警示，连亏2年等）、</strong>PT<strong>（特别转让）、</strong>N<strong>（上市首日新股）、</strong>XR<strong>（除权日）、</strong>XD<strong>（除息日）、</strong>DR/RD**（除权除息日）。</li>
+</ul>
+</article>
+<article class="card kp-card" data-stars="4">
+  <div class="card-header">
+    <h2>考点7：交易费用与保本价格测算</h2>
+    <span class="star-badge s4">★★★★ 高频重点</span>
+  </div>
+  <h4>1. 显性成本 vs 隐性成本</h4>
+<ul>
+<li><strong>显性成本（Explicit Cost）</strong>：<strong>佣金（Commission）</strong>，支付给经纪商的代理费用（折扣经纪人仅执行交易/托管/融资；综合服务经纪人额外提供投顾服务）。</li>
+<li><strong>隐性成本（Implicit Cost）</strong>：<strong>买卖价差（Bid-Ask Spread）</strong>，做市商市场中 <span class="math-inline">Ask - Bid</span> 的差额。</li>
+</ul>
+<h4>2. 我国证券交易三大费用（必背单/双边征收规则！）</h4>
+<div class="table-wrap"><table><thead><tr><th>费用项目</th><th>征收方向</th><th>我国标准（以课件口径为准）</th><th>备注与易错点</th></tr></thead><tbody><tr><td><strong>佣金</strong></td><td><strong>买卖双向</strong></td><td>不高于成交金额的 <strong>3‰</strong>（向下浮动），A股/基金每笔<strong>起点 5 元</strong></td><td>含经纪佣金、交易所手续费、监管费</td></tr><tr><td><strong>过户费</strong></td><td><strong>买卖双向</strong></td><td><strong>上交所 A 股</strong>：按<strong>成交面额（1元/股）的 1‰</strong>，起点 1 元；<strong>深交所 A 股</strong>：免收</td><td>基金不收过户费；注意是按<strong>面额</strong>（即股数×1元）而非成交金额！</td></tr><tr><td><strong>印花税</strong></td><td><strong>卖方单边</strong></td><td><strong>卖出时</strong>按成交金额的 <strong>1‰</strong>（0.1%）征收（注：2008年9月19日起改为单边；基金、债券<strong>免征</strong>）</td><td>上调印花税利空股市（如 2007“5·30”暴跌），下调或改单边利好股市（如 2008“9·18”涨停）</td></tr></tbody></table></div>
+<div class="callout warn"><p><strong>易错避坑</strong>：计算 A 股保本卖出价时，一定要逐项核对三笔费用：① <strong>佣金</strong>买卖两边都算（按成交金额）；② <strong>印花税</strong>只在<strong>卖出</strong>时算（按卖出金额）；③ <strong>过户费</strong>看题目给的交易所与基数（课件沪市按<strong>面额 1‰</strong>，即 <span class="math-inline">10000 × 1 × 0.001 = 10</span> 元，买卖各一次）；④ 最后求出的最低保本价需<strong>向上进位到分</strong>（因最小报价单位为 0.01 元）。</p></div>
+<p><em>课件例题（P73）</em>：在<strong>上交所</strong>以 12 元/股买入 A 股 10,000 股，佣金 2‰，印花税卖方 1‰，过户费按面额 1‰，求最低保本卖出价 <span class="math-inline">P</span>：</p>
+<ol>
+<li><strong>买入总支出</strong> <span class="math-inline">= 10000 × 12 + 10000 × 12 × 0.002 + 10000 × 0.001 = 120000 + 240 + 10 = 120250</span> 元。</li>
+<li><strong>卖出净收入</strong> <span class="math-inline">= 10000 P - 10000 P × (0.002 + 0.001) - 10000 × 0.001 = 9970 P - 10</span> 元。</li>
+<li><strong>令卖出净收入 <span class="math-inline">≥</span> 买入总支出</strong>：<span class="math-inline">9970 P - 10 ≥ 120250 ⇒ P ≥ (120260) ÷ (9970) = 12.0622</span> 元 <span class="math-inline">⇒</span> 最低保本卖出价为 <strong>12.07 元</strong>。</li>
+</ol>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-tab4">
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点8：融资买入（Buying on Margin）原理与计算</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <div class="callout exam"><p><strong>考情提示</strong>：<strong>期末必考计算大题！</strong> 核心机制是用部分自有资金 + 向经纪商借入资金购买股票，购入的股票作为抵押品（经纪商则以<strong>拆借利率 Call Money Rate</strong>向银行借入<strong>经纪人拆借贷款 Broker's Call Loan</strong>），具有<strong>财务杠杆效应</strong>（同时放大收益与亏损）。</p></div>
+<h4>1. 三个核心比率与资产负债表</h4>
+<ul>
+<li><strong>初始保证金比率（Initial Margin）</strong>：开仓时自有资金占证券总市值的最低比例（通常 50%–100%，由央行/监管规定）。</li>
+<li><strong>维持保证金比率（Maintenance Margin, <span class="math-inline">m</span>）</strong>：持仓期间自有净权益占当前证券市值的<strong>最低警戒线</strong>。</li>
+<li><strong>追加保证金通知（Margin Call）</strong>：当保证金比率<strong>跌破</strong>维持保证金比率 <span class="math-inline">m</span> 时，经纪商要求投资者追加现金或证券，否则强制平仓。</li>
+</ul>
+<div class="table-wrap"><table><thead><tr><th>资产（Assets）</th><th>负债与所有者权益（Liabilities &amp; Equity）</th></tr></thead><tbody><tr><td>当前股票市值 <span class="math-inline">= Q · P</span></td><td>借入资金（负债）<span class="math-inline">= L</span>（含利息时为 <span class="math-inline">L(1+r<sub>L</sub>)</span>）</td></tr><tr><td></td><td><strong>自有净权益（Equity）</strong><span class="math-inline">= Q · P - L</span></td></tr></tbody></table></div>
+<h4>2. 核心公式推导（不用死记硬背，一条定义全推导！）</h4>
+<ul>
+<li><strong>统一定义</strong>：<br><span class="math-inline">保证金比率 = (自有净权益) ÷ (当前股票市值) = (Q · P - L) ÷ (Q · P)</span></li>
+<li>**追加保证金触发价 <span class="math-inline">P^*</span>**（令保证金比率 <span class="math-inline">= m</span>）：<br><span class="math-inline">(Q · P^<em> - L) ÷ (Q · P^</em>) = m \implies Q · P^<em>(1 - m) = L \implies P^</em> = (L) ÷ (Q(1 - m))</span></li>
+<li><strong>杠杆收益率（含股利与贷款利息）</strong>：<br><span class="math-inline">r = (期末净权益 - 期初自有资金) ÷ (期初自有资金) = ((Q · P<sub>1</sub> - Q · P<sub>0</sub>) + D - L · r<sub>L</sub>) ÷ (E<sub>0</sub>)</span></li>
+</ul>
+<h4>3. 课件经典例题（X Corp，P92–95）</h4>
+<div class="callout tip"><p><strong>题干</strong>：以 70 美元/股融资买入 1,000 股，初始保证金 50%，维持保证金 40%（忽略股利、利息与佣金）。</p></div>
+<ol>
+<li><strong>初始头寸</strong>：股票市值 <span class="math-inline">\</span>70,000<span class="math-inline">，自有权益</span>E_0 = \<span class="math-inline">35,000</span>，借入资金 <span class="math-inline">L = \</span>35,000$。</li>
+<li><strong>股价跌至 <span class="math-inline">60</strong>：市值</span>\<span class="math-inline">60,000</span>，净权益 <span class="math-inline">= 60000 - 35000 = \</span>25,000$：</li>
+<ul>
+<li>保证金比率 <span class="math-inline">= (25000) ÷ (60000) = \mathbf{41.67\%} &gt; 40\%</span>（暂不追保）；</li>
+<li>融资收益率 <span class="math-inline">= (60000 - 70000) ÷ (35000) = \mathbf{-28.57\%}</span>（全自有资金收益率为 <span class="math-inline">-14.29\%</span>，<strong>亏损放大 2 倍</strong>）。</li>
+</ul>
+<li><strong>股价涨至 <span class="math-inline">80</strong>：市值</span>\<span class="math-inline">80,000</span>，净权益 <span class="math-inline">= \</span>45,000$：</li>
+<ul>
+<li>保证金比率 <span class="math-inline">= (45000) ÷ (80000) = \mathbf{56.25\%}</span>；</li>
+<li>融资收益率 <span class="math-inline">= (80000 - 70000) ÷ (35000) = \mathbf{+28.57\%}</span>（全自有资金为 <span class="math-inline">+14.29\%</span>，<strong>收益放大 2 倍</strong>）。</li>
+</ul>
+<li><strong>追加保证金触发价</strong>：<br>$<span class="math-inline">(1000 P^<em> - 35000) ÷ (1000 P^</em>) = 40\% \implies P^* = (35000) ÷ (1000 × (1 - 0.4)) = \mathbf{\</span>58.33}$$</li>
+</ol>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点9：融券卖空（Short Sales）原理与计算</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <h4>1. 卖空交易机制（先借后卖，低价买回平仓）</h4>
+<ol>
+<li><strong>借股卖出</strong>：向交易商借入股票并在市场卖出，获得<strong>卖出所得 <span class="math-inline">S<sub>0</sub> = Q · P<sub>0</sub></span></strong>（<strong>不能提走，须留在券商账户作为抵押</strong>）。</li>
+<li><strong>缴纳初始保证金</strong>：额外存入自有资金作为<strong>初始保证金 <span class="math-inline">M<sub>0</sub> = 初始保证金比率 × S<sub>0</sub></span></strong>。因此抵押在券商账户的总资金 <span class="math-inline">= S<sub>0</sub> + M<sub>0</sub></span>。</li>
+<li><strong>平仓（Closing out）</strong>：未来股价下跌时在市场买回股票还给券商，赚取差价；若股价<strong>上涨</strong>，买回成本上升导致亏损（<strong>理论亏损无上限</strong>）。</li>
+</ol>
+<div class="table-wrap"><table><thead><tr><th>资产（Assets，留在券商账户）</th><th>负债与所有者权益（Liabilities &amp; Equity）</th></tr></thead><tbody><tr><td>卖出股票所得 <span class="math-inline">S<sub>0</sub> = Q · P<sub>0</sub></span></td><td>欠还股票当前市值（负债）<span class="math-inline">= Q · P</span></td></tr><tr><td>初始保证金 <span class="math-inline">M<sub>0</sub></span></td><td><strong>自有净权益（Net Equity）</strong><span class="math-inline">= (S<sub>0</sub> + M<sub>0</sub>) - Q · P</span></td></tr><tr><td><strong>资产合计</strong> <span class="math-inline">= S<sub>0</sub> + M<sub>0</sub></span></td><td></td></tr></tbody></table></div>
+<h4>2. 核心公式推导</h4>
+<ul>
+<li><strong>统一定义</strong>：<br><span class="math-inline">保证金比率 = (自有净权益) ÷ (欠还股票当前市值) = ((S<sub>0</sub> + M<sub>0</sub>) - Q · P) ÷ (Q · P)</span></li>
+<li>**卖空追加保证金触发价 <span class="math-inline">P^*</span>**（令保证金比率 <span class="math-inline">= m</span>）：<br><span class="math-inline">(S<sub>0</sub> + M<sub>0</sub> - Q · P^<em>) ÷ (Q · P^</em>) = m \implies Q · P^<em>(1 + m) = S<sub>0</sub> + M<sub>0</sub> \implies P^</em> = (S<sub>0</sub> + M<sub>0</sub>) ÷ (Q(1 + m))</span></li>
+<li><strong>卖空收益率</strong>（若期间有股利 <span class="math-inline">D</span>，<strong>卖空者须自掏腰包向原股东补发股利</strong>）：<br><span class="math-inline">r = (S<sub>0</sub> - Q · P<sub>1</sub> - D) ÷ (M<sub>0</sub>)</span></li>
+</ul>
+<h4>3. 课件经典例题（Z Corp，P98–100）</h4>
+<div class="callout tip"><p><strong>题干</strong>：以 100 美元/股卖空 100 股，初始保证金 50%，维持保证金 30%。</p></div>
+<ol>
+<li><strong>初始头寸</strong>：卖出所得 <span class="math-inline">S<sub>0</sub> = \</span>10,000<span class="math-inline">，初始保证金</span>M_0 = \<span class="math-inline">5,000</span>，账户总资产 <span class="math-inline">= \</span>15,000<span class="math-inline">，欠股负债</span>= \<span class="math-inline">10,000</span>。</li>
+<li><strong>股价涨至 <span class="math-inline">110</strong>：欠股市值</span>= \<span class="math-inline">11,000</span>，净权益 <span class="math-inline">= 15000 - 11000 = \</span>4,000$：</li>
+<ul>
+<li>保证金比率 <span class="math-inline">= (4000) ÷ (11000) = \mathbf{36.36\%} &gt; 30\%</span>（暂不追保）；</li>
+<li>收益率 <span class="math-inline">= (10000 - 11000) ÷ (5000) = \mathbf{-20\%}</span>。</li>
+</ul>
+<li><strong>追加保证金触发价</strong>：<br>$<span class="math-inline">(15000 - 100 P^<em>) ÷ (100 P^</em>) = 30\% \implies P^* = (15000) ÷ (100 × (1 + 0.3)) = \mathbf{\</span>115.38}$$</li>
+</ol>
+<h4>4. 融资买入 vs 融券卖空终极对比表</h4>
+<div class="table-wrap"><table><thead><tr><th>对比维度</th><th>融资买入（做多，Buying on Margin）</th><th>融券卖空（做空，Short Sales）</th></tr></thead><tbody><tr><td><strong>市场预期</strong></td><td>看涨（低买高卖）</td><td>看跌（高卖低买）</td></tr><tr><td><strong>借入对象</strong></td><td>借入<strong>资金</strong>（支付利息）</td><td>借入<strong>股票</strong>（期间若派息需代偿股利）</td></tr><tr><td><strong>自有净权益公式</strong></td><td><span class="math-inline">Q · P - L</span></td><td><span class="math-inline">(S<sub>0</sub> + M<sub>0</sub>) - Q · P</span></td></tr><tr><td><strong>保证金比率通用式</strong></td><td><span class="math-inline">\dfrac{自有净权益}{Q · P}</span></td><td><span class="math-inline">\dfrac{自有净权益}{Q · P}</span></td></tr><tr><td><strong>触发追保方向</strong></td><td>股价<strong>下跌</strong>至 <span class="math-inline">P^*</span> 以下</td><td>股价<strong>上涨</strong>至 <span class="math-inline">P^*</span> 以上</td></tr><tr><td><strong>追保触发价公式</strong></td><td><span class="math-inline">P^* = \dfrac{L}{Q(1 - m)}</span>（分母减 <span class="math-inline">m</span>）</td><td><span class="math-inline">P^* = \dfrac{S<sub>0</sub> + M<sub>0</sub>}{Q(1 + m)}</span>（分母加 <span class="math-inline">m</span>）</td></tr></tbody></table></div>
+</article>
+<article class="card kp-card" data-stars="2">
+  <div class="card-header">
+    <h2>考点10：证券市场监管</h2>
+    <span class="star-badge s2">★★ 了解/拓展</span>
+  </div>
+  <div class="callout exam"><p><strong>考情提示</strong>：老师明确表示<strong>“监管这一块了解一下就可以了，不做重点要求”</strong>，考前快速浏览核心名词即可。</p></div>
+<ul>
+<li><strong>美国政府监管法规</strong>：</li>
+<ul>
+<li><strong>1933年证券法</strong>：要求<strong>一级市场</strong>新证券发行信息完全披露；</li>
+<li><strong>1934年证券交易法</strong>：设立 <strong>SEC（美国证监会）</strong>，要求<strong>二级市场</strong>信息完全披露；</li>
+<li><strong>1970年证券投资者保护法</strong>：设立 SIPC，在经纪公司破产时保护投资者；</li>
+<li><strong>蓝天法（Blue Sky Laws）</strong>：美国各州防止虚假发行与销售证券的法律。</li>
+</ul>
+<li><strong>自我约束（Self-Regulation）</strong>：交易所、全国证券商协会（NASD/FINRA）、特许金融分析师（CFA）职业道德准则。</li>
+<li><strong>熔断机制（Circuit Breakers）</strong>：1987 年股灾后引入，包括<strong>暂停交易（Trading Halts）</strong>和<strong>项圈（Collars）</strong>（道指波动达 2% 时限制指数套利单须通过摆动点检查 Tick Test）。</li>
+<li><strong>内幕交易监管</strong>：禁止高管、董事、大股东等内幕知情人利用<strong>尚未公开的重大信息</strong>买卖证券、泄露信息或建议他人买卖（我国《证券法》第七十三、七十五、七十六条）。</li>
+<li><strong>外部监管三种模式</strong>：<strong>政府主导型</strong>（美国）、<strong>自律型</strong>（早期英国）、<strong>综合型</strong>（德国、现行各国趋势）。</li>
+<li><strong>中国证券管理体制</strong>：1992 年成立<strong>中国证监会（CSRC）</strong>，核心宗旨“保护投资者利益”，坚持<strong>公开、公平、公正</strong>原则，强制要求披露招股说明书、上市公告书、定期报告（季报/半年报/年报）及临时报告；承销业务原始凭证至少保存 <strong>7 年</strong>。</li>
+</ul>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-tab5">
+<div class="quiz-toolbar">
+  <span>点击每题下方按钮显示或收起答案</span>
+  <button class="btn-outline" id="toggleAllAnswers" type="button">全部展开答案</button>
+</div>
+<article class="qa-item mcq">
+  <div class="qa-meta"><span class="qa-type">单选题 1</span></div>
+  <div class="qa-question"><p>关于我国股票发行制度的演变与现行制度，下列说法正确的是（ ）。</p>
+<p>A. 我国现行股票发行制度为核准制，由证监会发审委进行实质性审核 B. 我国股票发行制度经历了“核准制 → 审批制 → 注册制”的演变过程 C. 2023年3月起我国全面落地注册制，以信息披露为核心，由交易所审核、证监会注册 D. 注册制意味着企业无须满足上市条件、可自由上市，监管机构不再追责</p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>答案：C</strong></p>
+<p><strong>解析</strong>：</p>
+<ul>
+<li>我国股票发行制度的演变历程为：<strong>审批制（1999年7月1日前）→ 核准制（1999年7月1日起）→ 注册制（2023年3月起主板、科创板、创业板、北交所全面落地）</strong>。</li>
+<li>A 错，现行制度为注册制；B 错，顺序颠倒；D 错，注册制绝不等于“随便上市”，信息造假仍会被否决、严厉追责并强制退市。</li>
+</ul></div>
+</article>
+<article class="qa-item mcq">
+  <div class="qa-meta"><span class="qa-type">单选题 2</span></div>
+  <div class="qa-question"><p>某股票在做市商市场交易，做市商报出的买入价（Bid）为 42.50 元，卖出价（Ask）为 42.80 元。若某投资者下达一份<strong>限价 42.65 元卖出</strong>的委托指令，则该指令将（ ）。</p>
+<p>A. 立即以 42.50 元成交 B. 立即以 42.65 元成交 C. 立即以 42.80 元成交 D. 无法立即成交，只能等待市价上涨</p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>答案：D</strong></p>
+<p><strong>解析</strong>：</p>
+<ul>
+<li>做市商报价站在做市商立场：做市商最高只愿以 <strong>42.50 元（Bid）</strong> 买入股票，最低愿以 <strong>42.80 元（Ask）</strong> 卖出股票。</li>
+<li>投资者限价 42.65 元卖出，意味着投资者要求成交价 <span class="math-inline">≥ 42.65</span> 元，高于做市商的买入报价 42.50 元，因此<strong>无法立即成交</strong>。</li>
+</ul></div>
+</article>
+<article class="qa-item mcq">
+  <div class="qa-meta"><span class="qa-type">单选题 3</span></div>
+  <div class="qa-question"><p>某投资者以每股 50 元的价格<strong>卖空</strong>某股票 200 股，目前股价已跌至 35 元（浮盈 15 元/股）。该投资者希望股价继续下跌以获取更多利润，但又担心股价反转上涨吞噬利润，此时最适合下达的委托指令是（ ）。</p>
+<p>A. 38 元的限价买入指令 B. 38 元的止损买入指令 C. 38 元的止损卖出指令 D. 38 元的限价卖出指令</p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>答案：B</strong></p>
+<p><strong>解析</strong>：</p>
+<ul>
+<li>卖空者平仓需要<strong>买入</strong>股票，因此排除卖出指令（C、D）。</li>
+<li>现价为 35 元，设定价格 38 元<strong>高于</strong>当前市价，属于<strong>止损买入指令（Stop-Buy Order）</strong>：若股价反弹至 38 元，自动转为市价单买回平仓，锁定约 12 元/股利润；若股价继续下跌则继续盈利。</li>
+</ul></div>
+</article>
+<article class="qa-item mcq">
+  <div class="qa-meta"><span class="qa-type">单选题 4</span></div>
+  <div class="qa-question"><p>关于我国上海、深圳证券交易所的竞价机制，下列说法<strong>错误</strong>的是（ ）。</p>
+<p>A. 每个交易日上午 9:15—9:25 为开盘集合竞价时间 B. 集合竞价确定成交价的首要原则是实现最大成交量 C. 连续竞价阶段，若买入申报价高于即时揭示的最低卖出申报价，则以买入申报价成交 D. 当集合竞价有两个以上价位满足全部三条规则时，深交所取距前收盘价最近的价位</p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>答案：C</strong></p>
+<p><strong>解析</strong>：</p>
+<ul>
+<li>连续竞价阶段，买入申报价格高于即时揭示的最低卖出申报价格时，应以<strong>即时揭示的最低卖出申报价格</strong>为成交价（计入外盘），而非以买入申报价成交。故 C 错误。</li>
+</ul></div>
+</article>
+<article class="qa-item mcq">
+  <div class="qa-meta"><span class="qa-type">单选题 5</span></div>
+  <div class="qa-question"><p>关于我国 A 股二级市场交易费用（按课件标准），下列关于征收方向的说法正确的是（ ）。</p>
+<p>A. 佣金、过户费、印花税均为买卖双方双向征收 B. 佣金与过户费为买卖双向征收，印花税为卖方单边征收 C. 佣金为买卖双向征收，印花税为买方单边征收，深交所与上交所均按面额 1‰ 收取过户费 D. 股票、基金和债券交易均需按 1‰ 缴纳印花税</p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>答案：B</strong></p>
+<p><strong>解析</strong>：</p>
+<ul>
+<li><strong>佣金</strong>（上限 3‰，起点 5 元）和<strong>过户费</strong>（课件口径：沪市 A 股按面额 1‰、深市免收）为<strong>买卖双向</strong>征收；</li>
+<li><strong>印花税</strong>自 2008 年 9 月 19 日起改为<strong>卖方单边征收</strong>（1‰），且<strong>基金和债券免征印花税</strong>。</li>
+</ul></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">简答题 1</span></div>
+  <div class="qa-question"><p>请简述证券交易中<strong>四类主要委托指令</strong>（市价指令、限价指令、止损指令、止损限价指令）的含义、优缺点，并说明投资者在不同市场情境下应如何选用。</p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案与采分点</strong>：</p>
+<ol>
+<li><strong>市价指令（Market Order）</strong>（2分）：</li>
+<ul>
+<li><strong>含义</strong>：不限定价格，要求经纪商按当时市场最优价格立即成交。</li>
+<li><strong>优缺点</strong>：优点是<strong>成交迅速、把握性大</strong>（优先于限价单）；缺点是在市场剧烈波动时成交价不确定，易出现高买低卖。</li>
+<li><strong>适用情境</strong>：急于建仓或<strong>在快速下跌行情中急于抛售止损</strong>时选用。</li>
+</ul>
+<li><strong>限价指令（Limit Order）</strong>（2分）：</li>
+<ul>
+<li><strong>含义</strong>：投资者限定买入的<strong>最高价</strong>（<span class="math-inline">≤</span>现价）或卖出的<strong>最低价</strong>（<span class="math-inline">≥</span>现价），仅在市价满足限价条件时成交。</li>
+<li><strong>优缺点</strong>：优点是能锁定理想价格、控制成本；缺点是若限价偏离市价，可能<strong>无法成交</strong>而错失良机。</li>
+<li><strong>适用情境</strong>：不急于成交、对成本或目标收益有明确要求时选用。</li>
+</ul>
+<li><strong>止损指令（Stop Order）</strong>（2分）：</li>
+<ul>
+<li><strong>含义</strong>：设定触发价（止损卖出低于现价，止损买入高于现价），当市价触及该价格时自动转为<strong>市价指令</strong>执行。</li>
+<li><strong>优缺点</strong>：优点是能<strong>保住既得利润、防止更大亏损</strong>；缺点是止损价设得过近易被短期波动误触发，且极端行情下实际成交价可能大幅偏离止损价。</li>
+<li><strong>适用情境</strong>：多头持股者防暴跌锁利（止损卖出），或空头卖空者防暴涨爆仓（止损买入）。</li>
+</ul>
+<li><strong>止损限价指令（Stop-Limit Order）</strong>（2分）：</li>
+<ul>
+<li><strong>含义</strong>：止损与限价结合，市价触及止损价后自动转为<strong>限价指令</strong>。</li>
+<li><strong>优缺点</strong>：优点是防止极端滑点带来的价差损失；缺点是若市价瞬间跳过限价区间，存在<strong>无法成交</strong>的风险。</li>
+<li><strong>适用情境</strong>：既需要设定止损触发线，又不愿接受极端不利成交价时选用。</li>
+</ul>
+</ol></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">简答题 2</span></div>
+  <div class="qa-question"><p>请比较<strong>集合竞价</strong>与<strong>连续竞价</strong>在我国证券交易所的交易时间界限与成交价格确定原则，并简述我国证券发行制度由<strong>审批制 → 核准制 → 注册制</strong>演变的趋势与意义。</p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案与采分点</strong>：</p>
+<p><strong>一、集合竞价与连续竞价对比</strong>（5分）：</p>
+<ol>
+<li><strong>时间界限</strong>：</li>
+<ul>
+<li><strong>集合竞价</strong>：每个交易日上午 <strong>9:15—9:25</strong>（开盘集合竞价，9:25 一次集中撮合产生开盘价）；深交所另有 <strong>14:57—15:00</strong> 收盘集合竞价。</li>
+<li><strong>连续竞价</strong>：<strong>9:30—11:30</strong> 及 <strong>13:00—15:00</strong>（逐笔连续撮合）。</li>
+</ul>
+<li><strong>成交价格确定原则</strong>：</li>
+<ul>
+<li>均遵循<strong>价格优先、时间优先</strong>基本原则。</li>
+<li><strong>集合竞价三条规则</strong>：① 实现<strong>最大成交量</strong>；② 高于该价的买单与低于该价的卖单全部成交；③ 与该价相同的买方或卖方至少有一方全部成交。（遇平局时，深交所取距昨收最近价，上交所取未成交量最小价）。</li>
+<li><strong>连续竞价三条规则</strong>：① 最高买价等于最低卖价，以该价成交；② 买价高于即时最低卖价，以<strong>最低卖价</strong>成交；③ 卖价低于即时最高买价，以<strong>最高买价</strong>成交。</li>
+</ul>
+</ol>
+<p><strong>二、我国证券发行制度演变趋势与意义</strong>（3分）：</p>
+<ul>
+<li><strong>演变历程</strong>：1999年7月前为<strong>审批制</strong>（行政额度控制）→ 1999年7月起为<strong>核准制</strong>（证监会发审委实质审核）→ 2023年3月起全面落地<strong>注册制</strong>（以<strong>信息披露为核心</strong>，交易所审核、证监会形式注册）。</li>
+<li><strong>核心意义</strong>：推动发行机制从行政管制走向<strong>完全市场化</strong>，提高资本市场资源配置效率，厘清监管机构与中介机构职责边界，强化信息披露与优胜劣汰退市机制。</li>
+</ul></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">计算大题 1（融资买入综合计算）</span></div>
+  <div class="qa-question"><p>某投资者以每股 <strong>50 元</strong>的价格融资买入某股票 <strong>2,000 股</strong>。假设初始保证金比率为 <strong>60%</strong>，维持保证金比率为 <strong>30%</strong>，经纪商收取的融资年利率为 <strong>8%</strong>（暂不考虑交易佣金与税费）。请计算：</p>
+<ol>
+<li>列出该投资者开仓时的<strong>初始资产负债表</strong>（股票市值、借入资金、自有权益）。</li>
+<li>若忽略融资利息，股价下跌到<strong>多少元</strong>时，投资者会收到追加保证金通知（Margin Call）？</li>
+<li>若 1 年后该股票价格上涨至 <strong>60 元/股</strong>，且期间每股发放现金股利 <strong>1 元</strong>。请计算该投资者（考虑 1 年融资利息与股利后）的<strong>实际收益率</strong>，并与“全部使用自有资金购买”的收益率进行对比。</li>
+<li>若 1 年后该股票价格下跌至 <strong>28 元/股</strong>（无股利，需计入 1 年融资利息），此时账户的<strong>实际保证金比率</strong>是多少？是否触发追加保证金通知？若触发，至少需追加多少元现金才能使保证金比率恢复至 30%？</li>
+</ol></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>分步解答与采分点（已通过 Python 精确验算）</strong>：</p>
+<p><strong>（1）初始资产负债表</strong>（2分）：</p>
+<ul>
+<li>初始股票市值 <span class="math-inline">= 2000 × 50 = \mathbf{100,000 元}</span></li>
+<li>自有初始权益 <span class="math-inline">E<sub>0</sub> = 100,000 × 60\% = \mathbf{60,000 元}</span></li>
+<li>借入资金 <span class="math-inline">L = 100,000 - 60,000 = \mathbf{40,000 元}</span></li>
+</ul>
+<div class="table-wrap"><table><thead><tr><th>资产</th><th>金额（元）</th><th>负债与权益</th><th>金额（元）</th></tr></thead><tbody><tr><td>股票市值</td><td>100,000</td><td>借入资金（负债）</td><td>40,000</td></tr><tr><td></td><td></td><td>自有净权益</td><td>60,000</td></tr><tr><td><strong>合计</strong></td><td><strong>100,000</strong></td><td><strong>合计</strong></td><td><strong>100,000</strong></td></tr></tbody></table></div>
+<p><strong>（2）追加保证金触发价格（忽略利息）</strong>（3分）：</p>
+<ul>
+<li>根据 <span class="math-inline">\dfrac{Q · P^<em> - L}{Q · P^</em>} = m</span>，代入数据：<br><span class="math-inline">(2000 P^<em> - 40000) ÷ (2000 P^</em>) = 30\% \implies P^* = (40000) ÷ (2000 × (1 - 0.30)) = (40000) ÷ (1400) ≈ \mathbf{28.57 元}</span></li>
+<li>即股价跌破 <strong>28.57 元</strong>时触发追加保证金通知。</li>
+</ul>
+<p><strong>（3）1 年后股价涨至 60 元（含股利与利息）的收益率对比</strong>（4分）：</p>
+<ul>
+<li>期末股票市值 <span class="math-inline">= 2000 × 60 = 120,000</span> 元</li>
+<li>收到现金股利 <span class="math-inline">D = 2000 × 1 = 2,000</span> 元</li>
+<li>1 年后需偿还本息 <span class="math-inline">= 40,000 × (1 + 8\%) = 43,200</span> 元（其中利息 <span class="math-inline">3,200</span> 元）</li>
+<li>期末自有净权益 <span class="math-inline">= 120,000 + 2,000 - 43,200 = 78,800</span> 元</li>
+<li><strong>融资买入实际收益率</strong>：<br><span class="math-inline">r<sub>融资</sub> = (78,800 - 60,000) ÷ (60,000) = (18,800) ÷ (60,000) ≈ \mathbf{31.33\%}</span></li>
+<li><strong>全自有资金购买收益率</strong>：<br><span class="math-inline">r<sub>现金</sub> = (120,000 + 2,000 - 100,000) ÷ (100,000) = \mathbf{22.00\%}</span></li>
+<li><strong>结论</strong>：因股票投资回报率（22%）高于融资利率（8%），融资杠杆使投资者收益率放大了 9.33 个百分点。</li>
+</ul>
+<p><strong>（4）1 年后股价跌至 28 元（含 1 年利息）的追保判定与补足金额</strong>（4分）：</p>
+<ul>
+<li>期末股票市值 <span class="math-inline">= 2000 × 28 = 56,000</span> 元</li>
+<li>期末贷款本息合计 <span class="math-inline">= 40,000 × 1.08 = 43,200</span> 元</li>
+<li>期末自有净权益 <span class="math-inline">= 56,000 - 43,200 = 12,800</span> 元</li>
+<li><strong>实际保证金比率</strong>：<br><span class="math-inline">Margin = (12,800) ÷ (56,000) ≈ \mathbf{22.86\%} &lt; 30\%</span></li>
+<li><strong>判定</strong>：<strong>触发</strong>追加保证金通知。</li>
+<li><strong>需追加现金 <span class="math-inline">X</span></strong>（追回后使净权益达到市值的 30%）：<br><span class="math-inline">(12,800 + X) ÷ (56,000) = 30\% \implies 12,800 + X = 16,800 \implies X = \mathbf{4,000 元}</span></li>
+</ul></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">计算大题 2（融券卖空 + 交易费用保本测算）</span></div>
+  <div class="qa-question"><p><strong>第一部分（融券卖空）</strong>：某投资者以每股 <strong>80 元</strong>的价格融券卖空某股票 <strong>500 股</strong>，初始保证金比率为 <strong>50%</strong>，维持保证金比率为 <strong>30%</strong>（忽略股利与费用）。求：</p>
+<ol>
+<li>卖出所得、初始保证金及抵押在券商账户的总资金。</li>
+<li>若股价下跌至 <strong>64 元/股</strong>，计算此时账户的自有净权益、保证金比率及投资者收益率。</li>
+<li>股价上涨至<strong>多少元</strong>时，该投资者会收到追加保证金通知？</li>
+</ol>
+<p><strong>第二部分（交易费用保本测算）</strong>：另一投资者在<strong>上海证券交易所</strong>以每股 <strong>20 元</strong>的价格买入某 A 股 <strong>5,000 股</strong>。已知佣金费率为 <strong>1.5‰</strong>（买卖双向），印花税为 <strong>1‰</strong>（卖方单边），过户费按面额（1元/股）的 <strong>1‰</strong>（买卖双向）计收。求该投资者至少以每股多少元卖出才能保本？</p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>分步解答与采分点（已通过 Python 精确验算）</strong>：</p>
+<p><strong>第一部分：融券卖空计算</strong>（7分）</p>
+<ol>
+<li><strong>初始账户结构</strong>（2分）：</li>
+<ul>
+<li>卖出所得 <span class="math-inline">S<sub>0</sub> = 500 × 80 = \mathbf{40,000 元}</span></li>
+<li>初始保证金 <span class="math-inline">M<sub>0</sub> = 40,000 × 50\% = \mathbf{20,000 元}</span></li>
+<li>抵押在券商账户的总资金 <span class="math-inline">= S<sub>0</sub> + M<sub>0</sub> = \mathbf{60,000 元}</span></li>
+</ul>
+<li><strong>股价跌至 64 元时的账户状况</strong>（3分）：</li>
+<ul>
+<li>欠还股票当前市值 <span class="math-inline">= 500 × 64 = 32,000</span> 元</li>
+<li>自有净权益 <span class="math-inline">= 60,000 - 32,000 = \mathbf{28,000 元}</span></li>
+<li>保证金比率 <span class="math-inline">= \dfrac{28,000}{32,000} = \mathbf{87.50\%}</span></li>
+<li>卖空收益率 <span class="math-inline">= \dfrac{40,000 - 32,000}{20,000} = \dfrac{8,000}{20,000} = \mathbf{+40.00\%}</span></li>
+</ul>
+<li><strong>追加保证金触发价格</strong>（2分）：</li>
+<ul>
+<li>根据 <span class="math-inline">\dfrac{S<sub>0</sub> + M<sub>0</sub> - Q · P^<em>}{Q · P^</em>} = m</span>：<br><span class="math-inline">(60,000 - 500 P^<em>) ÷ (500 P^</em>) = 30\% \implies P^* = (60,000) ÷ (500 × (1 + 0.30)) = (60,000) ÷ (650) ≈ \mathbf{92.31 元}</span></li>
+<li>当股价涨破 <strong>92.31 元</strong>时触发追加保证金通知。</li>
+</ul>
+</ol>
+<p><strong>第二部分：A 股交易费用保本卖出价测算</strong>（5分）</p>
+<ul>
+<li>设最低卖出价格为每股 <span class="math-inline">P</span> 元：</li>
+<ol>
+<li><strong>买入总支出</strong>（含买入佣金 + 买入过户费）：<br><span class="math-inline">买入支出 = 5000 × 20 + 5000 × 20 × 0.0015 + 5000 × 1 × 0.001 = 100,000 + 150 + 5 = \mathbf{100,155 元}</span></li>
+<li><strong>卖出净收入</strong>（扣除卖出佣金、卖方印花税、卖出过户费）：<br><span class="math-inline">卖出收入 = 5000 P - 5000 P × (0.0015 + 0.001) - 5000 × 1 × 0.001 = 4987.5 P - 5 元</span></li>
+<li><strong>保本条件</strong>（卖出净收入 <span class="math-inline">≥</span> 买入总支出）：<br><span class="math-inline">4987.5 P - 5 ≥ 100,155 \implies 4987.5 P ≥ 100,160 \implies P ≥ (100,160) ÷ (4987.5) ≈ 20.0822 元</span></li>
+</ol>
+<li><strong>结论</strong>：因 A 股最小报价单位为 0.01 元，向上取分，该投资者至少需以每股 <strong>20.09 元</strong>卖出才能保本。</li>
+</ul></div>
+</article>
+</section>
+<section class="section" id="section-raw-materials">
+<div class="pdf-block">
+  <div class="pdf-head">
+    <div class="pdf-name">📄 第三章 证券如何交易（原始课件）</div>
+    <div class="pdf-actions">
+      <a class="pdf-btn" href="../%E8%AF%BE%E4%BB%B6%E5%8E%9F%E4%BB%B6/3%20How%20Securities%20Are%20Traded.pdf" target="_blank" rel="noopener">↗ 新窗口打开</a>
+      <a class="pdf-btn primary" href="../%E8%AF%BE%E4%BB%B6%E5%8E%9F%E4%BB%B6/3%20How%20Securities%20Are%20Traded.pdf" download="3 How Securities Are Traded.pdf">↓ 下载 PDF</a>
+    </div>
+  </div>
+  <iframe class="pdf-viewer" data-src="../%E8%AF%BE%E4%BB%B6%E5%8E%9F%E4%BB%B6/3%20How%20Securities%20Are%20Traded.pdf" title="第三章 证券如何交易（原始课件）"></iframe>
+</div>
+</section>
+  </main>
+
+  <footer class="chapter-footer">
+    <div class="review-bar">
+      <button class="review-btn" id="markReviewedBtn" type="button">☐ 标记本章已复习完成</button>
+    </div>
+  </footer>
+
+  <script src="../vendor/mermaid.min.js"></script>
+  <script src="../unit.js"></script>
+</body>
+</html>

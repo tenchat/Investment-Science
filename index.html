@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>投资学 · 期末复习站</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-brand">
+      <div class="brand-mark">投</div>
+      <div class="header-titles">
+        <h1>投资学</h1>
+      </div>
+    </div>
+    <div class="header-meta">
+      <div class="progress-pill">
+        <span>进度 <strong id="progressText">0/13</strong></span>
+        <div class="progress-bar-mini"><div class="progress-bar-mini-fill" id="progressFill"></div></div>
+      </div>
+      <div class="exam-date-pill">📅 第13–15周期末</div>
+    </div>
+  </header>
+
+  <div class="container">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-title">
+          <span>🧭</span>
+          <span class="sidebar-title-text">章节导航</span>
+        </div>
+      </div>
+      <nav class="nav-list" id="navList" aria-label="章节导航"></nav>
+      <div class="sidebar-footer">
+        <button class="nav-item nav-collapse" id="collapse" type="button">
+          <span class="nav-icon">◀</span>
+          <span class="nav-text-wrap"><span class="nav-text">收起侧栏</span></span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="content" id="content">
+      <div class="welcome" id="welcome">
+        <div class="welcome-inner">
+          <section class="hero-card">
+            <div>
+              <h2>《投资学》期末复习总览</h2>
+              <p>重庆大学经管学院（张昱老师 · 博迪《投资学》）。严格按课堂划重点录音整理：覆盖 11 个必考章节（已排除不考的基本面分析与技术分析），支持平行分栏、星级筛选、Mermaid 逻辑图、单题自测、🧠 默写模式与原始课件预览。</p>
+              <div class="hero-actions">
+                <button class="btn-primary" type="button" data-jump="0">🎯 考情总览与重点</button>
+                <button class="btn-secondary" type="button" data-jump="papers">📄 模拟卷与PDF资料</button>
+                <button class="btn-secondary" type="button" data-jump="3">🔥 Ch3 保证金</button>
+                <button class="btn-secondary" type="button" data-jump="6">📐 Ch6 最优组合</button>
+                <button class="btn-secondary" type="button" data-jump="12">💎 Ch12 股权估值</button>
+              </div>
+            </div>
+            <div class="score-box">
+              <div class="score-box-title">期末题型与分值参考（100 分）</div>
+              <div class="score-grid">
+                <div class="score-item">
+                  <div class="num">40 分</div>
+                  <div class="lbl">选择题 (15–20题)</div>
+                </div>
+                <div class="score-item">
+                  <div class="num">20 分</div>
+                  <div class="lbl">简答/分析 (3–5题)</div>
+                </div>
+                <div class="score-item">
+                  <div class="num">40 分</div>
+                  <div class="lbl">计算大题 (4题)</div>
+                </div>
+                <div class="score-item">
+                  <div class="num">🚫 排除</div>
+                  <div class="lbl">基本面 &amp; 技术分析</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <div class="section-heading">
+            <h3>📚 必考章节目录（共 11 章，按教材与课件编号）</h3>
+          </div>
+
+          <section class="chapter-grid" id="chapterGrid"></section>
+        </div>
+      </div>
+
+      <div class="iframe-container" id="frameWrap">
+        <iframe id="frame" title="章节内容"></iframe>
+      </div>
+    </main>
+  </div>
+
+  <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="切换章节导航" aria-expanded="false">☰</button>
+  <script src="site.js"></script>
+</body>
+</html>
