@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>第2章 资产类别和金融工具（Asset Classes and Financial Instruments）</title>
+  <link rel="stylesheet" href="../vendor/katex/katex.min.css">
   <link rel="stylesheet" href="../unit.css">
 </head>
 <body data-unit-id="2">
@@ -85,7 +86,7 @@
   <div class="card-header">
     <h2>高频考点速查表</h2>
   </div>
-  <div class="table-wrap"><table><thead><tr><th>板块</th><th>核心考点</th><th>重要度</th><th>常考题型</th><th>核心公式 / 关键词</th></tr></thead><tbody><tr><td>货币市场</td><td>回购与逆回购、欧洲美元、国库券、LIBOR</td><td>★★★★</td><td>单选、简答</td><td>质押式短期借贷、TED利差、贴现率与等价收益率</td></tr><tr><td>债券市场</td><td>市政债券免税换算、欧洲债 vs 外国债</td><td>★★★★★</td><td>单选、计算</td><td><span class="math-inline">r<sub>t</sub> = r<sub>m</sub> / (1-t)</span>、发行地货币 vs 第三方货币</td></tr><tr><td>权益证券</td><td>普通股 vs 优先股、除权除息基准价</td><td>★★★★★</td><td>单选、计算</td><td>剩余索取权、有限责任、<span class="math-inline">(P<sub>0</sub> + k<sub>p</sub> P<sub>p</sub> - D)/(1+k<sub>s</sub>+k<sub>p</sub>)</span></td></tr><tr><td>市场指数</td><td>价格加权（除数调整）、市值加权、等权重</td><td>★★★★★</td><td>单选、计算</td><td>拆股调除数 <span class="math-inline">d</span>、市值加权不受拆股影响</td></tr><tr><td>衍生工具</td><td>期权与期货损益及异同、可赎回/可转债</td><td>★★★★★</td><td>单选、简答、计算</td><td>权利 vs 义务、期权费、转换比率、转换溢价</td></tr></tbody></table></div>
+  <div class="table-wrap"><table><thead><tr><th>板块</th><th>核心考点</th><th>重要度</th><th>常考题型</th><th>核心公式 / 关键词</th></tr></thead><tbody><tr><td>货币市场</td><td>回购与逆回购、欧洲美元、国库券、LIBOR</td><td>★★★★</td><td>单选、简答</td><td>质押式短期借贷、TED利差、贴现率与等价收益率</td></tr><tr><td>债券市场</td><td>市政债券免税换算、欧洲债 vs 外国债</td><td>★★★★★</td><td>单选、计算</td><td><span class="math-inline" data-latex="r_t = r_m / (1-t)">r<sub>t</sub> = r<sub>m</sub> / (1-t)</span>、发行地货币 vs 第三方货币</td></tr><tr><td>权益证券</td><td>普通股 vs 优先股、除权除息基准价</td><td>★★★★★</td><td>单选、计算</td><td>剩余索取权、有限责任、<span class="math-inline" data-latex="(P_0 + k_p P_p - D)/(1+k_s+k_p)">(P<sub>0</sub> + k<sub>p</sub> P<sub>p</sub> - D)/(1+k<sub>s</sub>+k<sub>p</sub>)</span></td></tr><tr><td>市场指数</td><td>价格加权（除数调整）、市值加权、等权重</td><td>★★★★★</td><td>单选、计算</td><td>拆股调除数 <span class="math-inline" data-latex="d">d</span>、市值加权不受拆股影响</td></tr><tr><td>衍生工具</td><td>期权与期货损益及异同、可赎回/可转债</td><td>★★★★★</td><td>单选、简答、计算</td><td>权利 vs 义务、期权费、转换比率、转换溢价</td></tr></tbody></table></div>
 </article>
 </section>
 <section class="section" id="section-tab2">
@@ -124,25 +125,25 @@
 </ul>
 </ul>
 <h4>3. 国库券（T-bills）收益率报价与换算</h4>
-<p>国库券以低于面值的价格<strong>贴现发行</strong>，到期按面值 <span class="math-inline">F</span>（通常为 <span class="math-inline">$10,000</span>）兑付，常见三种收益率口径（设购买价为 <span class="math-inline">P</span>，距到期日天数为 <span class="math-inline">n</span>）：</p>
+<p>国库券以低于面值的价格<strong>贴现发行</strong>，到期按面值 <span class="math-inline" data-latex="F">F</span>（通常为 <span class="math-inline" data-latex="\$10,000">$10,000</span>）兑付，常见三种收益率口径（设购买价为 <span class="math-inline" data-latex="P">P</span>，距到期日天数为 <span class="math-inline" data-latex="n">n</span>）：</p>
 <ol>
-<li><strong>银行贴现收益率（Bank Discount Yield, <span class="math-inline">r<sub>BD</sub></span>）</strong>：以面值为分母、一年按 <strong>360 天</strong>计息：</li>
+<li><strong>银行贴现收益率（Bank Discount Yield, <span class="math-inline" data-latex="r_{BD}">r<sub>BD</sub></span>）</strong>：以面值为分母、一年按 <strong>360 天</strong>计息：</li>
 </ol>
-<div class="formula-box">r<sub>BD</sub> = (F - P) ÷ (F) × (360) ÷ (n)</div>
+<div class="formula-box" data-latex="r_{BD} = \frac{F - P}{F} \times \frac{360}{n}">r<sub>BD</sub> = (F - P) ÷ (F) × (360) ÷ (n)</div>
 <ol>
-<li><strong>债券等价收益率（Bond Equivalent Yield, <span class="math-inline">r<sub>BEY</sub></span>）</strong>：以实际投资额 <span class="math-inline">P</span> 为分母、一年按 <strong>365 天</strong>单利计息：</li>
+<li><strong>债券等价收益率（Bond Equivalent Yield, <span class="math-inline" data-latex="r_{BEY}">r<sub>BEY</sub></span>）</strong>：以实际投资额 <span class="math-inline" data-latex="P">P</span> 为分母、一年按 <strong>365 天</strong>单利计息：</li>
 </ol>
-<div class="formula-box">r<sub>BEY</sub> = (F - P) ÷ (P) × (365) ÷ (n)</div>
+<div class="formula-box" data-latex="r_{BEY} = \frac{F - P}{P} \times \frac{365}{n}">r<sub>BEY</sub> = (F - P) ÷ (P) × (365) ÷ (n)</div>
 <ol>
-<li><strong>有效年利率（Effective Annual Rate, <span class="math-inline">EAR</span>）</strong>：考虑复利效应：</li>
+<li><strong>有效年利率（Effective Annual Rate, <span class="math-inline" data-latex="EAR">EAR</span>）</strong>：考虑复利效应：</li>
 </ol>
-<div class="formula-box">EAR = ≤ft(1 + (F - P) ÷ (P)\right)<sup>(365) ÷ (n)</sup> - 1</div>
-<div class="callout tip"><p><strong>【随堂验算例题】</strong> 面值 <span class="math-inline">$10,000</span> 的 91 天期国库券售价 <span class="math-inline">$9,900</span>，则：</p>
+<div class="formula-box" data-latex="EAR = \left(1 + \frac{F - P}{P}\right)^{\frac{365}{n}} - 1">EAR = ≤ft(1 + (F - P) ÷ (P)\right)<sup>(365) ÷ (n)</sup> - 1</div>
+<div class="callout tip"><p><strong>【随堂验算例题】</strong> 面值 <span class="math-inline" data-latex="\$10,000">$10,000</span> 的 91 天期国库券售价 <span class="math-inline" data-latex="\$9,900">$9,900</span>，则：</p>
 <ul>
-<li>银行贴现率：<span class="math-inline">r<sub>BD</sub> = (10000 - 9900) ÷ (10000) × (360) ÷ (91) = 3.96%</span></li>
-<li>债券等价收益率：<span class="math-inline">r<sub>BEY</sub> = (10000 - 9900) ÷ (9900) × (365) ÷ (91) = 4.05%</span></li>
-<li>有效年利率：<span class="math-inline">EAR = ≤ft(1 + (100) ÷ (9900)\right)<sup>365/91</sup> - 1 = 4.11%</span></li>
-<li><strong>规律</strong>：同一张贴现国库券恒满足 <span class="math-inline">r<sub>BD</sub> &lt; r<sub>BEY</sub> &lt; EAR</span>。</li>
+<li>银行贴现率：<span class="math-inline" data-latex="r_{BD} = \frac{10000 - 9900}{10000} \times \frac{360}{91} = 3.96\%">r<sub>BD</sub> = (10000 - 9900) ÷ (10000) × (360) ÷ (91) = 3.96%</span></li>
+<li>债券等价收益率：<span class="math-inline" data-latex="r_{BEY} = \frac{10000 - 9900}{9900} \times \frac{365}{91} = 4.05\%">r<sub>BEY</sub> = (10000 - 9900) ÷ (9900) × (365) ÷ (91) = 4.05%</span></li>
+<li>有效年利率：<span class="math-inline" data-latex="EAR = \left(1 + \frac{100}{9900}\right)^{365/91} - 1 = 4.11\%">EAR = ≤ft(1 + (100) ÷ (9900)\right)<sup>365/91</sup> - 1 = 4.11%</span></li>
+<li><strong>规律</strong>：同一张贴现国库券恒满足 <span class="math-inline" data-latex="r_{BD} &lt; r_{BEY} &lt; EAR">r<sub>BD</sub> &lt; r<sub>BEY</sub> &lt; EAR</span>。</li>
 </ul></div>
 </article>
 <article class="card kp-card" data-stars="4">
@@ -186,29 +187,29 @@
 <li><strong>产业收益债券（Industrial Revenue Bonds）</strong>：地方政府代私营企业发行、用于地方产业建设的收益债券。</li>
 </ol>
 <h4>2. 等价应税收益率换算公式（必考计算！）</h4>
-<p>设投资者边际所得税税率为 <span class="math-inline">t</span>，应税债券税前收益率为 <span class="math-inline">r<sub>t</sub></span>，免税市政债券收益率为 <span class="math-inline">r<sub>m</sub></span>：</p>
+<p>设投资者边际所得税税率为 <span class="math-inline" data-latex="t">t</span>，应税债券税前收益率为 <span class="math-inline" data-latex="r_t">r<sub>t</sub></span>，免税市政债券收益率为 <span class="math-inline" data-latex="r_m">r<sub>m</sub></span>：</p>
 <ul>
 <li><strong>应税债券的税后收益率</strong>：</li>
 </ul>
-<div class="formula-box">r<sub>税后</sub> = r<sub>t</sub> (1 - t)</div>
+<div class="formula-box" data-latex="r_{\text{税后}} = r_t (1 - t)">r<sub>税后</sub> = r<sub>t</sub> (1 - t)</div>
 <ul>
 <li><strong>免税市政债券的等价应税收益率（Taxable Equivalent Yield, TEY）</strong>：</li>
 </ul>
-<div class="formula-box">r<sub>t</sub><sup>*</sup> = (r<sub>m</sub>) ÷ (1 - t)</div>
+<div class="formula-box" data-latex="r_t^* = \frac{r_m}{1 - t}">r<sub>t</sub><sup>*</sup> = (r<sub>m</sub>) ÷ (1 - t)</div>
 <ul>
-<li><strong>无差异（临界）边际税率 <span class="math-inline">t<sup>*</sup></span></strong>（令 <span class="math-inline">r<sub>t</sub>(1-t) = r<sub>m</sub></span>）：</li>
+<li><strong>无差异（临界）边际税率 <span class="math-inline" data-latex="t^*">t<sup>*</sup></span></strong>（令 <span class="math-inline" data-latex="r_t(1-t) = r_m">r<sub>t</sub>(1-t) = r<sub>m</sub></span>）：</li>
 </ul>
-<div class="formula-box">t<sup>*</sup> = 1 - (r<sub>m</sub>) ÷ (r<sub>t</sub>)</div>
+<div class="formula-box" data-latex="t^* = 1 - \frac{r_m}{r_t}">t<sup>*</sup> = 1 - (r<sub>m</sub>) ÷ (r<sub>t</sub>)</div>
 <div class="callout tip"><p><strong>决策准则</strong>：</p>
 <ul>
-<li>若投资者实际边际税率 <span class="math-inline">t &gt; t<sup>*</sup></span>（高税率人群），选<strong>免税市政债券</strong>更划算；</li>
-<li>若投资者实际边际税率 <span class="math-inline">t &lt; t<sup>*</sup></span>（低税率人群），选<strong>应税债券</strong>更划算。</li>
+<li>若投资者实际边际税率 <span class="math-inline" data-latex="t &gt; t^*">t &gt; t<sup>*</sup></span>（高税率人群），选<strong>免税市政债券</strong>更划算；</li>
+<li>若投资者实际边际税率 <span class="math-inline" data-latex="t &lt; t^*">t &lt; t<sup>*</sup></span>（低税率人群），选<strong>应税债券</strong>更划算。</li>
 </ul></div>
-<div class="callout term"><p><strong>【课件 P23 原题精解】</strong> 假设你的收入边际税率为 <span class="math-inline">28%</span>，面临收益率 <span class="math-inline">6%</span> 的应税债券与收益率 <span class="math-inline">4%</span> 的免税市政债券，应如何选择？与 <span class="math-inline">4%</span> 免税收益等价的应税收益率是多少？</p>
+<div class="callout term"><p><strong>【课件 P23 原题精解】</strong> 假设你的收入边际税率为 <span class="math-inline" data-latex="28\%">28%</span>，面临收益率 <span class="math-inline" data-latex="6\%">6%</span> 的应税债券与收益率 <span class="math-inline" data-latex="4\%">4%</span> 的免税市政债券，应如何选择？与 <span class="math-inline" data-latex="4\%">4%</span> 免税收益等价的应税收益率是多少？</p>
 <ul>
-<li><strong>方法一（税后口径对比）</strong>：应税债券税后收益率 <span class="math-inline">= 6% × (1 - 28%) = \mathbf{4.32%} &gt; 4%</span>，故选择<strong>应税债券</strong>。</li>
-<li><strong>方法二（税前等价口径对比）</strong>：市政债等价应税收益率 <span class="math-inline">= (4%) ÷ (1 - 28%) = \mathbf{5.56%} &lt; 6%</span>，故选择<strong>应税债券</strong>。</li>
-<li><strong>拓展（临界税率）</strong>：<span class="math-inline">t<sup>*</sup> = 1 - (4%) ÷ (6%) = \mathbf{33.33%}</span>。仅当税率高于 <span class="math-inline">33.33%</span> 时，该市政债券才优于应税债券。</li>
+<li><strong>方法一（税后口径对比）</strong>：应税债券税后收益率 <span class="math-inline" data-latex="= 6\% \times (1 - 28\%) = \mathbf{4.32\%} &gt; 4\%">= 6% × (1 - 28%) = \mathbf{4.32%} &gt; 4%</span>，故选择<strong>应税债券</strong>。</li>
+<li><strong>方法二（税前等价口径对比）</strong>：市政债等价应税收益率 <span class="math-inline" data-latex="= \frac{4\%}{1 - 28\%} = \mathbf{5.56\%} &lt; 6\%">= (4%) ÷ (1 - 28%) = \mathbf{5.56%} &lt; 6%</span>，故选择<strong>应税债券</strong>。</li>
+<li><strong>拓展（临界税率）</strong>：<span class="math-inline" data-latex="t^* = 1 - \frac{4\%}{6\%} = \mathbf{33.33\%}">t<sup>*</sup> = 1 - (4%) ÷ (6%) = \mathbf{33.33%}</span>。仅当税率高于 <span class="math-inline" data-latex="33.33\%">33.33%</span> 时，该市政债券才优于应税债券。</li>
 </ul></div>
 </article>
 <div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
@@ -232,18 +233,18 @@
 <li><strong>除息（Ex-Dividend）</strong>：因<strong>现金分红</strong>引起每股净资产减少，在除息日将股价向下调整剔除分红影响的行为。</li>
 <li><strong>除权（Ex-Rights）</strong>：因<strong>送股、转增股或配股</strong>导致总股本增加、每股净资产摊薄，在除权日剔除股本扩张影响的行为。</li>
 </ul>
-<p><strong>除权、除息基准价核心计算公式</strong>： <span class="math-inline">除权除息基准价 = (股权登记日收盘价 + 配股比例 × 配股价 - 每股所派现金) ÷ (1 + 送股比例 + 转增比例 + 配股比例)</span></p>
+<p><strong>除权、除息基准价核心计算公式</strong>： <span class="math-inline" data-latex="\text{除权除息基准价} = \frac{\text{股权登记日收盘价} + \text{配股比例} \times \text{配股价} - \text{每股所派现金}}{1 + \text{送股比例} + \text{转增比例} + \text{配股比例}}">除权除息基准价 = (股权登记日收盘价 + 配股比例 × 配股价 - 每股所派现金) ÷ (1 + 送股比例 + 转增比例 + 配股比例)</span></p>
 <div class="callout warn"><p><strong>易错避坑</strong>：</p>
 <ol>
 <li><strong>送股与转增股不改变股东投入成本</strong>，因此只增加分母股数（<code class="inline-code">送股比例 + 转增比例</code>），分子不加钱；<strong>配股需要股东按配股价掏钱认购</strong>，因此分子必须加上 <code class="inline-code">配股比例 × 配股价</code>，分母也要加上 <code class="inline-code">配股比例</code>！</li>
-<li>注意“<strong>10 派 5 送 1 配 2</strong>”是针对<strong>每 10 股</strong>而言，换算为每股时全部除以 10：每股派现 <span class="math-inline">D = 0.5</span> 元，送股比例 <span class="math-inline">k<sub>s</sub> = 0.1</span>，配股比例 <span class="math-inline">k<sub>p</sub> = 0.2</span>。</li>
+<li>注意“<strong>10 派 5 送 1 配 2</strong>”是针对<strong>每 10 股</strong>而言，换算为每股时全部除以 10：每股派现 <span class="math-inline" data-latex="D = 0.5">D = 0.5</span> 元，送股比例 <span class="math-inline" data-latex="k_s = 0.1">k<sub>s</sub> = 0.1</span>，配股比例 <span class="math-inline" data-latex="k_p = 0.2">k<sub>p</sub> = 0.2</span>。</li>
 </ol></div>
 <div class="callout exam"><p><strong>【课件 P36 原题精解】</strong> 某上市公司今年分配方案为“10 派 5 送 1 配 2”，股权登记日收盘价为 15 元/股，配股价为 10 元/股，求除权除息后的基准价。</p>
 <ul>
-<li>每股现金分红 <span class="math-inline">D = 5 / 10 = 0.5</span> 元；送股比例 <span class="math-inline">k<sub>s</sub> = 1 / 10 = 0.1</span>；配股比例 <span class="math-inline">k<sub>p</sub> = 2 / 10 = 0.2</span>。</li>
+<li>每股现金分红 <span class="math-inline" data-latex="D = 5 / 10 = 0.5">D = 5 / 10 = 0.5</span> 元；送股比例 <span class="math-inline" data-latex="k_s = 1 / 10 = 0.1">k<sub>s</sub> = 1 / 10 = 0.1</span>；配股比例 <span class="math-inline" data-latex="k_p = 2 / 10 = 0.2">k<sub>p</sub> = 2 / 10 = 0.2</span>。</li>
 <li>代入公式：</li>
 </ul>
-<div class="formula-box">除权除息基准价 = (15 + 0.2 × 10 - 0.5) ÷ (1 + 0.1 + 0.2) = (16.5) ÷ (1.3) ≈ \mathbf{12.69  元/股}</div></div>
+<div class="formula-box" data-latex="\text{除权除息基准价} = \frac{15 + 0.2 \times 10 - 0.5}{1 + 0.1 + 0.2} = \frac{16.5}{1.3} \approx \mathbf{12.69 \text{ 元/股}}">除权除息基准价 = (15 + 0.2 × 10 - 0.5) ÷ (1 + 0.1 + 0.2) = (16.5) ÷ (1.3) ≈ \mathbf{12.69  元/股}</div></div>
 </article>
 <article class="card kp-card" data-stars="5">
   <div class="card-header">
@@ -252,50 +253,50 @@
   </div>
   <p><strong>股票市场指数（Stock Market Indexes）</strong>用于衡量股票市场整体表现，具有三大用途：（1）<strong>跟踪市场平均收益</strong>；（2）<strong>比较投资管理人绩效（业绩基准）</strong>；（3）<strong>作为衍生证券（如股指期货、股指期权）的标的资产</strong>。构建和使用指数需关注三要素：<strong>代表性（Representative）</strong>、<strong>覆盖面（Broad or Narrow）</strong>、<strong>编制加权方法（How it is constructed）</strong>。</p>
 <h4>1. 三大指数编制方法深度对比</h4>
-<div class="table-wrap"><table><thead><tr><th>编制方法</th><th>代表指数</th><th>投资组合对应含义</th><th>计算公式</th><th>股票拆分的影响</th></tr></thead><tbody><tr><td><strong>价格加权指数（Price-Weighted）</strong></td><td><strong>道琼斯工业平均指数（DJIA，30只蓝筹股）</strong>、日经 225</td><td>每只成分股<strong>各买 1 股</strong>所构成组合的收益</td><td><span class="math-inline">I<sub>t</sub> = \frac{Σ<sub>i=1</sub><sup>n</sup> P<sub>it</sub>}{d}</span></td><td><strong>受拆股影响！</strong> 拆股使高价股权重下降，<strong>必须调低除数 <span class="math-inline">d</span></strong> 以保持指数连续性</td></tr><tr><td><strong>市值加权指数（Market-Value-Weighted）</strong></td><td><strong>标准普尔 500（S&amp;P 500）</strong>、NYSE 综指、NASDAQ 综指、恒生指数、<strong>上证综指、深证成指、沪深 300</strong></td><td>按各股票<strong>市值比例</strong>投资所构成组合的收益</td><td><span class="math-inline">I<sub>t</sub> = \frac{Σ<sub>i=1</sub><sup>n</sup> P<sub>it</sub> Q<sub>it</sub>}{Σ<sub>i=1</sub><sup>n</sup> P<sub>i0</sub> Q<sub>i0</sub>} × I<sub>0</sub></span></td><td><strong>不受拆股影响！</strong> 拆股后价格减半但股数翻倍，单只股票市值 <span class="math-inline">P × Q</span> 恒定不变</td></tr><tr><td><strong>等权重指数（Equally-Weighted）</strong></td><td>价值线指数（Value Line）等</td><td>每只成分股投入<strong>相等金额</strong>所构成组合的收益</td><td><span class="math-inline">r<sub>EW</sub> = (1) ÷ (n) Σ<sub>i=1</sub><sup>n</sup> \frac{P<sub>i1</sub> - P<sub>i0</sub>}{P<sub>i0</sub>}</span></td><td>不受拆股影响，但每期需动态再平衡</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>编制方法</th><th>代表指数</th><th>投资组合对应含义</th><th>计算公式</th><th>股票拆分的影响</th></tr></thead><tbody><tr><td><strong>价格加权指数（Price-Weighted）</strong></td><td><strong>道琼斯工业平均指数（DJIA，30只蓝筹股）</strong>、日经 225</td><td>每只成分股<strong>各买 1 股</strong>所构成组合的收益</td><td><span class="math-inline" data-latex="I_t = \frac{\sum_{i=1}^{n} P_{it}}{d}">I<sub>t</sub> = \frac{Σ<sub>i=1</sub><sup>n</sup> P<sub>it</sub>}{d}</span></td><td><strong>受拆股影响！</strong> 拆股使高价股权重下降，<strong>必须调低除数 <span class="math-inline" data-latex="d">d</span></strong> 以保持指数连续性</td></tr><tr><td><strong>市值加权指数（Market-Value-Weighted）</strong></td><td><strong>标准普尔 500（S&amp;P 500）</strong>、NYSE 综指、NASDAQ 综指、恒生指数、<strong>上证综指、深证成指、沪深 300</strong></td><td>按各股票<strong>市值比例</strong>投资所构成组合的收益</td><td><span class="math-inline" data-latex="I_t = \frac{\sum_{i=1}^{n} P_{it} Q_{it}}{\sum_{i=1}^{n} P_{i0} Q_{i0}} \times I_0">I<sub>t</sub> = \frac{Σ<sub>i=1</sub><sup>n</sup> P<sub>it</sub> Q<sub>it</sub>}{Σ<sub>i=1</sub><sup>n</sup> P<sub>i0</sub> Q<sub>i0</sub>} × I<sub>0</sub></span></td><td><strong>不受拆股影响！</strong> 拆股后价格减半但股数翻倍，单只股票市值 <span class="math-inline" data-latex="P \times Q">P × Q</span> 恒定不变</td></tr><tr><td><strong>等权重指数（Equally-Weighted）</strong></td><td>价值线指数（Value Line）等</td><td>每只成分股投入<strong>相等金额</strong>所构成组合的收益</td><td><span class="math-inline" data-latex="r_{EW} = \frac{1}{n} \sum_{i=1}^{n} \frac{P_{i1} - P_{i0}}{P_{i0}}">r<sub>EW</sub> = (1) ÷ (n) Σ<sub>i=1</sub><sup>n</sup> \frac{P<sub>i1</sub> - P<sub>i0</sub>}{P<sub>i0</sub>}</span></td><td>不受拆股影响，但每期需动态再平衡</td></tr></tbody></table></div>
 <h4>2. 道琼斯价格加权指数的除数（Divisor）调整机制</h4>
-<p>当成分股发生<strong>股票拆分（Stock Split）</strong>、<strong>支付股票股利</strong>或<strong>成分股替换</strong>时，价格加权指数的总股价会突然跳变。为保证指数在事件发生瞬间<strong>数值保持连续不变</strong>，必须重新求解新的除数 <span class="math-inline">d<sub>新</sub></span>：</p>
-<div class="formula-box">\frac{Σ P<sub>调整后价格</sub>}{d<sub>新</sub>} = 调整前指数值  I<sub>旧</sub> \implies d<sub>新</sub> = \frac{Σ P<sub>调整后价格</sub>}{I<sub>旧</sub>}</div>
-<div class="callout tip"><p><strong>【课件 P45 &amp; P47 经典案例】</strong> 市场仅有 ABC（<span class="math-inline">P<sub>0</sub>=25, P<sub>1</sub>=30, Q=20</span>）和 XYZ（<span class="math-inline">P<sub>0</sub>=100, P<sub>1</sub>=90, Q=1</span>）两只股票：</p>
+<p>当成分股发生<strong>股票拆分（Stock Split）</strong>、<strong>支付股票股利</strong>或<strong>成分股替换</strong>时，价格加权指数的总股价会突然跳变。为保证指数在事件发生瞬间<strong>数值保持连续不变</strong>，必须重新求解新的除数 <span class="math-inline" data-latex="d_{\text{新}}">d<sub>新</sub></span>：</p>
+<div class="formula-box" data-latex="\frac{\sum P_{\text{调整后价格}}}{d_{\text{新}}} = \text{调整前指数值 } I_{\text{旧}} \implies d_{\text{新}} = \frac{\sum P_{\text{调整后价格}}}{I_{\text{旧}}}">\frac{Σ P<sub>调整后价格</sub>}{d<sub>新</sub>} = 调整前指数值  I<sub>旧</sub> \implies d<sub>新</sub> = \frac{Σ P<sub>调整后价格</sub>}{I<sub>旧</sub>}</div>
+<div class="callout tip"><p><strong>【课件 P45 &amp; P47 经典案例】</strong> 市场仅有 ABC（<span class="math-inline" data-latex="P_0=25, P_1=30, Q=20">P<sub>0</sub>=25, P<sub>1</sub>=30, Q=20</span>）和 XYZ（<span class="math-inline" data-latex="P_0=100, P_1=90, Q=1">P<sub>0</sub>=100, P<sub>1</sub>=90, Q=1</span>）两只股票：</p>
 <ul>
-<li><strong>未拆股时</strong>：价格加权 <span class="math-inline">I<sub>0</sub> = (25+100)/2 = 62.5</span>，<span class="math-inline">I<sub>1</sub> = (30+90)/2 = 60</span>，收益率 <span class="math-inline">= 60/62.5 - 1 = \mathbf{-4%}</span>（高价股 XYZ 下跌主导了指数下跌）。</li>
-<li><strong>若 XYZ 期初 1 拆 2</strong>（<span class="math-inline">P<sub>0</sub>'=50, P<sub>1</sub>'=45, Q'=2</span>）：</li>
+<li><strong>未拆股时</strong>：价格加权 <span class="math-inline" data-latex="I_0 = (25+100)/2 = 62.5">I<sub>0</sub> = (25+100)/2 = 62.5</span>，<span class="math-inline" data-latex="I_1 = (30+90)/2 = 60">I<sub>1</sub> = (30+90)/2 = 60</span>，收益率 <span class="math-inline" data-latex="= 60/62.5 - 1 = \mathbf{-4\%}">= 60/62.5 - 1 = \mathbf{-4%}</span>（高价股 XYZ 下跌主导了指数下跌）。</li>
+<li><strong>若 XYZ 期初 1 拆 2</strong>（<span class="math-inline" data-latex="P_0&#x27;=50, P_1&#x27;=45, Q&#x27;=2">P<sub>0</sub>'=50, P<sub>1</sub>'=45, Q'=2</span>）：</li>
 <ol>
-<li>调整除数：<span class="math-inline">(25 + 50) / d<sub>新</sub> = 62.5 \implies d<sub>新</sub> = 75 / 62.5 = \mathbf{1.2}</span>；</li>
-<li>期末指数：<span class="math-inline">I<sub>1</sub>' = (30 + 45) / 1.2 = \mathbf{62.5}</span>，收益率变为 <strong><span class="math-inline">0%</span></strong>！</li>
+<li>调整除数：<span class="math-inline" data-latex="(25 + 50) / d_{\text{新}} = 62.5 \implies d_{\text{新}} = 75 / 62.5 = \mathbf{1.2}">(25 + 50) / d<sub>新</sub> = 62.5 \implies d<sub>新</sub> = 75 / 62.5 = \mathbf{1.2}</span>；</li>
+<li>期末指数：<span class="math-inline" data-latex="I_1&#x27; = (30 + 45) / 1.2 = \mathbf{62.5}">I<sub>1</sub>' = (30 + 45) / 1.2 = \mathbf{62.5}</span>，收益率变为 <strong><span class="math-inline" data-latex="0\%">0%</span></strong>！</li>
 </ol>
-<li><strong>核心洞察</strong>：拆股使表现较差的高价股 XYZ 在价格加权指数中的相对权重下降，导致指数收益率从 <span class="math-inline">-4%</span> 莫名变为 <span class="math-inline">0%</span>——这暴露了价格加权指数<strong>权重由股价高低决定而具有随意性</strong>的缺陷；反观市值加权指数，拆股前后总市值均由 600 升至 690，指数均为 <span class="math-inline">690/600 × 100 = \mathbf{115}</span>（收益率恒为 <span class="math-inline">+15%</span>），完全不受拆股干扰。</li>
+<li><strong>核心洞察</strong>：拆股使表现较差的高价股 XYZ 在价格加权指数中的相对权重下降，导致指数收益率从 <span class="math-inline" data-latex="-4\%">-4%</span> 莫名变为 <span class="math-inline" data-latex="0\%">0%</span>——这暴露了价格加权指数<strong>权重由股价高低决定而具有随意性</strong>的缺陷；反观市值加权指数，拆股前后总市值均由 600 升至 690，指数均为 <span class="math-inline" data-latex="690/600 \times 100 = \mathbf{115}">690/600 × 100 = \mathbf{115}</span>（收益率恒为 <span class="math-inline" data-latex="+15\%">+15%</span>），完全不受拆股干扰。</li>
 </ul></div>
 <h4>3. 课件 P52 三股票两阶段综合例题（完整验算解答）</h4>
 <div class="callout tip"><p><strong>题目数据</strong>：</p>
-<div class="table-wrap"><table><thead><tr><th>股票</th><th><span class="math-inline">P<sub>0</sub></span></th><th><span class="math-inline">Q<sub>0</sub></span></th><th><span class="math-inline">P<sub>1</sub></span></th><th><span class="math-inline">Q<sub>1</sub></span></th><th><span class="math-inline">P<sub>2</sub></span></th><th><span class="math-inline">Q<sub>2</sub></span></th></tr></thead><tbody><tr><td>Stock A</td><td>90</td><td>100</td><td>95</td><td>100</td><td>95</td><td>100</td></tr><tr><td>Stock B</td><td>50</td><td>200</td><td>45</td><td>200</td><td>45</td><td>200</td></tr><tr><td>Stock C</td><td>100</td><td>200</td><td>110</td><td>200</td><td>55</td><td>400</td></tr></tbody></table></div>
-<p><strong>问题 1：计算第一阶段（<span class="math-inline">t=0 → t=1</span>）三种指数的收益率</strong></p>
+<div class="table-wrap"><table><thead><tr><th>股票</th><th><span class="math-inline" data-latex="P_0">P<sub>0</sub></span></th><th><span class="math-inline" data-latex="Q_0">Q<sub>0</sub></span></th><th><span class="math-inline" data-latex="P_1">P<sub>1</sub></span></th><th><span class="math-inline" data-latex="Q_1">Q<sub>1</sub></span></th><th><span class="math-inline" data-latex="P_2">P<sub>2</sub></span></th><th><span class="math-inline" data-latex="Q_2">Q<sub>2</sub></span></th></tr></thead><tbody><tr><td>Stock A</td><td>90</td><td>100</td><td>95</td><td>100</td><td>95</td><td>100</td></tr><tr><td>Stock B</td><td>50</td><td>200</td><td>45</td><td>200</td><td>45</td><td>200</td></tr><tr><td>Stock C</td><td>100</td><td>200</td><td>110</td><td>200</td><td>55</td><td>400</td></tr></tbody></table></div>
+<p><strong>问题 1：计算第一阶段（<span class="math-inline" data-latex="t=0 \to t=1">t=0 → t=1</span>）三种指数的收益率</strong></p>
 <ol>
 <li><strong>价格加权指数</strong>：</li>
 <ul>
-<li><span class="math-inline">I<sub>0</sub> = (90 + 50 + 100) / 3 = 80.00</span>；<span class="math-inline">I<sub>1</sub> = (95 + 45 + 110) / 3 = 83.3333</span></li>
-<li>收益率：<span class="math-inline">r<sub>PW,1</sub> = (83.3333 - 80) ÷ (80) = \mathbf{4.17%}</span></li>
+<li><span class="math-inline" data-latex="I_0 = (90 + 50 + 100) / 3 = 80.00">I<sub>0</sub> = (90 + 50 + 100) / 3 = 80.00</span>；<span class="math-inline" data-latex="I_1 = (95 + 45 + 110) / 3 = 83.3333">I<sub>1</sub> = (95 + 45 + 110) / 3 = 83.3333</span></li>
+<li>收益率：<span class="math-inline" data-latex="r_{PW,1} = \frac{83.3333 - 80}{80} = \mathbf{4.17\%}">r<sub>PW,1</sub> = (83.3333 - 80) ÷ (80) = \mathbf{4.17%}</span></li>
 </ul>
 <li><strong>市值加权指数</strong>：</li>
 <ul>
-<li><span class="math-inline">MV<sub>0</sub> = 90× 100 + 50× 200 + 100× 200 = 9000 + 10000 + 20000 = 39,000</span></li>
-<li><span class="math-inline">MV<sub>1</sub> = 95× 100 + 45× 200 + 110× 200 = 9500 + 9000 + 22000 = 40,500</span></li>
-<li>收益率：<span class="math-inline">r<sub>MV,1</sub> = (40500 - 39000) ÷ (39000) = \mathbf{3.85%}</span></li>
+<li><span class="math-inline" data-latex="MV_0 = 90\times 100 + 50\times 200 + 100\times 200 = 9000 + 10000 + 20000 = 39,000">MV<sub>0</sub> = 90× 100 + 50× 200 + 100× 200 = 9000 + 10000 + 20000 = 39,000</span></li>
+<li><span class="math-inline" data-latex="MV_1 = 95\times 100 + 45\times 200 + 110\times 200 = 9500 + 9000 + 22000 = 40,500">MV<sub>1</sub> = 95× 100 + 45× 200 + 110× 200 = 9500 + 9000 + 22000 = 40,500</span></li>
+<li>收益率：<span class="math-inline" data-latex="r_{MV,1} = \frac{40500 - 39000}{39000} = \mathbf{3.85\%}">r<sub>MV,1</sub> = (40500 - 39000) ÷ (39000) = \mathbf{3.85%}</span></li>
 </ul>
 <li><strong>等权重指数</strong>：</li>
 <ul>
-<li>各股收益率：<span class="math-inline">r<sub>A</sub> = (95-90) ÷ (90) = +5.56%</span>，<span class="math-inline">r<sub>B</sub> = (45-50) ÷ (50) = -10.00%</span>，<span class="math-inline">r<sub>C</sub> = (110-100) ÷ (100) = +10.00%</span></li>
-<li>等权重收益率：<span class="math-inline">r<sub>EW,1</sub> = (5.56% - 10.00% + 10.00%) ÷ (3) = \mathbf{1.85%}</span></li>
+<li>各股收益率：<span class="math-inline" data-latex="r_A = \frac{95-90}{90} = +5.56\%">r<sub>A</sub> = (95-90) ÷ (90) = +5.56%</span>，<span class="math-inline" data-latex="r_B = \frac{45-50}{50} = -10.00\%">r<sub>B</sub> = (45-50) ÷ (50) = -10.00%</span>，<span class="math-inline" data-latex="r_C = \frac{110-100}{100} = +10.00\%">r<sub>C</sub> = (110-100) ÷ (100) = +10.00%</span></li>
+<li>等权重收益率：<span class="math-inline" data-latex="r_{EW,1} = \frac{5.56\% - 10.00\% + 10.00\%}{3} = \mathbf{1.85\%}">r<sub>EW,1</sub> = (5.56% - 10.00% + 10.00%) ÷ (3) = \mathbf{1.85%}</span></li>
 </ul>
 </ol>
-<p><strong>问题 2：计算第二阶段（<span class="math-inline">t=1 → t=2</span>）的调整除数与收益率</strong></p>
+<p><strong>问题 2：计算第二阶段（<span class="math-inline" data-latex="t=1 \to t=2">t=1 → t=2</span>）的调整除数与收益率</strong></p>
 <ul>
-<li>观察数据：<span class="math-inline">t=1</span> 到 <span class="math-inline">t=2</span> 期间，Stock C 发生 <strong>1 拆 2</strong>（股价从 110 变为 55，股数从 200 变为 400），且 A、B、C 三只股票实际均无涨跌。</li>
-<li><strong>新除数计算</strong>：令拆股瞬间指数等于 <span class="math-inline">I<sub>1</sub> = 250/3 ≈ 83.3333</span>：<br><span class="math-inline">d<sub>新</sub> = (95 + 45 + 55) ÷ (250/3) = (195 × 3) ÷ (250) = \mathbf{2.34}</span></li>
+<li>观察数据：<span class="math-inline" data-latex="t=1">t=1</span> 到 <span class="math-inline" data-latex="t=2">t=2</span> 期间，Stock C 发生 <strong>1 拆 2</strong>（股价从 110 变为 55，股数从 200 变为 400），且 A、B、C 三只股票实际均无涨跌。</li>
+<li><strong>新除数计算</strong>：令拆股瞬间指数等于 <span class="math-inline" data-latex="I_1 = 250/3 \approx 83.3333">I<sub>1</sub> = 250/3 ≈ 83.3333</span>：<br><span class="math-inline" data-latex="d_{\text{新}} = \frac{95 + 45 + 55}{250/3} = \frac{195 \times 3}{250} = \mathbf{2.34}">d<sub>新</sub> = (95 + 45 + 55) ÷ (250/3) = (195 × 3) ÷ (250) = \mathbf{2.34}</span></li>
 <li><strong>第二阶段收益率</strong>：</li>
 <ul>
-<li>价格加权：<span class="math-inline">I<sub>2</sub> = (95 + 45 + 55) / 2.34 = 83.3333 \implies r<sub>PW,2</sub> = \mathbf{0%}</span></li>
-<li>市值加权：<span class="math-inline">MV<sub>2</sub> = 95× 100 + 45× 200 + 55× 400 = 40,500 \implies r<sub>MV,2</sub> = \mathbf{0%}</span></li>
+<li>价格加权：<span class="math-inline" data-latex="I_2 = (95 + 45 + 55) / 2.34 = 83.3333 \implies r_{PW,2} = \mathbf{0\%}">I<sub>2</sub> = (95 + 45 + 55) / 2.34 = 83.3333 \implies r<sub>PW,2</sub> = \mathbf{0%}</span></li>
+<li>市值加权：<span class="math-inline" data-latex="MV_2 = 95\times 100 + 45\times 200 + 55\times 400 = 40,500 \implies r_{MV,2} = \mathbf{0\%}">MV<sub>2</sub> = 95× 100 + 45× 200 + 55× 400 = 40,500 \implies r<sub>MV,2</sub> = \mathbf{0%}</span></li>
 </ul>
 </ul></div>
 <h4>4. 中国股市主要指数对比（课件 P55 思考题）</h4>
@@ -317,37 +318,37 @@
   </div>
   <p><strong>原生证券（Primitive Security）</strong>的收益仅取决于发行人的财务状况（如<em>股票、债券</em>）；<strong>衍生证券（Derivative Securities）</strong>又称<strong>或有权益（Contingent Claims）</strong>，其收益取决于其他标的资产（商品、股票、债券、指数等）的价格。</p>
 <h4>1. 期权（Options）核心要素与分类</h4>
-<p>期权赋予持有人在到期日当天或之前，以约定价格（<strong>行权价 / 执行价格 <span class="math-inline">X</span></strong>）买入或卖出某项标的资产的<strong>权利（非义务）</strong>。购买该权利需支付<strong>期权费（Premium / Price）</strong>。</p>
+<p>期权赋予持有人在到期日当天或之前，以约定价格（<strong>行权价 / 执行价格 <span class="math-inline" data-latex="X">X</span></strong>）买入或卖出某项标的资产的<strong>权利（非义务）</strong>。购买该权利需支付<strong>期权费（Premium / Price）</strong>。</p>
 <ul>
 <li><strong>按权利方向分类</strong>：</li>
 <ul>
-<li><strong>看涨期权（Call Option）</strong>：赋予持有人以行权价 <span class="math-inline">X</span> <strong>买入</strong>标的资产的权利。</li>
-<li><strong>看跌期权（Put Option）</strong>：赋予持有人以行权价 <span class="math-inline">X</span> <strong>卖出</strong>标的资产的权利。</li>
+<li><strong>看涨期权（Call Option）</strong>：赋予持有人以行权价 <span class="math-inline" data-latex="X">X</span> <strong>买入</strong>标的资产的权利。</li>
+<li><strong>看跌期权（Put Option）</strong>：赋予持有人以行权价 <span class="math-inline" data-latex="X">X</span> <strong>卖出</strong>标的资产的权利。</li>
 </ul>
 <li><strong>按行权时间分类（高频单选！）</strong>：</li>
 <ul>
-<li><strong>美式期权（American Option）</strong>：在<strong>到期日及之前的任何时间</strong>都可以行权（灵活性高，同条件下价格 <span class="math-inline">≥</span> 欧式期权）。</li>
+<li><strong>美式期权（American Option）</strong>：在<strong>到期日及之前的任何时间</strong>都可以行权（灵活性高，同条件下价格 <span class="math-inline" data-latex="\ge">≥</span> 欧式期权）。</li>
 <li><strong>欧式期权（European Option）</strong>：<strong>只能在到期日当天</strong>行权。</li>
 <li><strong>百慕大期权（Bermuda Option）</strong>：只能在到期日前<strong>规定的一系列特定时间点</strong>行权。</li>
 </ul>
 </ul>
 <h4>2. 期权价格构成与价值状态</h4>
-<div class="formula-box">期权价格（Premium） = 内在价值（Intrinsic Value） + 时间价值（Time Value）</div>
+<div class="formula-box" data-latex="\text{期权价格（Premium）} = \text{内在价值（Intrinsic Value）} + \text{时间价值（Time Value）}">期权价格（Premium） = 内在价值（Intrinsic Value） + 时间价值（Time Value）</div>
 <ul>
 <li><strong>内在价值</strong>：立即履行期权合约可获得的利润（最低为 0）。</li>
 <li><strong>时间价值（外在价值）</strong>：期权价格超出内在价值的部分，反映到期前标的资产价格向有利方向波动的期望，<strong>到期日当天时间价值归零</strong>。</li>
 </ul>
-<div class="table-wrap"><table><thead><tr><th>价值状态</th><th>含义</th><th>看涨期权（Call）判定</th><th>看跌期权（Put）判定</th><th>内在价值</th></tr></thead><tbody><tr><td><strong>实值（In the Money, ITM）</strong></td><td>立即行权可获利</td><td><span class="math-inline">S &gt; X</span></td><td><span class="math-inline">S &lt; X</span></td><td><span class="math-inline">&gt; 0</span></td></tr><tr><td><strong>平价（At the Money, ATM）</strong></td><td>标的价等于行权价</td><td><span class="math-inline">S = X</span></td><td><span class="math-inline">S = X</span></td><td><span class="math-inline">= 0</span></td></tr><tr><td><strong>虚值（Out of the Money, OTM）</strong></td><td>立即行权会亏损（不行权）</td><td><span class="math-inline">S &lt; X</span></td><td><span class="math-inline">S &gt; X</span></td><td><span class="math-inline">= 0</span></td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>价值状态</th><th>含义</th><th>看涨期权（Call）判定</th><th>看跌期权（Put）判定</th><th>内在价值</th></tr></thead><tbody><tr><td><strong>实值（In the Money, ITM）</strong></td><td>立即行权可获利</td><td><span class="math-inline" data-latex="S &gt; X">S &gt; X</span></td><td><span class="math-inline" data-latex="S &lt; X">S &lt; X</span></td><td><span class="math-inline" data-latex="&gt; 0">&gt; 0</span></td></tr><tr><td><strong>平价（At the Money, ATM）</strong></td><td>标的价等于行权价</td><td><span class="math-inline" data-latex="S = X">S = X</span></td><td><span class="math-inline" data-latex="S = X">S = X</span></td><td><span class="math-inline" data-latex="= 0">= 0</span></td></tr><tr><td><strong>虚值（Out of the Money, OTM）</strong></td><td>立即行权会亏损（不行权）</td><td><span class="math-inline" data-latex="S &lt; X">S &lt; X</span></td><td><span class="math-inline" data-latex="S &gt; X">S &gt; X</span></td><td><span class="math-inline" data-latex="= 0">= 0</span></td></tr></tbody></table></div>
 <h4>3. 期权买卖四方到期收益（Payoff）与利润（Profit）汇总</h4>
-<p>设到期日标的资产价格为 <span class="math-inline">S<sub>T</sub></span>，行权价为 <span class="math-inline">X</span>，看涨期权费为 <span class="math-inline">c</span>，看跌期权费为 <span class="math-inline">p</span>：</p>
-<div class="table-wrap"><table><thead><tr><th>头寸角色</th><th>到期收益（Payoff）</th><th>到期净利（Profit）</th><th>最大盈利 / 最大亏损</th><th>盈亏平衡点</th></tr></thead><tbody><tr><td><strong>看涨期权买方（Long Call）</strong></td><td><span class="math-inline">\max(S<sub>T</sub> - X, 0)</span></td><td><span class="math-inline">\max(S<sub>T</sub> - X, 0) - c</span></td><td>盈利<strong>无限</strong> / 亏损限于 <strong><span class="math-inline">c</span></strong></td><td><span class="math-inline">X + c</span></td></tr><tr><td><strong>看涨期权卖方（Short Call）</strong></td><td><span class="math-inline">-\max(S<sub>T</sub> - X, 0)</span></td><td><span class="math-inline">c - \max(S<sub>T</sub> - X, 0)</span></td><td>盈利限于 <strong><span class="math-inline">c</span></strong> / 亏损<strong>无限</strong></td><td><span class="math-inline">X + c</span></td></tr><tr><td><strong>看跌期权买方（Long Put）</strong></td><td><span class="math-inline">\max(X - S<sub>T</sub>, 0)</span></td><td><span class="math-inline">\max(X - S<sub>T</sub>, 0) - p</span></td><td>盈利限于 <span class="math-inline">X - p</span> / 亏损限于 <strong><span class="math-inline">p</span></strong></td><td><span class="math-inline">X - p</span></td></tr><tr><td><strong>看跌期权卖方（Short Put）</strong></td><td><span class="math-inline">-\max(X - S<sub>T</sub>, 0)</span></td><td><span class="math-inline">p - \max(X - S<sub>T</sub>, 0)</span></td><td>盈利限于 <strong><span class="math-inline">p</span></strong> / 亏损限于 <span class="math-inline">X - p</span></td><td><span class="math-inline">X - p</span></td></tr></tbody></table></div>
-<div class="callout warn"><p><strong>【课件 P65 原题精解】</strong> XYZ 股票看涨期权，行权价 <span class="math-inline">X = $48</span>，3 个月到期，期权费 <span class="math-inline">c = $3</span>。求买方在以下到期股价下的净利润：</p>
+<p>设到期日标的资产价格为 <span class="math-inline" data-latex="S_T">S<sub>T</sub></span>，行权价为 <span class="math-inline" data-latex="X">X</span>，看涨期权费为 <span class="math-inline" data-latex="c">c</span>，看跌期权费为 <span class="math-inline" data-latex="p">p</span>：</p>
+<div class="table-wrap"><table><thead><tr><th>头寸角色</th><th>到期收益（Payoff）</th><th>到期净利（Profit）</th><th>最大盈利 / 最大亏损</th><th>盈亏平衡点</th></tr></thead><tbody><tr><td><strong>看涨期权买方（Long Call）</strong></td><td><span class="math-inline" data-latex="\max(S_T - X, 0)">\max(S<sub>T</sub> - X, 0)</span></td><td><span class="math-inline" data-latex="\max(S_T - X, 0) - c">\max(S<sub>T</sub> - X, 0) - c</span></td><td>盈利<strong>无限</strong> / 亏损限于 <strong><span class="math-inline" data-latex="c">c</span></strong></td><td><span class="math-inline" data-latex="X + c">X + c</span></td></tr><tr><td><strong>看涨期权卖方（Short Call）</strong></td><td><span class="math-inline" data-latex="-\max(S_T - X, 0)">-\max(S<sub>T</sub> - X, 0)</span></td><td><span class="math-inline" data-latex="c - \max(S_T - X, 0)">c - \max(S<sub>T</sub> - X, 0)</span></td><td>盈利限于 <strong><span class="math-inline" data-latex="c">c</span></strong> / 亏损<strong>无限</strong></td><td><span class="math-inline" data-latex="X + c">X + c</span></td></tr><tr><td><strong>看跌期权买方（Long Put）</strong></td><td><span class="math-inline" data-latex="\max(X - S_T, 0)">\max(X - S<sub>T</sub>, 0)</span></td><td><span class="math-inline" data-latex="\max(X - S_T, 0) - p">\max(X - S<sub>T</sub>, 0) - p</span></td><td>盈利限于 <span class="math-inline" data-latex="X - p">X - p</span> / 亏损限于 <strong><span class="math-inline" data-latex="p">p</span></strong></td><td><span class="math-inline" data-latex="X - p">X - p</span></td></tr><tr><td><strong>看跌期权卖方（Short Put）</strong></td><td><span class="math-inline" data-latex="-\max(X - S_T, 0)">-\max(X - S<sub>T</sub>, 0)</span></td><td><span class="math-inline" data-latex="p - \max(X - S_T, 0)">p - \max(X - S<sub>T</sub>, 0)</span></td><td>盈利限于 <strong><span class="math-inline" data-latex="p">p</span></strong> / 亏损限于 <span class="math-inline" data-latex="X - p">X - p</span></td><td><span class="math-inline" data-latex="X - p">X - p</span></td></tr></tbody></table></div>
+<div class="callout warn"><p><strong>【课件 P65 原题精解】</strong> XYZ 股票看涨期权，行权价 <span class="math-inline" data-latex="X = \$48">X = $48</span>，3 个月到期，期权费 <span class="math-inline" data-latex="c = \$3">c = $3</span>。求买方在以下到期股价下的净利润：</p>
 <ul>
-<li><span class="math-inline">S<sub>T</sub> = $40</span>：放弃行权，利润 <span class="math-inline">= 0 - 3 = \mathbf{-$3}</span>；</li>
-<li><span class="math-inline">S<sub>T</sub> = $45</span>：放弃行权，利润 <span class="math-inline">= 0 - 3 = \mathbf{-$3}</span>；</li>
-<li><span class="math-inline">S<sub>T</sub> = $50</span>：<strong>选择行权</strong>（尽管总利润为负，但行权收益 <span class="math-inline">50-48=2</span> 可弥补部分期权费！），利润 <span class="math-inline">= (50 - 48) - 3 = \mathbf{-$1}</span>；</li>
-<li><span class="math-inline">S<sub>T</sub> = $55</span>：选择行权，利润 <span class="math-inline">= (55 - 48) - 3 = \mathbf{+$4}</span>。</li>
-<li><strong>易错点</strong>：当 <span class="math-inline">X &lt; S<sub>T</sub> &lt; X + c</span>（如 <span class="math-inline">S<sub>T</sub>=50</span>）时，买方<strong>仍然应当行权</strong>，因为行权可减少损失（亏 1 元优于不行权亏 3 元）。</li>
+<li><span class="math-inline" data-latex="S_T = \$40">S<sub>T</sub> = $40</span>：放弃行权，利润 <span class="math-inline" data-latex="= 0 - 3 = \mathbf{-\$3}">= 0 - 3 = \mathbf{-$3}</span>；</li>
+<li><span class="math-inline" data-latex="S_T = \$45">S<sub>T</sub> = $45</span>：放弃行权，利润 <span class="math-inline" data-latex="= 0 - 3 = \mathbf{-\$3}">= 0 - 3 = \mathbf{-$3}</span>；</li>
+<li><span class="math-inline" data-latex="S_T = \$50">S<sub>T</sub> = $50</span>：<strong>选择行权</strong>（尽管总利润为负，但行权收益 <span class="math-inline" data-latex="50-48=2">50-48=2</span> 可弥补部分期权费！），利润 <span class="math-inline" data-latex="= (50 - 48) - 3 = \mathbf{-\$1}">= (50 - 48) - 3 = \mathbf{-$1}</span>；</li>
+<li><span class="math-inline" data-latex="S_T = \$55">S<sub>T</sub> = $55</span>：选择行权，利润 <span class="math-inline" data-latex="= (55 - 48) - 3 = \mathbf{+\$4}">= (55 - 48) - 3 = \mathbf{+$4}</span>。</li>
+<li><strong>易错点</strong>：当 <span class="math-inline" data-latex="X &lt; S_T &lt; X + c">X &lt; S<sub>T</sub> &lt; X + c</span>（如 <span class="math-inline" data-latex="S_T=50">S<sub>T</sub>=50</span>）时，买方<strong>仍然应当行权</strong>，因为行权可减少损失（亏 1 元优于不行权亏 3 元）。</li>
 </ul></div>
 </article>
 <article class="card kp-card" data-stars="5">
@@ -356,15 +357,15 @@
     <span class="star-badge s5">★★★★★ 必考核心</span>
   </div>
   <h4>1. 期货（Futures）基本概念与到期损益</h4>
-<p><strong>期货合约（Futures Contract）</strong>是约定在未来特定交割日，按预先确定的<strong>期货价格（<span class="math-inline">F<sub>0</sub></span>）</strong>交割一定数量标的资产（或现金差价）的<strong>标准化合约</strong>。合约类型包括：<em>农产品、金属与能源、外汇、金融期货（利率期货如中金所 5 年期国债期货 TF、股指期货如沪深 300 股指期货 IF）</em>。</p>
+<p><strong>期货合约（Futures Contract）</strong>是约定在未来特定交割日，按预先确定的<strong>期货价格（<span class="math-inline" data-latex="F_0">F<sub>0</sub></span>）</strong>交割一定数量标的资产（或现金差价）的<strong>标准化合约</strong>。合约类型包括：<em>农产品、金属与能源、外汇、金融期货（利率期货如中金所 5 年期国债期货 TF、股指期货如沪深 300 股指期货 IF）</em>。</p>
 <ul>
-<li><strong>多头（Long Position）</strong>：承诺在交割日按 <span class="math-inline">F<sub>0</sub></span> <strong>买入</strong>标的资产。到期利润：</li>
+<li><strong>多头（Long Position）</strong>：承诺在交割日按 <span class="math-inline" data-latex="F_0">F<sub>0</sub></span> <strong>买入</strong>标的资产。到期利润：</li>
 </ul>
-<div class="formula-box">Long Profit = S<sub>T</sub> - F<sub>0</sub></div>
+<div class="formula-box" data-latex="\text{Long Profit} = S_T - F_0">Long Profit = S<sub>T</sub> - F<sub>0</sub></div>
 <ul>
-<li><strong>空头（Short Position）</strong>：承诺在交割日按 <span class="math-inline">F<sub>0</sub></span> <strong>卖出</strong>标的资产。到期利润：</li>
+<li><strong>空头（Short Position）</strong>：承诺在交割日按 <span class="math-inline" data-latex="F_0">F<sub>0</sub></span> <strong>卖出</strong>标的资产。到期利润：</li>
 </ul>
-<div class="formula-box">Short Profit = F<sub>0</sub> - S<sub>T</sub></div>
+<div class="formula-box" data-latex="\text{Short Profit} = F_0 - S_T">Short Profit = F<sub>0</sub> - S<sub>T</sub></div>
 <h4>2. 期权与期货的相同点与核心差异（高频简答题！）</h4>
 <ul>
 <li><strong>相同点</strong>：</li>
@@ -399,16 +400,16 @@
 <li><strong>定义</strong>：赋予<strong>债券持有人（投资者）</strong>一项看涨期权，允许其在规定条件下将债券按约定比例转换为发行公司的普通股。</li>
 <li><strong>三大核心指标与计算公式</strong>：</li>
 <ol>
-<li><strong>转换比率（Conversion Ratio）</strong>：每份债券可兑换的股票股数：<br><span class="math-inline">转换比率 = (债券面值) ÷ (约定转换价格)</span></li>
-<li><strong>市场转换价值（Market Conversion Value）</strong>：债券立即转换为股票所对应的当前股票市场价值：<br><span class="math-inline">市场转换价值 = 转换比率 × 当前股票市价</span></li>
-<li><strong>转换溢价（Conversion Premium）</strong>：可转债当前市场价格超出其市场转换价值的差额（反映期权的时间价值与债券底价保护）：<br><span class="math-inline">转换溢价 = 可转债市场价格 - 市场转换价值</span><br><span class="math-inline">转换溢价率 = (转换溢价) ÷ (市场转换价值) × 100%</span></li>
+<li><strong>转换比率（Conversion Ratio）</strong>：每份债券可兑换的股票股数：<br><span class="math-inline" data-latex="\text{转换比率} = \frac{\text{债券面值}}{\text{约定转换价格}}">转换比率 = (债券面值) ÷ (约定转换价格)</span></li>
+<li><strong>市场转换价值（Market Conversion Value）</strong>：债券立即转换为股票所对应的当前股票市场价值：<br><span class="math-inline" data-latex="\text{市场转换价值} = \text{转换比率} \times \text{当前股票市价}">市场转换价值 = 转换比率 × 当前股票市价</span></li>
+<li><strong>转换溢价（Conversion Premium）</strong>：可转债当前市场价格超出其市场转换价值的差额（反映期权的时间价值与债券底价保护）：<br><span class="math-inline" data-latex="\text{转换溢价} = \text{可转债市场价格} - \text{市场转换价值}">转换溢价 = 可转债市场价格 - 市场转换价值</span><br><span class="math-inline" data-latex="\text{转换溢价率} = \frac{\text{转换溢价}}{\text{市场转换价值}} \times 100\%">转换溢价率 = (转换溢价) ÷ (市场转换价值) × 100%</span></li>
 </ol>
 </ul>
-<div class="callout tip"><p><strong>【随堂验算例题】</strong> 某可转换债券面值 <span class="math-inline">$1,000</span>，约定转换价格为 <span class="math-inline">$25</span>/股，当前该可转债市场价格为 <span class="math-inline">$1,050</span>，标的股票市价为 <span class="math-inline">$22</span>/股。求转换比率、市场转换价值与转换溢价。</p>
+<div class="callout tip"><p><strong>【随堂验算例题】</strong> 某可转换债券面值 <span class="math-inline" data-latex="\$1,000">$1,000</span>，约定转换价格为 <span class="math-inline" data-latex="\$25">$25</span>/股，当前该可转债市场价格为 <span class="math-inline" data-latex="\$1,050">$1,050</span>，标的股票市价为 <span class="math-inline" data-latex="\$22">$22</span>/股。求转换比率、市场转换价值与转换溢价。</p>
 <ul>
-<li><strong>转换比率</strong> <span class="math-inline">= 1000 / 25 = \mathbf{40  股/张}</span>；</li>
-<li><strong>市场转换价值</strong> <span class="math-inline">= 40 × 22 = \mathbf{$880}</span>；</li>
-<li><strong>转换溢价</strong> <span class="math-inline">= 1050 - 880 = \mathbf{$170}</span>（转换溢价率 <span class="math-inline">= 170 / 880 = \mathbf{19.32%}</span>）。</li>
+<li><strong>转换比率</strong> <span class="math-inline" data-latex="= 1000 / 25 = \mathbf{40 \text{ 股/张}}">= 1000 / 25 = \mathbf{40  股/张}</span>；</li>
+<li><strong>市场转换价值</strong> <span class="math-inline" data-latex="= 40 \times 22 = \mathbf{\$880}">= 40 × 22 = \mathbf{$880}</span>；</li>
+<li><strong>转换溢价</strong> <span class="math-inline" data-latex="= 1050 - 880 = \mathbf{\$170}">= 1050 - 880 = \mathbf{$170}</span>（转换溢价率 <span class="math-inline" data-latex="= 170 / 880 = \mathbf{19.32\%}">= 170 / 880 = \mathbf{19.32%}</span>）。</li>
 </ul></div>
 </article>
 <div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
@@ -464,8 +465,8 @@
   <div class="qa-answer"><p><strong>答案：B</strong></p>
 <p><strong>解析</strong>：</p>
 <ul>
-<li><strong>DJIA</strong> 为 30 只蓝筹股的<strong>价格加权指数</strong>，高价股隐含权重更大；发生拆股或成分股替换时，股价总和突变，必须调低除数 <span class="math-inline">d</span> 以维持指数连续。</li>
-<li><strong>S&amp;P 500</strong> 覆盖 500 家公司，为<strong>市值加权指数</strong>，拆股后单股价格减半、股数翻倍，总市值 <span class="math-inline">P × Q</span> 恒定不变，故<strong>不受拆股影响</strong>。</li>
+<li><strong>DJIA</strong> 为 30 只蓝筹股的<strong>价格加权指数</strong>，高价股隐含权重更大；发生拆股或成分股替换时，股价总和突变，必须调低除数 <span class="math-inline" data-latex="d">d</span> 以维持指数连续。</li>
+<li><strong>S&amp;P 500</strong> 覆盖 500 家公司，为<strong>市值加权指数</strong>，拆股后单股价格减半、股数翻倍，总市值 <span class="math-inline" data-latex="P \times Q">P × Q</span> 恒定不变，故<strong>不受拆股影响</strong>。</li>
 </ul></div>
 </article>
 <article class="qa-item mcq">
@@ -477,8 +478,8 @@
 <p><strong>解析</strong>：</p>
 <ul>
 <li>欧式期权<strong>只能在到期日当天行权</strong>，排除 D；</li>
-<li>到期日 <span class="math-inline">S<sub>T</sub> = 47 &lt; X = 50</span>，看跌期权处于<strong>实值（In the Money）</strong>状态，立即行权可获得收益 <span class="math-inline">X - S<sub>T</sub> = 50 - 47 = 3</span> 元；</li>
-<li>扣除期初支付的 4 元期权费，净利润 <span class="math-inline">= 3 - 4 = \mathbf{-1  元}</span>（优于不行权亏损 4 元）。故必须行权，选 C。</li>
+<li>到期日 <span class="math-inline" data-latex="S_T = 47 &lt; X = 50">S<sub>T</sub> = 47 &lt; X = 50</span>，看跌期权处于<strong>实值（In the Money）</strong>状态，立即行权可获得收益 <span class="math-inline" data-latex="X - S_T = 50 - 47 = 3">X - S<sub>T</sub> = 50 - 47 = 3</span> 元；</li>
+<li>扣除期初支付的 4 元期权费，净利润 <span class="math-inline" data-latex="= 3 - 4 = \mathbf{-1 \text{ 元}}">= 3 - 4 = \mathbf{-1  元}</span>（优于不行权亏损 4 元）。故必须行权，选 C。</li>
 </ul></div>
 </article>
 <article class="qa-item mcq">
@@ -492,7 +493,7 @@
 <li>A 错：可赎回权属于<strong>发行人</strong>，对投资者不利，故票面利率通常<strong>高于</strong>普通债券；</li>
 <li>B 错：当市场利率大幅<strong>下降</strong>时，发行人赎回高息旧债、改发低息新债才划算；</li>
 <li>D 错：<strong>赎回保护期（Call Protection）</strong>内债券<strong>不可被赎回</strong>；</li>
-<li>C 正确：可转债内嵌持有人看涨期权，转换溢价 <span class="math-inline">=</span> 可转债市场价格 <span class="math-inline">-</span> 市场转换价值。</li>
+<li>C 正确：可转债内嵌持有人看涨期权，转换溢价 <span class="math-inline" data-latex="=">=</span> 可转债市场价格 <span class="math-inline" data-latex="-">-</span> 市场转换价值。</li>
 </ul></div>
 </article>
 <article class="qa-item short">
@@ -533,16 +534,16 @@
 <li><strong>面对成分股拆股时的处理机制不同（4 分）</strong>：</li>
 <ul>
 <li><strong>价格加权指数</strong>会受拆股影响：拆股导致该股票价格骤降、在指数中的隐含权重下降，因此<strong>必须重新计算并调低除数（Divisor）</strong>，以确保拆股瞬间指数值不发生跳变；</li>
-<li><strong>市值加权指数</strong>完全<strong>不受拆股影响</strong>：拆股时股价按比例下降的同时总股本按同比例增加，单只股票总市值（<span class="math-inline">P × Q</span>）保持不变，无需调整除数。</li>
+<li><strong>市值加权指数</strong>完全<strong>不受拆股影响</strong>：拆股时股价按比例下降的同时总股本按同比例增加，单只股票总市值（<span class="math-inline" data-latex="P \times Q">P × Q</span>）保持不变，无需调整除数。</li>
 </ul>
 </ol></div>
 </article>
 <article class="qa-item short">
   <div class="qa-meta"><span class="qa-type">计算题 1</span></div>
-  <div class="qa-question"><p>某投资者的边际所得税税率为 <span class="math-inline">25%</span>，目前市场上有两只信用评级相同、期限相同的债券可供选择：</p>
+  <div class="qa-question"><p>某投资者的边际所得税税率为 <span class="math-inline" data-latex="25\%">25%</span>，目前市场上有两只信用评级相同、期限相同的债券可供选择：</p>
 <ul>
-<li><strong>A 债券</strong>：某公司发行的应税公司债券，年收益率为 <span class="math-inline">6.8%</span>；</li>
-<li><strong>B 债券</strong>：某地方政府发行的免税市政债券，年收益率为 <span class="math-inline">4.8%</span>。</li>
+<li><strong>A 债券</strong>：某公司发行的应税公司债券，年收益率为 <span class="math-inline" data-latex="6.8\%">6.8%</span>；</li>
+<li><strong>B 债券</strong>：某地方政府发行的免税市政债券，年收益率为 <span class="math-inline" data-latex="4.8\%">4.8%</span>。</li>
 </ul>
 <p>请计算并回答：</p>
 <ol>
@@ -552,30 +553,30 @@
 </ol></div>
   <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
   <div class="qa-answer"><p><strong>完整解答与采分点（已用 Python 验算）</strong>：</p>
-<p><strong>（1）计算 A 债券税后收益率并决策（3 分）</strong>： <span class="math-inline">r<sub>税后</sub> = r<sub>t</sub> × (1 - t) = 6.8% × (1 - 25%) = \mathbf{5.10%}</span></p>
+<p><strong>（1）计算 A 债券税后收益率并决策（3 分）</strong>： <span class="math-inline" data-latex="r_{\text{税后}} = r_t \times (1 - t) = 6.8\% \times (1 - 25\%) = \mathbf{5.10\%}">r<sub>税后</sub> = r<sub>t</sub> × (1 - t) = 6.8% × (1 - 25%) = \mathbf{5.10%}</span></p>
 <ul>
-<li>因为 <span class="math-inline">5.10% &gt; 4.80%</span>（B 债券免税收益率），故该投资者应选择 <strong>A 债券（应税公司债）</strong>。</li>
+<li>因为 <span class="math-inline" data-latex="5.10\% &gt; 4.80\%">5.10% &gt; 4.80%</span>（B 债券免税收益率），故该投资者应选择 <strong>A 债券（应税公司债）</strong>。</li>
 </ul>
-<p><strong>（2）计算 B 债券的等价应税收益率（3 分）</strong>： <span class="math-inline">r<sub>t</sub><sup>*</sup> = (r<sub>m</sub>) ÷ (1 - t) = (4.8%) ÷ (1 - 25%) = (4.8%) ÷ (0.75) = \mathbf{6.40%}</span></p>
+<p><strong>（2）计算 B 债券的等价应税收益率（3 分）</strong>： <span class="math-inline" data-latex="r_t^* = \frac{r_m}{1 - t} = \frac{4.8\%}{1 - 25\%} = \frac{4.8\%}{0.75} = \mathbf{6.40\%}">r<sub>t</sub><sup>*</sup> = (r<sub>m</sub>) ÷ (1 - t) = (4.8%) ÷ (1 - 25%) = (4.8%) ÷ (0.75) = \mathbf{6.40%}</span></p>
 <ul>
-<li>验证：等价应税收益率 <span class="math-inline">6.40% &lt; 6.80%</span>，同样印证应选择 A 债券。</li>
+<li>验证：等价应税收益率 <span class="math-inline" data-latex="6.40\% &lt; 6.80\%">6.40% &lt; 6.80%</span>，同样印证应选择 A 债券。</li>
 </ul>
-<p><strong>（3）计算无差异临界税率 <span class="math-inline">t<sup>*</sup></span>（4 分）</strong>： 令 <span class="math-inline">r<sub>t</sub> (1 - t<sup>*</sup>) = r<sub>m</sub></span>，则： <span class="math-inline">t<sup>*</sup> = 1 - (r<sub>m</sub>) ÷ (r<sub>t</sub>) = 1 - (4.8%) ÷ (6.8%) = 1 - 0.7059 = \mathbf{29.41%}</span></p>
+<p><strong>（3）计算无差异临界税率 <span class="math-inline" data-latex="t^*">t<sup>*</sup></span>（4 分）</strong>： 令 <span class="math-inline" data-latex="r_t (1 - t^*) = r_m">r<sub>t</sub> (1 - t<sup>*</sup>) = r<sub>m</sub></span>，则： <span class="math-inline" data-latex="t^* = 1 - \frac{r_m}{r_t} = 1 - \frac{4.8\%}{6.8\%} = 1 - 0.7059 = \mathbf{29.41\%}">t<sup>*</sup> = 1 - (r<sub>m</sub>) ÷ (r<sub>t</sub>) = 1 - (4.8%) ÷ (6.8%) = 1 - 0.7059 = \mathbf{29.41%}</span></p>
 <ul>
-<li>结论：当边际税率等于 <strong><span class="math-inline">29.41%</span></strong> 时，两只债券无差异；高于 <span class="math-inline">29.41%</span> 时选免税市政债 B，低于 <span class="math-inline">29.41%</span> 时选应税公司债 A。</li>
+<li>结论：当边际税率等于 <strong><span class="math-inline" data-latex="29.41\%">29.41%</span></strong> 时，两只债券无差异；高于 <span class="math-inline" data-latex="29.41\%">29.41%</span> 时选免税市政债 B，低于 <span class="math-inline" data-latex="29.41\%">29.41%</span> 时选应税公司债 A。</li>
 </ul></div>
 </article>
 <article class="qa-item short">
   <div class="qa-meta"><span class="qa-type">计算题 2</span></div>
   <div class="qa-question"><p><strong>（综合计算：除权除息 + 股票指数除数调整与市值加权）</strong></p>
 <p><strong>第一部分</strong>：某上市公司公布年度利润分配及配股方案为“<strong>每 10 股派发现金红利 4 元，送红股 2 股，以资本公积金转增 1 股，同时按每股 12 元的价格配股 3 股</strong>”。已知股权登记日收盘价为 22 元/股，求除权除息后的基准价。</p>
-<p><strong>第二部分</strong>：假设某小型股票市场仅由 X 和 Y 两只股票构成，三个时点的股价与总股本数据如下表所示（Y 股票在 <span class="math-inline">t=1</span> 期末发生 <strong>1 拆 2</strong> 拆股，拆股瞬间股价由 78 元变为 39 元，股本由 50 百万股变为 100 百万股）：</p>
-<div class="table-wrap"><table><thead><tr><th>股票</th><th><span class="math-inline">P<sub>0</sub></span>（元）</th><th><span class="math-inline">Q<sub>0</sub></span>（百万股）</th><th><span class="math-inline">P<sub>1</sub></span>（元）</th><th><span class="math-inline">Q<sub>1</sub></span>（百万股）</th><th><span class="math-inline">P<sub>2</sub></span>（元）</th><th><span class="math-inline">Q<sub>2</sub></span>（百万股）</th></tr></thead><tbody><tr><td>股票 X</td><td>40</td><td>200</td><td>42</td><td>200</td><td>46</td><td>200</td></tr><tr><td>股票 Y</td><td>80</td><td>50</td><td>78</td><td>50</td><td>44</td><td>100</td></tr></tbody></table></div>
+<p><strong>第二部分</strong>：假设某小型股票市场仅由 X 和 Y 两只股票构成，三个时点的股价与总股本数据如下表所示（Y 股票在 <span class="math-inline" data-latex="t=1">t=1</span> 期末发生 <strong>1 拆 2</strong> 拆股，拆股瞬间股价由 78 元变为 39 元，股本由 50 百万股变为 100 百万股）：</p>
+<div class="table-wrap"><table><thead><tr><th>股票</th><th><span class="math-inline" data-latex="P_0">P<sub>0</sub></span>（元）</th><th><span class="math-inline" data-latex="Q_0">Q<sub>0</sub></span>（百万股）</th><th><span class="math-inline" data-latex="P_1">P<sub>1</sub></span>（元）</th><th><span class="math-inline" data-latex="Q_1">Q<sub>1</sub></span>（百万股）</th><th><span class="math-inline" data-latex="P_2">P<sub>2</sub></span>（元）</th><th><span class="math-inline" data-latex="Q_2">Q<sub>2</sub></span>（百万股）</th></tr></thead><tbody><tr><td>股票 X</td><td>40</td><td>200</td><td>42</td><td>200</td><td>46</td><td>200</td></tr><tr><td>股票 Y</td><td>80</td><td>50</td><td>78</td><td>50</td><td>44</td><td>100</td></tr></tbody></table></div>
 <p>请计算：</p>
 <ol>
-<li>第一阶段（<span class="math-inline">t=0 → t=1</span>）价格加权指数和市值加权指数的收益率；</li>
-<li>Y 股票在 <span class="math-inline">t=1</span> 期末拆股后，价格加权指数的新除数 <span class="math-inline">d<sub>新</sub></span> 是多少？</li>
-<li>第二阶段（<span class="math-inline">t=1 → t=2</span>）价格加权指数和市值加权指数的收益率。</li>
+<li>第一阶段（<span class="math-inline" data-latex="t=0 \to t=1">t=0 → t=1</span>）价格加权指数和市值加权指数的收益率；</li>
+<li>Y 股票在 <span class="math-inline" data-latex="t=1">t=1</span> 期末拆股后，价格加权指数的新除数 <span class="math-inline" data-latex="d_{\text{新}}">d<sub>新</sub></span> 是多少？</li>
+<li>第二阶段（<span class="math-inline" data-latex="t=1 \to t=2">t=1 → t=2</span>）价格加权指数和市值加权指数的收益率。</li>
 </ol></div>
   <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
   <div class="qa-answer"><p><strong>完整解答与采分点（已用 Python 验算）</strong>：</p>
@@ -583,45 +584,45 @@
 <ul>
 <li>换算为每股比例：</li>
 <ul>
-<li>每股现金分红 <span class="math-inline">D = 4 / 10 = 0.4</span> 元</li>
-<li>送股比例 <span class="math-inline">k<sub>s</sub> = 2 / 10 = 0.2</span></li>
-<li>转增比例 <span class="math-inline">k<sub>z</sub> = 1 / 10 = 0.1</span></li>
-<li>配股比例 <span class="math-inline">k<sub>p</sub> = 3 / 10 = 0.3</span>，配股价 <span class="math-inline">P<sub>p</sub> = 12</span> 元</li>
+<li>每股现金分红 <span class="math-inline" data-latex="D = 4 / 10 = 0.4">D = 4 / 10 = 0.4</span> 元</li>
+<li>送股比例 <span class="math-inline" data-latex="k_s = 2 / 10 = 0.2">k<sub>s</sub> = 2 / 10 = 0.2</span></li>
+<li>转增比例 <span class="math-inline" data-latex="k_z = 1 / 10 = 0.1">k<sub>z</sub> = 1 / 10 = 0.1</span></li>
+<li>配股比例 <span class="math-inline" data-latex="k_p = 3 / 10 = 0.3">k<sub>p</sub> = 3 / 10 = 0.3</span>，配股价 <span class="math-inline" data-latex="P_p = 12">P<sub>p</sub> = 12</span> 元</li>
 </ul>
 <li>代入除权除息基准价公式：</li>
 </ul>
-<div class="formula-box">除权除息基准价 = (22 + 0.3 × 12 - 0.4) ÷ (1 + 0.2 + 0.1 + 0.3) = (22 + 3.6 - 0.4) ÷ (1.6) = (25.2) ÷ (1.6) = \mathbf{15.75  元/股}</div>
+<div class="formula-box" data-latex="\text{除权除息基准价} = \frac{22 + 0.3 \times 12 - 0.4}{1 + 0.2 + 0.1 + 0.3} = \frac{22 + 3.6 - 0.4}{1.6} = \frac{25.2}{1.6} = \mathbf{15.75 \text{ 元/股}}">除权除息基准价 = (22 + 0.3 × 12 - 0.4) ÷ (1 + 0.2 + 0.1 + 0.3) = (22 + 3.6 - 0.4) ÷ (1.6) = (25.2) ÷ (1.6) = \mathbf{15.75  元/股}</div>
 <p><strong>第二部分：股票市场指数计算（6 分）</strong></p>
-<p><strong>1. 第一阶段（<span class="math-inline">t=0 → t=1</span>）收益率（2 分）</strong>：</p>
+<p><strong>1. 第一阶段（<span class="math-inline" data-latex="t=0 \to t=1">t=0 → t=1</span>）收益率（2 分）</strong>：</p>
 <ul>
 <li><strong>价格加权指数</strong>：</li>
 <ul>
-<li><span class="math-inline">I<sub>PW,0</sub> = (40 + 80) / 2 = 60.00</span>；<span class="math-inline">I<sub>PW,1</sub> = (42 + 78) / 2 = 60.00</span></li>
-<li>收益率：<span class="math-inline">r<sub>PW,1</sub> = (60 - 60) ÷ (60) = \mathbf{0.00%}</span></li>
+<li><span class="math-inline" data-latex="I_{PW,0} = (40 + 80) / 2 = 60.00">I<sub>PW,0</sub> = (40 + 80) / 2 = 60.00</span>；<span class="math-inline" data-latex="I_{PW,1} = (42 + 78) / 2 = 60.00">I<sub>PW,1</sub> = (42 + 78) / 2 = 60.00</span></li>
+<li>收益率：<span class="math-inline" data-latex="r_{PW,1} = \frac{60 - 60}{60} = \mathbf{0.00\%}">r<sub>PW,1</sub> = (60 - 60) ÷ (60) = \mathbf{0.00%}</span></li>
 </ul>
 <li><strong>市值加权指数</strong>：</li>
 <ul>
-<li><span class="math-inline">MV<sub>0</sub> = 40 × 200 + 80 × 50 = 8,000 + 4,000 = 12,000</span>（百万元）</li>
-<li><span class="math-inline">MV<sub>1</sub> = 42 × 200 + 78 × 50 = 8,400 + 3,900 = 12,300</span>（百万元）</li>
-<li>收益率：<span class="math-inline">r<sub>MV,1</sub> = (12,300 - 12,000) ÷ (12,000) = \mathbf{2.50%}</span></li>
+<li><span class="math-inline" data-latex="MV_0 = 40 \times 200 + 80 \times 50 = 8,000 + 4,000 = 12,000">MV<sub>0</sub> = 40 × 200 + 80 × 50 = 8,000 + 4,000 = 12,000</span>（百万元）</li>
+<li><span class="math-inline" data-latex="MV_1 = 42 \times 200 + 78 \times 50 = 8,400 + 3,900 = 12,300">MV<sub>1</sub> = 42 × 200 + 78 × 50 = 8,400 + 3,900 = 12,300</span>（百万元）</li>
+<li>收益率：<span class="math-inline" data-latex="r_{MV,1} = \frac{12,300 - 12,000}{12,000} = \mathbf{2.50\%}">r<sub>MV,1</sub> = (12,300 - 12,000) ÷ (12,000) = \mathbf{2.50%}</span></li>
 </ul>
 </ul>
-<p><strong>2. Y 股票拆股后的新除数 <span class="math-inline">d<sub>新</sub></span>（2 分）</strong>：</p>
+<p><strong>2. Y 股票拆股后的新除数 <span class="math-inline" data-latex="d_{\text{新}}">d<sub>新</sub></span>（2 分）</strong>：</p>
 <ul>
-<li><span class="math-inline">t=1</span> 期末 Y 股票 1 拆 2 后，股价变为 <span class="math-inline">78 / 2 = 39</span> 元，X 股票仍为 42 元。为保证拆股瞬间价格加权指数仍为 <span class="math-inline">I<sub>PW,1</sub> = 60</span>：</li>
+<li><span class="math-inline" data-latex="t=1">t=1</span> 期末 Y 股票 1 拆 2 后，股价变为 <span class="math-inline" data-latex="78 / 2 = 39">78 / 2 = 39</span> 元，X 股票仍为 42 元。为保证拆股瞬间价格加权指数仍为 <span class="math-inline" data-latex="I_{PW,1} = 60">I<sub>PW,1</sub> = 60</span>：</li>
 </ul>
-<div class="formula-box">(42 + 39) ÷ (d<sub>新)</sub> = 60 \implies d<sub>新</sub> = (81) ÷ (60) = \mathbf{1.35}</div>
-<p><strong>3. 第二阶段（<span class="math-inline">t=1 → t=2</span>）收益率（2 分）</strong>：</p>
+<div class="formula-box" data-latex="\frac{42 + 39}{d_{\text{新}}} = 60 \implies d_{\text{新}} = \frac{81}{60} = \mathbf{1.35}">(42 + 39) ÷ (d<sub>新)</sub> = 60 \implies d<sub>新</sub> = (81) ÷ (60) = \mathbf{1.35}</div>
+<p><strong>3. 第二阶段（<span class="math-inline" data-latex="t=1 \to t=2">t=1 → t=2</span>）收益率（2 分）</strong>：</p>
 <ul>
 <li><strong>价格加权指数</strong>：</li>
 <ul>
-<li><span class="math-inline">I<sub>PW,2</sub> = (46 + 44) ÷ (1.35) = (90) ÷ (1.35) ≈ \mathbf{66.67}</span></li>
-<li>收益率：<span class="math-inline">r<sub>PW,2</sub> = (66.6667 - 60) ÷ (60) = \mathbf{11.11%}</span></li>
+<li><span class="math-inline" data-latex="I_{PW,2} = \frac{46 + 44}{1.35} = \frac{90}{1.35} \approx \mathbf{66.67}">I<sub>PW,2</sub> = (46 + 44) ÷ (1.35) = (90) ÷ (1.35) ≈ \mathbf{66.67}</span></li>
+<li>收益率：<span class="math-inline" data-latex="r_{PW,2} = \frac{66.6667 - 60}{60} = \mathbf{11.11\%}">r<sub>PW,2</sub> = (66.6667 - 60) ÷ (60) = \mathbf{11.11%}</span></li>
 </ul>
 <li><strong>市值加权指数</strong>（不受拆股影响）：</li>
 <ul>
-<li><span class="math-inline">MV<sub>2</sub> = 46 × 200 + 44 × 100 = 9,200 + 4,400 = 13,600</span>（百万元）</li>
-<li>收益率：<span class="math-inline">r<sub>MV,2</sub> = (13,600 - 12,300) ÷ (12,300) = (1,300) ÷ (12,300) ≈ \mathbf{10.57%}</span></li>
+<li><span class="math-inline" data-latex="MV_2 = 46 \times 200 + 44 \times 100 = 9,200 + 4,400 = 13,600">MV<sub>2</sub> = 46 × 200 + 44 × 100 = 9,200 + 4,400 = 13,600</span>（百万元）</li>
+<li>收益率：<span class="math-inline" data-latex="r_{MV,2} = \frac{13,600 - 12,300}{12,300} = \frac{1,300}{12,300} \approx \mathbf{10.57\%}">r<sub>MV,2</sub> = (13,600 - 12,300) ÷ (12,300) = (1,300) ÷ (12,300) ≈ \mathbf{10.57%}</span></li>
 </ul>
 </ul></div>
 </article>
@@ -646,6 +647,7 @@
     </div>
   </footer>
 
+  <script src="../vendor/katex/katex.min.js"></script>
   <script src="../vendor/mermaid.min.js"></script>
   <script src="../unit.js"></script>
 </body>

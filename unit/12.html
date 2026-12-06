@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>第十二章 股权估值模型（Equity Valuation Models）</title>
+  <link rel="stylesheet" href="../vendor/katex/katex.min.css">
   <link rel="stylesheet" href="../unit.css">
 </head>
 <body data-unit-id="12">
@@ -83,8 +84,8 @@
   <div class="card-header">
     <h2>期末必避三大易错红线（老师划重点）</h2>
   </div>
-  <div class="table-wrap"><table><thead><tr><th>易错红线</th><th>常见失分误区</th><th>正确做法与记忆口诀</th></tr></thead><tbody><tr><td><strong>红线 1：DDM 分子用 <span class="math-inline">D<sub>1</sub></span> 还是 <span class="math-inline">D<sub>0</sub></span>？</strong></td><td>直接把题目中“<strong>刚刚支付</strong>的股利 <span class="math-inline">D<sub>0</sub></span>”代入分子计算 <span class="math-inline">D<sub>0</sub> / (k - g)</span></td><td>分子必须是<strong>下一期预期股利 <span class="math-inline">D<sub>1</sub> = D<sub>0</sub>(1+g)</span></strong>！口诀：<strong>“估值永远看未来，刚发股利要乘 <span class="math-inline">(1+g)</span>”</strong></td></tr><tr><td><strong>红线 2：理论市盈率分母用 <span class="math-inline">E<sub>1</sub></span> 还是 <span class="math-inline">E<sub>0</sub></span>？</strong></td><td>把当期已实现的每股收益 <span class="math-inline">E<sub>0</sub></span> 当作公式 <span class="math-inline">(P<sub>0</sub>) ÷ (E<sub>1</sub>) = (1-b) ÷ (k-g)</span> 的分母</td><td>理论领先市盈率分母必须是<strong>下一期预期每股收益 <span class="math-inline">E<sub>1</sub></span></strong>，不可误用历史 <span class="math-inline">E<sub>0</sub></span></td></tr><tr><td><strong>红线 3：FCFF 中折旧的处理</strong></td><td>算税后营业利润时忘记先扣折旧，直接拿 <span class="math-inline">EBITDA(1-t<sub>c</sub>)</span> 再加折旧，导致<strong>少算折旧税盾</strong></td><td>严格遵守<strong>折旧“先减后加”原则</strong>：先扣折旧算出 <span class="math-inline">EBIT</span>（应税营业利润），乘 <span class="math-inline">(1-t<sub>c</sub>)</span> 缴税后，<strong>再把折旧加回</strong>现金流</td></tr></tbody></table></div>
-<div class="callout term"><p><strong>术语对照</strong>：部分课堂录音转写软件容易把老师口述的 <span class="math-inline">D<sub>1</sub> / D<sub>0</sub></span> 误听写为 <code class="inline-code">B1/B0</code>，复习时请务必还原为股利符号 <strong><span class="math-inline">D<sub>1</sub></span>（下期预期股利）</strong> 与 <strong><span class="math-inline">D<sub>0</sub></span>（当期刚发放股利）</strong>。</p></div>
+  <div class="table-wrap"><table><thead><tr><th>易错红线</th><th>常见失分误区</th><th>正确做法与记忆口诀</th></tr></thead><tbody><tr><td><strong>红线 1：DDM 分子用 <span class="math-inline" data-latex="D_1">D<sub>1</sub></span> 还是 <span class="math-inline" data-latex="D_0">D<sub>0</sub></span>？</strong></td><td>直接把题目中“<strong>刚刚支付</strong>的股利 <span class="math-inline" data-latex="D_0">D<sub>0</sub></span>”代入分子计算 <span class="math-inline" data-latex="D_0 / (k - g)">D<sub>0</sub> / (k - g)</span></td><td>分子必须是<strong>下一期预期股利 <span class="math-inline" data-latex="D_1 = D_0(1+g)">D<sub>1</sub> = D<sub>0</sub>(1+g)</span></strong>！口诀：<strong>“估值永远看未来，刚发股利要乘 <span class="math-inline" data-latex="(1+g)">(1+g)</span>”</strong></td></tr><tr><td><strong>红线 2：理论市盈率分母用 <span class="math-inline" data-latex="E_1">E<sub>1</sub></span> 还是 <span class="math-inline" data-latex="E_0">E<sub>0</sub></span>？</strong></td><td>把当期已实现的每股收益 <span class="math-inline" data-latex="E_0">E<sub>0</sub></span> 当作公式 <span class="math-inline" data-latex="\frac{P_0}{E_1} = \frac{1-b}{k-g}">(P<sub>0</sub>) ÷ (E<sub>1</sub>) = (1-b) ÷ (k-g)</span> 的分母</td><td>理论领先市盈率分母必须是<strong>下一期预期每股收益 <span class="math-inline" data-latex="E_1">E<sub>1</sub></span></strong>，不可误用历史 <span class="math-inline" data-latex="E_0">E<sub>0</sub></span></td></tr><tr><td><strong>红线 3：FCFF 中折旧的处理</strong></td><td>算税后营业利润时忘记先扣折旧，直接拿 <span class="math-inline" data-latex="EBITDA(1-t_c)">EBITDA(1-t<sub>c</sub>)</span> 再加折旧，导致<strong>少算折旧税盾</strong></td><td>严格遵守<strong>折旧“先减后加”原则</strong>：先扣折旧算出 <span class="math-inline" data-latex="EBIT">EBIT</span>（应税营业利润），乘 <span class="math-inline" data-latex="(1-t_c)">(1-t<sub>c</sub>)</span> 缴税后，<strong>再把折旧加回</strong>现金流</td></tr></tbody></table></div>
+<div class="callout term"><p><strong>术语对照</strong>：部分课堂录音转写软件容易把老师口述的 <span class="math-inline" data-latex="D_1 / D_0">D<sub>1</sub> / D<sub>0</sub></span> 误听写为 <code class="inline-code">B1/B0</code>，复习时请务必还原为股利符号 <strong><span class="math-inline" data-latex="D_1">D<sub>1</sub></span>（下期预期股利）</strong> 与 <strong><span class="math-inline" data-latex="D_0">D<sub>0</sub></span>（当期刚发放股利）</strong>。</p></div>
 </article>
 </section>
 <section class="section" id="section-tab2">
@@ -102,11 +103,11 @@
 </ul>
 <h4>2. 资产负债表估值模型的三大基准</h4>
 <div class="table-wrap"><table><thead><tr><th>估值基准</th><th>英文名称</th><th>核心定义</th><th>局限性与金融含义</th></tr></thead><tbody><tr><td><strong>账面价值</strong></td><td><em>Book Value</em></td><td>资产负债表中所列的<strong>公司净值</strong>（资产减负债）</td><td>按历史成本与会计折旧规则分摊得出，<strong>不反映未来现金流现值</strong>，通常与市值偏差较大</td></tr><tr><td><strong>清算价值</strong></td><td><em>Liquidation Value</em></td><td>公司破产解散时，<strong>出售全部资产、清偿全部债务后分配给股东的剩余金额</strong></td><td>比账面价值更好地充当<strong>股价的底线（Floor）</strong>；若市值跌破清算价值，公司极易成为<strong>被收购（Takeover）的目标</strong></td></tr><tr><td><strong>重置成本</strong></td><td><em>Replacement Cost</em></td><td>按当前市价<strong>重新购置公司全部资产减去负债后的成本</strong></td><td>竞争机制决定了公司市值长期内难以远高于重置成本（否则竞争对手会竞相复制进入该行业）</td></tr></tbody></table></div>
-<h4>3. 托宾 Q 比率（Tobin's <span class="math-inline">q</span>）</h4>
+<h4>3. 托宾 Q 比率（Tobin's <span class="math-inline" data-latex="q">q</span>）</h4>
 <p>由诺贝尔经济学奖得主 <em>James Tobin</em> 提出，用于衡量公司市场价值与资产重置成本的偏离程度：</p>
-<div class="formula-box">Tobin's  q = (公司市场价值（Market Price / Value）) ÷ (资产重置成本（Replacement Cost）)</div>
+<div class="formula-box" data-latex="\text{Tobin&#x27;s } q = \frac{\text{公司市场价值（Market Price / Value）}}{\text{资产重置成本（Replacement Cost）}}">Tobin's  q = (公司市场价值（Market Price / Value）) ÷ (资产重置成本（Replacement Cost）)</div>
 <ul>
-<li>长期均衡状态下，<strong>托宾 <span class="math-inline">q</span> 趋近于 1</strong>。若 <span class="math-inline">q &gt; 1</span>，说明资本市场对公司估值高于重新建厂成本，会吸引新竞争者进入或刺激公司追加投资。</li>
+<li>长期均衡状态下，<strong>托宾 <span class="math-inline" data-latex="q">q</span> 趋近于 1</strong>。若 <span class="math-inline" data-latex="q &gt; 1">q &gt; 1</span>，说明资本市场对公司估值高于重新建厂成本，会吸引新竞争者进入或刺激公司追加投资。</li>
 </ul>
 </article>
 <article class="card kp-card" data-stars="4">
@@ -116,21 +117,21 @@
   </div>
   <h4>1. 持有期期望收益率（Expected HPR）</h4>
 <p>股票投资的预期回报由<strong>预期股利收益率（Dividend Yield）</strong>与<strong>预期资本利得率（Capital Gains Yield）</strong>两部分组成：</p>
-<div class="formula-box">E(r) = (E(D<sub>1</sub>) + E(P<sub>1</sub>) - P<sub>0</sub>) ÷ (P<sub>0</sub>) = (E(D<sub>1</sub>)) ÷ (P<sub>0</sub>) + (E(P<sub>1</sub>) - P<sub>0</sub>) ÷ (P<sub>0</sub>)</div>
-<h4>2. 必要收益率（Required Return, <span class="math-inline">k</span>）</h4>
+<div class="formula-box" data-latex="E(r) = \frac{E(D_1) + E(P_1) - P_0}{P_0} = \frac{E(D_1)}{P_0} + \frac{E(P_1) - P_0}{P_0}">E(r) = (E(D<sub>1</sub>) + E(P<sub>1</sub>) - P<sub>0</sub>) ÷ (P<sub>0</sub>) = (E(D<sub>1</sub>)) ÷ (P<sub>0</sub>) + (E(P<sub>1</sub>) - P<sub>0</sub>) ÷ (P<sub>0</sub>)</div>
+<h4>2. 必要收益率（Required Return, <span class="math-inline" data-latex="k">k</span>）</h4>
 <p>又称<strong>应得收益率</strong>或<strong>市场资本化率（Market Capitalization Rate）</strong>，是指投资者要求同等风险的其他投资所能提供的收益率，通常由 <strong>CAPM 模型</strong>给出：</p>
-<div class="formula-box">k = r<sub>f</sub> + β [E(r<sub>M</sub>) - r<sub>f</sub>]</div>
-<h4>3. 内在价值（Intrinsic Value, <span class="math-inline">V<sub>0</sub></span>）与市场价格（Market Price, <span class="math-inline">P<sub>0</sub></span>）</h4>
+<div class="formula-box" data-latex="k = r_f + \beta [E(r_M) - r_f]">k = r<sub>f</sub> + β [E(r<sub>M</sub>) - r<sub>f</sub>]</div>
+<h4>3. 内在价值（Intrinsic Value, <span class="math-inline" data-latex="V_0">V<sub>0</sub></span>）与市场价格（Market Price, <span class="math-inline" data-latex="P_0">P<sub>0</sub></span>）</h4>
 <ul>
-<li><strong>内在价值（<span class="math-inline">V<sub>0</sub></span>）</strong>：投资者从股票上所能获得的<strong>全部预期未来现金回报的现值</strong>（自我评估价值）：</li>
+<li><strong>内在价值（<span class="math-inline" data-latex="V_0">V<sub>0</sub></span>）</strong>：投资者从股票上所能获得的<strong>全部预期未来现金回报的现值</strong>（自我评估价值）：</li>
 </ul>
-<div class="formula-box">V<sub>0</sub> = (E(D<sub>1</sub>) + E(P<sub>1</sub>)) ÷ (1 + k)</div>
+<div class="formula-box" data-latex="V_0 = \frac{E(D_1) + E(P_1)}{1 + k}">V<sub>0</sub> = (E(D<sub>1</sub>) + E(P<sub>1</sub>)) ÷ (1 + k)</div>
 <ul>
-<li><strong>市场价格（<span class="math-inline">P<sub>0</sub></span>）</strong>：市场上所有潜在交易者博弈达成的<strong>共识价值（Consensus Value）</strong>。</li>
+<li><strong>市场价格（<span class="math-inline" data-latex="P_0">P<sub>0</sub></span>）</strong>：市场上所有潜在交易者博弈达成的<strong>共识价值（Consensus Value）</strong>。</li>
 </ul>
 <h4>4. 交易信号判定（两种等价视角）</h4>
-<div class="table-wrap"><table><thead><tr><th>市场状态</th><th>收益率视角：<span class="math-inline">E(r)</span> vs <span class="math-inline">k</span></th><th>价值视角：<span class="math-inline">V<sub>0</sub></span>（IV）vs <span class="math-inline">P<sub>0</sub></span>（MP）</th><th>阿尔法 <span class="math-inline">α</span></th><th>交易信号</th></tr></thead><tbody><tr><td><strong>被低估（Underpriced）</strong></td><td><span class="math-inline">E(r) &gt; k</span></td><td><strong><span class="math-inline">V<sub>0</sub> &gt; P<sub>0</sub></span></strong></td><td><span class="math-inline">α &gt; 0</span></td><td><strong>买入（Buy）</strong></td></tr><tr><td><strong>定价合理（Fairly Priced）</strong></td><td><span class="math-inline">E(r) = k</span></td><td><strong><span class="math-inline">V<sub>0</sub> = P<sub>0</sub></span></strong></td><td><span class="math-inline">α = 0</span></td><td><strong>持有（Hold）</strong></td></tr><tr><td><strong>被高估（Overpriced）</strong></td><td><span class="math-inline">E(r) &lt; k</span></td><td><strong><span class="math-inline">V<sub>0</sub> &lt; P<sub>0</sub></span></strong></td><td><span class="math-inline">α &lt; 0</span></td><td><strong>卖出或卖空（Sell / Short Sell）</strong></td></tr></tbody></table></div>
-<div class="callout warn"><p><strong>易错避坑</strong>：在 CAPM 均衡或定价准确时，<strong>预期收益率 = 必要收益率</strong>（<span class="math-inline">E(r) = k</span>），此时<strong>内在价值 = 市场价格</strong>（<span class="math-inline">V<sub>0</sub> = P<sub>0</sub></span>）。考试中若题目给出了 <span class="math-inline">β</span>、<span class="math-inline">r<sub>f</sub></span> 和市场风险溢价，必须先用 CAPM 算出 <span class="math-inline">k</span>，再代入估值模型！</p></div>
+<div class="table-wrap"><table><thead><tr><th>市场状态</th><th>收益率视角：<span class="math-inline" data-latex="E(r)">E(r)</span> vs <span class="math-inline" data-latex="k">k</span></th><th>价值视角：<span class="math-inline" data-latex="V_0">V<sub>0</sub></span>（IV）vs <span class="math-inline" data-latex="P_0">P<sub>0</sub></span>（MP）</th><th>阿尔法 <span class="math-inline" data-latex="\alpha">α</span></th><th>交易信号</th></tr></thead><tbody><tr><td><strong>被低估（Underpriced）</strong></td><td><span class="math-inline" data-latex="E(r) &gt; k">E(r) &gt; k</span></td><td><strong><span class="math-inline" data-latex="V_0 &gt; P_0">V<sub>0</sub> &gt; P<sub>0</sub></span></strong></td><td><span class="math-inline" data-latex="\alpha &gt; 0">α &gt; 0</span></td><td><strong>买入（Buy）</strong></td></tr><tr><td><strong>定价合理（Fairly Priced）</strong></td><td><span class="math-inline" data-latex="E(r) = k">E(r) = k</span></td><td><strong><span class="math-inline" data-latex="V_0 = P_0">V<sub>0</sub> = P<sub>0</sub></span></strong></td><td><span class="math-inline" data-latex="\alpha = 0">α = 0</span></td><td><strong>持有（Hold）</strong></td></tr><tr><td><strong>被高估（Overpriced）</strong></td><td><span class="math-inline" data-latex="E(r) &lt; k">E(r) &lt; k</span></td><td><strong><span class="math-inline" data-latex="V_0 &lt; P_0">V<sub>0</sub> &lt; P<sub>0</sub></span></strong></td><td><span class="math-inline" data-latex="\alpha &lt; 0">α &lt; 0</span></td><td><strong>卖出或卖空（Sell / Short Sell）</strong></td></tr></tbody></table></div>
+<div class="callout warn"><p><strong>易错避坑</strong>：在 CAPM 均衡或定价准确时，<strong>预期收益率 = 必要收益率</strong>（<span class="math-inline" data-latex="E(r) = k">E(r) = k</span>），此时<strong>内在价值 = 市场价格</strong>（<span class="math-inline" data-latex="V_0 = P_0">V<sub>0</sub> = P<sub>0</sub></span>）。考试中若题目给出了 <span class="math-inline" data-latex="\beta">β</span>、<span class="math-inline" data-latex="r_f">r<sub>f</sub></span> 和市场风险溢价，必须先用 CAPM 算出 <span class="math-inline" data-latex="k">k</span>，再代入估值模型！</p></div>
 </article>
 <div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
 </section>
@@ -141,42 +142,42 @@
     <span class="star-badge s5">★★★★★ 必考核心</span>
   </div>
   <h4>1. 股利贴现模型（DDM）一般形式</h4>
-<p>无论持有期 <span class="math-inline">H</span> 多长，由于期末售价 <span class="math-inline">P<sub>H</sub></span> 本身也等于第 <span class="math-inline">H</span> 年之后所有未来股利的现值，不断迭代后股票价值等于<strong>未来无限期所有预期股利的现值之和</strong>：</p>
-<div class="formula-box">V<sub>0</sub> = (D<sub>1</sub>) ÷ (1+k) + (D<sub>2</sub>) ÷ ((1+k)<sup>2</sup>) + ⋯ + (D<sub>H</sub> + P<sub>H</sub>) ÷ ((1+k)^H) = Σ<sub>t=1</sub><sup>∞</sup> (D<sub>t</sub>) ÷ ((1+k)^t)</div>
+<p>无论持有期 <span class="math-inline" data-latex="H">H</span> 多长，由于期末售价 <span class="math-inline" data-latex="P_H">P<sub>H</sub></span> 本身也等于第 <span class="math-inline" data-latex="H">H</span> 年之后所有未来股利的现值，不断迭代后股票价值等于<strong>未来无限期所有预期股利的现值之和</strong>：</p>
+<div class="formula-box" data-latex="V_0 = \frac{D_1}{1+k} + \frac{D_2}{(1+k)^2} + \cdots + \frac{D_H + P_H}{(1+k)^H} = \sum_{t=1}^{\infty} \frac{D_t}{(1+k)^t}">V<sub>0</sub> = (D<sub>1</sub>) ÷ (1+k) + (D<sub>2</sub>) ÷ ((1+k)<sup>2</sup>) + ⋯ + (D<sub>H</sub> + P<sub>H</sub>) ÷ ((1+k)^H) = Σ<sub>t=1</sub><sup>∞</sup> (D<sub>t</sub>) ÷ ((1+k)^t)</div>
 <h4>2. 零增长模型（No-Growth DDM）</h4>
 <p>适用于收益和股利预期永久保持不变的股票，典型代表是<strong>优先股（Preferred Stock）</strong>（永续年金现值）：</p>
-<div class="formula-box">V<sub>0</sub> = (D) ÷ (k)</div>
+<div class="formula-box" data-latex="V_0 = \frac{D}{k}">V<sub>0</sub> = (D) ÷ (k)</div>
 <ul>
-<li><strong>课件算例 1</strong>：某股票 <span class="math-inline">E<sub>1</sub> = D<sub>1</sub> = $5.00</span>，<span class="math-inline">k = 15%</span>，则 <span class="math-inline">V<sub>0</sub> = $5.00 / 0.15 = $33.33</span>。</li>
-<li><strong>课件算例 2</strong>：某优先股每年支付固定股利 <span class="math-inline">$2</span>，折现率 <span class="math-inline">k = 8%</span>，则 <span class="math-inline">V<sub>0</sub> = $2 / 0.08 = $25.00</span>。</li>
+<li><strong>课件算例 1</strong>：某股票 <span class="math-inline" data-latex="E_1 = D_1 = \$5.00">E<sub>1</sub> = D<sub>1</sub> = $5.00</span>，<span class="math-inline" data-latex="k = 15\%">k = 15%</span>，则 <span class="math-inline" data-latex="V_0 = \$5.00 / 0.15 = \$33.33">V<sub>0</sub> = $5.00 / 0.15 = $33.33</span>。</li>
+<li><strong>课件算例 2</strong>：某优先股每年支付固定股利 <span class="math-inline" data-latex="\$2">$2</span>，折现率 <span class="math-inline" data-latex="k = 8\%">k = 8%</span>，则 <span class="math-inline" data-latex="V_0 = \$2 / 0.08 = \$25.00">V<sub>0</sub> = $2 / 0.08 = $25.00</span>。</li>
 </ul>
 <h4>3. 不变增长模型 / 戈登增长模型（Constant-Growth DDM / Gordon Model）</h4>
-<p>假设股利以恒定的永续增长率 <span class="math-inline">g</span> 增长，且必须满足<strong>收敛条件 <span class="math-inline">k &gt; g</span></strong>：</p>
-<div class="formula-box">V<sub>0</sub> = (D<sub>1</sub>) ÷ (k - g) = (D<sub>0</sub>(1 + g)) ÷ (k - g) \quad (k > g)</div>
+<p>假设股利以恒定的永续增长率 <span class="math-inline" data-latex="g">g</span> 增长，且必须满足<strong>收敛条件 <span class="math-inline" data-latex="k &gt; g">k &gt; g</span></strong>：</p>
+<div class="formula-box" data-latex="V_0 = \frac{D_1}{k - g} = \frac{D_0(1 + g)}{k - g} \quad (k &gt; g)">V<sub>0</sub> = (D<sub>1</sub>) ÷ (k - g) = (D<sub>0</sub>(1 + g)) ÷ (k - g) \quad (k > g)</div>
 <div class="callout warn"><p><strong>🔴 易错避坑（红线 1）</strong>：审题时务必圈出时间状语！</p>
 <ul>
-<li>看到“<strong>刚刚支付 / 当期股利 / 今年已发</strong>” <span class="math-inline">→</span> 这是 <strong><span class="math-inline">D<sub>0</sub></span></strong>，代入公式前<strong>必须乘 <span class="math-inline">(1+g)</span></strong> 得到 <span class="math-inline">D<sub>1</sub></span>！</li>
-<li>看到“<strong>预计明年支付 / 下一期预期股利 / 年末将发放</strong>” <span class="math-inline">→</span> 这已经是 <strong><span class="math-inline">D<sub>1</sub></span></strong>，<strong>直接作为分子</strong>，切忌重复乘 <span class="math-inline">(1+g)</span>！</li>
+<li>看到“<strong>刚刚支付 / 当期股利 / 今年已发</strong>” <span class="math-inline" data-latex="\rightarrow">→</span> 这是 <strong><span class="math-inline" data-latex="D_0">D<sub>0</sub></span></strong>，代入公式前<strong>必须乘 <span class="math-inline" data-latex="(1+g)">(1+g)</span></strong> 得到 <span class="math-inline" data-latex="D_1">D<sub>1</sub></span>！</li>
+<li>看到“<strong>预计明年支付 / 下一期预期股利 / 年末将发放</strong>” <span class="math-inline" data-latex="\rightarrow">→</span> 这已经是 <strong><span class="math-inline" data-latex="D_1">D<sub>1</sub></span></strong>，<strong>直接作为分子</strong>，切忌重复乘 <span class="math-inline" data-latex="(1+g)">(1+g)</span>！</li>
 </ul></div>
 <ul>
-<li><strong>课件算例（第 22 页）</strong>：某股票<strong>刚刚支付</strong>年股利 <span class="math-inline">D<sub>0</sub> = $3</span>，预期永续增长率 <span class="math-inline">g = 8%</span>，市场资本化率 <span class="math-inline">k = 14%</span>。</li>
+<li><strong>课件算例（第 22 页）</strong>：某股票<strong>刚刚支付</strong>年股利 <span class="math-inline" data-latex="D_0 = \$3">D<sub>0</sub> = $3</span>，预期永续增长率 <span class="math-inline" data-latex="g = 8\%">g = 8%</span>，市场资本化率 <span class="math-inline" data-latex="k = 14\%">k = 14%</span>。</li>
 <ul>
-<li><span class="math-inline">D<sub>1</sub> = $3 × (1 + 8%) = $3.24</span></li>
-<li><span class="math-inline">V<sub>0</sub> = ($3.24) ÷ (0.14 - 0.08) = $54.00</span></li>
+<li><span class="math-inline" data-latex="D_1 = \$3 \times (1 + 8\%) = \$3.24">D<sub>1</sub> = $3 × (1 + 8%) = $3.24</span></li>
+<li><span class="math-inline" data-latex="V_0 = \frac{\$3.24}{0.14 - 0.08} = \$54.00">V<sub>0</sub> = ($3.24) ÷ (0.14 - 0.08) = $54.00</span></li>
 </ul>
 </ul>
 <h4>4. 戈登模型的三大推论与 DCF 反推公式</h4>
 <ol>
-<li><strong>价值驱动因素</strong>：股票内在价值 <span class="math-inline">V<sub>0</sub></span> 随<strong>预期每股股利 <span class="math-inline">D<sub>1</sub></span> 提高</strong>而增大，随<strong>股利增长率 <span class="math-inline">g</span> 提高</strong>而增大，随<strong>市场资本化率 <span class="math-inline">k</span> 降低</strong>而增大。</li>
-<li><strong>股价与股利同速增长</strong>：<br><span class="math-inline">P<sub>1</sub> = (D<sub>2</sub>) ÷ (k - g) = (D<sub>1</sub>(1 + g)) ÷ (k - g) = P<sub>0</sub>(1 + g)</span><br>即在不变增长模型下，<strong>预期资本利得率恰好等于股利增长率 <span class="math-inline">g</span></strong>。</li>
-<li><strong>贴现现金流（DCF）求必要收益率公式</strong>（常用于受管制公用事业定价）：<br><span class="math-inline">k = (D<sub>1</sub>) ÷ (P<sub>0</sub>) + g = 预期股利收益率 + 预期股利增长率</span></li>
+<li><strong>价值驱动因素</strong>：股票内在价值 <span class="math-inline" data-latex="V_0">V<sub>0</sub></span> 随<strong>预期每股股利 <span class="math-inline" data-latex="D_1">D<sub>1</sub></span> 提高</strong>而增大，随<strong>股利增长率 <span class="math-inline" data-latex="g">g</span> 提高</strong>而增大，随<strong>市场资本化率 <span class="math-inline" data-latex="k">k</span> 降低</strong>而增大。</li>
+<li><strong>股价与股利同速增长</strong>：<br><span class="math-inline" data-latex="P_1 = \frac{D_2}{k - g} = \frac{D_1(1 + g)}{k - g} = P_0(1 + g)">P<sub>1</sub> = (D<sub>2</sub>) ÷ (k - g) = (D<sub>1</sub>(1 + g)) ÷ (k - g) = P<sub>0</sub>(1 + g)</span><br>即在不变增长模型下，<strong>预期资本利得率恰好等于股利增长率 <span class="math-inline" data-latex="g">g</span></strong>。</li>
+<li><strong>贴现现金流（DCF）求必要收益率公式</strong>（常用于受管制公用事业定价）：<br><span class="math-inline" data-latex="k = \frac{D_1}{P_0} + g = \text{预期股利收益率} + \text{预期股利增长率}">k = (D<sub>1</sub>) ÷ (P<sub>0</sub>) + g = 预期股利收益率 + 预期股利增长率</span></li>
 </ol>
-<h4>5. 股利增长率 <span class="math-inline">g</span> 的基本面估计</h4>
+<h4>5. 股利增长率 <span class="math-inline" data-latex="g">g</span> 的基本面估计</h4>
 <p>公司留存盈余用于再投资，从而推动未来盈利与股利增长：</p>
-<div class="formula-box">g = ROE × b</div>
+<div class="formula-box" data-latex="g = ROE \times b">g = ROE × b</div>
 <ul>
-<li><strong><span class="math-inline">ROE</span>（净资产收益率 / 股权收益率）</strong>：公司再投资项目的权益回报率。</li>
-<li><strong><span class="math-inline">b</span>（盈余留存比率 / 再投资率，<em>Plowback / Retention Ratio</em>）</strong>：公司留存用于再投资的盈利比例，满足：<br><span class="math-inline">b = 1 - 股利支付率（Dividend Payout Ratio）</span></li>
+<li><strong><span class="math-inline" data-latex="ROE">ROE</span>（净资产收益率 / 股权收益率）</strong>：公司再投资项目的权益回报率。</li>
+<li><strong><span class="math-inline" data-latex="b">b</span>（盈余留存比率 / 再投资率，<em>Plowback / Retention Ratio</em>）</strong>：公司留存用于再投资的盈利比例，满足：<br><span class="math-inline" data-latex="b = 1 - \text{股利支付率（Dividend Payout Ratio）}">b = 1 - 股利支付率（Dividend Payout Ratio）</span></li>
 </ul>
 </article>
 <article class="card kp-card" data-stars="5">
@@ -187,13 +188,13 @@
   <h4>1. 企业生命周期与股利政策演变</h4>
 <p>现实中企业很难永远保持单一增长率，通常会经历四个阶段：</p>
 <ol>
-<li><strong>初创期（Start-up）</strong>：投资机会极多，<strong>股利支付率很低（甚至为 0），留存率 <span class="math-inline">b</span> 高，增长率 <span class="math-inline">g</span> 高</strong>。</li>
+<li><strong>初创期（Start-up）</strong>：投资机会极多，<strong>股利支付率很低（甚至为 0），留存率 <span class="math-inline" data-latex="b">b</span> 高，增长率 <span class="math-inline" data-latex="g">g</span> 高</strong>。</li>
 <li><strong>成长期（Consolidation）</strong>：业绩高于行业平均，仍需大量再投资，股利支付率仍偏低。</li>
-<li><strong>成熟期（Maturity）</strong>：竞争加剧，<span class="math-inline">ROE</span> 趋近行业平均，<strong>股利支付率提高，增长率 <span class="math-inline">g</span> 放缓至稳态</strong>。</li>
+<li><strong>成熟期（Maturity）</strong>：竞争加剧，<span class="math-inline" data-latex="ROE">ROE</span> 趋近行业平均，<strong>股利支付率提高，增长率 <span class="math-inline" data-latex="g">g</span> 放缓至稳态</strong>。</li>
 <li><strong>相对衰退期（Relative Decline）</strong>：增长率低于整体经济平均水平，甚至出现负增长。</li>
 </ol>
 <h4>2. 两阶段股利增长模型（Two-Stage DDM）</h4>
-<p>当企业在前 <span class="math-inline">T</span> 年处于高速（或非固定）增长期，从第 <span class="math-inline">T+1</span> 年起进入永续固定增长期（稳态增长率 <span class="math-inline">g<sub>2</sub></span>）时，估值分三步走：</p>
+<p>当企业在前 <span class="math-inline" data-latex="T">T</span> 年处于高速（或非固定）增长期，从第 <span class="math-inline" data-latex="T+1">T+1</span> 年起进入永续固定增长期（稳态增长率 <span class="math-inline" data-latex="g_2">g<sub>2</sub></span>）时，估值分三步走：</p>
 <div class="mermaid-wrap"><div class="mermaid">flowchart LR
     S1[&quot;第一步：逐年列出前 T 年股利 D1, D2, ..., DT&quot;]:::s4
     S2[&quot;第二步：算第 T 年末终值 PT = D(T+1) / (k - g2)&quot;]:::s5
@@ -203,27 +204,27 @@
     classDef s5 fill:#fff1f2,stroke:#e11d48,color:#881337,font-weight:bold
     classDef s4 fill:#fffbeb,stroke:#d97706,color:#78350f</div></div>
 <p>通用估值公式：</p>
-<div class="formula-box">V<sub>0</sub> = Σ<sub>t=1</sub><sup>T</sup> (D<sub>t</sub>) ÷ ((1+k)^t) + (P<sub>T</sub>) ÷ ((1+k)^T), \quad 其中终值  P<sub>T</sub> = \frac{D<sub>T+1</sub>}{k - g<sub>2</sub>} = (D<sub>T</sub>(1 + g<sub>2</sub>)) ÷ (k - g<sub>2</sub>)</div>
+<div class="formula-box" data-latex="V_0 = \sum_{t=1}^{T} \frac{D_t}{(1+k)^t} + \frac{P_T}{(1+k)^T}, \quad \text{其中终值 } P_T = \frac{D_{T+1}}{k - g_2} = \frac{D_T(1 + g_2)}{k - g_2}">V<sub>0</sub> = Σ<sub>t=1</sub><sup>T</sup> (D<sub>t</sub>) ÷ ((1+k)^t) + (P<sub>T</sub>) ÷ ((1+k)^T), \quad 其中终值  P<sub>T</sub> = \frac{D<sub>T+1</sub>}{k - g<sub>2</sub>} = (D<sub>T</sub>(1 + g<sub>2</sub>)) ÷ (k - g<sub>2</sub>)</div>
 <div class="callout warn"><p><strong>易错避坑（终值折现期数陷阱）</strong>：</p>
 <ul>
-<li>终值 <span class="math-inline">P<sub>T</sub></span> 位于<strong>第 <span class="math-inline">T</span> 年末</strong>，虽然它的分子用的是第 <span class="math-inline">T+1</span> 年的股利 <span class="math-inline">D<sub>T+1</sub></span>，但把 <span class="math-inline">P<sub>T</sub></span> 折现回 <span class="math-inline">t=0</span> 时，折现因子是 <strong><span class="math-inline">(1+k)^T</span></strong>，<strong>绝对不是 <span class="math-inline">(1+k)<sup>T+1</sup></span></strong>！</li>
-<li>第 <span class="math-inline">T</span> 年末的总现金流是 <span class="math-inline">D<sub>T</sub> + P<sub>T</sub></span>，切勿漏加 <span class="math-inline">D<sub>T</sub></span>！</li>
+<li>终值 <span class="math-inline" data-latex="P_T">P<sub>T</sub></span> 位于<strong>第 <span class="math-inline" data-latex="T">T</span> 年末</strong>，虽然它的分子用的是第 <span class="math-inline" data-latex="T+1">T+1</span> 年的股利 <span class="math-inline" data-latex="D_{T+1}">D<sub>T+1</sub></span>，但把 <span class="math-inline" data-latex="P_T">P<sub>T</sub></span> 折现回 <span class="math-inline" data-latex="t=0">t=0</span> 时，折现因子是 <strong><span class="math-inline" data-latex="(1+k)^T">(1+k)^T</span></strong>，<strong>绝对不是 <span class="math-inline" data-latex="(1+k)^{T+1}">(1+k)<sup>T+1</sup></span></strong>！</li>
+<li>第 <span class="math-inline" data-latex="T">T</span> 年末的总现金流是 <span class="math-inline" data-latex="D_T + P_T">D<sub>T</sub> + P<sub>T</sub></span>，切勿漏加 <span class="math-inline" data-latex="D_T">D<sub>T</sub></span>！</li>
 </ul></div>
 <h4>3. 课件经典算例：本田公司（Honda，第 36–38 页）</h4>
 <ul>
 <li><strong>已知条件</strong>（站在 2009 年末估值）：</li>
 <ul>
-<li>预期 2010–2013 年每股股利分别为：<span class="math-inline">D<sub>2010</sub> = $0.50</span>，<span class="math-inline">D<sub>2011</sub> = $0.66</span>，<span class="math-inline">D<sub>2012</sub> = $0.83</span>，<span class="math-inline">D<sub>2013</sub> = $1.00</span>。</li>
-<li>从 2013 年起进入固定增长期：股利支付率 <span class="math-inline">1-b = 30%</span>（故留存率 <span class="math-inline">b = 70%</span>），<span class="math-inline">ROE = 11%</span>。</li>
-<li>本田公司 <span class="math-inline">β = 0.95</span>，无风险利率 <span class="math-inline">r<sub>f</sub> = 3.5%</span>，市场风险溢价 <span class="math-inline">E(r<sub>M</sub>) - r<sub>f</sub> = 8%</span>。</li>
+<li>预期 2010–2013 年每股股利分别为：<span class="math-inline" data-latex="D_{2010} = \$0.50">D<sub>2010</sub> = $0.50</span>，<span class="math-inline" data-latex="D_{2011} = \$0.66">D<sub>2011</sub> = $0.66</span>，<span class="math-inline" data-latex="D_{2012} = \$0.83">D<sub>2012</sub> = $0.83</span>，<span class="math-inline" data-latex="D_{2013} = \$1.00">D<sub>2013</sub> = $1.00</span>。</li>
+<li>从 2013 年起进入固定增长期：股利支付率 <span class="math-inline" data-latex="1-b = 30\%">1-b = 30%</span>（故留存率 <span class="math-inline" data-latex="b = 70\%">b = 70%</span>），<span class="math-inline" data-latex="ROE = 11\%">ROE = 11%</span>。</li>
+<li>本田公司 <span class="math-inline" data-latex="\beta = 0.95">β = 0.95</span>，无风险利率 <span class="math-inline" data-latex="r_f = 3.5\%">r<sub>f</sub> = 3.5%</span>，市场风险溢价 <span class="math-inline" data-latex="E(r_M) - r_f = 8\%">E(r<sub>M</sub>) - r<sub>f</sub> = 8%</span>。</li>
 </ul>
 <li><strong>分步解答</strong>：</li>
 <ol>
-<li><strong>求市场资本化率 <span class="math-inline">k</span></strong>：<br><span class="math-inline">k = 3.5% + 0.95 × 8% = 11.1%</span></li>
-<li><strong>求稳态增长率 <span class="math-inline">g</span></strong>：<br><span class="math-inline">g = ROE × b = 11% × (1 - 30%) = 7.7%</span></li>
-<li><strong>求 2013 年末终值 <span class="math-inline">P<sub>2013</sub></span></strong>：<br><span class="math-inline">P<sub>2013</sub> = \frac{D<sub>2014</sub>}{k - g} = \frac{D<sub>2013</sub>(1 + g)}{k - g} = ($1.00 × 1.077) ÷ (0.111 - 0.077) = (1.077) ÷ (0.034) ≈ $31.68</span></li>
-<li><strong>全部折现至 2009 年末求内在价值 <span class="math-inline">V<sub>2009</sub></span></strong>：<br><span class="math-inline">V<sub>2009</sub> = ($0.50) ÷ (1.111) + ($0.66) ÷ (1.111<sup>2</sup>) + ($0.83) ÷ (1.111<sup>3</sup>) + ($1.00 + $31.68) ÷ (1.111<sup>4</sup>) = 0.450 + 0.535 + 0.605 + 21.448 = $23.04</span></li>
-<li><strong>投资判断与敏感性反思</strong>：当时本田实际股价为 <span class="math-inline">$32.26 &gt; $23.04</span>，表面看似高估；但估值高度依赖对未来股利、<span class="math-inline">ROE</span> 与 <span class="math-inline">k</span> 的主观预测（若 <span class="math-inline">ROE</span> 实际为 <span class="math-inline">13%</span>，内在价值会大幅跃升），因此需做敏感性分析。</li>
+<li><strong>求市场资本化率 <span class="math-inline" data-latex="k">k</span></strong>：<br><span class="math-inline" data-latex="k = 3.5\% + 0.95 \times 8\% = 11.1\%">k = 3.5% + 0.95 × 8% = 11.1%</span></li>
+<li><strong>求稳态增长率 <span class="math-inline" data-latex="g">g</span></strong>：<br><span class="math-inline" data-latex="g = ROE \times b = 11\% \times (1 - 30\%) = 7.7\%">g = ROE × b = 11% × (1 - 30%) = 7.7%</span></li>
+<li><strong>求 2013 年末终值 <span class="math-inline" data-latex="P_{2013}">P<sub>2013</sub></span></strong>：<br><span class="math-inline" data-latex="P_{2013} = \frac{D_{2014}}{k - g} = \frac{D_{2013}(1 + g)}{k - g} = \frac{\$1.00 \times 1.077}{0.111 - 0.077} = \frac{1.077}{0.034} \approx \$31.68">P<sub>2013</sub> = \frac{D<sub>2014</sub>}{k - g} = \frac{D<sub>2013</sub>(1 + g)}{k - g} = ($1.00 × 1.077) ÷ (0.111 - 0.077) = (1.077) ÷ (0.034) ≈ $31.68</span></li>
+<li><strong>全部折现至 2009 年末求内在价值 <span class="math-inline" data-latex="V_{2009}">V<sub>2009</sub></span></strong>：<br><span class="math-inline" data-latex="V_{2009} = \frac{\$0.50}{1.111} + \frac{\$0.66}{1.111^2} + \frac{\$0.83}{1.111^3} + \frac{\$1.00 + \$31.68}{1.111^4} = 0.450 + 0.535 + 0.605 + 21.448 = \$23.04">V<sub>2009</sub> = ($0.50) ÷ (1.111) + ($0.66) ÷ (1.111<sup>2</sup>) + ($0.83) ÷ (1.111<sup>3</sup>) + ($1.00 + $31.68) ÷ (1.111<sup>4</sup>) = 0.450 + 0.535 + 0.605 + 21.448 = $23.04</span></li>
+<li><strong>投资判断与敏感性反思</strong>：当时本田实际股价为 <span class="math-inline" data-latex="\$32.26 &gt; \$23.04">$32.26 &gt; $23.04</span>，表面看似高估；但估值高度依赖对未来股利、<span class="math-inline" data-latex="ROE">ROE</span> 与 <span class="math-inline" data-latex="k">k</span> 的主观预测（若 <span class="math-inline" data-latex="ROE">ROE</span> 实际为 <span class="math-inline" data-latex="13\%">13%</span>，内在价值会大幅跃升），因此需做敏感性分析。</li>
 </ol>
 </ul>
 </article>
@@ -237,29 +238,29 @@
   </div>
   <h4>1. 股价的两部分分解</h4>
 <p>任何股票的内在价值都可以拆解为<strong>现有资产的零增长价值</strong>与<strong>未来增长机会现值（PVGO, Present Value of Growth Opportunities）</strong>之和：</p>
-<div class="formula-box">P<sub>0</sub> = V<sub>0</sub> = \underbrace{(E<sub>1</sub>) ÷ (k)}<sub>零增长价值（把盈利全部分红）</sub> + \underbrace{PVGO}<sub>增长机会现值</sub></div>
-<p>由此可直接推出： <span class="math-inline">PVGO = P<sub>0</sub> - (E<sub>1</sub>) ÷ (k)</span></p>
-<h4>2. 增长何时创造价值？（<span class="math-inline">ROE</span> 与 <span class="math-inline">k</span> 的核心关系）</h4>
-<div class="callout tip"><p><strong>核心结论（必背！）</strong>：<strong>并不是所有“增长”都能提升公司价值！只有当公司将留存盈余投资于 <span class="math-inline">ROE &gt; k</span>（即正净现值 <span class="math-inline">NPV &gt; 0</span>）的高回报项目时，增长才创造价值（<span class="math-inline">PVGO &gt; 0</span>）。</strong></p></div>
-<div class="table-wrap"><table><thead><tr><th><span class="math-inline">ROE</span> 与 <span class="math-inline">k</span> 的关系</th><th>再投资项目的 NPV</th><th><span class="math-inline">PVGO</span> 符号</th><th>提高留存比率 <span class="math-inline">b</span> 对股价 <span class="math-inline">P<sub>0</sub></span> 的影响</th><th>典型企业类型</th></tr></thead><tbody><tr><td><strong><span class="math-inline">ROE &gt; k</span></strong></td><td><span class="math-inline">NPV &gt; 0</span>（创造价值）</td><td><strong><span class="math-inline">PVGO &gt; 0</span></strong></td><td>提高 <span class="math-inline">b</span> 使股价 <strong>上升</strong></td><td><strong>成长型企业（Growth Firm）</strong></td></tr><tr><td><strong><span class="math-inline">ROE = k</span></strong></td><td><span class="math-inline">NPV = 0</span>（不增不减）</td><td><strong><span class="math-inline">PVGO = 0</span></strong></td><td>提高 <span class="math-inline">b</span> 股价 <strong>不变</strong>（仍等于 <span class="math-inline">E<sub>1</sub>/k</span>）</td><td><strong>现金牛企业（Cash Cow）</strong></td></tr><tr><td><strong><span class="math-inline">ROE &lt; k</span></strong></td><td><span class="math-inline">NPV &lt; 0</span>（毁灭价值）</td><td><strong><span class="math-inline">PVGO &lt; 0</span></strong></td><td>提高 <span class="math-inline">b</span> 反而使股价 <strong>下跌</strong>（应提高分红！）</td><td><strong>衰退/盲目扩张型企业</strong></td></tr></tbody></table></div>
+<div class="formula-box" data-latex="P_0 = V_0 = \underbrace{\frac{E_1}{k}}_{\text{零增长价值（把盈利全部分红）}} + \underbrace{PVGO}_{\text{增长机会现值}}">P<sub>0</sub> = V<sub>0</sub> = \underbrace{(E<sub>1</sub>) ÷ (k)}<sub>零增长价值（把盈利全部分红）</sub> + \underbrace{PVGO}<sub>增长机会现值</sub></div>
+<p>由此可直接推出： <span class="math-inline" data-latex="PVGO = P_0 - \frac{E_1}{k}">PVGO = P<sub>0</sub> - (E<sub>1</sub>) ÷ (k)</span></p>
+<h4>2. 增长何时创造价值？（<span class="math-inline" data-latex="ROE">ROE</span> 与 <span class="math-inline" data-latex="k">k</span> 的核心关系）</h4>
+<div class="callout tip"><p><strong>核心结论（必背！）</strong>：<strong>并不是所有“增长”都能提升公司价值！只有当公司将留存盈余投资于 <span class="math-inline" data-latex="ROE &gt; k">ROE &gt; k</span>（即正净现值 <span class="math-inline" data-latex="NPV &gt; 0">NPV &gt; 0</span>）的高回报项目时，增长才创造价值（<span class="math-inline" data-latex="PVGO &gt; 0">PVGO &gt; 0</span>）。</strong></p></div>
+<div class="table-wrap"><table><thead><tr><th><span class="math-inline" data-latex="ROE">ROE</span> 与 <span class="math-inline" data-latex="k">k</span> 的关系</th><th>再投资项目的 NPV</th><th><span class="math-inline" data-latex="PVGO">PVGO</span> 符号</th><th>提高留存比率 <span class="math-inline" data-latex="b">b</span> 对股价 <span class="math-inline" data-latex="P_0">P<sub>0</sub></span> 的影响</th><th>典型企业类型</th></tr></thead><tbody><tr><td><strong><span class="math-inline" data-latex="ROE &gt; k">ROE &gt; k</span></strong></td><td><span class="math-inline" data-latex="NPV &gt; 0">NPV &gt; 0</span>（创造价值）</td><td><strong><span class="math-inline" data-latex="PVGO &gt; 0">PVGO &gt; 0</span></strong></td><td>提高 <span class="math-inline" data-latex="b">b</span> 使股价 <strong>上升</strong></td><td><strong>成长型企业（Growth Firm）</strong></td></tr><tr><td><strong><span class="math-inline" data-latex="ROE = k">ROE = k</span></strong></td><td><span class="math-inline" data-latex="NPV = 0">NPV = 0</span>（不增不减）</td><td><strong><span class="math-inline" data-latex="PVGO = 0">PVGO = 0</span></strong></td><td>提高 <span class="math-inline" data-latex="b">b</span> 股价 <strong>不变</strong>（仍等于 <span class="math-inline" data-latex="E_1/k">E<sub>1</sub>/k</span>）</td><td><strong>现金牛企业（Cash Cow）</strong></td></tr><tr><td><strong><span class="math-inline" data-latex="ROE &lt; k">ROE &lt; k</span></strong></td><td><span class="math-inline" data-latex="NPV &lt; 0">NPV &lt; 0</span>（毁灭价值）</td><td><strong><span class="math-inline" data-latex="PVGO &lt; 0">PVGO &lt; 0</span></strong></td><td>提高 <span class="math-inline" data-latex="b">b</span> 反而使股价 <strong>下跌</strong>（应提高分红！）</td><td><strong>衰退/盲目扩张型企业</strong></td></tr></tbody></table></div>
 <h4>3. 课件三大对比算例（第 26–32 页）</h4>
 <ul>
-<li><strong>情景 1（成长型企业 B，<span class="math-inline">ROE &gt; k</span>）</strong>：<span class="math-inline">E<sub>1</sub> = $5</span>，<span class="math-inline">k = 12.5%</span>，<span class="math-inline">ROE = 15%</span>，<span class="math-inline">b = 60%</span>（<span class="math-inline">D<sub>1</sub> = $2</span>）。</li>
+<li><strong>情景 1（成长型企业 B，<span class="math-inline" data-latex="ROE &gt; k">ROE &gt; k</span>）</strong>：<span class="math-inline" data-latex="E_1 = \$5">E<sub>1</sub> = $5</span>，<span class="math-inline" data-latex="k = 12.5\%">k = 12.5%</span>，<span class="math-inline" data-latex="ROE = 15\%">ROE = 15%</span>，<span class="math-inline" data-latex="b = 60\%">b = 60%</span>（<span class="math-inline" data-latex="D_1 = \$2">D<sub>1</sub> = $2</span>）。</li>
 <ul>
-<li>无增长价值 <span class="math-inline">= $5 / 0.125 = $40.00</span>。</li>
-<li><span class="math-inline">g = 15% × 60% = 9%</span>，<span class="math-inline">P<sub>B</sub> = ($2) ÷ (0.125 - 0.09) = $57.14</span>。</li>
-<li><span class="math-inline">PVGO<sub>B</sub> = $57.14 - $40.00 = +$17.14</span>（正值，再投资显著创造价值）。</li>
+<li>无增长价值 <span class="math-inline" data-latex="= \$5 / 0.125 = \$40.00">= $5 / 0.125 = $40.00</span>。</li>
+<li><span class="math-inline" data-latex="g = 15\% \times 60\% = 9\%">g = 15% × 60% = 9%</span>，<span class="math-inline" data-latex="P_B = \frac{\$2}{0.125 - 0.09} = \$57.14">P<sub>B</sub> = ($2) ÷ (0.125 - 0.09) = $57.14</span>。</li>
+<li><span class="math-inline" data-latex="PVGO_B = \$57.14 - \$40.00 = +\$17.14">PVGO<sub>B</sub> = $57.14 - $40.00 = +$17.14</span>（正值，再投资显著创造价值）。</li>
 </ul>
-<li><strong>情景 2（现金牛企业 A，<span class="math-inline">ROE = k</span>）</strong>：<span class="math-inline">E<sub>1</sub> = $5</span>，<span class="math-inline">k = 12.5%</span>，<span class="math-inline">ROE = 12.5%</span>，<span class="math-inline">b = 60%</span>（<span class="math-inline">D<sub>1</sub> = $2</span>）。</li>
+<li><strong>情景 2（现金牛企业 A，<span class="math-inline" data-latex="ROE = k">ROE = k</span>）</strong>：<span class="math-inline" data-latex="E_1 = \$5">E<sub>1</sub> = $5</span>，<span class="math-inline" data-latex="k = 12.5\%">k = 12.5%</span>，<span class="math-inline" data-latex="ROE = 12.5\%">ROE = 12.5%</span>，<span class="math-inline" data-latex="b = 60\%">b = 60%</span>（<span class="math-inline" data-latex="D_1 = \$2">D<sub>1</sub> = $2</span>）。</li>
 <ul>
-<li><span class="math-inline">g = 12.5% × 60% = 7.5%</span>，<span class="math-inline">P<sub>A</sub> = ($2) ÷ (0.125 - 0.075) = $40.00</span>。</li>
-<li><span class="math-inline">PVGO<sub>A</sub> = $40.00 - $40.00 = $0</span>（留存再投资对股价毫无帮助）。</li>
+<li><span class="math-inline" data-latex="g = 12.5\% \times 60\% = 7.5\%">g = 12.5% × 60% = 7.5%</span>，<span class="math-inline" data-latex="P_A = \frac{\$2}{0.125 - 0.075} = \$40.00">P<sub>A</sub> = ($2) ÷ (0.125 - 0.075) = $40.00</span>。</li>
+<li><span class="math-inline" data-latex="PVGO_A = \$40.00 - \$40.00 = \$0">PVGO<sub>A</sub> = $40.00 - $40.00 = $0</span>（留存再投资对股价毫无帮助）。</li>
 </ul>
-<li><strong>情景 3（价值毁灭型企业，<span class="math-inline">ROE &lt; k</span>）</strong>：<span class="math-inline">E<sub>1</sub> = $5</span>，<span class="math-inline">k = 15%</span>，<span class="math-inline">ROE = 10%</span>，<span class="math-inline">b = 60%</span>（<span class="math-inline">D<sub>1</sub> = $2</span>）。</li>
+<li><strong>情景 3（价值毁灭型企业，<span class="math-inline" data-latex="ROE &lt; k">ROE &lt; k</span>）</strong>：<span class="math-inline" data-latex="E_1 = \$5">E<sub>1</sub> = $5</span>，<span class="math-inline" data-latex="k = 15\%">k = 15%</span>，<span class="math-inline" data-latex="ROE = 10\%">ROE = 10%</span>，<span class="math-inline" data-latex="b = 60\%">b = 60%</span>（<span class="math-inline" data-latex="D_1 = \$2">D<sub>1</sub> = $2</span>）。</li>
 <ul>
-<li>无增长价值 <span class="math-inline">= $5 / 0.15 = $33.33</span>。</li>
-<li><span class="math-inline">g = 10% × 60% = 6%</span>，<span class="math-inline">P<sub>0</sub> = ($2) ÷ (0.15 - 0.06) = $22.22</span>。</li>
-<li><span class="math-inline">PVGO = $22.22 - $33.33 = -$11.11</span>（负值！因为 <span class="math-inline">10% &lt; 15%</span>，管理层强行留存资金反而毁灭股东价值）。</li>
+<li>无增长价值 <span class="math-inline" data-latex="= \$5 / 0.15 = \$33.33">= $5 / 0.15 = $33.33</span>。</li>
+<li><span class="math-inline" data-latex="g = 10\% \times 60\% = 6\%">g = 10% × 60% = 6%</span>，<span class="math-inline" data-latex="P_0 = \frac{\$2}{0.15 - 0.06} = \$22.22">P<sub>0</sub> = ($2) ÷ (0.15 - 0.06) = $22.22</span>。</li>
+<li><span class="math-inline" data-latex="PVGO = \$22.22 - \$33.33 = -\$11.11">PVGO = $22.22 - $33.33 = -$11.11</span>（负值！因为 <span class="math-inline" data-latex="10\% &lt; 15\%">10% &lt; 15%</span>，管理层强行留存资金反而毁灭股东价值）。</li>
 </ul>
 </ul>
 </article>
@@ -269,40 +270,40 @@
     <span class="star-badge s5">★★★★★ 必考核心</span>
   </div>
   <h4>1. 理论领先市盈率（Leading P/E Ratio）公式</h4>
-<p>将 <span class="math-inline">P<sub>0</sub> = (E<sub>1</sub>) ÷ (k) + PVGO</span> 两边同时除以<strong>下一期预期每股收益 <span class="math-inline">E<sub>1</sub></span></strong>：</p>
-<div class="formula-box">(P<sub>0</sub>) ÷ (E<sub>1</sub>) = (1) ÷ (k) ≤ft( 1 + (PVGO) ÷ (E<sub>1</sub> / k) \right)</div>
-<p>在不变增长模型下，因为 <span class="math-inline">D<sub>1</sub> = E<sub>1</sub>(1 - b)</span> 且 <span class="math-inline">g = ROE × b</span>，可得<strong>核心理论市盈率公式</strong>：</p>
-<div class="formula-box">(P<sub>0</sub>) ÷ (E<sub>1</sub>) = (1 - b) ÷ (k - g) = (1 - b) ÷ (k - ROE × b)</div>
+<p>将 <span class="math-inline" data-latex="P_0 = \frac{E_1}{k} + PVGO">P<sub>0</sub> = (E<sub>1</sub>) ÷ (k) + PVGO</span> 两边同时除以<strong>下一期预期每股收益 <span class="math-inline" data-latex="E_1">E<sub>1</sub></span></strong>：</p>
+<div class="formula-box" data-latex="\frac{P_0}{E_1} = \frac{1}{k} \left( 1 + \frac{PVGO}{E_1 / k} \right)">(P<sub>0</sub>) ÷ (E<sub>1</sub>) = (1) ÷ (k) ≤ft( 1 + (PVGO) ÷ (E<sub>1</sub> / k) \right)</div>
+<p>在不变增长模型下，因为 <span class="math-inline" data-latex="D_1 = E_1(1 - b)">D<sub>1</sub> = E<sub>1</sub>(1 - b)</span> 且 <span class="math-inline" data-latex="g = ROE \times b">g = ROE × b</span>，可得<strong>核心理论市盈率公式</strong>：</p>
+<div class="formula-box" data-latex="\frac{P_0}{E_1} = \frac{1 - b}{k - g} = \frac{1 - b}{k - ROE \times b}">(P<sub>0</sub>) ÷ (E<sub>1</sub>) = (1 - b) ÷ (k - g) = (1 - b) ÷ (k - ROE × b)</div>
 <ul>
-<li><strong>无增长情形（<span class="math-inline">PVGO = 0</span> 或 <span class="math-inline">b = 0</span>）</strong>：<span class="math-inline">(P<sub>0</sub>) ÷ (E<sub>1</sub>) = (1) ÷ (k)</span>。</li>
+<li><strong>无增长情形（<span class="math-inline" data-latex="PVGO = 0">PVGO = 0</span> 或 <span class="math-inline" data-latex="b = 0">b = 0</span>）</strong>：<span class="math-inline" data-latex="\frac{P_0}{E_1} = \frac{1}{k}">(P<sub>0</sub>) ÷ (E<sub>1</sub>) = (1) ÷ (k)</span>。</li>
 </ul>
-<div class="callout warn"><p><strong>🔴 易错避坑（红线 2）</strong>： 上述所有理论市盈率公式的分母都是<strong>下一期预期每股收益 <span class="math-inline">E<sub>1</sub></span></strong>（领先市盈率，Leading P/E），<strong>严禁误用当期历史每股收益 <span class="math-inline">E<sub>0</sub></span></strong>！</p>
+<div class="callout warn"><p><strong>🔴 易错避坑（红线 2）</strong>： 上述所有理论市盈率公式的分母都是<strong>下一期预期每股收益 <span class="math-inline" data-latex="E_1">E<sub>1</sub></span></strong>（领先市盈率，Leading P/E），<strong>严禁误用当期历史每股收益 <span class="math-inline" data-latex="E_0">E<sub>0</sub></span></strong>！</p>
 <ul>
-<li>课件算例（第 44 页）：<span class="math-inline">E<sub>0</sub> = $2.50</span>，<span class="math-inline">b = 60%</span>，<span class="math-inline">ROE = 15%</span>，<span class="math-inline">k = 12.5%</span>。</li>
-<li>先算 <span class="math-inline">g = 0.60 × 0.15 = 9%</span>，<strong>再算 <span class="math-inline">E<sub>1</sub> = $2.50 × 1.09 = $2.725 ≈ $2.73</span></strong>，<span class="math-inline">D<sub>1</sub> = $2.725 × 0.40 = $1.09</span>。</li>
-<li><span class="math-inline">P<sub>0</sub> = $1.09 / (0.125 - 0.09) = $31.14</span>，领先市盈率 <span class="math-inline">P<sub>0</sub> / E<sub>1</sub> = 31.14 / 2.725 = (1 - 0.60)/(0.125 - 0.09) = 11.43</span> 倍（课件保留一位为 <code class="inline-code">11.4</code>）。</li>
+<li>课件算例（第 44 页）：<span class="math-inline" data-latex="E_0 = \$2.50">E<sub>0</sub> = $2.50</span>，<span class="math-inline" data-latex="b = 60\%">b = 60%</span>，<span class="math-inline" data-latex="ROE = 15\%">ROE = 15%</span>，<span class="math-inline" data-latex="k = 12.5\%">k = 12.5%</span>。</li>
+<li>先算 <span class="math-inline" data-latex="g = 0.60 \times 0.15 = 9\%">g = 0.60 × 0.15 = 9%</span>，<strong>再算 <span class="math-inline" data-latex="E_1 = \$2.50 \times 1.09 = \$2.725 \approx \$2.73">E<sub>1</sub> = $2.50 × 1.09 = $2.725 ≈ $2.73</span></strong>，<span class="math-inline" data-latex="D_1 = \$2.725 \times 0.40 = \$1.09">D<sub>1</sub> = $2.725 × 0.40 = $1.09</span>。</li>
+<li><span class="math-inline" data-latex="P_0 = \$1.09 / (0.125 - 0.09) = \$31.14">P<sub>0</sub> = $1.09 / (0.125 - 0.09) = $31.14</span>，领先市盈率 <span class="math-inline" data-latex="P_0 / E_1 = 31.14 / 2.725 = (1 - 0.60)/(0.125 - 0.09) = 11.43">P<sub>0</sub> / E<sub>1</sub> = 31.14 / 2.725 = (1 - 0.60)/(0.125 - 0.09) = 11.43</span> 倍（课件保留一位为 <code class="inline-code">11.4</code>）。</li>
 </ul></div>
 <h4>2. 市盈率的三大驱动因素</h4>
 <ol>
-<li><strong>增长机会（<span class="math-inline">PVGO</span> 与 <span class="math-inline">ROE</span>）</strong>：<strong><span class="math-inline">ROE</span> 越高、<span class="math-inline">PVGO</span> 占比越大，市盈率越高</strong>；且<strong>只要 <span class="math-inline">ROE &gt; k</span>，提高留存比率 <span class="math-inline">b</span> 就会提高市盈率</strong>（若 <span class="math-inline">ROE = k</span>，无论 <span class="math-inline">b</span> 怎么变，<span class="math-inline">P<sub>0</sub>/E<sub>1</sub></span> 恒等于 <span class="math-inline">1/k</span>）。</li>
-<li><strong>风险（必要收益率 <span class="math-inline">k</span>）</strong>：在其他条件相同下，<strong>公司风险越高 <span class="math-inline">→</span> 必要收益率 <span class="math-inline">k</span> 越高 <span class="math-inline">→</span> 市盈率越低</strong>。</li>
+<li><strong>增长机会（<span class="math-inline" data-latex="PVGO">PVGO</span> 与 <span class="math-inline" data-latex="ROE">ROE</span>）</strong>：<strong><span class="math-inline" data-latex="ROE">ROE</span> 越高、<span class="math-inline" data-latex="PVGO">PVGO</span> 占比越大，市盈率越高</strong>；且<strong>只要 <span class="math-inline" data-latex="ROE &gt; k">ROE &gt; k</span>，提高留存比率 <span class="math-inline" data-latex="b">b</span> 就会提高市盈率</strong>（若 <span class="math-inline" data-latex="ROE = k">ROE = k</span>，无论 <span class="math-inline" data-latex="b">b</span> 怎么变，<span class="math-inline" data-latex="P_0/E_1">P<sub>0</sub>/E<sub>1</sub></span> 恒等于 <span class="math-inline" data-latex="1/k">1/k</span>）。</li>
+<li><strong>风险（必要收益率 <span class="math-inline" data-latex="k">k</span>）</strong>：在其他条件相同下，<strong>公司风险越高 <span class="math-inline" data-latex="\rightarrow">→</span> 必要收益率 <span class="math-inline" data-latex="k">k</span> 越高 <span class="math-inline" data-latex="\rightarrow">→</span> 市盈率越低</strong>。</li>
 <ul>
-<li><em>思考</em>：为何许多高风险初创小公司反而有极高市盈率？因为市场预期其具有极高的未来增长率 <span class="math-inline">g</span>（分子/增长溢价压过了高 <span class="math-inline">k</span> 的折价）。</li>
+<li><em>思考</em>：为何许多高风险初创小公司反而有极高市盈率？因为市场预期其具有极高的未来增长率 <span class="math-inline" data-latex="g">g</span>（分子/增长溢价压过了高 <span class="math-inline" data-latex="k">k</span> 的折价）。</li>
 </ul>
 <li><strong>华尔街经验法则（PEG 法则，彼得·林奇 <em>Peter Lynch</em>）</strong>：</li>
 <ul>
-<li>经验认为合理市盈率应大致等于公司年盈利增长率（百分数），即 <strong><span class="math-inline">PEG = (P/E) ÷ (g(%)) ≈ 1</span></strong>。若 <span class="math-inline">P/E</span> 明显低于增长率（<span class="math-inline">PEG &lt; 1</span>），可能意味着发现了被低估的便宜好股。</li>
+<li>经验认为合理市盈率应大致等于公司年盈利增长率（百分数），即 <strong><span class="math-inline" data-latex="\text{PEG} = \frac{P/E}{g(\%)} \approx 1">PEG = (P/E) ÷ (g(%)) ≈ 1</span></strong>。若 <span class="math-inline" data-latex="P/E">P/E</span> 明显低于增长率（<span class="math-inline" data-latex="PEG &lt; 1">PEG &lt; 1</span>），可能意味着发现了被低估的便宜好股。</li>
 </ul>
 </ol>
 <h4>3. 市盈率分析中的四大陷阱（Pitfalls in P/E Analysis）</h4>
 <ol>
 <li><strong>会计盈利的历史成本偏差</strong>：实务中公布的市盈率常用“当前股价 / <strong>过去</strong>的会计盈利（Trailing P/E）”，而非理论要求的“未来预期盈利”。</li>
 <li><strong>盈余管理（Earnings Management）</strong>：管理层利用<strong>会计准则的灵活性</strong>（如折旧方法、存货计价、收入确认）粉饰表面盈利。</li>
-<li><strong>经济周期波动</strong>：报告盈利随宏观经济周期剧烈波动——<strong>衰退谷底时盈利骤降，分母 <span class="math-inline">E</span> 极小反而导致市盈率虚高</strong>（“低盈利高市盈率陷阱”）。</li>
-<li><strong>负盈利或微利公司失效</strong>：初创或亏损企业 <span class="math-inline">E ≤ 0</span> 时，市盈率失去意义。</li>
+<li><strong>经济周期波动</strong>：报告盈利随宏观经济周期剧烈波动——<strong>衰退谷底时盈利骤降，分母 <span class="math-inline" data-latex="E">E</span> 极小反而导致市盈率虚高</strong>（“低盈利高市盈率陷阱”）。</li>
+<li><strong>负盈利或微利公司失效</strong>：初创或亏损企业 <span class="math-inline" data-latex="E \le 0">E ≤ 0</span> 时，市盈率失去意义。</li>
 </ol>
 <h4>4. 其他常用相对估值乘数</h4>
-<div class="table-wrap"><table><thead><tr><th>估值比率</th><th>公式</th><th>适用场景与优势</th></tr></thead><tbody><tr><td><strong>市净率（P/B）</strong></td><td><span class="math-inline">股价 / 每股账面价值</span></td><td>适用于金融业、重资产行业或盈利波动大但净资产稳定的企业</td></tr><tr><td><strong>市现率（P/CF）</strong></td><td><span class="math-inline">股价 / 每股现金流</span></td><td>现金流比会计利润<strong>更难被盈余管理操纵</strong>，反映真实造血能力</td></tr><tr><td><strong>市销率（P/S）</strong></td><td><span class="math-inline">股价 / 每股年销售额</span></td><td>适用于<strong>尚未盈利的高成长初创企业</strong>（销售额恒为正且不易造假）</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>估值比率</th><th>公式</th><th>适用场景与优势</th></tr></thead><tbody><tr><td><strong>市净率（P/B）</strong></td><td><span class="math-inline" data-latex="\text{股价} / \text{每股账面价值}">股价 / 每股账面价值</span></td><td>适用于金融业、重资产行业或盈利波动大但净资产稳定的企业</td></tr><tr><td><strong>市现率（P/CF）</strong></td><td><span class="math-inline" data-latex="\text{股价} / \text{每股现金流}">股价 / 每股现金流</span></td><td>现金流比会计利润<strong>更难被盈余管理操纵</strong>，反映真实造血能力</td></tr><tr><td><strong>市销率（P/S）</strong></td><td><span class="math-inline" data-latex="\text{股价} / \text{每股年销售额}">股价 / 每股年销售额</span></td><td>适用于<strong>尚未盈利的高成长初创企业</strong>（销售额恒为正且不易造假）</td></tr></tbody></table></div>
 </article>
 <div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
 </section>
@@ -316,28 +317,28 @@
 <p>股利贴现模型（DDM）面对<strong>不分红的公司</strong>（如早期科技股、亚马逊等）或股利政策极不稳定的公司时会失效。<strong>自由现金流估值模型适用于所有企业</strong>，它直接衡量企业经营活动产生、可自由分配给资本提供者的真实现金流。</p>
 <h4>2. 公司自由现金流（FCFF, Free Cash Flow to the Firm）</h4>
 <p>指归属于<strong>公司全体资本提供者（债权人 + 股东）</strong>的自由现金流：</p>
-<div class="formula-box">FCFF = EBIT(1 - t<sub>c</sub>) + 折旧（Depreciation） - 资本支出（CapEx） - 净营运资本增加（Δ NWC）</div>
+<div class="formula-box" data-latex="FCFF = EBIT(1 - t_c) + \text{折旧（Depreciation）} - \text{资本支出（CapEx）} - \text{净营运资本增加（}\Delta NWC\text{）}">FCFF = EBIT(1 - t<sub>c</sub>) + 折旧（Depreciation） - 资本支出（CapEx） - 净营运资本增加（Δ NWC）</div>
 <p>其中：</p>
 <ul>
-<li><strong><span class="math-inline">EBIT</span></strong>：息税前利润（<em>Earnings Before Interest and Taxes</em>），等于 <strong><span class="math-inline">收入 - 营业成本与费用 - 折旧</span></strong>（或 <strong><span class="math-inline">EBITDA - 折旧</span></strong>）。</li>
-<li><strong><span class="math-inline">t<sub>c</sub></span></strong>：公司所得税率。<span class="math-inline">EBIT(1 - t<sub>c</sub>)</span> 即税后净营业利润（<span class="math-inline">NOPAT</span>）。</li>
-<li><strong><span class="math-inline">折旧</span></strong>：非现金费用，虽然在算税前利润时扣除，但并未实际流出企业，需加回。</li>
-<li><strong><span class="math-inline">CapEx</span></strong>：资本支出（购置固定资产、设备等长期投资现金流出）。</li>
-<li><strong><span class="math-inline">Δ NWC</span></strong>：净营运资本增加额（流动资产增加减无息流动负债增加；增加意味着占用现金，故减去；若减少则为负值，减负数等于加回现金）。</li>
+<li><strong><span class="math-inline" data-latex="EBIT">EBIT</span></strong>：息税前利润（<em>Earnings Before Interest and Taxes</em>），等于 <strong><span class="math-inline" data-latex="\text{收入} - \text{营业成本与费用} - \text{折旧}">收入 - 营业成本与费用 - 折旧</span></strong>（或 <strong><span class="math-inline" data-latex="EBITDA - \text{折旧}">EBITDA - 折旧</span></strong>）。</li>
+<li><strong><span class="math-inline" data-latex="t_c">t<sub>c</sub></span></strong>：公司所得税率。<span class="math-inline" data-latex="EBIT(1 - t_c)">EBIT(1 - t<sub>c</sub>)</span> 即税后净营业利润（<span class="math-inline" data-latex="NOPAT">NOPAT</span>）。</li>
+<li><strong><span class="math-inline" data-latex="\text{折旧}">折旧</span></strong>：非现金费用，虽然在算税前利润时扣除，但并未实际流出企业，需加回。</li>
+<li><strong><span class="math-inline" data-latex="\text{CapEx}">CapEx</span></strong>：资本支出（购置固定资产、设备等长期投资现金流出）。</li>
+<li><strong><span class="math-inline" data-latex="\Delta NWC">Δ NWC</span></strong>：净营运资本增加额（流动资产增加减无息流动负债增加；增加意味着占用现金，故减去；若减少则为负值，减负数等于加回现金）。</li>
 </ul>
 <div class="callout warn"><p><strong>🔴 易错避坑（红线 3：老师重点强调的折旧“先减后加”原则）</strong>： 如果题目给的是 <strong>EBITDA（息税折旧摊销前利润）</strong> 或 <strong>销售收入与付现成本</strong>：</p>
 <ol>
-<li><strong>必须先减去折旧</strong>，得到应税营业利润 <span class="math-inline">EBIT = EBITDA - 折旧</span>；</li>
-<li>用 <span class="math-inline">EBIT × (1 - t<sub>c</sub>)</span> 计算税后营业利润（体现折旧带来的抵税效应，即<strong>折旧税盾 <span class="math-inline">折旧 × t<sub>c</sub></span></strong>）；</li>
-<li><strong>最后再把折旧加回来</strong>，减去 <span class="math-inline">CapEx</span> 和 <span class="math-inline">Δ NWC</span> 得到 <span class="math-inline">FCFF</span>！</li>
+<li><strong>必须先减去折旧</strong>，得到应税营业利润 <span class="math-inline" data-latex="EBIT = EBITDA - \text{折旧}">EBIT = EBITDA - 折旧</span>；</li>
+<li>用 <span class="math-inline" data-latex="EBIT \times (1 - t_c)">EBIT × (1 - t<sub>c</sub>)</span> 计算税后营业利润（体现折旧带来的抵税效应，即<strong>折旧税盾 <span class="math-inline" data-latex="\text{折旧} \times t_c">折旧 × t<sub>c</sub></span></strong>）；</li>
+<li><strong>最后再把折旧加回来</strong>，减去 <span class="math-inline" data-latex="\text{CapEx}">CapEx</span> 和 <span class="math-inline" data-latex="\Delta NWC">Δ NWC</span> 得到 <span class="math-inline" data-latex="FCFF">FCFF</span>！</li>
 </ol>
 <ul>
-<li><em>验证等价式</em>：<span class="math-inline">EBIT(1 - t<sub>c</sub>) + 折旧 = (EBITDA - 折旧)(1 - t<sub>c</sub>) + 折旧 = EBITDA(1 - t<sub>c</sub>) + 折旧 × t<sub>c</sub></span>。若前面忘记先减折旧，就会直接算错企业所得税！</li>
+<li><em>验证等价式</em>：<span class="math-inline" data-latex="EBIT(1 - t_c) + \text{折旧} = (EBITDA - \text{折旧})(1 - t_c) + \text{折旧} = EBITDA(1 - t_c) + \text{折旧} \times t_c">EBIT(1 - t<sub>c</sub>) + 折旧 = (EBITDA - 折旧)(1 - t<sub>c</sub>) + 折旧 = EBITDA(1 - t<sub>c</sub>) + 折旧 × t<sub>c</sub></span>。若前面忘记先减折旧，就会直接算错企业所得税！</li>
 </ul></div>
 <h4>3. 股权自由现金流（FCFE, Free Cash Flow to Equity）</h4>
 <p>指扣除债权人本息流之后，<strong>完全归属于普通股股东</strong>的自由现金流：</p>
-<div class="formula-box">FCFE = FCFF - 利息费用 × (1 - t<sub>c</sub>) + 净新增债务（Net Borrowing）</div>
-<div class="callout tip"><p>注：也可从净利润出发等价计算： <span class="math-inline">FCFE = 净利润 + 折旧 - CapEx - Δ NWC + 净新增债务</span> （其中 <span class="math-inline">净新增债务 = 新发行债务 - 偿还旧债本金</span>；利息乘 <span class="math-inline">(1 - t<sub>c</sub>)</span> 是因为利息在税前抵扣，具有税盾效应。）</p></div>
+<div class="formula-box" data-latex="FCFE = FCFF - \text{利息费用} \times (1 - t_c) + \text{净新增债务（Net Borrowing）}">FCFE = FCFF - 利息费用 × (1 - t<sub>c</sub>) + 净新增债务（Net Borrowing）</div>
+<div class="callout tip"><p>注：也可从净利润出发等价计算： <span class="math-inline" data-latex="FCFE = \text{净利润} + \text{折旧} - \text{CapEx} - \Delta NWC + \text{净新增债务}">FCFE = 净利润 + 折旧 - CapEx - Δ NWC + 净新增债务</span> （其中 <span class="math-inline" data-latex="\text{净新增债务} = \text{新发行债务} - \text{偿还旧债本金}">净新增债务 = 新发行债务 - 偿还旧债本金</span>；利息乘 <span class="math-inline" data-latex="(1 - t_c)">(1 - t<sub>c</sub>)</span> 是因为利息在税前抵扣，具有税盾效应。）</p></div>
 </article>
 <article class="card kp-card" data-stars="5">
   <div class="card-header">
@@ -355,17 +356,17 @@
 <ol>
 <li><strong>FCFF 估值法（两阶段）</strong>：</li>
 <ul>
-<li>预测期（第 <span class="math-inline">1 \sim T</span> 年）逐年用 <strong>加权平均资本成本（<span class="math-inline">WACC</span>）</strong> 折现，第 <span class="math-inline">T</span> 年后假设按永续增长率 <span class="math-inline">g</span> 增长：<br><span class="math-inline">V<sub>firm</sub> = Σ<sub>t=1</sub><sup>T</sup> (FCFF<sub>t</sub>) ÷ ((1 + WACC)^t) + (V<sub>T</sub>) ÷ ((1 + WACC)^T), \quad V<sub>T</sub> = \frac{FCFF<sub>T+1</sub>}{WACC - g} = (FCFF<sub>T</sub>(1 + g)) ÷ (WACC - g)</span></li>
-<li><strong>求股权价值（千万别漏这一步！）</strong>：<br><span class="math-inline">V<sub>equity</sub> = V<sub>firm</sub> - 债务市场价值（Market Value of Debt）</span></li>
-<li><strong>每股内在价值</strong> <span class="math-inline">= V<sub>equity</sub> / 发行在外普通股股数</span>。</li>
+<li>预测期（第 <span class="math-inline" data-latex="1 \sim T">1 \sim T</span> 年）逐年用 <strong>加权平均资本成本（<span class="math-inline" data-latex="WACC">WACC</span>）</strong> 折现，第 <span class="math-inline" data-latex="T">T</span> 年后假设按永续增长率 <span class="math-inline" data-latex="g">g</span> 增长：<br><span class="math-inline" data-latex="V_{\text{firm}} = \sum_{t=1}^{T} \frac{FCFF_t}{(1 + WACC)^t} + \frac{V_T}{(1 + WACC)^T}, \quad V_T = \frac{FCFF_{T+1}}{WACC - g} = \frac{FCFF_T(1 + g)}{WACC - g}">V<sub>firm</sub> = Σ<sub>t=1</sub><sup>T</sup> (FCFF<sub>t</sub>) ÷ ((1 + WACC)^t) + (V<sub>T</sub>) ÷ ((1 + WACC)^T), \quad V<sub>T</sub> = \frac{FCFF<sub>T+1</sub>}{WACC - g} = (FCFF<sub>T</sub>(1 + g)) ÷ (WACC - g)</span></li>
+<li><strong>求股权价值（千万别漏这一步！）</strong>：<br><span class="math-inline" data-latex="V_{\text{equity}} = V_{\text{firm}} - \text{债务市场价值（Market Value of Debt）}">V<sub>equity</sub> = V<sub>firm</sub> - 债务市场价值（Market Value of Debt）</span></li>
+<li><strong>每股内在价值</strong> <span class="math-inline" data-latex="= V_{\text{equity}} / \text{发行在外普通股股数}">= V<sub>equity</sub> / 发行在外普通股股数</span>。</li>
 </ul>
 <li><strong>FCFE 估值法（两阶段）</strong>：</li>
 <ul>
-<li>直接用<strong>股权资本成本（<span class="math-inline">k<sub>E</sub></span>，常由 CAPM 算出）</strong> 折现，结果<strong>直接就是股权价值</strong>，无需再减债务：<br><span class="math-inline">V<sub>equity</sub> = Σ<sub>t=1</sub><sup>T</sup> (FCFE<sub>t</sub>) ÷ ((1 + k<sub>E</sub>)^t) + (E<sub>T</sub>) ÷ ((1 + k<sub>E</sub>)^T), \quad E<sub>T</sub> = \frac{FCFE<sub>T+1</sub>}{k<sub>E</sub> - g}</span></li>
+<li>直接用<strong>股权资本成本（<span class="math-inline" data-latex="k_E">k<sub>E</sub></span>，常由 CAPM 算出）</strong> 折现，结果<strong>直接就是股权价值</strong>，无需再减债务：<br><span class="math-inline" data-latex="V_{\text{equity}} = \sum_{t=1}^{T} \frac{FCFE_t}{(1 + k_E)^t} + \frac{E_T}{(1 + k_E)^T}, \quad E_T = \frac{FCFE_{T+1}}{k_E - g}">V<sub>equity</sub> = Σ<sub>t=1</sub><sup>T</sup> (FCFE<sub>t</sub>) ÷ ((1 + k<sub>E</sub>)^t) + (E<sub>T</sub>) ÷ ((1 + k<sub>E</sub>)^T), \quad E<sub>T</sub> = \frac{FCFE<sub>T+1</sub>}{k<sub>E</sub> - g}</span></li>
 </ul>
 </ol>
 <h4>2. 全章主要股权估值模型全景对比</h4>
-<div class="table-wrap"><table><thead><tr><th>估值模型</th><th>核心现金流 / 指标</th><th>匹配折现率</th><th>直接估值结果</th><th>最佳适用场景</th></tr></thead><tbody><tr><td><strong>资产负债表模型</strong></td><td>账面/清算/重置价值</td><td>无</td><td>企业净资产底线</td><td>重资产企业、破产清算、并购底价评估</td></tr><tr><td><strong>零增长 DDM</strong></td><td>固定股利 <span class="math-inline">D</span></td><td>股权资本成本 <span class="math-inline">k</span></td><td>每股股权价值 <span class="math-inline">V<sub>0</sub></span></td><td><strong>优先股</strong>、完全不分红增长的成熟公用事业股</td></tr><tr><td><strong>不变/多阶段 DDM</strong></td><td>预期股利 <span class="math-inline">D<sub>t</sub></span></td><td>股权资本成本 <span class="math-inline">k</span></td><td>每股股权价值 <span class="math-inline">V<sub>0</sub></span></td><td>股利政策稳定、持续分红的成熟或成长型公司</td></tr><tr><td><strong>市盈率（P/E）相对估值</strong></td><td>预期每股收益 <span class="math-inline">E<sub>1</sub></span></td><td>隐含于行业乘数</td><td>相对合理股价</td><td>同行业可比公司快速横向筛选</td></tr><tr><td><strong>FCFF 估值模型</strong></td><td>公司自由现金流 <span class="math-inline">FCFF</span></td><td><strong><span class="math-inline">WACC</span></strong></td><td><strong>企业总价值</strong>（再减债务得股权价值）</td><td><strong>不分红公司</strong>、财务杠杆变化较大的企业、并购估值</td></tr><tr><td><strong>FCFE 估值模型</strong></td><td>股权自由现金流 <span class="math-inline">FCFE</span></td><td><strong>股权资本成本 <span class="math-inline">k<sub>E</sub></span></strong></td><td><strong>股权总价值</strong></td><td>不分红但资本结构相对稳定的企业</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>估值模型</th><th>核心现金流 / 指标</th><th>匹配折现率</th><th>直接估值结果</th><th>最佳适用场景</th></tr></thead><tbody><tr><td><strong>资产负债表模型</strong></td><td>账面/清算/重置价值</td><td>无</td><td>企业净资产底线</td><td>重资产企业、破产清算、并购底价评估</td></tr><tr><td><strong>零增长 DDM</strong></td><td>固定股利 <span class="math-inline" data-latex="D">D</span></td><td>股权资本成本 <span class="math-inline" data-latex="k">k</span></td><td>每股股权价值 <span class="math-inline" data-latex="V_0">V<sub>0</sub></span></td><td><strong>优先股</strong>、完全不分红增长的成熟公用事业股</td></tr><tr><td><strong>不变/多阶段 DDM</strong></td><td>预期股利 <span class="math-inline" data-latex="D_t">D<sub>t</sub></span></td><td>股权资本成本 <span class="math-inline" data-latex="k">k</span></td><td>每股股权价值 <span class="math-inline" data-latex="V_0">V<sub>0</sub></span></td><td>股利政策稳定、持续分红的成熟或成长型公司</td></tr><tr><td><strong>市盈率（P/E）相对估值</strong></td><td>预期每股收益 <span class="math-inline" data-latex="E_1">E<sub>1</sub></span></td><td>隐含于行业乘数</td><td>相对合理股价</td><td>同行业可比公司快速横向筛选</td></tr><tr><td><strong>FCFF 估值模型</strong></td><td>公司自由现金流 <span class="math-inline" data-latex="FCFF">FCFF</span></td><td><strong><span class="math-inline" data-latex="WACC">WACC</span></strong></td><td><strong>企业总价值</strong>（再减债务得股权价值）</td><td><strong>不分红公司</strong>、财务杠杆变化较大的企业、并购估值</td></tr><tr><td><strong>FCFE 估值模型</strong></td><td>股权自由现金流 <span class="math-inline" data-latex="FCFE">FCFE</span></td><td><strong>股权资本成本 <span class="math-inline" data-latex="k_E">k<sub>E</sub></span></strong></td><td><strong>股权总价值</strong></td><td>不分红但资本结构相对稳定的企业</td></tr></tbody></table></div>
 </article>
 <div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
 </section>
@@ -377,73 +378,73 @@
 <article class="qa-item mcq">
   <div class="qa-meta"><span class="qa-type">单选题 1 · 资产负债表估值与托宾 Q</span></div>
   <div class="qa-question"><p>关于资产负债表估值模型中的各项价值概念，下列说法中<strong>正确</strong>的是（ ）。</p>
-<p>A. 账面价值反映了公司未来预期现金流的现值，通常最接近股票市场价格 B. 清算价值更好地充当了股价的底线，若公司市值跌破清算价值，公司可能成为被收购的目标 C. 托宾 <span class="math-inline">q</span> 等于资产重置成本除以公司市场价值 D. 在完全竞争市场中，公司市场价值可以长期远高于资产重置成本而不会吸引新竞争者进入</p></div>
+<p>A. 账面价值反映了公司未来预期现金流的现值，通常最接近股票市场价格 B. 清算价值更好地充当了股价的底线，若公司市值跌破清算价值，公司可能成为被收购的目标 C. 托宾 <span class="math-inline" data-latex="q">q</span> 等于资产重置成本除以公司市场价值 D. 在完全竞争市场中，公司市场价值可以长期远高于资产重置成本而不会吸引新竞争者进入</p></div>
   <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
   <div class="qa-answer"><p><strong>答案：B</strong></p>
 <p><strong>解析</strong>：</p>
 <ul>
 <li><strong>A 错误</strong>：账面价值是依据会计准则将历史购置成本分摊的结果，不反映未来现金流现值。</li>
 <li><strong>B 正确</strong>：清算价值是变卖资产、清偿债务后的剩余价值，是股价的“地板”；市值低于清算价值意味着“买下整个公司拆卖就能赚差价”，极易成为并购目标。</li>
-<li><strong>C 错误</strong>：托宾 <span class="math-inline">q = 公司市场价值 / 资产重置成本</span>（分子分母写反了）。</li>
-<li><strong>D 错误</strong>：若市值远高于重置成本（<span class="math-inline">q \gg 1</span>），竞争者会竞相建厂复制该企业，迫使市值向重置成本回归。</li>
+<li><strong>C 错误</strong>：托宾 <span class="math-inline" data-latex="q = \text{公司市场价值} / \text{资产重置成本}">q = 公司市场价值 / 资产重置成本</span>（分子分母写反了）。</li>
+<li><strong>D 错误</strong>：若市值远高于重置成本（<span class="math-inline" data-latex="q \gg 1">q \gg 1</span>），竞争者会竞相建厂复制该企业，迫使市值向重置成本回归。</li>
 </ul></div>
 </article>
 <article class="qa-item mcq">
   <div class="qa-meta"><span class="qa-type">单选题 2 · 戈登增长模型与红线 1 避坑</span></div>
-  <div class="qa-question"><p>某上市公司<strong>刚刚支付</strong>了今年的年度现金股利每股 <span class="math-inline">2.00</span> 元。市场预期该公司股利将以每年 <span class="math-inline">5%</span> 的速度永续增长，该股票的市场资本化率为 <span class="math-inline">10%</span>。则该股票的内在价值为（ ）。</p>
-<p>A. <span class="math-inline">40.00</span> 元 B. <span class="math-inline">42.00</span> 元 C. <span class="math-inline">21.00</span> 元 D. <span class="math-inline">20.00</span> 元</p></div>
+  <div class="qa-question"><p>某上市公司<strong>刚刚支付</strong>了今年的年度现金股利每股 <span class="math-inline" data-latex="2.00">2.00</span> 元。市场预期该公司股利将以每年 <span class="math-inline" data-latex="5\%">5%</span> 的速度永续增长，该股票的市场资本化率为 <span class="math-inline" data-latex="10\%">10%</span>。则该股票的内在价值为（ ）。</p>
+<p>A. <span class="math-inline" data-latex="40.00">40.00</span> 元 B. <span class="math-inline" data-latex="42.00">42.00</span> 元 C. <span class="math-inline" data-latex="21.00">21.00</span> 元 D. <span class="math-inline" data-latex="20.00">20.00</span> 元</p></div>
   <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
   <div class="qa-answer"><p><strong>答案：B</strong></p>
 <p><strong>解析</strong>：</p>
 <ul>
-<li>本题专门考查<strong>红线 1（<span class="math-inline">D<sub>1</sub></span> vs <span class="math-inline">D<sub>0</sub></span>）</strong>：“刚刚支付”的 <span class="math-inline">2.00</span> 元是当期股利 <span class="math-inline">D<sub>0</sub></span>，必须先求下一期预期股利 <span class="math-inline">D<sub>1</sub> = D<sub>0</sub>(1 + g) = 2.00 × (1 + 5%) = 2.10</span> 元。</li>
-<li>代入戈登增长模型：<br><span class="math-inline">V<sub>0</sub> = (D<sub>1</sub>) ÷ (k - g) = (2.10) ÷ (0.10 - 0.05) = 42.00 （元）</span></li>
-<li>干扰项 A（<span class="math-inline">40.00</span> 元）正是误把 <span class="math-inline">D<sub>0</sub> = 2.00</span> 直接作为分子的典型错误！</li>
+<li>本题专门考查<strong>红线 1（<span class="math-inline" data-latex="D_1">D<sub>1</sub></span> vs <span class="math-inline" data-latex="D_0">D<sub>0</sub></span>）</strong>：“刚刚支付”的 <span class="math-inline" data-latex="2.00">2.00</span> 元是当期股利 <span class="math-inline" data-latex="D_0">D<sub>0</sub></span>，必须先求下一期预期股利 <span class="math-inline" data-latex="D_1 = D_0(1 + g) = 2.00 \times (1 + 5\%) = 2.10">D<sub>1</sub> = D<sub>0</sub>(1 + g) = 2.00 × (1 + 5%) = 2.10</span> 元。</li>
+<li>代入戈登增长模型：<br><span class="math-inline" data-latex="V_0 = \frac{D_1}{k - g} = \frac{2.10}{0.10 - 0.05} = 42.00 \text{（元）}">V<sub>0</sub> = (D<sub>1</sub>) ÷ (k - g) = (2.10) ÷ (0.10 - 0.05) = 42.00 （元）</span></li>
+<li>干扰项 A（<span class="math-inline" data-latex="40.00">40.00</span> 元）正是误把 <span class="math-inline" data-latex="D_0 = 2.00">D<sub>0</sub> = 2.00</span> 直接作为分子的典型错误！</li>
 </ul></div>
 </article>
 <article class="qa-item mcq">
   <div class="qa-meta"><span class="qa-type">单选题 3 · PVGO 与价值创造条件</span></div>
-  <div class="qa-question"><p>已知某公司市场资本化率 <span class="math-inline">k = 12%</span>，净资产收益率 <span class="math-inline">ROE = 10%</span>。若公司管理层决定将盈余留存比率 <span class="math-inline">b</span> 从 <span class="math-inline">40%</span> 提高到 <span class="math-inline">60%</span>，则该决策将导致（ ）。</p>
-<p>A. 股利增长率 <span class="math-inline">g</span> 提高，且公司股价上升 B. 股利增长率 <span class="math-inline">g</span> 提高，但公司股价下降（<span class="math-inline">PVGO &lt; 0</span>） C. 股利增长率 <span class="math-inline">g</span> 下降，且公司股价下降 D. 增长机会现值 <span class="math-inline">PVGO = 0</span>，公司股价保持不变</p></div>
+  <div class="qa-question"><p>已知某公司市场资本化率 <span class="math-inline" data-latex="k = 12\%">k = 12%</span>，净资产收益率 <span class="math-inline" data-latex="ROE = 10\%">ROE = 10%</span>。若公司管理层决定将盈余留存比率 <span class="math-inline" data-latex="b">b</span> 从 <span class="math-inline" data-latex="40\%">40%</span> 提高到 <span class="math-inline" data-latex="60\%">60%</span>，则该决策将导致（ ）。</p>
+<p>A. 股利增长率 <span class="math-inline" data-latex="g">g</span> 提高，且公司股价上升 B. 股利增长率 <span class="math-inline" data-latex="g">g</span> 提高，但公司股价下降（<span class="math-inline" data-latex="PVGO &lt; 0">PVGO &lt; 0</span>） C. 股利增长率 <span class="math-inline" data-latex="g">g</span> 下降，且公司股价下降 D. 增长机会现值 <span class="math-inline" data-latex="PVGO = 0">PVGO = 0</span>，公司股价保持不变</p></div>
   <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
   <div class="qa-answer"><p><strong>答案：B</strong></p>
 <p><strong>解析</strong>：</p>
 <ul>
-<li>股利增长率 <span class="math-inline">g = ROE × b</span>，<span class="math-inline">b</span> 从 <span class="math-inline">40%</span> 升至 <span class="math-inline">60%</span> 使 <span class="math-inline">g</span> 从 <span class="math-inline">4%</span> 升至 <span class="math-inline">6%</span>。</li>
-<li>但因为 <strong><span class="math-inline">ROE = 10% &lt; k = 12%</span></strong>，公司再投资于<strong>净现值为负</strong>的项目，留存资金越多、毁灭的价值越多，导致 <strong><span class="math-inline">PVGO &lt; 0</span></strong>，股价反而下降！</li>
+<li>股利增长率 <span class="math-inline" data-latex="g = ROE \times b">g = ROE × b</span>，<span class="math-inline" data-latex="b">b</span> 从 <span class="math-inline" data-latex="40\%">40%</span> 升至 <span class="math-inline" data-latex="60\%">60%</span> 使 <span class="math-inline" data-latex="g">g</span> 从 <span class="math-inline" data-latex="4\%">4%</span> 升至 <span class="math-inline" data-latex="6\%">6%</span>。</li>
+<li>但因为 <strong><span class="math-inline" data-latex="ROE = 10\% &lt; k = 12\%">ROE = 10% &lt; k = 12%</span></strong>，公司再投资于<strong>净现值为负</strong>的项目，留存资金越多、毁灭的价值越多，导致 <strong><span class="math-inline" data-latex="PVGO &lt; 0">PVGO &lt; 0</span></strong>，股价反而下降！</li>
 </ul></div>
 </article>
 <article class="qa-item mcq">
   <div class="qa-meta"><span class="qa-type">单选题 4 · 理论市盈率与估值陷阱</span></div>
   <div class="qa-question"><p>关于市盈率（P/E Ratio）模型及其应用，下列说法中<strong>错误</strong>的是（ ）。</p>
-<p>A. 不变增长模型下的理论市盈率公式 <span class="math-inline">(P<sub>0</sub>) ÷ (E<sub>1</sub>) = (1 - b) ÷ (k - ROE × b)</span> 中，分母是下一期预期每股收益 <span class="math-inline">E<sub>1</sub></span> B. 当 <span class="math-inline">PVGO = 0</span> 时，股票的理论市盈率等于 <span class="math-inline">1 / k</span> C. 在其他条件不变的情况下，公司风险越高，必要收益率 <span class="math-inline">k</span> 越高，市盈率通常越低 D. 经济处于衰退谷底时，由于公司盈利大幅下降，往往会导致历史市盈率显著降低</p></div>
+<p>A. 不变增长模型下的理论市盈率公式 <span class="math-inline" data-latex="\frac{P_0}{E_1} = \frac{1 - b}{k - ROE \times b}">(P<sub>0</sub>) ÷ (E<sub>1</sub>) = (1 - b) ÷ (k - ROE × b)</span> 中，分母是下一期预期每股收益 <span class="math-inline" data-latex="E_1">E<sub>1</sub></span> B. 当 <span class="math-inline" data-latex="PVGO = 0">PVGO = 0</span> 时，股票的理论市盈率等于 <span class="math-inline" data-latex="1 / k">1 / k</span> C. 在其他条件不变的情况下，公司风险越高，必要收益率 <span class="math-inline" data-latex="k">k</span> 越高，市盈率通常越低 D. 经济处于衰退谷底时，由于公司盈利大幅下降，往往会导致历史市盈率显著降低</p></div>
   <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
   <div class="qa-answer"><p><strong>答案：D</strong></p>
 <p><strong>解析</strong>：</p>
 <ul>
 <li><strong>A、B、C 均正确</strong>。</li>
-<li><strong>D 错误</strong>：经济衰退谷底时，报告会计盈利 <span class="math-inline">E</span> 骤降（分母极小），即使股价也在下跌，市盈率 <span class="math-inline">P/E</span> 往往反而呈现<strong>虚高</strong>现象，这是市盈率分析中典型的周期性陷阱。</li>
+<li><strong>D 错误</strong>：经济衰退谷底时，报告会计盈利 <span class="math-inline" data-latex="E">E</span> 骤降（分母极小），即使股价也在下跌，市盈率 <span class="math-inline" data-latex="P/E">P/E</span> 往往反而呈现<strong>虚高</strong>现象，这是市盈率分析中典型的周期性陷阱。</li>
 </ul></div>
 </article>
 <article class="qa-item mcq">
   <div class="qa-meta"><span class="qa-type">单选题 5 · 自由现金流折现与折旧处理</span></div>
   <div class="qa-question"><p>在使用公司自由现金流模型（FCFF）评估普通股股权价值时，下列做法<strong>正确</strong>的是（ ）。</p>
-<p>A. 先计算 <span class="math-inline">EBITDA(1 - t<sub>c</sub>)</span>，再加上折旧，减去资本支出和净营运资本增加 B. 将各期 <span class="math-inline">FCFF</span> 与终值用股权资本成本 <span class="math-inline">k<sub>E</sub></span> 折现，直接得到股权价值 C. 先从 <span class="math-inline">EBITDA</span> 中减去折旧得到 <span class="math-inline">EBIT</span>，计算 <span class="math-inline">EBIT(1 - t<sub>c</sub>)</span> 后再加回折旧，减去资本支出和净营运资本增加；用 <span class="math-inline">WACC</span> 折现得到企业总价值后再减去债务市场价值 D. 若公司当期净营运资本减少，在计算 <span class="math-inline">FCFF</span> 时应当减去该减少额的绝对值</p></div>
+<p>A. 先计算 <span class="math-inline" data-latex="EBITDA(1 - t_c)">EBITDA(1 - t<sub>c</sub>)</span>，再加上折旧，减去资本支出和净营运资本增加 B. 将各期 <span class="math-inline" data-latex="FCFF">FCFF</span> 与终值用股权资本成本 <span class="math-inline" data-latex="k_E">k<sub>E</sub></span> 折现，直接得到股权价值 C. 先从 <span class="math-inline" data-latex="EBITDA">EBITDA</span> 中减去折旧得到 <span class="math-inline" data-latex="EBIT">EBIT</span>，计算 <span class="math-inline" data-latex="EBIT(1 - t_c)">EBIT(1 - t<sub>c</sub>)</span> 后再加回折旧，减去资本支出和净营运资本增加；用 <span class="math-inline" data-latex="WACC">WACC</span> 折现得到企业总价值后再减去债务市场价值 D. 若公司当期净营运资本减少，在计算 <span class="math-inline" data-latex="FCFF">FCFF</span> 时应当减去该减少额的绝对值</p></div>
   <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
   <div class="qa-answer"><p><strong>答案：C</strong></p>
 <p><strong>解析</strong>：</p>
 <ul>
 <li><strong>A 错误</strong>：违反<strong>折旧“先减后加”原则</strong>，漏算了折旧税盾（会多扣所得税）。</li>
-<li><strong>B 错误</strong>：<span class="math-inline">FCFF</span> 归属于全体资本提供者，必须用 <strong><span class="math-inline">WACC</span></strong> 折现得到<strong>企业总价值</strong>，再减去债务市场价值才能得到股权价值。</li>
+<li><strong>B 错误</strong>：<span class="math-inline" data-latex="FCFF">FCFF</span> 归属于全体资本提供者，必须用 <strong><span class="math-inline" data-latex="WACC">WACC</span></strong> 折现得到<strong>企业总价值</strong>，再减去债务市场价值才能得到股权价值。</li>
 <li><strong>C 正确</strong>：完全符合 FCFF 计算与折现匹配原则。</li>
-<li><strong>D 错误</strong>：<span class="math-inline">Δ NWC &lt; 0</span>（营运资本减少）释放了现金，公式中 <span class="math-inline">-Δ NWC</span> 变为加回现金。</li>
+<li><strong>D 错误</strong>：<span class="math-inline" data-latex="\Delta NWC &lt; 0">Δ NWC &lt; 0</span>（营运资本减少）释放了现金，公式中 <span class="math-inline" data-latex="-\Delta NWC">-Δ NWC</span> 变为加回现金。</li>
 </ul></div>
 </article>
 <article class="qa-item short">
   <div class="qa-meta"><span class="qa-type">简答题 · PVGO 与市盈率驱动机制</span></div>
-  <div class="qa-question"><p>请结合公式 <span class="math-inline">P<sub>0</sub> = (E<sub>1</sub>) ÷ (k) + PVGO</span> 与 <span class="math-inline">(P<sub>0</sub>) ÷ (E<sub>1</sub>) = (1-b) ÷ (k - ROE × b)</span>，简述：</p>
+  <div class="qa-question"><p>请结合公式 <span class="math-inline" data-latex="P_0 = \frac{E_1}{k} + PVGO">P<sub>0</sub> = (E<sub>1</sub>) ÷ (k) + PVGO</span> 与 <span class="math-inline" data-latex="\frac{P_0}{E_1} = \frac{1-b}{k - ROE \times b}">(P<sub>0</sub>) ÷ (E<sub>1</sub>) = (1-b) ÷ (k - ROE × b)</span>，简述：</p>
 <ol>
-<li>为什么“公司盈利增长”并不必然意味着公司价值增加？请分 <span class="math-inline">ROE &gt; k</span>、<span class="math-inline">ROE = k</span>、<span class="math-inline">ROE &lt; k</span> 三种情况说明。</li>
+<li>为什么“公司盈利增长”并不必然意味着公司价值增加？请分 <span class="math-inline" data-latex="ROE &gt; k">ROE &gt; k</span>、<span class="math-inline" data-latex="ROE = k">ROE = k</span>、<span class="math-inline" data-latex="ROE &lt; k">ROE &lt; k</span> 三种情况说明。</li>
 <li>决定股票市盈率（P/E）的核心因素有哪些？为什么实务中很多高风险的初创科技公司反而享有极高的市盈率？</li>
 </ol></div>
   <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
@@ -451,136 +452,136 @@
 <ol>
 <li><strong>增长创造价值的条件（6 分）</strong>：</li>
 <ul>
-<li>股票价值由现有资产无增长价值 <span class="math-inline">E<sub>1</sub>/k</span> 与增长机会现值 <span class="math-inline">PVGO</span> 构成，增长能否提升价值取决于再投资收益率 <span class="math-inline">ROE</span> 与市场资本化率 <span class="math-inline">k</span> 的大小对比：</li>
-<li><strong>当 <span class="math-inline">ROE &gt; k</span> 时</strong>（2 分）：再投资项目的净现值 <span class="math-inline">NPV &gt; 0</span>，<span class="math-inline">PVGO &gt; 0</span>。留存盈余用于再投资能创造超额价值，提高留存比率 <span class="math-inline">b</span> 会提升股价和市盈率。</li>
-<li><strong>当 <span class="math-inline">ROE = k</span> 时</strong>（2 分）：再投资项目 <span class="math-inline">NPV = 0</span>，<span class="math-inline">PVGO = 0</span>。此时无论留存比率 <span class="math-inline">b</span> 如何变化，股价恒等于 <span class="math-inline">E<sub>1</sub>/k</span>，增长不创造新价值。</li>
-<li><strong>当 <span class="math-inline">ROE &lt; k</span> 时</strong>（2 分）：再投资项目 <span class="math-inline">NPV &lt; 0</span>，<span class="math-inline">PVGO &lt; 0</span>。留存资金投向低回报项目反而毁灭股东价值，提高留存比率 <span class="math-inline">b</span> 会导致股价下跌（此时公司应把盈利全部分红）。</li>
+<li>股票价值由现有资产无增长价值 <span class="math-inline" data-latex="E_1/k">E<sub>1</sub>/k</span> 与增长机会现值 <span class="math-inline" data-latex="PVGO">PVGO</span> 构成，增长能否提升价值取决于再投资收益率 <span class="math-inline" data-latex="ROE">ROE</span> 与市场资本化率 <span class="math-inline" data-latex="k">k</span> 的大小对比：</li>
+<li><strong>当 <span class="math-inline" data-latex="ROE &gt; k">ROE &gt; k</span> 时</strong>（2 分）：再投资项目的净现值 <span class="math-inline" data-latex="NPV &gt; 0">NPV &gt; 0</span>，<span class="math-inline" data-latex="PVGO &gt; 0">PVGO &gt; 0</span>。留存盈余用于再投资能创造超额价值，提高留存比率 <span class="math-inline" data-latex="b">b</span> 会提升股价和市盈率。</li>
+<li><strong>当 <span class="math-inline" data-latex="ROE = k">ROE = k</span> 时</strong>（2 分）：再投资项目 <span class="math-inline" data-latex="NPV = 0">NPV = 0</span>，<span class="math-inline" data-latex="PVGO = 0">PVGO = 0</span>。此时无论留存比率 <span class="math-inline" data-latex="b">b</span> 如何变化，股价恒等于 <span class="math-inline" data-latex="E_1/k">E<sub>1</sub>/k</span>，增长不创造新价值。</li>
+<li><strong>当 <span class="math-inline" data-latex="ROE &lt; k">ROE &lt; k</span> 时</strong>（2 分）：再投资项目 <span class="math-inline" data-latex="NPV &lt; 0">NPV &lt; 0</span>，<span class="math-inline" data-latex="PVGO &lt; 0">PVGO &lt; 0</span>。留存资金投向低回报项目反而毁灭股东价值，提高留存比率 <span class="math-inline" data-latex="b">b</span> 会导致股价下跌（此时公司应把盈利全部分红）。</li>
 </ul>
 <li><strong>市盈率核心驱动因素及高风险初创公司高 P/E 的原因（4 分）</strong>：</li>
 <ul>
-<li><strong>核心驱动因素</strong>（2 分）：由 <span class="math-inline">(P<sub>0</sub>) ÷ (E<sub>1</sub>) = (1) ÷ (k)≤ft(1 + (PVGO) ÷ (E<sub>1</sub>/k)\right) = (1-b) ÷ (k-g)</span> 可知，市盈率主要取决于两个因素：<strong>必要收益率 <span class="math-inline">k</span></strong>（反映风险，与 P/E 负相关）和<strong>预期股利/盈利增长率 <span class="math-inline">g</span> 或增长机会 <span class="math-inline">PVGO</span></strong>（与 P/E 正相关）。</li>
-<li><strong>高风险初创公司高 P/E 的解释</strong>（2 分）：尽管初创公司风险高导致 <span class="math-inline">k</span> 较高（压低 P/E），但市场预期其拥有极高的未来增长率 <span class="math-inline">g</span> 和巨大的 <span class="math-inline">PVGO</span> 占比，<strong>高增长带来的估值溢价远远超过了高风险带来的折现率折价</strong>，因此表现为极高的市盈率。</li>
+<li><strong>核心驱动因素</strong>（2 分）：由 <span class="math-inline" data-latex="\frac{P_0}{E_1} = \frac{1}{k}\left(1 + \frac{PVGO}{E_1/k}\right) = \frac{1-b}{k-g}">(P<sub>0</sub>) ÷ (E<sub>1</sub>) = (1) ÷ (k)≤ft(1 + (PVGO) ÷ (E<sub>1</sub>/k)\right) = (1-b) ÷ (k-g)</span> 可知，市盈率主要取决于两个因素：<strong>必要收益率 <span class="math-inline" data-latex="k">k</span></strong>（反映风险，与 P/E 负相关）和<strong>预期股利/盈利增长率 <span class="math-inline" data-latex="g">g</span> 或增长机会 <span class="math-inline" data-latex="PVGO">PVGO</span></strong>（与 P/E 正相关）。</li>
+<li><strong>高风险初创公司高 P/E 的解释</strong>（2 分）：尽管初创公司风险高导致 <span class="math-inline" data-latex="k">k</span> 较高（压低 P/E），但市场预期其拥有极高的未来增长率 <span class="math-inline" data-latex="g">g</span> 和巨大的 <span class="math-inline" data-latex="PVGO">PVGO</span> 占比，<strong>高增长带来的估值溢价远远超过了高风险带来的折现率折价</strong>，因此表现为极高的市盈率。</li>
 </ul>
 </ol></div>
 </article>
 <article class="qa-item short">
   <div class="qa-meta"><span class="qa-type">计算大题 1 · 不变增长 DDM + PVGO + 领先市盈率</span></div>
-  <div class="qa-question"><p>某上市公司<strong>刚刚支付</strong>了本年度现金股利 <span class="math-inline">D<sub>0</sub> = 2.00</span> 元，当年实现的每股收益 <span class="math-inline">E<sub>0</sub> = 5.00</span> 元，公司计划长期维持现有的股利支付率。已知公司净资产收益率 <span class="math-inline">ROE = 15%</span>，股票 <span class="math-inline">β = 1.2</span>，无风险利率 <span class="math-inline">r<sub>f</sub> = 4%</span>，市场风险溢价 <span class="math-inline">E(r<sub>M</sub>) - r<sub>f</sub> = 7.5%</span>。</p>
+  <div class="qa-question"><p>某上市公司<strong>刚刚支付</strong>了本年度现金股利 <span class="math-inline" data-latex="D_0 = 2.00">D<sub>0</sub> = 2.00</span> 元，当年实现的每股收益 <span class="math-inline" data-latex="E_0 = 5.00">E<sub>0</sub> = 5.00</span> 元，公司计划长期维持现有的股利支付率。已知公司净资产收益率 <span class="math-inline" data-latex="ROE = 15\%">ROE = 15%</span>，股票 <span class="math-inline" data-latex="\beta = 1.2">β = 1.2</span>，无风险利率 <span class="math-inline" data-latex="r_f = 4\%">r<sub>f</sub> = 4%</span>，市场风险溢价 <span class="math-inline" data-latex="E(r_M) - r_f = 7.5\%">E(r<sub>M</sub>) - r<sub>f</sub> = 7.5%</span>。</p>
 <p>要求：</p>
 <ol>
-<li>计算该股票的必要收益率 <span class="math-inline">k</span> 与股利永续增长率 <span class="math-inline">g</span>；</li>
-<li>计算下一期预期股利 <span class="math-inline">D<sub>1</sub></span>、下一期预期每股收益 <span class="math-inline">E<sub>1</sub></span> 以及该股票的内在价值 <span class="math-inline">V<sub>0</sub></span>；</li>
-<li>计算该股票的增长机会现值 <span class="math-inline">PVGO</span>，以及 <span class="math-inline">PVGO</span> 占股票内在价值的比重；</li>
-<li>计算该股票的理论领先市盈率 <span class="math-inline">P<sub>0</sub> / E<sub>1</sub></span>；若公司将留存比率 <span class="math-inline">b</span> 提高至 <span class="math-inline">70%</span>（其他条件不变），新的内在价值与领先市盈率分别是多少？请简述变化原因。</li>
+<li>计算该股票的必要收益率 <span class="math-inline" data-latex="k">k</span> 与股利永续增长率 <span class="math-inline" data-latex="g">g</span>；</li>
+<li>计算下一期预期股利 <span class="math-inline" data-latex="D_1">D<sub>1</sub></span>、下一期预期每股收益 <span class="math-inline" data-latex="E_1">E<sub>1</sub></span> 以及该股票的内在价值 <span class="math-inline" data-latex="V_0">V<sub>0</sub></span>；</li>
+<li>计算该股票的增长机会现值 <span class="math-inline" data-latex="PVGO">PVGO</span>，以及 <span class="math-inline" data-latex="PVGO">PVGO</span> 占股票内在价值的比重；</li>
+<li>计算该股票的理论领先市盈率 <span class="math-inline" data-latex="P_0 / E_1">P<sub>0</sub> / E<sub>1</sub></span>；若公司将留存比率 <span class="math-inline" data-latex="b">b</span> 提高至 <span class="math-inline" data-latex="70\%">70%</span>（其他条件不变），新的内在价值与领先市盈率分别是多少？请简述变化原因。</li>
 </ol></div>
   <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
   <div class="qa-answer"><p><strong>参考答案与分步解析</strong>：</p>
-<p><strong>第 1 步：求必要收益率 <span class="math-inline">k</span> 与股利增长率 <span class="math-inline">g</span>（3 分）</strong></p>
+<p><strong>第 1 步：求必要收益率 <span class="math-inline" data-latex="k">k</span> 与股利增长率 <span class="math-inline" data-latex="g">g</span>（3 分）</strong></p>
 <ul>
-<li>由 CAPM 模型得必要收益率：<br><span class="math-inline">k = r<sub>f</sub> + β [E(r<sub>M</sub>) - r<sub>f</sub>] = 4% + 1.2 × 7.5% = 13%</span></li>
-<li>现有股利支付率 <span class="math-inline">= D<sub>0</sub> / E<sub>0</sub> = 2.00 / 5.00 = 40%</span>，故盈余留存比率：<br><span class="math-inline">b = 1 - 40% = 60%</span></li>
-<li>股利永续增长率：<br><span class="math-inline">g = ROE × b = 15% × 60% = 9%</span></li>
+<li>由 CAPM 模型得必要收益率：<br><span class="math-inline" data-latex="k = r_f + \beta [E(r_M) - r_f] = 4\% + 1.2 \times 7.5\% = 13\%">k = r<sub>f</sub> + β [E(r<sub>M</sub>) - r<sub>f</sub>] = 4% + 1.2 × 7.5% = 13%</span></li>
+<li>现有股利支付率 <span class="math-inline" data-latex="= D_0 / E_0 = 2.00 / 5.00 = 40\%">= D<sub>0</sub> / E<sub>0</sub> = 2.00 / 5.00 = 40%</span>，故盈余留存比率：<br><span class="math-inline" data-latex="b = 1 - 40\% = 60\%">b = 1 - 40% = 60%</span></li>
+<li>股利永续增长率：<br><span class="math-inline" data-latex="g = ROE \times b = 15\% \times 60\% = 9\%">g = ROE × b = 15% × 60% = 9%</span></li>
 </ul>
-<p><strong>第 2 步：求 <span class="math-inline">D<sub>1</sub></span>、<span class="math-inline">E<sub>1</sub></span> 与内在价值 <span class="math-inline">V<sub>0</sub></span>（4 分）</strong></p>
+<p><strong>第 2 步：求 <span class="math-inline" data-latex="D_1">D<sub>1</sub></span>、<span class="math-inline" data-latex="E_1">E<sub>1</sub></span> 与内在价值 <span class="math-inline" data-latex="V_0">V<sub>0</sub></span>（4 分）</strong></p>
 <ul>
-<li><strong>注意避开红线 1</strong>：题干给的是刚刚支付的 <span class="math-inline">D<sub>0</sub></span> 与 <span class="math-inline">E<sub>0</sub></span>，必须乘 <span class="math-inline">(1+g)</span>：<br><span class="math-inline">D<sub>1</sub> = D<sub>0</sub>(1 + g) = 2.00 × (1 + 9%) = 2.18 （元）</span><br><span class="math-inline">E<sub>1</sub> = E<sub>0</sub>(1 + g) = 5.00 × (1 + 9%) = 5.45 （元）</span></li>
-<li>由戈登不变增长模型（<span class="math-inline">k = 13% &gt; g = 9%</span>）：<br><span class="math-inline">V<sub>0</sub> = (D<sub>1</sub>) ÷ (k - g) = (2.18) ÷ (0.13 - 0.09) = (2.18) ÷ (0.04) = 54.50 （元）</span></li>
+<li><strong>注意避开红线 1</strong>：题干给的是刚刚支付的 <span class="math-inline" data-latex="D_0">D<sub>0</sub></span> 与 <span class="math-inline" data-latex="E_0">E<sub>0</sub></span>，必须乘 <span class="math-inline" data-latex="(1+g)">(1+g)</span>：<br><span class="math-inline" data-latex="D_1 = D_0(1 + g) = 2.00 \times (1 + 9\%) = 2.18 \text{（元）}">D<sub>1</sub> = D<sub>0</sub>(1 + g) = 2.00 × (1 + 9%) = 2.18 （元）</span><br><span class="math-inline" data-latex="E_1 = E_0(1 + g) = 5.00 \times (1 + 9\%) = 5.45 \text{（元）}">E<sub>1</sub> = E<sub>0</sub>(1 + g) = 5.00 × (1 + 9%) = 5.45 （元）</span></li>
+<li>由戈登不变增长模型（<span class="math-inline" data-latex="k = 13\% &gt; g = 9\%">k = 13% &gt; g = 9%</span>）：<br><span class="math-inline" data-latex="V_0 = \frac{D_1}{k - g} = \frac{2.18}{0.13 - 0.09} = \frac{2.18}{0.04} = 54.50 \text{（元）}">V<sub>0</sub> = (D<sub>1</sub>) ÷ (k - g) = (2.18) ÷ (0.13 - 0.09) = (2.18) ÷ (0.04) = 54.50 （元）</span></li>
 </ul>
-<p><strong>第 3 步：求 <span class="math-inline">PVGO</span> 及其占比（3 分）</strong></p>
+<p><strong>第 3 步：求 <span class="math-inline" data-latex="PVGO">PVGO</span> 及其占比（3 分）</strong></p>
 <ul>
-<li>零增长价值：<br><span class="math-inline">(E<sub>1</sub>) ÷ (k) = (5.45) ÷ (0.13) ≈ 41.92 （元）</span></li>
-<li>增长机会现值：<br><span class="math-inline">PVGO = V<sub>0</sub> - (E<sub>1</sub>) ÷ (k) = 54.50 - 41.9231 ≈ 12.58 （元）</span></li>
-<li><span class="math-inline">PVGO</span> 占内在价值比重：<br><span class="math-inline">(12.5769) ÷ (54.50) ≈ 23.08%</span></li>
+<li>零增长价值：<br><span class="math-inline" data-latex="\frac{E_1}{k} = \frac{5.45}{0.13} \approx 41.92 \text{（元）}">(E<sub>1</sub>) ÷ (k) = (5.45) ÷ (0.13) ≈ 41.92 （元）</span></li>
+<li>增长机会现值：<br><span class="math-inline" data-latex="PVGO = V_0 - \frac{E_1}{k} = 54.50 - 41.9231 \approx 12.58 \text{（元）}">PVGO = V<sub>0</sub> - (E<sub>1</sub>) ÷ (k) = 54.50 - 41.9231 ≈ 12.58 （元）</span></li>
+<li><span class="math-inline" data-latex="PVGO">PVGO</span> 占内在价值比重：<br><span class="math-inline" data-latex="\frac{12.5769}{54.50} \approx 23.08\%">(12.5769) ÷ (54.50) ≈ 23.08%</span></li>
 </ul>
-<p><strong>第 4 步：求领先市盈率及提高留存比率 <span class="math-inline">b</span> 的影响（4 分）</strong></p>
+<p><strong>第 4 步：求领先市盈率及提高留存比率 <span class="math-inline" data-latex="b">b</span> 的影响（4 分）</strong></p>
 <ul>
-<li><strong>注意避开红线 2</strong>：分母必须使用 <span class="math-inline">E<sub>1</sub> = 5.45</span> 元（而非 <span class="math-inline">E<sub>0</sub> = 5.00</span> 元）：<br><span class="math-inline">(P<sub>0</sub>) ÷ (E<sub>1</sub>) = (54.50) ÷ (5.45) = 10.00 （倍）</span><br>（验证理论公式：<span class="math-inline">(1 - b) ÷ (k - g) = (1 - 0.60) ÷ (0.13 - 0.09) = (0.40) ÷ (0.04) = 10.00</span> 倍，完全一致！）</li>
-<li>当留存比率提高至 <span class="math-inline">b' = 70%</span>（股利支付率降为 <span class="math-inline">30%</span>）时：</li>
+<li><strong>注意避开红线 2</strong>：分母必须使用 <span class="math-inline" data-latex="E_1 = 5.45">E<sub>1</sub> = 5.45</span> 元（而非 <span class="math-inline" data-latex="E_0 = 5.00">E<sub>0</sub> = 5.00</span> 元）：<br><span class="math-inline" data-latex="\frac{P_0}{E_1} = \frac{54.50}{5.45} = 10.00 \text{（倍）}">(P<sub>0</sub>) ÷ (E<sub>1</sub>) = (54.50) ÷ (5.45) = 10.00 （倍）</span><br>（验证理论公式：<span class="math-inline" data-latex="\frac{1 - b}{k - g} = \frac{1 - 0.60}{0.13 - 0.09} = \frac{0.40}{0.04} = 10.00">(1 - b) ÷ (k - g) = (1 - 0.60) ÷ (0.13 - 0.09) = (0.40) ÷ (0.04) = 10.00</span> 倍，完全一致！）</li>
+<li>当留存比率提高至 <span class="math-inline" data-latex="b&#x27; = 70\%">b' = 70%</span>（股利支付率降为 <span class="math-inline" data-latex="30\%">30%</span>）时：</li>
 <ul>
-<li>新增长率 <span class="math-inline">g' = 15% × 70% = 10.5%</span>；</li>
-<li>新预期股利 <span class="math-inline">D<sub>1</sub>' = E<sub>1</sub> × (1 - b') = 5.45 × 30% = 1.635</span> 元；</li>
-<li>新内在价值 <span class="math-inline">V<sub>0</sub>' = (1.635) ÷ (0.13 - 0.105) = (1.635) ÷ (0.025) = 65.40</span> 元；</li>
-<li>新领先市盈率 <span class="math-inline">(P<sub>0</sub>') ÷ (E<sub>1</sub>) = (1 - 0.70) ÷ (0.13 - 0.105) = (0.30) ÷ (0.025) = 12.00</span> 倍。</li>
+<li>新增长率 <span class="math-inline" data-latex="g&#x27; = 15\% \times 70\% = 10.5\%">g' = 15% × 70% = 10.5%</span>；</li>
+<li>新预期股利 <span class="math-inline" data-latex="D_1&#x27; = E_1 \times (1 - b&#x27;) = 5.45 \times 30\% = 1.635">D<sub>1</sub>' = E<sub>1</sub> × (1 - b') = 5.45 × 30% = 1.635</span> 元；</li>
+<li>新内在价值 <span class="math-inline" data-latex="V_0&#x27; = \frac{1.635}{0.13 - 0.105} = \frac{1.635}{0.025} = 65.40">V<sub>0</sub>' = (1.635) ÷ (0.13 - 0.105) = (1.635) ÷ (0.025) = 65.40</span> 元；</li>
+<li>新领先市盈率 <span class="math-inline" data-latex="\frac{P_0&#x27;}{E_1} = \frac{1 - 0.70}{0.13 - 0.105} = \frac{0.30}{0.025} = 12.00">(P<sub>0</sub>') ÷ (E<sub>1</sub>) = (1 - 0.70) ÷ (0.13 - 0.105) = (0.30) ÷ (0.025) = 12.00</span> 倍。</li>
 </ul>
-<li><strong>原因</strong>：因为 <strong><span class="math-inline">ROE = 15% &gt; k = 13%</span></strong>，公司再投资项目具有正净现值，提高留存比率 <span class="math-inline">b</span> 增加了高回报项目投资，从而显著提升内在价值和市盈率。</li>
+<li><strong>原因</strong>：因为 <strong><span class="math-inline" data-latex="ROE = 15\% &gt; k = 13\%">ROE = 15% &gt; k = 13%</span></strong>，公司再投资项目具有正净现值，提高留存比率 <span class="math-inline" data-latex="b">b</span> 增加了高回报项目投资，从而显著提升内在价值和市盈率。</li>
 </ul></div>
 </article>
 <article class="qa-item short">
   <div class="qa-meta"><span class="qa-type">计算大题 2 · 两阶段股利增长模型（Two-Stage DDM）</span></div>
-  <div class="qa-question"><p>某科技公司<strong>刚刚发放</strong>了年度现金股利 <span class="math-inline">D<sub>0</sub> = 1.50</span> 元。预计未来 <span class="math-inline">3</span> 年（第 <span class="math-inline">1 \sim 3</span> 年）公司处于高速成长期，股利年增长率 <span class="math-inline">g<sub>1</sub> = 20%</span>；从第 <span class="math-inline">4</span> 年起进入成熟稳态期，股利支付率稳定在 <span class="math-inline">50%</span>，净资产收益率 <span class="math-inline">ROE = 12%</span>，股利进入永续固定增长阶段。已知该股票的市场资本化率 <span class="math-inline">k = 11%</span>。</p>
+  <div class="qa-question"><p>某科技公司<strong>刚刚发放</strong>了年度现金股利 <span class="math-inline" data-latex="D_0 = 1.50">D<sub>0</sub> = 1.50</span> 元。预计未来 <span class="math-inline" data-latex="3">3</span> 年（第 <span class="math-inline" data-latex="1 \sim 3">1 \sim 3</span> 年）公司处于高速成长期，股利年增长率 <span class="math-inline" data-latex="g_1 = 20\%">g<sub>1</sub> = 20%</span>；从第 <span class="math-inline" data-latex="4">4</span> 年起进入成熟稳态期，股利支付率稳定在 <span class="math-inline" data-latex="50\%">50%</span>，净资产收益率 <span class="math-inline" data-latex="ROE = 12\%">ROE = 12%</span>，股利进入永续固定增长阶段。已知该股票的市场资本化率 <span class="math-inline" data-latex="k = 11\%">k = 11%</span>。</p>
 <p>要求：</p>
 <ol>
-<li>计算成熟期的稳态增长率 <span class="math-inline">g<sub>2</sub></span>；</li>
-<li>分别计算第 <span class="math-inline">1</span>、<span class="math-inline">2</span>、<span class="math-inline">3</span>、<span class="math-inline">4</span> 年的预期每股股利 <span class="math-inline">D<sub>1</sub>, D<sub>2</sub>, D<sub>3</sub>, D<sub>4</sub></span>；</li>
-<li>计算第 <span class="math-inline">3</span> 年末的股票终值 <span class="math-inline">P<sub>3</sub></span>；</li>
-<li>计算该股票当前的内在价值 <span class="math-inline">V<sub>0</sub></span>；若当前市场价格为 <span class="math-inline">38.00</span> 元，请给出投资建议。</li>
+<li>计算成熟期的稳态增长率 <span class="math-inline" data-latex="g_2">g<sub>2</sub></span>；</li>
+<li>分别计算第 <span class="math-inline" data-latex="1">1</span>、<span class="math-inline" data-latex="2">2</span>、<span class="math-inline" data-latex="3">3</span>、<span class="math-inline" data-latex="4">4</span> 年的预期每股股利 <span class="math-inline" data-latex="D_1, D_2, D_3, D_4">D<sub>1</sub>, D<sub>2</sub>, D<sub>3</sub>, D<sub>4</sub></span>；</li>
+<li>计算第 <span class="math-inline" data-latex="3">3</span> 年末的股票终值 <span class="math-inline" data-latex="P_3">P<sub>3</sub></span>；</li>
+<li>计算该股票当前的内在价值 <span class="math-inline" data-latex="V_0">V<sub>0</sub></span>；若当前市场价格为 <span class="math-inline" data-latex="38.00">38.00</span> 元，请给出投资建议。</li>
 </ol></div>
   <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
   <div class="qa-answer"><p><strong>参考答案与分步解析</strong>：</p>
-<p><strong>第 1 步：计算稳态增长率 <span class="math-inline">g<sub>2</sub></span>（2 分）</strong></p>
+<p><strong>第 1 步：计算稳态增长率 <span class="math-inline" data-latex="g_2">g<sub>2</sub></span>（2 分）</strong></p>
 <ul>
-<li>成熟期留存比率 <span class="math-inline">b<sub>2</sub> = 1 - 50% = 50%</span>：<br><span class="math-inline">g<sub>2</sub> = ROE × b<sub>2</sub> = 12% × 50% = 6%</span><br>（满足 <span class="math-inline">k = 11% &gt; g<sub>2</sub> = 6%</span>）</li>
+<li>成熟期留存比率 <span class="math-inline" data-latex="b_2 = 1 - 50\% = 50\%">b<sub>2</sub> = 1 - 50% = 50%</span>：<br><span class="math-inline" data-latex="g_2 = ROE \times b_2 = 12\% \times 50\% = 6\%">g<sub>2</sub> = ROE × b<sub>2</sub> = 12% × 50% = 6%</span><br>（满足 <span class="math-inline" data-latex="k = 11\% &gt; g_2 = 6\%">k = 11% &gt; g<sub>2</sub> = 6%</span>）</li>
 </ul>
 <p><strong>第 2 步：逐年计算第 1～4 年预期股利（4 分）</strong></p>
 <ul>
-<li><span class="math-inline">D<sub>1</sub> = D<sub>0</sub>(1 + g<sub>1</sub>) = 1.50 × 1.20 = 1.80</span>（元）</li>
-<li><span class="math-inline">D<sub>2</sub> = D<sub>1</sub>(1 + g<sub>1</sub>) = 1.80 × 1.20 = 2.16</span>（元）</li>
-<li><span class="math-inline">D<sub>3</sub> = D<sub>2</sub>(1 + g<sub>1</sub>) = 2.16 × 1.20 = 2.592</span>（元）</li>
-<li><strong>注意切换增长率</strong>：第 <span class="math-inline">4</span> 年起按稳态增长率 <span class="math-inline">g<sub>2</sub> = 6%</span> 增长：<br><span class="math-inline">D<sub>4</sub> = D<sub>3</sub>(1 + g<sub>2</sub>) = 2.592 × 1.06 = 2.74752 ≈ 2.7475 （元）</span></li>
+<li><span class="math-inline" data-latex="D_1 = D_0(1 + g_1) = 1.50 \times 1.20 = 1.80">D<sub>1</sub> = D<sub>0</sub>(1 + g<sub>1</sub>) = 1.50 × 1.20 = 1.80</span>（元）</li>
+<li><span class="math-inline" data-latex="D_2 = D_1(1 + g_1) = 1.80 \times 1.20 = 2.16">D<sub>2</sub> = D<sub>1</sub>(1 + g<sub>1</sub>) = 1.80 × 1.20 = 2.16</span>（元）</li>
+<li><span class="math-inline" data-latex="D_3 = D_2(1 + g_1) = 2.16 \times 1.20 = 2.592">D<sub>3</sub> = D<sub>2</sub>(1 + g<sub>1</sub>) = 2.16 × 1.20 = 2.592</span>（元）</li>
+<li><strong>注意切换增长率</strong>：第 <span class="math-inline" data-latex="4">4</span> 年起按稳态增长率 <span class="math-inline" data-latex="g_2 = 6\%">g<sub>2</sub> = 6%</span> 增长：<br><span class="math-inline" data-latex="D_4 = D_3(1 + g_2) = 2.592 \times 1.06 = 2.74752 \approx 2.7475 \text{（元）}">D<sub>4</sub> = D<sub>3</sub>(1 + g<sub>2</sub>) = 2.592 × 1.06 = 2.74752 ≈ 2.7475 （元）</span></li>
 </ul>
-<p><strong>第 3 步：计算第 3 年末终值 <span class="math-inline">P<sub>3</sub></span>（3 分）</strong> <span class="math-inline">P<sub>3</sub> = (D<sub>4</sub>) ÷ (k - g<sub>2</sub>) = (2.74752) ÷ (0.11 - 0.06) = (2.74752) ÷ (0.05) ≈ 54.95 （元）</span></p>
-<p><strong>第 4 步：折现求当前内在价值 <span class="math-inline">V<sub>0</sub></span> 并给出投资建议（4 分）</strong></p>
+<p><strong>第 3 步：计算第 3 年末终值 <span class="math-inline" data-latex="P_3">P<sub>3</sub></span>（3 分）</strong> <span class="math-inline" data-latex="P_3 = \frac{D_4}{k - g_2} = \frac{2.74752}{0.11 - 0.06} = \frac{2.74752}{0.05} \approx 54.95 \text{（元）}">P<sub>3</sub> = (D<sub>4</sub>) ÷ (k - g<sub>2</sub>) = (2.74752) ÷ (0.11 - 0.06) = (2.74752) ÷ (0.05) ≈ 54.95 （元）</span></p>
+<p><strong>第 4 步：折现求当前内在价值 <span class="math-inline" data-latex="V_0">V<sub>0</sub></span> 并给出投资建议（4 分）</strong></p>
 <ul>
-<li><strong>注意终值折现期数是 3 期而非 4 期</strong>，且第 3 年末现金流包含 <span class="math-inline">D<sub>3</sub> + P<sub>3</sub></span>：<br><span class="math-inline">V<sub>0</sub> = (D<sub>1</sub>) ÷ (1 + k) + (D<sub>2</sub>) ÷ ((1 + k)<sup>2</sup>) + (D<sub>3</sub> + P<sub>3</sub>) ÷ ((1 + k)<sup>3</sup>)</span><br><span class="math-inline">V<sub>0</sub> = (1.80) ÷ (1.11) + (2.16) ÷ (1.11<sup>2</sup>) + (2.592 + 54.9504) ÷ (1.11<sup>3</sup>)</span><br><span class="math-inline">V<sub>0</sub> = 1.6216 + 1.7531 + 42.0745 = 45.45 （元）</span></li>
-<li><strong>投资建议</strong>：当前内在价值 <span class="math-inline">V<sub>0</sub> = 45.45</span> 元 <strong><span class="math-inline">&gt;</span></strong> 市场价格 <span class="math-inline">P<sub>0</sub> = 38.00</span> 元，说明该股票被市场<strong>低估（Underpriced）</strong>，建议<strong>买入（Buy）</strong>。</li>
+<li><strong>注意终值折现期数是 3 期而非 4 期</strong>，且第 3 年末现金流包含 <span class="math-inline" data-latex="D_3 + P_3">D<sub>3</sub> + P<sub>3</sub></span>：<br><span class="math-inline" data-latex="V_0 = \frac{D_1}{1 + k} + \frac{D_2}{(1 + k)^2} + \frac{D_3 + P_3}{(1 + k)^3}">V<sub>0</sub> = (D<sub>1</sub>) ÷ (1 + k) + (D<sub>2</sub>) ÷ ((1 + k)<sup>2</sup>) + (D<sub>3</sub> + P<sub>3</sub>) ÷ ((1 + k)<sup>3</sup>)</span><br><span class="math-inline" data-latex="V_0 = \frac{1.80}{1.11} + \frac{2.16}{1.11^2} + \frac{2.592 + 54.9504}{1.11^3}">V<sub>0</sub> = (1.80) ÷ (1.11) + (2.16) ÷ (1.11<sup>2</sup>) + (2.592 + 54.9504) ÷ (1.11<sup>3</sup>)</span><br><span class="math-inline" data-latex="V_0 = 1.6216 + 1.7531 + 42.0745 = 45.45 \text{（元）}">V<sub>0</sub> = 1.6216 + 1.7531 + 42.0745 = 45.45 （元）</span></li>
+<li><strong>投资建议</strong>：当前内在价值 <span class="math-inline" data-latex="V_0 = 45.45">V<sub>0</sub> = 45.45</span> 元 <strong><span class="math-inline" data-latex="&gt;">&gt;</span></strong> 市场价格 <span class="math-inline" data-latex="P_0 = 38.00">P<sub>0</sub> = 38.00</span> 元，说明该股票被市场<strong>低估（Underpriced）</strong>，建议<strong>买入（Buy）</strong>。</li>
 </ul></div>
 </article>
 <article class="qa-item short">
   <div class="qa-meta"><span class="qa-type">计算大题 3 · 自由现金流 FCFF / FCFE 折现估值（必考大题型）</span></div>
-  <div class="qa-question"><p>某制造企业预计未来 <span class="math-inline">3</span> 年的经营与投资财务预测数据如下（单位：百万元）：</p>
-<div class="table-wrap"><table><thead><tr><th>项目</th><th>第 1 年</th><th>第 2 年</th><th>第 3 年</th></tr></thead><tbody><tr><td>息税折旧摊销前利润（EBITDA）</td><td>200</td><td>230</td><td>260</td></tr><tr><td>折旧费用（Depreciation）</td><td>40</td><td>45</td><td>50</td></tr><tr><td>资本支出（CapEx）</td><td>60</td><td>65</td><td>70</td></tr><tr><td>净营运资本增加（<span class="math-inline">Δ NWC</span>）</td><td>10</td><td>12</td><td>15</td></tr></tbody></table></div>
-<p>已知企业所得税率 <span class="math-inline">t<sub>c</sub> = 25%</span>，加权平均资本成本 <span class="math-inline">WACC = 10%</span>。预计第 <span class="math-inline">3</span> 年以后，公司自由现金流（FCFF）将以每年 <span class="math-inline">g = 4%</span> 的速度永续增长。公司当前债务市场价值 <span class="math-inline">D = 500</span> 百万元，发行在外普通股共 <span class="math-inline">100</span> 百万股。</p>
+  <div class="qa-question"><p>某制造企业预计未来 <span class="math-inline" data-latex="3">3</span> 年的经营与投资财务预测数据如下（单位：百万元）：</p>
+<div class="table-wrap"><table><thead><tr><th>项目</th><th>第 1 年</th><th>第 2 年</th><th>第 3 年</th></tr></thead><tbody><tr><td>息税折旧摊销前利润（EBITDA）</td><td>200</td><td>230</td><td>260</td></tr><tr><td>折旧费用（Depreciation）</td><td>40</td><td>45</td><td>50</td></tr><tr><td>资本支出（CapEx）</td><td>60</td><td>65</td><td>70</td></tr><tr><td>净营运资本增加（<span class="math-inline" data-latex="\Delta NWC">Δ NWC</span>）</td><td>10</td><td>12</td><td>15</td></tr></tbody></table></div>
+<p>已知企业所得税率 <span class="math-inline" data-latex="t_c = 25\%">t<sub>c</sub> = 25%</span>，加权平均资本成本 <span class="math-inline" data-latex="WACC = 10\%">WACC = 10%</span>。预计第 <span class="math-inline" data-latex="3">3</span> 年以后，公司自由现金流（FCFF）将以每年 <span class="math-inline" data-latex="g = 4\%">g = 4%</span> 的速度永续增长。公司当前债务市场价值 <span class="math-inline" data-latex="D = 500">D = 500</span> 百万元，发行在外普通股共 <span class="math-inline" data-latex="100">100</span> 百万股。</p>
 <p>要求：</p>
 <ol>
-<li>分别计算第 <span class="math-inline">1</span>、<span class="math-inline">2</span>、<span class="math-inline">3</span> 年的息税前利润（<span class="math-inline">EBIT</span>）与公司自由现金流（<span class="math-inline">FCFF</span>）（严格体现折旧处理步骤）；</li>
-<li>计算第 <span class="math-inline">3</span> 年末的企业终值 <span class="math-inline">V<sub>3</sub></span>；</li>
-<li>计算企业总价值 <span class="math-inline">V<sub>firm</sub></span>、股权总价值 <span class="math-inline">V<sub>equity</sub></span> 以及每股内在价值；</li>
-<li>（附加问）若第 <span class="math-inline">1</span> 年公司支付利息费用 <span class="math-inline">30</span> 百万元，当年净新增债务 <span class="math-inline">20</span> 百万元，求第 <span class="math-inline">1</span> 年的股权自由现金流 <span class="math-inline">FCFE<sub>1</sub></span>。</li>
+<li>分别计算第 <span class="math-inline" data-latex="1">1</span>、<span class="math-inline" data-latex="2">2</span>、<span class="math-inline" data-latex="3">3</span> 年的息税前利润（<span class="math-inline" data-latex="EBIT">EBIT</span>）与公司自由现金流（<span class="math-inline" data-latex="FCFF">FCFF</span>）（严格体现折旧处理步骤）；</li>
+<li>计算第 <span class="math-inline" data-latex="3">3</span> 年末的企业终值 <span class="math-inline" data-latex="V_3">V<sub>3</sub></span>；</li>
+<li>计算企业总价值 <span class="math-inline" data-latex="V_{\text{firm}}">V<sub>firm</sub></span>、股权总价值 <span class="math-inline" data-latex="V_{\text{equity}}">V<sub>equity</sub></span> 以及每股内在价值；</li>
+<li>（附加问）若第 <span class="math-inline" data-latex="1">1</span> 年公司支付利息费用 <span class="math-inline" data-latex="30">30</span> 百万元，当年净新增债务 <span class="math-inline" data-latex="20">20</span> 百万元，求第 <span class="math-inline" data-latex="1">1</span> 年的股权自由现金流 <span class="math-inline" data-latex="FCFE_1">FCFE<sub>1</sub></span>。</li>
 </ol></div>
   <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
   <div class="qa-answer"><p><strong>参考答案与分步解析</strong>：</p>
-<p><strong>第 1 步：计算各年 <span class="math-inline">EBIT</span> 与 <span class="math-inline">FCFF</span>（严格执行红线 3：折旧“先减后加”，6 分）</strong></p>
+<p><strong>第 1 步：计算各年 <span class="math-inline" data-latex="EBIT">EBIT</span> 与 <span class="math-inline" data-latex="FCFF">FCFF</span>（严格执行红线 3：折旧“先减后加”，6 分）</strong></p>
 <ul>
-<li>核心公式：<span class="math-inline">EBIT = EBITDA - 折旧</span>；<span class="math-inline">FCFF = EBIT(1 - t<sub>c</sub>) + 折旧 - CapEx - Δ NWC</span>。</li>
+<li>核心公式：<span class="math-inline" data-latex="EBIT = EBITDA - \text{折旧}">EBIT = EBITDA - 折旧</span>；<span class="math-inline" data-latex="FCFF = EBIT(1 - t_c) + \text{折旧} - \text{CapEx} - \Delta NWC">FCFF = EBIT(1 - t<sub>c</sub>) + 折旧 - CapEx - Δ NWC</span>。</li>
 <li><strong>第 1 年</strong>：</li>
 <ul>
-<li><span class="math-inline">EBIT<sub>1</sub> = 200 - 40 = 160</span>（百万元）</li>
-<li><span class="math-inline">FCFF<sub>1</sub> = 160 × (1 - 25%) + 40 - 60 - 10 = 120 + 40 - 60 - 10 = 90.00</span>（百万元）</li>
+<li><span class="math-inline" data-latex="EBIT_1 = 200 - 40 = 160">EBIT<sub>1</sub> = 200 - 40 = 160</span>（百万元）</li>
+<li><span class="math-inline" data-latex="FCFF_1 = 160 \times (1 - 25\%) + 40 - 60 - 10 = 120 + 40 - 60 - 10 = 90.00">FCFF<sub>1</sub> = 160 × (1 - 25%) + 40 - 60 - 10 = 120 + 40 - 60 - 10 = 90.00</span>（百万元）</li>
 </ul>
 <li><strong>第 2 年</strong>：</li>
 <ul>
-<li><span class="math-inline">EBIT<sub>2</sub> = 230 - 45 = 185</span>（百万元）</li>
-<li><span class="math-inline">FCFF<sub>2</sub> = 185 × (1 - 25%) + 45 - 65 - 12 = 138.75 + 45 - 65 - 12 = 106.75</span>（百万元）</li>
+<li><span class="math-inline" data-latex="EBIT_2 = 230 - 45 = 185">EBIT<sub>2</sub> = 230 - 45 = 185</span>（百万元）</li>
+<li><span class="math-inline" data-latex="FCFF_2 = 185 \times (1 - 25\%) + 45 - 65 - 12 = 138.75 + 45 - 65 - 12 = 106.75">FCFF<sub>2</sub> = 185 × (1 - 25%) + 45 - 65 - 12 = 138.75 + 45 - 65 - 12 = 106.75</span>（百万元）</li>
 </ul>
 <li><strong>第 3 年</strong>：</li>
 <ul>
-<li><span class="math-inline">EBIT<sub>3</sub> = 260 - 50 = 210</span>（百万元）</li>
-<li><span class="math-inline">FCFF<sub>3</sub> = 210 × (1 - 25%) + 50 - 70 - 15 = 157.50 + 50 - 70 - 15 = 122.50</span>（百万元）</li>
+<li><span class="math-inline" data-latex="EBIT_3 = 260 - 50 = 210">EBIT<sub>3</sub> = 260 - 50 = 210</span>（百万元）</li>
+<li><span class="math-inline" data-latex="FCFF_3 = 210 \times (1 - 25\%) + 50 - 70 - 15 = 157.50 + 50 - 70 - 15 = 122.50">FCFF<sub>3</sub> = 210 × (1 - 25%) + 50 - 70 - 15 = 157.50 + 50 - 70 - 15 = 122.50</span>（百万元）</li>
 </ul>
 </ul>
-<div class="callout warn"><p><strong>易错复盘</strong>：以第 1 年为例，如果忘记“先减折旧”，误算 <span class="math-inline">200 × 0.75 + 40 - 60 - 10 = 120</span>，就会多算出 <span class="math-inline">30</span> 百万元的虚假税后现金流（即未扣除折旧税前基数导致的严重错误）！</p></div>
-<p><strong>第 2 步：计算第 3 年末企业终值 <span class="math-inline">V<sub>3</sub></span>（3 分）</strong></p>
+<div class="callout warn"><p><strong>易错复盘</strong>：以第 1 年为例，如果忘记“先减折旧”，误算 <span class="math-inline" data-latex="200 \times 0.75 + 40 - 60 - 10 = 120">200 × 0.75 + 40 - 60 - 10 = 120</span>，就会多算出 <span class="math-inline" data-latex="30">30</span> 百万元的虚假税后现金流（即未扣除折旧税前基数导致的严重错误）！</p></div>
+<p><strong>第 2 步：计算第 3 年末企业终值 <span class="math-inline" data-latex="V_3">V<sub>3</sub></span>（3 分）</strong></p>
 <ul>
-<li>第 4 年预期公司自由现金流：<br><span class="math-inline">FCFF<sub>4</sub> = FCFF<sub>3</sub>(1 + g) = 122.50 × (1 + 4%) = 127.40 （百万元）</span></li>
-<li>第 3 年末企业终值：<br><span class="math-inline">V<sub>3</sub> = (FCFF<sub>4</sub>) ÷ (WACC - g) = (127.40) ÷ (0.10 - 0.04) = (127.40) ÷ (0.06) ≈ 2123.33 （百万元）</span></li>
+<li>第 4 年预期公司自由现金流：<br><span class="math-inline" data-latex="FCFF_4 = FCFF_3(1 + g) = 122.50 \times (1 + 4\%) = 127.40 \text{（百万元）}">FCFF<sub>4</sub> = FCFF<sub>3</sub>(1 + g) = 122.50 × (1 + 4%) = 127.40 （百万元）</span></li>
+<li>第 3 年末企业终值：<br><span class="math-inline" data-latex="V_3 = \frac{FCFF_4}{WACC - g} = \frac{127.40}{0.10 - 0.04} = \frac{127.40}{0.06} \approx 2123.33 \text{（百万元）}">V<sub>3</sub> = (FCFF<sub>4</sub>) ÷ (WACC - g) = (127.40) ÷ (0.10 - 0.04) = (127.40) ÷ (0.06) ≈ 2123.33 （百万元）</span></li>
 </ul>
-<p><strong>第 3 步：用 <span class="math-inline">WACC</span> 折现求企业总价值、股权价值与每股价值（4 分）</strong></p>
+<p><strong>第 3 步：用 <span class="math-inline" data-latex="WACC">WACC</span> 折现求企业总价值、股权价值与每股价值（4 分）</strong></p>
 <ul>
-<li>企业总价值（注意终值折现期数为 3 期）：<br><span class="math-inline">V<sub>firm</sub> = (FCFF<sub>1</sub>) ÷ (1 + WACC) + (FCFF<sub>2</sub>) ÷ ((1 + WACC)<sup>2</sup>) + (FCFF<sub>3</sub> + V<sub>3</sub>) ÷ ((1 + WACC)<sup>3</sup>)</span><br><span class="math-inline">V<sub>firm</sub> = (90.00) ÷ (1.10) + (106.75) ÷ (1.10<sup>2</sup>) + (122.50 + 2123.3333) ÷ (1.10<sup>3</sup>)</span><br><span class="math-inline">V<sub>firm</sub> = 81.8182 + 88.2231 + 1687.3278 = 1857.37 （百万元）</span></li>
-<li><strong>股权总价值（切记减去债务市场价值！）</strong>：<br><span class="math-inline">V<sub>equity</sub> = V<sub>firm</sub> - D = 1857.37 - 500 = 1357.37 （百万元）</span></li>
-<li><strong>每股内在价值</strong>：<br><span class="math-inline">P<sub>0</sub> = \frac{V<sub>equity</sub>}{股数} = (1357.37) ÷ (100) ≈ 13.57 （元/股）</span></li>
+<li>企业总价值（注意终值折现期数为 3 期）：<br><span class="math-inline" data-latex="V_{\text{firm}} = \frac{FCFF_1}{1 + WACC} + \frac{FCFF_2}{(1 + WACC)^2} + \frac{FCFF_3 + V_3}{(1 + WACC)^3}">V<sub>firm</sub> = (FCFF<sub>1</sub>) ÷ (1 + WACC) + (FCFF<sub>2</sub>) ÷ ((1 + WACC)<sup>2</sup>) + (FCFF<sub>3</sub> + V<sub>3</sub>) ÷ ((1 + WACC)<sup>3</sup>)</span><br><span class="math-inline" data-latex="V_{\text{firm}} = \frac{90.00}{1.10} + \frac{106.75}{1.10^2} + \frac{122.50 + 2123.3333}{1.10^3}">V<sub>firm</sub> = (90.00) ÷ (1.10) + (106.75) ÷ (1.10<sup>2</sup>) + (122.50 + 2123.3333) ÷ (1.10<sup>3</sup>)</span><br><span class="math-inline" data-latex="V_{\text{firm}} = 81.8182 + 88.2231 + 1687.3278 = 1857.37 \text{（百万元）}">V<sub>firm</sub> = 81.8182 + 88.2231 + 1687.3278 = 1857.37 （百万元）</span></li>
+<li><strong>股权总价值（切记减去债务市场价值！）</strong>：<br><span class="math-inline" data-latex="V_{\text{equity}} = V_{\text{firm}} - D = 1857.37 - 500 = 1357.37 \text{（百万元）}">V<sub>equity</sub> = V<sub>firm</sub> - D = 1857.37 - 500 = 1357.37 （百万元）</span></li>
+<li><strong>每股内在价值</strong>：<br><span class="math-inline" data-latex="P_0 = \frac{V_{\text{equity}}}{\text{股数}} = \frac{1357.37}{100} \approx 13.57 \text{（元/股）}">P<sub>0</sub> = \frac{V<sub>equity</sub>}{股数} = (1357.37) ÷ (100) ≈ 13.57 （元/股）</span></li>
 </ul>
-<p><strong>第 4 步：求第 1 年股权自由现金流 <span class="math-inline">FCFE<sub>1</sub></span>（2 分）</strong> <span class="math-inline">FCFE<sub>1</sub> = FCFF<sub>1</sub> - 利息 × (1 - t<sub>c</sub>) + 净新增债务</span> <span class="math-inline">FCFE<sub>1</sub> = 90.00 - 30 × (1 - 25%) + 20 = 90.00 - 22.50 + 20 = 87.50 （百万元）</span></p></div>
+<p><strong>第 4 步：求第 1 年股权自由现金流 <span class="math-inline" data-latex="FCFE_1">FCFE<sub>1</sub></span>（2 分）</strong> <span class="math-inline" data-latex="FCFE_1 = FCFF_1 - \text{利息} \times (1 - t_c) + \text{净新增债务}">FCFE<sub>1</sub> = FCFF<sub>1</sub> - 利息 × (1 - t<sub>c</sub>) + 净新增债务</span> <span class="math-inline" data-latex="FCFE_1 = 90.00 - 30 \times (1 - 25\%) + 20 = 90.00 - 22.50 + 20 = 87.50 \text{（百万元）}">FCFE<sub>1</sub> = 90.00 - 30 × (1 - 25%) + 20 = 90.00 - 22.50 + 20 = 87.50 （百万元）</span></p></div>
 </article>
 </section>
 <section class="section" id="section-raw-materials">
@@ -603,6 +604,7 @@
     </div>
   </footer>
 
+  <script src="../vendor/katex/katex.min.js"></script>
   <script src="../vendor/mermaid.min.js"></script>
   <script src="../unit.js"></script>
 </body>

@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>第6章 最优风险资产组合（Optimal Risky Portfolios）</title>
+  <link rel="stylesheet" href="../vendor/katex/katex.min.css">
   <link rel="stylesheet" href="../unit.css">
 </head>
 <body data-unit-id="6">
@@ -75,8 +76,8 @@
   class A4 s3</div></div>
 <div class="callout exam"><p><strong>考情提示</strong>：本章是《投资学》<strong>每次期末考试必考计算大题的核心章节</strong>（权重 ★★★★★）！老师在期末划重点中明确强调：</p>
 <ol>
-<li><strong>计算大题必考</strong>：两风险资产的 <strong>最小方差组合（MVP）</strong>、<strong>最优风险资产组合（切点组合 <span class="math-inline">P<sup>*</sup></span>）</strong>，并结合第 5 章的风险厌恶系数 <span class="math-inline">A</span> 求出<strong>最优风险资产总占比 <span class="math-inline">y<sup>*</sup></span></strong> 及<strong>三类资产（无风险资产、债券、股票）在总资金中的最终配置比例</strong>。</li>
-<li><strong>简答题高频必考</strong>：<strong>分离定理（Separation Property）</strong>的含义与两步决策流程、<strong>相关系数 <span class="math-inline">ρ</span> 对分散化效果及投资机会集形状的影响</strong>。</li>
+<li><strong>计算大题必考</strong>：两风险资产的 <strong>最小方差组合（MVP）</strong>、<strong>最优风险资产组合（切点组合 <span class="math-inline" data-latex="P^*">P<sup>*</sup></span>）</strong>，并结合第 5 章的风险厌恶系数 <span class="math-inline" data-latex="A">A</span> 求出<strong>最优风险资产总占比 <span class="math-inline" data-latex="y^*">y<sup>*</sup></span></strong> 及<strong>三类资产（无风险资产、债券、股票）在总资金中的最终配置比例</strong>。</li>
+<li><strong>简答题高频必考</strong>：<strong>分离定理（Separation Property）</strong>的含义与两步决策流程、<strong>相关系数 <span class="math-inline" data-latex="\rho">ρ</span> 对分散化效果及投资机会集形状的影响</strong>。</li>
 <li><strong>客观题常考</strong>：系统风险与非系统风险的区分及大数收敛极限、马科维茨模型需估计的参数个数（为第 8 章指数模型铺垫）。</li>
 </ol></div>
 </article>
@@ -84,7 +85,7 @@
   <div class="card-header">
     <h2>全章核心公式速查表</h2>
   </div>
-  <div class="table-wrap"><table><thead><tr><th>考点模块</th><th>公式表达式</th><th>关键变量与考场注意</th></tr></thead><tbody><tr><td>两资产期望收益</td><td><span class="math-inline">E(r<sub>p</sub>) = w<sub>D</sub> E(r<sub>D</sub>) + w<sub>E</sub> E(r<sub>E</sub>)</span></td><td><span class="math-inline">w<sub>D</sub> + w<sub>E</sub> = 1</span></td></tr><tr><td>两资产方差</td><td><span class="math-inline">σ<sub>p</sub><sup>2</sup> = w<sub>D</sub><sup>2</sup> σ<sub>D</sub><sup>2</sup> + w<sub>E</sub><sup>2</sup> σ<sub>E</sub><sup>2</sup> + 2 w<sub>D</sub> w<sub>E</sub> Cov(r<sub>D</sub>, r<sub>E</sub>)</span></td><td><span class="math-inline">Cov(r<sub>D</sub>, r<sub>E</sub>) = ρ<sub>DE</sub>σ<sub>D</sub>σ<sub>E</sub></span>，注意 <span class="math-inline">ρ</span> 可为负</td></tr><tr><td>等权重 <span class="math-inline">N</span> 资产方差</td><td><span class="math-inline">σ<sub>p</sub><sup>2</sup> = (1) ÷ (N)\bar{σ}<sup>2</sup> + (N-1) ÷ (N)\overline{Cov}</span></td><td><span class="math-inline">N → ∞</span> 时，非系统风险 <span class="math-inline">→ 0</span>，总方差 <span class="math-inline">→ \overline{Cov}</span></td></tr><tr><td>最小方差组合（MVP）</td><td><span class="math-inline">w<sub>D</sub>(\min) = (σ<sub>E</sub><sup>2</sup> - Cov(r<sub>D</sub>, r<sub>E</sub>)) ÷ (σ<sub>D</sub><sup>2</sup> + σ<sub>E</sub><sup>2</sup> - 2Cov(r<sub>D</sub>, r<sub>E</sub>))</span></td><td><span class="math-inline">w<sub>E</sub>(\min) = 1 - w<sub>D</sub>(\min)</span></td></tr><tr><td>切点组合 <span class="math-inline">P<sup>*</sup></span> 权重</td><td><span class="math-inline">w<sub>D</sub><sup>*</sup> = (E(R<sub>D</sub>)σ<sub>E</sub><sup>2</sup> - E(R<sub>E</sub>)Cov(r<sub>D</sub>, r<sub>E</sub>)) ÷ (E(R<sub>D</sub>)σ<sub>E</sub><sup>2</sup> + E(R<sub>E</sub>)σ<sub>D</sub><sup>2</sup> - [E(R<sub>D</sub>)+E(R<sub>E</sub>)]Cov(r<sub>D</sub>, r<sub>E</sub>))</span></td><td><span class="math-inline">E(R<sub>i</sub>) = E(r<sub>i</sub>) - r<sub>f</sub></span> 为<strong>超额收益</strong>，切勿直接代 <span class="math-inline">E(r<sub>i</sub>)</span>！</td></tr><tr><td>最大夏普比率</td><td><span class="math-inline">S<sub>P<sup>*</sup></sub> = \frac{E(r<sub>P<sup>*</sup></sub>) - r<sub>f</sub>}{σ<sub>P<sup>*</sup></sub>}</span></td><td>几何意义：最陡峭 CAL 的斜率（切点）</td></tr><tr><td>个人最优风险占比</td><td><span class="math-inline">y<sup>*</sup> = \frac{E(r<sub>P<sup>*</sup></sub>) - r<sub>f</sub>}{A σ<sub>P<sup>*</sup></sub><sup>2</sup>}</span></td><td>最终占比：无风险 <span class="math-inline">1-y<sup>*</sup></span>，资产 <span class="math-inline">D</span> 为 <span class="math-inline">y<sup>*</sup> w<sub>D</sub><sup>*</sup></span>，资产 <span class="math-inline">E</span> 为 <span class="math-inline">y<sup>*</sup> w<sub>E</sub><sup>*</sup></span></td></tr><tr><td>马科维茨参数总数</td><td><span class="math-inline">N + N + (N(N-1)) ÷ (2) = (N(N+3)) ÷ (2)</span></td><td><span class="math-inline">N</span> 个期望收益 + <span class="math-inline">N</span> 个方差 + <span class="math-inline">N(N-1)/2</span> 个协方差</td></tr></tbody></table></div>
+  <div class="table-wrap"><table><thead><tr><th>考点模块</th><th>公式表达式</th><th>关键变量与考场注意</th></tr></thead><tbody><tr><td>两资产期望收益</td><td><span class="math-inline" data-latex="E(r_p) = w_D E(r_D) + w_E E(r_E)">E(r<sub>p</sub>) = w<sub>D</sub> E(r<sub>D</sub>) + w<sub>E</sub> E(r<sub>E</sub>)</span></td><td><span class="math-inline" data-latex="w_D + w_E = 1">w<sub>D</sub> + w<sub>E</sub> = 1</span></td></tr><tr><td>两资产方差</td><td><span class="math-inline" data-latex="\sigma_p^2 = w_D^2 \sigma_D^2 + w_E^2 \sigma_E^2 + 2 w_D w_E \text{Cov}(r_D, r_E)">σ<sub>p</sub><sup>2</sup> = w<sub>D</sub><sup>2</sup> σ<sub>D</sub><sup>2</sup> + w<sub>E</sub><sup>2</sup> σ<sub>E</sub><sup>2</sup> + 2 w<sub>D</sub> w<sub>E</sub> Cov(r<sub>D</sub>, r<sub>E</sub>)</span></td><td><span class="math-inline" data-latex="\text{Cov}(r_D, r_E) = \rho_{DE}\sigma_D\sigma_E">Cov(r<sub>D</sub>, r<sub>E</sub>) = ρ<sub>DE</sub>σ<sub>D</sub>σ<sub>E</sub></span>，注意 <span class="math-inline" data-latex="\rho">ρ</span> 可为负</td></tr><tr><td>等权重 <span class="math-inline" data-latex="N">N</span> 资产方差</td><td><span class="math-inline" data-latex="\sigma_p^2 = \frac{1}{N}\bar{\sigma}^2 + \frac{N-1}{N}\overline{\text{Cov}}">σ<sub>p</sub><sup>2</sup> = (1) ÷ (N)\bar{σ}<sup>2</sup> + (N-1) ÷ (N)\overline{Cov}</span></td><td><span class="math-inline" data-latex="N \to \infty">N → ∞</span> 时，非系统风险 <span class="math-inline" data-latex="\to 0">→ 0</span>，总方差 <span class="math-inline" data-latex="\to \overline{\text{Cov}}">→ \overline{Cov}</span></td></tr><tr><td>最小方差组合（MVP）</td><td><span class="math-inline" data-latex="w_D(\min) = \frac{\sigma_E^2 - \text{Cov}(r_D, r_E)}{\sigma_D^2 + \sigma_E^2 - 2\text{Cov}(r_D, r_E)}">w<sub>D</sub>(\min) = (σ<sub>E</sub><sup>2</sup> - Cov(r<sub>D</sub>, r<sub>E</sub>)) ÷ (σ<sub>D</sub><sup>2</sup> + σ<sub>E</sub><sup>2</sup> - 2Cov(r<sub>D</sub>, r<sub>E</sub>))</span></td><td><span class="math-inline" data-latex="w_E(\min) = 1 - w_D(\min)">w<sub>E</sub>(\min) = 1 - w<sub>D</sub>(\min)</span></td></tr><tr><td>切点组合 <span class="math-inline" data-latex="P^*">P<sup>*</sup></span> 权重</td><td><span class="math-inline" data-latex="w_D^* = \frac{E(R_D)\sigma_E^2 - E(R_E)\text{Cov}(r_D, r_E)}{E(R_D)\sigma_E^2 + E(R_E)\sigma_D^2 - [E(R_D)+E(R_E)]\text{Cov}(r_D, r_E)}">w<sub>D</sub><sup>*</sup> = (E(R<sub>D</sub>)σ<sub>E</sub><sup>2</sup> - E(R<sub>E</sub>)Cov(r<sub>D</sub>, r<sub>E</sub>)) ÷ (E(R<sub>D</sub>)σ<sub>E</sub><sup>2</sup> + E(R<sub>E</sub>)σ<sub>D</sub><sup>2</sup> - [E(R<sub>D</sub>)+E(R<sub>E</sub>)]Cov(r<sub>D</sub>, r<sub>E</sub>))</span></td><td><span class="math-inline" data-latex="E(R_i) = E(r_i) - r_f">E(R<sub>i</sub>) = E(r<sub>i</sub>) - r<sub>f</sub></span> 为<strong>超额收益</strong>，切勿直接代 <span class="math-inline" data-latex="E(r_i)">E(r<sub>i</sub>)</span>！</td></tr><tr><td>最大夏普比率</td><td><span class="math-inline" data-latex="S_{P^*} = \frac{E(r_{P^*}) - r_f}{\sigma_{P^*}}">S<sub>P<sup>*</sup></sub> = \frac{E(r<sub>P<sup>*</sup></sub>) - r<sub>f</sub>}{σ<sub>P<sup>*</sup></sub>}</span></td><td>几何意义：最陡峭 CAL 的斜率（切点）</td></tr><tr><td>个人最优风险占比</td><td><span class="math-inline" data-latex="y^* = \frac{E(r_{P^*}) - r_f}{A \sigma_{P^*}^2}">y<sup>*</sup> = \frac{E(r<sub>P<sup>*</sup></sub>) - r<sub>f</sub>}{A σ<sub>P<sup>*</sup></sub><sup>2</sup>}</span></td><td>最终占比：无风险 <span class="math-inline" data-latex="1-y^*">1-y<sup>*</sup></span>，资产 <span class="math-inline" data-latex="D">D</span> 为 <span class="math-inline" data-latex="y^* w_D^*">y<sup>*</sup> w<sub>D</sub><sup>*</sup></span>，资产 <span class="math-inline" data-latex="E">E</span> 为 <span class="math-inline" data-latex="y^* w_E^*">y<sup>*</sup> w<sub>E</sub><sup>*</sup></span></td></tr><tr><td>马科维茨参数总数</td><td><span class="math-inline" data-latex="N + N + \frac{N(N-1)}{2} = \frac{N(N+3)}{2}">N + N + (N(N-1)) ÷ (2) = (N(N+3)) ÷ (2)</span></td><td><span class="math-inline" data-latex="N">N</span> 个期望收益 + <span class="math-inline" data-latex="N">N</span> 个方差 + <span class="math-inline" data-latex="N(N-1)/2">N(N-1)/2</span> 个协方差</td></tr></tbody></table></div>
 </article>
 </section>
 <section class="section" id="section-tab2">
@@ -95,39 +96,39 @@
   </div>
   <h4>1. 风险的二分法</h4>
 <p>任何证券或投资组合的<strong>总风险</strong>都由两部分构成：</p>
-<div class="table-wrap"><table><thead><tr><th>维度</th><th><strong>市场风险（系统风险）</strong></th><th><strong>公司特有风险（非系统风险）</strong></th></tr></thead><tbody><tr><td><strong>英文术语</strong></td><td><em>Market Risk</em> / <em>Systematic Risk</em> / <em>Non-diversifiable Risk</em></td><td><em>Firm-specific Risk</em> / <em>Nonsystematic Risk</em> / <em>Diversifiable Risk</em></td></tr><tr><td><strong>风险来源</strong></td><td>宏观经济、利率、通胀、汇率、商业周期等影响整个市场的共同因素</td><td>单个企业的经营失误、研发失败、罢工、管理层变动等特有事件</td></tr><tr><td><strong>可分散性</strong></td><td><strong>不可分散</strong>（即使持有全市场所有股票也无法消除）</td><td><strong>可分散</strong>（通过增加组合中资产数量可逐步抵消至趋近于 0）</td></tr><tr><td><strong>实证占比</strong></td><td>课件数据：美国股市系统风险约占总风险的 <strong>10%–20%</strong>；中国股市约占 <strong>30%</strong></td><td>其余部分（美国约 80%–90%，中国约 70%）</td></tr><tr><td><strong>数学对应项</strong></td><td>组合方差表达式中的<strong>协方差项</strong>（<span class="math-inline">Σ<sub>i</sub>Σ<sub>j≠ i</sub> w<sub>i</sub> w<sub>j</sub> σ<sub>ij</sub></span>）</td><td>组合方差表达式中的<strong>单个证券方差项</strong>（<span class="math-inline">Σ<sub>i</sub> w<sub>i</sub><sup>2</sup> σ<sub>i</sub><sup>2</sup></span>）</td></tr></tbody></table></div>
-<h4>2. <span class="math-inline">N</span> 种资产组合的方差分解与收敛结论</h4>
-<p>对于包含 <span class="math-inline">N</span> 种资产的投资组合，其期望收益率与方差为： <span class="math-inline">E(r<sub>p</sub>) = Σ<sub>i=1</sub><sup>N</sup> w<sub>i</sub> E(r<sub>i</sub>)</span> <span class="math-inline">σ<sub>p</sub><sup>2</sup> = \underbrace{Σ<sub>i=1</sub><sup>N</sup> w<sub>i</sub><sup>2</sup> σ<sub>i</sub><sup>2</sup>}<sub>非系统性风险</sub> + \underbrace{Σ<sub>i=1</sub><sup>N</sup> Σ<sub>\substack{j=1 \\ j ≠ i</sub>}<sup>N</sup> w<sub>i</sub> w<sub>j</sub> σ<sub>ij</sub>}<sub>系统性风险</sub></span></p>
-<p><strong>等权重简化推导（课件第 12 页、第 42 页核心结论）</strong>： 假设组合中 <span class="math-inline">N</span> 种证券等权重配置（<span class="math-inline">w<sub>i</sub> = (1) ÷ (N)</span>），各证券方差均相等（<span class="math-inline">σ<sub>i</sub><sup>2</sup> = σ<sup>2</sup></span>），任意两证券协方差均相等（<span class="math-inline">σ<sub>ij</sub> = ρ σ<sup>2</sup></span>），则： <span class="math-inline">σ<sub>p</sub><sup>2</sup> = N · (1) ÷ (N<sup>2</sup>) σ<sup>2</sup> + N(N-1) · (1) ÷ (N<sup>2</sup>) σ<sub>ij</sub> = (1) ÷ (N)σ<sup>2</sup> + ≤ft(1 - (1) ÷ (N)\right)σ<sub>ij</sub></span></p>
-<p>当资产数量 <strong><span class="math-inline">N → ∞</span></strong> 时，出现两种极端情形：</p>
+<div class="table-wrap"><table><thead><tr><th>维度</th><th><strong>市场风险（系统风险）</strong></th><th><strong>公司特有风险（非系统风险）</strong></th></tr></thead><tbody><tr><td><strong>英文术语</strong></td><td><em>Market Risk</em> / <em>Systematic Risk</em> / <em>Non-diversifiable Risk</em></td><td><em>Firm-specific Risk</em> / <em>Nonsystematic Risk</em> / <em>Diversifiable Risk</em></td></tr><tr><td><strong>风险来源</strong></td><td>宏观经济、利率、通胀、汇率、商业周期等影响整个市场的共同因素</td><td>单个企业的经营失误、研发失败、罢工、管理层变动等特有事件</td></tr><tr><td><strong>可分散性</strong></td><td><strong>不可分散</strong>（即使持有全市场所有股票也无法消除）</td><td><strong>可分散</strong>（通过增加组合中资产数量可逐步抵消至趋近于 0）</td></tr><tr><td><strong>实证占比</strong></td><td>课件数据：美国股市系统风险约占总风险的 <strong>10%–20%</strong>；中国股市约占 <strong>30%</strong></td><td>其余部分（美国约 80%–90%，中国约 70%）</td></tr><tr><td><strong>数学对应项</strong></td><td>组合方差表达式中的<strong>协方差项</strong>（<span class="math-inline" data-latex="\sum_{i}\sum_{j\neq i} w_i w_j \sigma_{ij}">Σ<sub>i</sub>Σ<sub>j≠ i</sub> w<sub>i</sub> w<sub>j</sub> σ<sub>ij</sub></span>）</td><td>组合方差表达式中的<strong>单个证券方差项</strong>（<span class="math-inline" data-latex="\sum_{i} w_i^2 \sigma_i^2">Σ<sub>i</sub> w<sub>i</sub><sup>2</sup> σ<sub>i</sub><sup>2</sup></span>）</td></tr></tbody></table></div>
+<h4>2. <span class="math-inline" data-latex="N">N</span> 种资产组合的方差分解与收敛结论</h4>
+<p>对于包含 <span class="math-inline" data-latex="N">N</span> 种资产的投资组合，其期望收益率与方差为： <span class="math-inline" data-latex="E(r_p) = \sum_{i=1}^{N} w_i E(r_i)">E(r<sub>p</sub>) = Σ<sub>i=1</sub><sup>N</sup> w<sub>i</sub> E(r<sub>i</sub>)</span> <span class="math-inline" data-latex="\sigma_p^2 = \underbrace{\sum_{i=1}^{N} w_i^2 \sigma_i^2}_{\text{非系统性风险}} + \underbrace{\sum_{i=1}^{N} \sum_{\substack{j=1 \\ j \neq i}}^{N} w_i w_j \sigma_{ij}}_{\text{系统性风险}}">σ<sub>p</sub><sup>2</sup> = \underbrace{Σ<sub>i=1</sub><sup>N</sup> w<sub>i</sub><sup>2</sup> σ<sub>i</sub><sup>2</sup>}<sub>非系统性风险</sub> + \underbrace{Σ<sub>i=1</sub><sup>N</sup> Σ<sub>\substack{j=1 \\ j ≠ i</sub>}<sup>N</sup> w<sub>i</sub> w<sub>j</sub> σ<sub>ij</sub>}<sub>系统性风险</sub></span></p>
+<p><strong>等权重简化推导（课件第 12 页、第 42 页核心结论）</strong>： 假设组合中 <span class="math-inline" data-latex="N">N</span> 种证券等权重配置（<span class="math-inline" data-latex="w_i = \frac{1}{N}">w<sub>i</sub> = (1) ÷ (N)</span>），各证券方差均相等（<span class="math-inline" data-latex="\sigma_i^2 = \sigma^2">σ<sub>i</sub><sup>2</sup> = σ<sup>2</sup></span>），任意两证券协方差均相等（<span class="math-inline" data-latex="\sigma_{ij} = \rho \sigma^2">σ<sub>ij</sub> = ρ σ<sup>2</sup></span>），则： <span class="math-inline" data-latex="\sigma_p^2 = N \cdot \frac{1}{N^2} \sigma^2 + N(N-1) \cdot \frac{1}{N^2} \sigma_{ij} = \frac{1}{N}\sigma^2 + \left(1 - \frac{1}{N}\right)\sigma_{ij}">σ<sub>p</sub><sup>2</sup> = N · (1) ÷ (N<sup>2</sup>) σ<sup>2</sup> + N(N-1) · (1) ÷ (N<sup>2</sup>) σ<sub>ij</sub> = (1) ÷ (N)σ<sup>2</sup> + ≤ft(1 - (1) ÷ (N)\right)σ<sub>ij</sub></span></p>
+<p>当资产数量 <strong><span class="math-inline" data-latex="N \to \infty">N → ∞</span></strong> 时，出现两种极端情形：</p>
 <ol>
-<li><strong>互不相关（<span class="math-inline">ρ = 0</span>，即 <span class="math-inline">σ<sub>ij</sub> = 0</span>）</strong>：<span class="math-inline">σ<sub>p</sub><sup>2</sup> = (σ<sup>2</sup>) ÷ (N) → 0</span>，组合总风险可以完全消除（即<strong>保险原理</strong>）。</li>
-<li><strong>存在相关性（<span class="math-inline">ρ ≠ 0</span>，即 <span class="math-inline">σ<sub>ij</sub> = ρ σ<sup>2</sup> &gt; 0</span>）</strong>：</li>
+<li><strong>互不相关（<span class="math-inline" data-latex="\rho = 0">ρ = 0</span>，即 <span class="math-inline" data-latex="\sigma_{ij} = 0">σ<sub>ij</sub> = 0</span>）</strong>：<span class="math-inline" data-latex="\sigma_p^2 = \frac{\sigma^2}{N} \to 0">σ<sub>p</sub><sup>2</sup> = (σ<sup>2</sup>) ÷ (N) → 0</span>，组合总风险可以完全消除（即<strong>保险原理</strong>）。</li>
+<li><strong>存在相关性（<span class="math-inline" data-latex="\rho \neq 0">ρ ≠ 0</span>，即 <span class="math-inline" data-latex="\sigma_{ij} = \rho \sigma^2 &gt; 0">σ<sub>ij</sub> = ρ σ<sup>2</sup> &gt; 0</span>）</strong>：</li>
 <ul>
-<li>第一项（非系统性风险）<span class="math-inline">(1) ÷ (N)σ<sup>2</sup> → 0</span>；</li>
-<li>第二项（系统性风险）<span class="math-inline">≤ft(1 - (1) ÷ (N)\right)σ<sub>ij</sub> → σ<sub>ij</sub> = ρ σ<sup>2</sup></span>。</li>
-<li><strong>核心结论</strong>：随着资产数量增加，<strong>组合方差收敛于资产间的平均协方差 <span class="math-inline">\overline{Cov}</span></strong>（不可分散的系统风险）。</li>
+<li>第一项（非系统性风险）<span class="math-inline" data-latex="\frac{1}{N}\sigma^2 \to 0">(1) ÷ (N)σ<sup>2</sup> → 0</span>；</li>
+<li>第二项（系统性风险）<span class="math-inline" data-latex="\left(1 - \frac{1}{N}\right)\sigma_{ij} \to \sigma_{ij} = \rho \sigma^2">≤ft(1 - (1) ÷ (N)\right)σ<sub>ij</sub> → σ<sub>ij</sub> = ρ σ<sup>2</sup></span>。</li>
+<li><strong>核心结论</strong>：随着资产数量增加，<strong>组合方差收敛于资产间的平均协方差 <span class="math-inline" data-latex="\overline{\text{Cov}}">\overline{Cov}</span></strong>（不可分散的系统风险）。</li>
 </ul>
 </ol>
-<div class="callout tip"><p><strong>课件实例（第 42 页）</strong>：若每种证券标准差 <span class="math-inline">σ = 50%</span>，证券间相关系数均为 <span class="math-inline">ρ = 0.4</span>，则无论买入多少只股票，等权重组合的最小标准差极限收敛于： <span class="math-inline">σ<sub>\min</sub> = \sqrt{ρ σ<sup>2</sup>} = \sqrt{0.4 × 0.5<sup>2</sup>} = \sqrt{0.10} ≈ \mathbf{31.62%}</span> 且<strong>相关系数越大，组合风险下降速度越慢</strong>，最终保留的系统风险水平越高。</p></div>
+<div class="callout tip"><p><strong>课件实例（第 42 页）</strong>：若每种证券标准差 <span class="math-inline" data-latex="\sigma = 50\%">σ = 50%</span>，证券间相关系数均为 <span class="math-inline" data-latex="\rho = 0.4">ρ = 0.4</span>，则无论买入多少只股票，等权重组合的最小标准差极限收敛于： <span class="math-inline" data-latex="\sigma_{\min} = \sqrt{\rho \sigma^2} = \sqrt{0.4 \times 0.5^2} = \sqrt{0.10} \approx \mathbf{31.62\%}">σ<sub>\min</sub> = \sqrt{ρ σ<sup>2</sup>} = \sqrt{0.4 × 0.5<sup>2</sup>} = \sqrt{0.10} ≈ \mathbf{31.62%}</span> 且<strong>相关系数越大，组合风险下降速度越慢</strong>，最终保留的系统风险水平越高。</p></div>
 </article>
 <article class="card kp-card" data-stars="5">
   <div class="card-header">
     <h2>考点2：两风险资产组合的收益、方差与相关系数 ρ 的影响</h2>
     <span class="star-badge s5">★★★★★ 必考核心</span>
   </div>
-  <p>设有两种风险资产：债券基金 <span class="math-inline">D</span>（权重 <span class="math-inline">w<sub>D</sub></span>）与股票基金 <span class="math-inline">E</span>（权重 <span class="math-inline">w<sub>E</sub> = 1 - w<sub>D</sub></span>）。</p>
+  <p>设有两种风险资产：债券基金 <span class="math-inline" data-latex="D">D</span>（权重 <span class="math-inline" data-latex="w_D">w<sub>D</sub></span>）与股票基金 <span class="math-inline" data-latex="E">E</span>（权重 <span class="math-inline" data-latex="w_E = 1 - w_D">w<sub>E</sub> = 1 - w<sub>D</sub></span>）。</p>
 <h4>1. 收益与风险度量公式</h4>
 <ul>
-<li><strong>期望收益率</strong>：<br><span class="math-inline">E(r<sub>p</sub>) = w<sub>D</sub> E(r<sub>D</sub>) + w<sub>E</sub> E(r<sub>E</sub>)</span></li>
-<li><strong>组合方差与标准差</strong>：<br><span class="math-inline">σ<sub>p</sub><sup>2</sup> = w<sub>D</sub><sup>2</sup> σ<sub>D</sub><sup>2</sup> + w<sub>E</sub><sup>2</sup> σ<sub>E</sub><sup>2</sup> + 2 w<sub>D</sub> w<sub>E</sub> Cov(r<sub>D</sub>, r<sub>E</sub>) = w<sub>D</sub><sup>2</sup> σ<sub>D</sub><sup>2</sup> + w<sub>E</sub><sup>2</sup> σ<sub>E</sub><sup>2</sup> + 2 w<sub>D</sub> w<sub>E</sub> ρ<sub>DE</sub> σ<sub>D</sub> σ<sub>E</sub></span><br><span class="math-inline">σ<sub>p</sub> = \sqrt{σ<sub>p</sub><sup>2</sup>}</span></li>
+<li><strong>期望收益率</strong>：<br><span class="math-inline" data-latex="E(r_p) = w_D E(r_D) + w_E E(r_E)">E(r<sub>p</sub>) = w<sub>D</sub> E(r<sub>D</sub>) + w<sub>E</sub> E(r<sub>E</sub>)</span></li>
+<li><strong>组合方差与标准差</strong>：<br><span class="math-inline" data-latex="\sigma_p^2 = w_D^2 \sigma_D^2 + w_E^2 \sigma_E^2 + 2 w_D w_E \text{Cov}(r_D, r_E) = w_D^2 \sigma_D^2 + w_E^2 \sigma_E^2 + 2 w_D w_E \rho_{DE} \sigma_D \sigma_E">σ<sub>p</sub><sup>2</sup> = w<sub>D</sub><sup>2</sup> σ<sub>D</sub><sup>2</sup> + w<sub>E</sub><sup>2</sup> σ<sub>E</sub><sup>2</sup> + 2 w<sub>D</sub> w<sub>E</sub> Cov(r<sub>D</sub>, r<sub>E</sub>) = w<sub>D</sub><sup>2</sup> σ<sub>D</sub><sup>2</sup> + w<sub>E</sub><sup>2</sup> σ<sub>E</sub><sup>2</sup> + 2 w<sub>D</sub> w<sub>E</sub> ρ<sub>DE</sub> σ<sub>D</sub> σ<sub>E</sub></span><br><span class="math-inline" data-latex="\sigma_p = \sqrt{\sigma_p^2}">σ<sub>p</sub> = \sqrt{σ<sub>p</sub><sup>2</sup>}</span></li>
 </ul>
-<h4>2. 相关系数 <span class="math-inline">ρ<sub>DE</sub> \in [-1, +1]</span> 对投资机会集形状的影响（高频考点）</h4>
-<div class="table-wrap"><table><thead><tr><th>相关系数 <span class="math-inline">ρ<sub>DE</sub></span></th><th>组合标准差 <span class="math-inline">σ<sub>p</sub></span> 表达式</th><th>投资机会集几何形状（<span class="math-inline">E(r)-σ</span> 平面）</th><th>风险分散化效果</th></tr></thead><tbody><tr><td><strong><span class="math-inline">ρ = +1</span></strong>（完全正相关）</td><td><span class="math-inline">σ<sub>p</sub> = w<sub>D</sub> σ<sub>D</sub> + w<sub>E</sub> σ<sub>E</sub></span></td><td>连接 <span class="math-inline">D</span> 和 <span class="math-inline">E</span> 的<strong>一条直线</strong></td><td><strong>无任何风险分散效果</strong>（组合标准差等于单资产标准差的加权平均）</td></tr><tr><td><strong><span class="math-inline">0 &lt; ρ &lt; +1</span></strong>（正相关）</td><td><span class="math-inline">σ<sub>p</sub> &lt; w<sub>D</sub> σ<sub>D</sub> + w<sub>E</sub> σ<sub>E</sub></span></td><td>向左凸出的<strong>双曲线（弧线）</strong></td><td>有一定分散化效果，<span class="math-inline">ρ</span> 越小弯曲程度越大</td></tr><tr><td><strong><span class="math-inline">ρ = 0</span></strong>（不相关）</td><td><span class="math-inline">σ<sub>p</sub> = \sqrt{w<sub>D</sub><sup>2</sup> σ<sub>D</sub><sup>2</sup> + w<sub>E</sub><sup>2</sup> σ<sub>E</sub><sup>2</sup>}</span></td><td>向左弯曲程度更大的<strong>双曲线</strong></td><td>分散化效果显著</td></tr><tr><td><strong><span class="math-inline">-1 &lt; ρ &lt; 0</span></strong>（负相关）</td><td>协方差项为负，大幅抵消方差</td><td>向左强烈凸出的<strong>双曲线</strong></td><td>分散化效果极强</td></tr><tr><td><strong><span class="math-inline">ρ = -1</span></strong>（完全负相关）</td><td><span class="math-inline">σ<sub>p</sub> = \lvert w<sub>D</sub> σ<sub>D</sub> - w<sub>E</sub> σ<sub>E</sub> \rvert</span></td><td>触及纵轴（<span class="math-inline">σ<sub>p</sub> = 0</span>）的<strong>两条折线</strong></td><td><strong>可完全消除风险</strong>！当 <span class="math-inline">w<sub>D</sub> = (σ<sub>E</sub>) ÷ (σ<sub>D</sub> + σ<sub>E</sub>)</span> 时，<span class="math-inline">σ<sub>p</sub> = 0</span>，构造出无风险对冲组合</td></tr></tbody></table></div>
+<h4>2. 相关系数 <span class="math-inline" data-latex="\rho_{DE} \in [-1, +1]">ρ<sub>DE</sub> \in [-1, +1]</span> 对投资机会集形状的影响（高频考点）</h4>
+<div class="table-wrap"><table><thead><tr><th>相关系数 <span class="math-inline" data-latex="\rho_{DE}">ρ<sub>DE</sub></span></th><th>组合标准差 <span class="math-inline" data-latex="\sigma_p">σ<sub>p</sub></span> 表达式</th><th>投资机会集几何形状（<span class="math-inline" data-latex="E(r)-\sigma">E(r)-σ</span> 平面）</th><th>风险分散化效果</th></tr></thead><tbody><tr><td><strong><span class="math-inline" data-latex="\rho = +1">ρ = +1</span></strong>（完全正相关）</td><td><span class="math-inline" data-latex="\sigma_p = w_D \sigma_D + w_E \sigma_E">σ<sub>p</sub> = w<sub>D</sub> σ<sub>D</sub> + w<sub>E</sub> σ<sub>E</sub></span></td><td>连接 <span class="math-inline" data-latex="D">D</span> 和 <span class="math-inline" data-latex="E">E</span> 的<strong>一条直线</strong></td><td><strong>无任何风险分散效果</strong>（组合标准差等于单资产标准差的加权平均）</td></tr><tr><td><strong><span class="math-inline" data-latex="0 &lt; \rho &lt; +1">0 &lt; ρ &lt; +1</span></strong>（正相关）</td><td><span class="math-inline" data-latex="\sigma_p &lt; w_D \sigma_D + w_E \sigma_E">σ<sub>p</sub> &lt; w<sub>D</sub> σ<sub>D</sub> + w<sub>E</sub> σ<sub>E</sub></span></td><td>向左凸出的<strong>双曲线（弧线）</strong></td><td>有一定分散化效果，<span class="math-inline" data-latex="\rho">ρ</span> 越小弯曲程度越大</td></tr><tr><td><strong><span class="math-inline" data-latex="\rho = 0">ρ = 0</span></strong>（不相关）</td><td><span class="math-inline" data-latex="\sigma_p = \sqrt{w_D^2 \sigma_D^2 + w_E^2 \sigma_E^2}">σ<sub>p</sub> = \sqrt{w<sub>D</sub><sup>2</sup> σ<sub>D</sub><sup>2</sup> + w<sub>E</sub><sup>2</sup> σ<sub>E</sub><sup>2</sup>}</span></td><td>向左弯曲程度更大的<strong>双曲线</strong></td><td>分散化效果显著</td></tr><tr><td><strong><span class="math-inline" data-latex="-1 &lt; \rho &lt; 0">-1 &lt; ρ &lt; 0</span></strong>（负相关）</td><td>协方差项为负，大幅抵消方差</td><td>向左强烈凸出的<strong>双曲线</strong></td><td>分散化效果极强</td></tr><tr><td><strong><span class="math-inline" data-latex="\rho = -1">ρ = -1</span></strong>（完全负相关）</td><td><span class="math-inline" data-latex="\sigma_p = \lvert w_D \sigma_D - w_E \sigma_E \rvert">σ<sub>p</sub> = \lvert w<sub>D</sub> σ<sub>D</sub> - w<sub>E</sub> σ<sub>E</sub> \rvert</span></td><td>触及纵轴（<span class="math-inline" data-latex="\sigma_p = 0">σ<sub>p</sub> = 0</span>）的<strong>两条折线</strong></td><td><strong>可完全消除风险</strong>！当 <span class="math-inline" data-latex="w_D = \frac{\sigma_E}{\sigma_D + \sigma_E}">w<sub>D</sub> = (σ<sub>E</sub>) ÷ (σ<sub>D</sub> + σ<sub>E</sub>)</span> 时，<span class="math-inline" data-latex="\sigma_p = 0">σ<sub>p</sub> = 0</span>，构造出无风险对冲组合</td></tr></tbody></table></div>
 <div class="callout warn"><p><strong>易错避坑</strong>：</p>
 <ol>
-<li>只要 <strong><span class="math-inline">ρ &lt; +1</span></strong>，两风险资产组合的<strong>标准差必然严格小于</strong>两种资产标准差的加权平均值（即分散化总能降低风险）。</li>
-<li>期望收益率 <span class="math-inline">E(r<sub>p</sub>)</span> 永远是权重 <span class="math-inline">w<sub>D</sub>, w<sub>E</sub></span> 的线性加权平均，<strong>与相关系数 <span class="math-inline">ρ</span> 无关</strong>；<span class="math-inline">ρ</span> 只影响组合的方差/标准差！</li>
+<li>只要 <strong><span class="math-inline" data-latex="\rho &lt; +1">ρ &lt; +1</span></strong>，两风险资产组合的<strong>标准差必然严格小于</strong>两种资产标准差的加权平均值（即分散化总能降低风险）。</li>
+<li>期望收益率 <span class="math-inline" data-latex="E(r_p)">E(r<sub>p</sub>)</span> 永远是权重 <span class="math-inline" data-latex="w_D, w_E">w<sub>D</sub>, w<sub>E</sub></span> 的线性加权平均，<strong>与相关系数 <span class="math-inline" data-latex="\rho">ρ</span> 无关</strong>；<span class="math-inline" data-latex="\rho">ρ</span> 只影响组合的方差/标准差！</li>
 </ol></div>
 </article>
 <article class="card kp-card" data-stars="5">
@@ -136,26 +137,26 @@
     <span class="star-badge s5">★★★★★ 必考核心</span>
   </div>
   <h4>1. 最小方差组合（Minimum-Variance Portfolio, MVP）公式</h4>
-<p>在所有可行组合中，使组合方差 <span class="math-inline">σ<sub>p</sub><sup>2</sup></span> 最小的权重组合称为<strong>全局最小方差组合（MVP）</strong>。对 <span class="math-inline">σ<sub>p</sub><sup>2</sup>(w<sub>D</sub>)</span> 求一阶导数并令其等于 0，解得： <span class="math-inline">w<sub>D</sub>(\min) = (σ<sub>E</sub><sup>2</sup> - Cov(r<sub>D</sub>, r<sub>E</sub>)) ÷ (σ<sub>D</sub><sup>2</sup> + σ<sub>E</sub><sup>2</sup> - 2Cov(r<sub>D</sub>, r<sub>E</sub>)), \qquad w<sub>E</sub>(\min) = 1 - w<sub>D</sub>(\min)</span></p>
+<p>在所有可行组合中，使组合方差 <span class="math-inline" data-latex="\sigma_p^2">σ<sub>p</sub><sup>2</sup></span> 最小的权重组合称为<strong>全局最小方差组合（MVP）</strong>。对 <span class="math-inline" data-latex="\sigma_p^2(w_D)">σ<sub>p</sub><sup>2</sup>(w<sub>D</sub>)</span> 求一阶导数并令其等于 0，解得： <span class="math-inline" data-latex="w_D(\min) = \frac{\sigma_E^2 - \text{Cov}(r_D, r_E)}{\sigma_D^2 + \sigma_E^2 - 2\text{Cov}(r_D, r_E)}, \qquad w_E(\min) = 1 - w_D(\min)">w<sub>D</sub>(\min) = (σ<sub>E</sub><sup>2</sup> - Cov(r<sub>D</sub>, r<sub>E</sub>)) ÷ (σ<sub>D</sub><sup>2</sup> + σ<sub>E</sub><sup>2</sup> - 2Cov(r<sub>D</sub>, r<sub>E</sub>)), \qquad w<sub>E</sub>(\min) = 1 - w<sub>D</sub>(\min)</span></p>
 <ul>
-<li>特例 1（<span class="math-inline">ρ = 0</span>）：<span class="math-inline">w<sub>D</sub>(\min) = (σ<sub>E</sub><sup>2</sup>) ÷ (σ<sub>D</sub><sup>2</sup> + σ<sub>E</sub><sup>2</sup>)</span></li>
-<li>特例 2（<span class="math-inline">ρ = -1</span>）：<span class="math-inline">w<sub>D</sub>(\min) = (σ<sub>E</sub>) ÷ (σ<sub>D</sub> + σ<sub>E</sub>)</span>，此时 <span class="math-inline">σ<sub>\min</sub> = 0</span></li>
+<li>特例 1（<span class="math-inline" data-latex="\rho = 0">ρ = 0</span>）：<span class="math-inline" data-latex="w_D(\min) = \frac{\sigma_E^2}{\sigma_D^2 + \sigma_E^2}">w<sub>D</sub>(\min) = (σ<sub>E</sub><sup>2</sup>) ÷ (σ<sub>D</sub><sup>2</sup> + σ<sub>E</sub><sup>2</sup>)</span></li>
+<li>特例 2（<span class="math-inline" data-latex="\rho = -1">ρ = -1</span>）：<span class="math-inline" data-latex="w_D(\min) = \frac{\sigma_E}{\sigma_D + \sigma_E}">w<sub>D</sub>(\min) = (σ<sub>E</sub>) ÷ (σ<sub>D</sub> + σ<sub>E</sub>)</span>，此时 <span class="math-inline" data-latex="\sigma_{\min} = 0">σ<sub>\min</sub> = 0</span></li>
 </ul>
 <h4>2. 课件经典例题（第 13–15 页，Python 精确验算）</h4>
-<p><strong>已知条件</strong>：债券基金 <span class="math-inline">D</span>：<span class="math-inline">E(r<sub>D</sub>) = 8%</span>，<span class="math-inline">σ<sub>D</sub> = 12%</span>；股票基金 <span class="math-inline">E</span>：<span class="math-inline">E(r<sub>E</sub>) = 13%</span>，<span class="math-inline">σ<sub>E</sub> = 20%</span>；相关系数 <span class="math-inline">ρ<sub>DE</sub> = 0.3</span>。</p>
+<p><strong>已知条件</strong>：债券基金 <span class="math-inline" data-latex="D">D</span>：<span class="math-inline" data-latex="E(r_D) = 8\%">E(r<sub>D</sub>) = 8%</span>，<span class="math-inline" data-latex="\sigma_D = 12\%">σ<sub>D</sub> = 12%</span>；股票基金 <span class="math-inline" data-latex="E">E</span>：<span class="math-inline" data-latex="E(r_E) = 13\%">E(r<sub>E</sub>) = 13%</span>，<span class="math-inline" data-latex="\sigma_E = 20\%">σ<sub>E</sub> = 20%</span>；相关系数 <span class="math-inline" data-latex="\rho_{DE} = 0.3">ρ<sub>DE</sub> = 0.3</span>。</p>
 <ul>
-<li><strong>前期准备</strong>：<span class="math-inline">σ<sub>D</sub><sup>2</sup> = 0.0144</span>，<span class="math-inline">σ<sub>E</sub><sup>2</sup> = 0.0400</span>，<span class="math-inline">Cov(r<sub>D</sub>, r<sub>E</sub>) = 0.3 × 0.12 × 0.20 = \mathbf{0.0072}</span>。</li>
-<li><strong>问题 1</strong>：求 <span class="math-inline">80%</span> 债券 + <span class="math-inline">20%</span> 股票组合的期望收益与标准差。</li>
+<li><strong>前期准备</strong>：<span class="math-inline" data-latex="\sigma_D^2 = 0.0144">σ<sub>D</sub><sup>2</sup> = 0.0144</span>，<span class="math-inline" data-latex="\sigma_E^2 = 0.0400">σ<sub>E</sub><sup>2</sup> = 0.0400</span>，<span class="math-inline" data-latex="\text{Cov}(r_D, r_E) = 0.3 \times 0.12 \times 0.20 = \mathbf{0.0072}">Cov(r<sub>D</sub>, r<sub>E</sub>) = 0.3 × 0.12 × 0.20 = \mathbf{0.0072}</span>。</li>
+<li><strong>问题 1</strong>：求 <span class="math-inline" data-latex="80\%">80%</span> 债券 + <span class="math-inline" data-latex="20\%">20%</span> 股票组合的期望收益与标准差。</li>
 <ul>
-<li><span class="math-inline">E(r<sub>p</sub>) = 0.8 × 8% + 0.2 × 13% = 6.4% + 2.6% = \mathbf{9.00%}</span></li>
-<li><span class="math-inline">σ<sub>p</sub><sup>2</sup> = 0.8<sup>2</sup> × 0.12<sup>2</sup> + 0.2<sup>2</sup> × 0.20<sup>2</sup> + 2 × 0.8 × 0.2 × 0.0072 = 0.009216 + 0.0016 + 0.002304 = 0.013120</span></li>
-<li><span class="math-inline">σ<sub>p</sub> = \sqrt{0.013120} ≈ \mathbf{11.45%}</span>（小于债券单独持有的 <span class="math-inline">12%</span>！）</li>
+<li><span class="math-inline" data-latex="E(r_p) = 0.8 \times 8\% + 0.2 \times 13\% = 6.4\% + 2.6\% = \mathbf{9.00\%}">E(r<sub>p</sub>) = 0.8 × 8% + 0.2 × 13% = 6.4% + 2.6% = \mathbf{9.00%}</span></li>
+<li><span class="math-inline" data-latex="\sigma_p^2 = 0.8^2 \times 0.12^2 + 0.2^2 \times 0.20^2 + 2 \times 0.8 \times 0.2 \times 0.0072 = 0.009216 + 0.0016 + 0.002304 = 0.013120">σ<sub>p</sub><sup>2</sup> = 0.8<sup>2</sup> × 0.12<sup>2</sup> + 0.2<sup>2</sup> × 0.20<sup>2</sup> + 2 × 0.8 × 0.2 × 0.0072 = 0.009216 + 0.0016 + 0.002304 = 0.013120</span></li>
+<li><span class="math-inline" data-latex="\sigma_p = \sqrt{0.013120} \approx \mathbf{11.45\%}">σ<sub>p</sub> = \sqrt{0.013120} ≈ \mathbf{11.45%}</span>（小于债券单独持有的 <span class="math-inline" data-latex="12\%">12%</span>！）</li>
 </ul>
 <li><strong>问题 2</strong>：构建标准差最小的组合（MVP），求其权重、期望收益与最小标准差。</li>
 <ul>
-<li>权重：<br><span class="math-inline">w<sub>D</sub>(\min) = (0.0400 - 0.0072) ÷ (0.0144 + 0.0400 - 2 × 0.0072) = (0.0328) ÷ (0.0400) = \mathbf{0.82} \ (82%)</span><br><span class="math-inline">w<sub>E</sub>(\min) = 1 - 0.82 = \mathbf{0.18} \ (18%)</span></li>
-<li>期望收益：<span class="math-inline">E(r<sub>\min</sub>) = 0.82 × 8% + 0.18 × 13% = \mathbf{8.90%}</span></li>
-<li>最小方差与标准差：<br><span class="math-inline">σ<sub>\min</sub><sup>2</sup> = 0.82<sup>2</sup> × 0.0144 + 0.18<sup>2</sup> × 0.0400 + 2 × 0.82 × 0.18 × 0.0072 = 0.009683 + 0.001296 + 0.002125 = 0.013104</span><br><span class="math-inline">σ<sub>\min</sub> = \sqrt{0.013104} ≈ \mathbf{11.45%} \ (11.4473%)</span></li>
+<li>权重：<br><span class="math-inline" data-latex="w_D(\min) = \frac{0.0400 - 0.0072}{0.0144 + 0.0400 - 2 \times 0.0072} = \frac{0.0328}{0.0400} = \mathbf{0.82} \ (82\%)">w<sub>D</sub>(\min) = (0.0400 - 0.0072) ÷ (0.0144 + 0.0400 - 2 × 0.0072) = (0.0328) ÷ (0.0400) = \mathbf{0.82} \ (82%)</span><br><span class="math-inline" data-latex="w_E(\min) = 1 - 0.82 = \mathbf{0.18} \ (18\%)">w<sub>E</sub>(\min) = 1 - 0.82 = \mathbf{0.18} \ (18%)</span></li>
+<li>期望收益：<span class="math-inline" data-latex="E(r_{\min}) = 0.82 \times 8\% + 0.18 \times 13\% = \mathbf{8.90\%}">E(r<sub>\min</sub>) = 0.82 × 8% + 0.18 × 13% = \mathbf{8.90%}</span></li>
+<li>最小方差与标准差：<br><span class="math-inline" data-latex="\sigma_{\min}^2 = 0.82^2 \times 0.0144 + 0.18^2 \times 0.0400 + 2 \times 0.82 \times 0.18 \times 0.0072 = 0.009683 + 0.001296 + 0.002125 = 0.013104">σ<sub>\min</sub><sup>2</sup> = 0.82<sup>2</sup> × 0.0144 + 0.18<sup>2</sup> × 0.0400 + 2 × 0.82 × 0.18 × 0.0072 = 0.009683 + 0.001296 + 0.002125 = 0.013104</span><br><span class="math-inline" data-latex="\sigma_{\min} = \sqrt{0.013104} \approx \mathbf{11.45\%} \ (11.4473\%)">σ<sub>\min</sub> = \sqrt{0.013104} ≈ \mathbf{11.45%} \ (11.4473%)</span></li>
 </ul>
 </ul>
 </article>
@@ -165,7 +166,7 @@
     <span class="star-badge s3">★★★ 基础掌握</span>
   </div>
   <p>课件第 43–46 页对“分散化”与“保险原理”作了关键辨析（常考概念选择题或辨析题）：</p>
-<div class="table-wrap"><table><thead><tr><th>概念</th><th>核心定义</th><th>数学机制与结论</th></tr></thead><tbody><tr><td><strong>风险集合（Risk Pooling）</strong></td><td>将多个<strong>互不相关</strong>的风险项目聚合在一起（资产规模随项目数 <span class="math-inline">n</span> <strong>同比例扩大</strong>）</td><td>总收益 <span class="math-inline">E(r<sub>p</sub>) = n E(r)</span>，总标准差 <span class="math-inline">σ<sub>p</sub> = \sqrt{n}σ</span>。风险虽随 <span class="math-inline">n</span> 增大而增大，但<strong>风险增速（<span class="math-inline">\sqrt{n}</span>）慢于收益增速（<span class="math-inline">n</span>）</strong>，夏普比率 <span class="math-inline">S<sub>p</sub> = (n E(r) - r<sub>f</sub>) ÷ (\sqrt{n)σ}</span> 随 <span class="math-inline">n</span> 增加而<strong>严格递增</strong>（<span class="math-inline">(\partial S<sub>p</sub>) ÷ (\partial n) &gt; 0</span>）。</td></tr><tr><td><strong>保险原理（Insurance Principle）</strong></td><td>当保单之间互不相关时，风险增长速度低于保单数量的增长速度</td><td>解释了保险公司为何热衷于大量销售独立保单——保单越多，单位风险带来的超额收益（夏普比率）越高，盈利越稳健。</td></tr><tr><td><strong>风险共享（Risk Sharing）</strong></td><td>在众多投资者之间分摊<strong>固定规模</strong>的风险，或增加新风险资产时卖出部分旧资产以<strong>保持风险资产总规模不变</strong></td><td><strong>真正的分散化（True Diversification）</strong>是将固定规模的资金分散投资于多种风险资产（此时 <span class="math-inline">σ<sub>p</sub> = (σ) ÷ (\sqrt{n)} → 0</span>），而不是不断加注风险头寸。<strong>风险集合 + 风险共享</strong>共同构成保险行业的核心。</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>概念</th><th>核心定义</th><th>数学机制与结论</th></tr></thead><tbody><tr><td><strong>风险集合（Risk Pooling）</strong></td><td>将多个<strong>互不相关</strong>的风险项目聚合在一起（资产规模随项目数 <span class="math-inline" data-latex="n">n</span> <strong>同比例扩大</strong>）</td><td>总收益 <span class="math-inline" data-latex="E(r_p) = n E(r)">E(r<sub>p</sub>) = n E(r)</span>，总标准差 <span class="math-inline" data-latex="\sigma_p = \sqrt{n}\sigma">σ<sub>p</sub> = \sqrt{n}σ</span>。风险虽随 <span class="math-inline" data-latex="n">n</span> 增大而增大，但<strong>风险增速（<span class="math-inline" data-latex="\sqrt{n}">\sqrt{n}</span>）慢于收益增速（<span class="math-inline" data-latex="n">n</span>）</strong>，夏普比率 <span class="math-inline" data-latex="S_p = \frac{n E(r) - r_f}{\sqrt{n}\sigma}">S<sub>p</sub> = (n E(r) - r<sub>f</sub>) ÷ (\sqrt{n)σ}</span> 随 <span class="math-inline" data-latex="n">n</span> 增加而<strong>严格递增</strong>（<span class="math-inline" data-latex="\frac{\partial S_p}{\partial n} &gt; 0">(\partial S<sub>p</sub>) ÷ (\partial n) &gt; 0</span>）。</td></tr><tr><td><strong>保险原理（Insurance Principle）</strong></td><td>当保单之间互不相关时，风险增长速度低于保单数量的增长速度</td><td>解释了保险公司为何热衷于大量销售独立保单——保单越多，单位风险带来的超额收益（夏普比率）越高，盈利越稳健。</td></tr><tr><td><strong>风险共享（Risk Sharing）</strong></td><td>在众多投资者之间分摊<strong>固定规模</strong>的风险，或增加新风险资产时卖出部分旧资产以<strong>保持风险资产总规模不变</strong></td><td><strong>真正的分散化（True Diversification）</strong>是将固定规模的资金分散投资于多种风险资产（此时 <span class="math-inline" data-latex="\sigma_p = \frac{\sigma}{\sqrt{n}} \to 0">σ<sub>p</sub> = (σ) ÷ (\sqrt{n)} → 0</span>），而不是不断加注风险头寸。<strong>风险集合 + 风险共享</strong>共同构成保险行业的核心。</td></tr></tbody></table></div>
 </article>
 <div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
 </section>
@@ -175,12 +176,12 @@
     <h2>考点5：资本配置线（CAL）与夏普比率最大化</h2>
     <span class="star-badge s5">★★★★★ 必考核心</span>
   </div>
-  <p>引入无风险资产（收益率 <span class="math-inline">r<sub>f</sub></span>）后，投资者可以将资金在<strong>无风险资产</strong>（占比 <span class="math-inline">1-y</span>）与<strong>任意风险资产组合 <span class="math-inline">P</span></strong>（占比 <span class="math-inline">y</span>）之间配置，构成<strong>完整投资组合 <span class="math-inline">C</span></strong>： <span class="math-inline">E(r<sub>C</sub>) = r<sub>f</sub> + y[E(r<sub>P</sub>) - r<sub>f</sub>] = r<sub>f</sub> + (E(r<sub>P</sub>) - r<sub>f</sub>) ÷ (σ<sub>P</sub>) σ<sub>C</sub></span></p>
+  <p>引入无风险资产（收益率 <span class="math-inline" data-latex="r_f">r<sub>f</sub></span>）后，投资者可以将资金在<strong>无风险资产</strong>（占比 <span class="math-inline" data-latex="1-y">1-y</span>）与<strong>任意风险资产组合 <span class="math-inline" data-latex="P">P</span></strong>（占比 <span class="math-inline" data-latex="y">y</span>）之间配置，构成<strong>完整投资组合 <span class="math-inline" data-latex="C">C</span></strong>： <span class="math-inline" data-latex="E(r_C) = r_f + y[E(r_P) - r_f] = r_f + \frac{E(r_P) - r_f}{\sigma_P} \sigma_C">E(r<sub>C</sub>) = r<sub>f</sub> + y[E(r<sub>P</sub>) - r<sub>f</sub>] = r<sub>f</sub> + (E(r<sub>P</sub>) - r<sub>f</sub>) ÷ (σ<sub>P</sub>) σ<sub>C</sub></span></p>
 <ol>
-<li><strong>几何意义</strong>：从纵轴截距 <span class="math-inline">(0, r<sub>f</sub>)</span> 出发，穿过风险组合 <span class="math-inline">P</span> 的射线即为<strong>资本配置线（CAL）</strong>，其斜率正是组合 <span class="math-inline">P</span> 的<strong>夏普比率（收益-波动比率，Reward-to-Variability Ratio）</strong>：<br><span class="math-inline">S<sub>P</sub> = (E(r<sub>P</sub>) - r<sub>f</sub>) ÷ (σ<sub>P</sub>)</span></li>
-<li><strong>优化目标</strong>：在风险资产投资机会集（有效前沿）上寻找一个唯一的最优风险组合 <strong><span class="math-inline">P<sup>*</sup></span></strong>，使得经过它的 <strong>CAL 斜率最大（最陡峭）</strong>。<br><span class="math-inline">\max<sub>w<sub>i</sub></sub> S<sub>P</sub> = (E(r<sub>P</sub>) - r<sub>f</sub>) ÷ (σ<sub>P</sub>)</span></li>
-<li><strong>切点性质</strong>：斜率最大的 CAL 必然与风险资产的<strong>有效前沿相切</strong>，该切点即为<strong>最优风险资产组合 <span class="math-inline">P<sup>*</sup></span>（切点组合，Tangency Portfolio）</strong>。</li>
-<li><strong>线性占优</strong>：包含无风险资产后，最优投资机会集变为一条从 <span class="math-inline">r<sub>f</sub></span> 出发经 <span class="math-inline">P<sup>*</sup></span> 延伸的<strong>直线</strong>，这条直线上的所有组合在相同风险下收益最高（严格占优纯风险资产曲线上的任何其他点）。</li>
+<li><strong>几何意义</strong>：从纵轴截距 <span class="math-inline" data-latex="(0, r_f)">(0, r<sub>f</sub>)</span> 出发，穿过风险组合 <span class="math-inline" data-latex="P">P</span> 的射线即为<strong>资本配置线（CAL）</strong>，其斜率正是组合 <span class="math-inline" data-latex="P">P</span> 的<strong>夏普比率（收益-波动比率，Reward-to-Variability Ratio）</strong>：<br><span class="math-inline" data-latex="S_P = \frac{E(r_P) - r_f}{\sigma_P}">S<sub>P</sub> = (E(r<sub>P</sub>) - r<sub>f</sub>) ÷ (σ<sub>P</sub>)</span></li>
+<li><strong>优化目标</strong>：在风险资产投资机会集（有效前沿）上寻找一个唯一的最优风险组合 <strong><span class="math-inline" data-latex="P^*">P<sup>*</sup></span></strong>，使得经过它的 <strong>CAL 斜率最大（最陡峭）</strong>。<br><span class="math-inline" data-latex="\max_{w_i} S_P = \frac{E(r_P) - r_f}{\sigma_P}">\max<sub>w<sub>i</sub></sub> S<sub>P</sub> = (E(r<sub>P</sub>) - r<sub>f</sub>) ÷ (σ<sub>P</sub>)</span></li>
+<li><strong>切点性质</strong>：斜率最大的 CAL 必然与风险资产的<strong>有效前沿相切</strong>，该切点即为<strong>最优风险资产组合 <span class="math-inline" data-latex="P^*">P<sup>*</sup></span>（切点组合，Tangency Portfolio）</strong>。</li>
+<li><strong>线性占优</strong>：包含无风险资产后，最优投资机会集变为一条从 <span class="math-inline" data-latex="r_f">r<sub>f</sub></span> 出发经 <span class="math-inline" data-latex="P^*">P<sup>*</sup></span> 延伸的<strong>直线</strong>，这条直线上的所有组合在相同风险下收益最高（严格占优纯风险资产曲线上的任何其他点）。</li>
 </ol>
 </article>
 <article class="card kp-card" data-stars="5">
@@ -189,13 +190,13 @@
     <span class="star-badge s5">★★★★★ 必考核心</span>
   </div>
   <h4>1. 两风险资产最优权重闭合公式（必背！）</h4>
-<p>令超额收益率 <span class="math-inline">E(R<sub>D</sub>) = E(r<sub>D</sub>) - r<sub>f</sub></span>，<span class="math-inline">E(R<sub>E</sub>) = E(r<sub>E</sub>) - r<sub>f</sub></span>，通过最大化 <span class="math-inline">S<sub>P</sub></span> 对权重求偏导并令其为 0，得到闭合解：</p>
-<div class="formula-box">w<sub>D</sub><sup>*</sup> = (E(R<sub>D</sub>)σ<sub>E</sub><sup>2</sup> - E(R<sub>E</sub>)Cov(r<sub>D</sub>, r<sub>E</sub>)) ÷ (E(R<sub>D</sub>)σ<sub>E</sub><sup>2</sup> + E(R<sub>E</sub>)σ<sub>D</sub><sup>2</sup> - [E(R<sub>D</sub>) + E(R<sub>E</sub>)]Cov(r<sub>D</sub>, r<sub>E</sub>))</div>
-<div class="formula-box">w<sub>E</sub><sup>*</sup> = 1 - w<sub>D</sub><sup>*</sup></div>
+<p>令超额收益率 <span class="math-inline" data-latex="E(R_D) = E(r_D) - r_f">E(R<sub>D</sub>) = E(r<sub>D</sub>) - r<sub>f</sub></span>，<span class="math-inline" data-latex="E(R_E) = E(r_E) - r_f">E(R<sub>E</sub>) = E(r<sub>E</sub>) - r<sub>f</sub></span>，通过最大化 <span class="math-inline" data-latex="S_P">S<sub>P</sub></span> 对权重求偏导并令其为 0，得到闭合解：</p>
+<div class="formula-box" data-latex="w_D^* = \frac{E(R_D)\sigma_E^2 - E(R_E)\text{Cov}(r_D, r_E)}{E(R_D)\sigma_E^2 + E(R_E)\sigma_D^2 - [E(R_D) + E(R_E)]\text{Cov}(r_D, r_E)}">w<sub>D</sub><sup>*</sup> = (E(R<sub>D</sub>)σ<sub>E</sub><sup>2</sup> - E(R<sub>E</sub>)Cov(r<sub>D</sub>, r<sub>E</sub>)) ÷ (E(R<sub>D</sub>)σ<sub>E</sub><sup>2</sup> + E(R<sub>E</sub>)σ<sub>D</sub><sup>2</sup> - [E(R<sub>D</sub>) + E(R<sub>E</sub>)]Cov(r<sub>D</sub>, r<sub>E</sub>))</div>
+<div class="formula-box" data-latex="w_E^* = 1 - w_D^*">w<sub>E</sub><sup>*</sup> = 1 - w<sub>D</sub><sup>*</sup></div>
 <div class="callout tip"><p><strong>记忆口诀</strong>：</p>
 <ul>
 <li><strong>分子</strong>：<strong>自己的超额收益 × 对方的方差 − 对方的超额收益 × 协方差</strong>；</li>
-<li><strong>分母</strong>：<strong>两项交叉乘积之和 − 两者超额收益之和 × 协方差</strong>（分母对称，即 <span class="math-inline">D</span> 的分子 + <span class="math-inline">E</span> 的分子！考场可分别算出 <span class="math-inline">D</span> 的分子 <span class="math-inline">N<sub>D</sub></span> 和 <span class="math-inline">E</span> 的分子 <span class="math-inline">N<sub>E</sub></span>，则 <span class="math-inline">w<sub>D</sub><sup>*</sup> = (N<sub>D</sub>) ÷ (N<sub>D</sub> + N<sub>E</sub>)</span>，极难算错！）。</li>
+<li><strong>分母</strong>：<strong>两项交叉乘积之和 − 两者超额收益之和 × 协方差</strong>（分母对称，即 <span class="math-inline" data-latex="D">D</span> 的分子 + <span class="math-inline" data-latex="E">E</span> 的分子！考场可分别算出 <span class="math-inline" data-latex="D">D</span> 的分子 <span class="math-inline" data-latex="N_D">N<sub>D</sub></span> 和 <span class="math-inline" data-latex="E">E</span> 的分子 <span class="math-inline" data-latex="N_E">N<sub>E</sub></span>，则 <span class="math-inline" data-latex="w_D^* = \frac{N_D}{N_D + N_E}">w<sub>D</sub><sup>*</sup> = (N<sub>D</sub>) ÷ (N<sub>D</sub> + N<sub>E</sub>)</span>，极难算错！）。</li>
 </ul></div>
 <h4>2. 考试大题标准两步解题流</h4>
 <div class="mermaid-wrap"><div class="mermaid">flowchart LR
@@ -210,36 +211,36 @@
   class S2,S4,S5 s5
   class S0,S1,S3 s4</div></div>
 <h4>3. 课件完整经典例题精算（第 25–31 页，Python 精确验算）</h4>
-<p><strong>已知条件</strong>：沿用债券 <span class="math-inline">D</span>（<span class="math-inline">E=8%, σ=12%</span>）、股票 <span class="math-inline">E</span>（<span class="math-inline">E=13%, σ=20%</span>）、<span class="math-inline">ρ<sub>DE</sub>=0.3</span>，引入无风险利率 <strong><span class="math-inline">r<sub>f</sub> = 5%</span></strong>，投资者风险厌恶系数 <strong><span class="math-inline">A = 4</span></strong>（效用函数 <span class="math-inline">U = E(r) - (1) ÷ (2)Aσ<sup>2</sup></span>）。</p>
+<p><strong>已知条件</strong>：沿用债券 <span class="math-inline" data-latex="D">D</span>（<span class="math-inline" data-latex="E=8\%, \sigma=12\%">E=8%, σ=12%</span>）、股票 <span class="math-inline" data-latex="E">E</span>（<span class="math-inline" data-latex="E=13\%, \sigma=20\%">E=13%, σ=20%</span>）、<span class="math-inline" data-latex="\rho_{DE}=0.3">ρ<sub>DE</sub>=0.3</span>，引入无风险利率 <strong><span class="math-inline" data-latex="r_f = 5\%">r<sub>f</sub> = 5%</span></strong>，投资者风险厌恶系数 <strong><span class="math-inline" data-latex="A = 4">A = 4</span></strong>（效用函数 <span class="math-inline" data-latex="U = E(r) - \frac{1}{2}A\sigma^2">U = E(r) - (1) ÷ (2)Aσ<sup>2</sup></span>）。</p>
 <ol>
 <li><strong>算协方差与超额收益</strong>：</li>
 <ul>
-<li><span class="math-inline">Cov(r<sub>D</sub>, r<sub>E</sub>) = 0.3 × 0.12 × 0.20 = 0.0072</span></li>
-<li><span class="math-inline">E(R<sub>D</sub>) = 8% - 5% = 0.03</span>，<span class="math-inline">E(R<sub>E</sub>) = 13% - 5% = 0.08</span></li>
+<li><span class="math-inline" data-latex="\text{Cov}(r_D, r_E) = 0.3 \times 0.12 \times 0.20 = 0.0072">Cov(r<sub>D</sub>, r<sub>E</sub>) = 0.3 × 0.12 × 0.20 = 0.0072</span></li>
+<li><span class="math-inline" data-latex="E(R_D) = 8\% - 5\% = 0.03">E(R<sub>D</sub>) = 8% - 5% = 0.03</span>，<span class="math-inline" data-latex="E(R_E) = 13\% - 5\% = 0.08">E(R<sub>E</sub>) = 13% - 5% = 0.08</span></li>
 </ul>
-<li><strong>求最优风险组合 <span class="math-inline">P<sup>*</sup></span> 权重</strong>：</li>
+<li><strong>求最优风险组合 <span class="math-inline" data-latex="P^*">P<sup>*</sup></span> 权重</strong>：</li>
 <ul>
-<li><span class="math-inline">D</span> 的分子：<span class="math-inline">N<sub>D</sub> = 0.03 × 0.20<sup>2</sup> - 0.08 × 0.0072 = 0.0012 - 0.000576 = 0.000624</span></li>
-<li><span class="math-inline">E</span> 的分子：<span class="math-inline">N<sub>E</sub> = 0.08 × 0.12<sup>2</sup> - 0.03 × 0.0072 = 0.001152 - 0.000216 = 0.000936</span></li>
-<li>分母：<span class="math-inline">N<sub>D</sub> + N<sub>E</sub> = 0.000624 + 0.000936 = 0.001560</span></li>
-<li>故 <span class="math-inline">w<sub>D</sub><sup>*</sup> = (0.000624) ÷ (0.001560) = \mathbf{0.40} \ (40%)</span>，<span class="math-inline">w<sub>E</sub><sup>*</sup> = 1 - 0.40 = \mathbf{0.60} \ (60%)</span>。</li>
+<li><span class="math-inline" data-latex="D">D</span> 的分子：<span class="math-inline" data-latex="N_D = 0.03 \times 0.20^2 - 0.08 \times 0.0072 = 0.0012 - 0.000576 = 0.000624">N<sub>D</sub> = 0.03 × 0.20<sup>2</sup> - 0.08 × 0.0072 = 0.0012 - 0.000576 = 0.000624</span></li>
+<li><span class="math-inline" data-latex="E">E</span> 的分子：<span class="math-inline" data-latex="N_E = 0.08 \times 0.12^2 - 0.03 \times 0.0072 = 0.001152 - 0.000216 = 0.000936">N<sub>E</sub> = 0.08 × 0.12<sup>2</sup> - 0.03 × 0.0072 = 0.001152 - 0.000216 = 0.000936</span></li>
+<li>分母：<span class="math-inline" data-latex="N_D + N_E = 0.000624 + 0.000936 = 0.001560">N<sub>D</sub> + N<sub>E</sub> = 0.000624 + 0.000936 = 0.001560</span></li>
+<li>故 <span class="math-inline" data-latex="w_D^* = \frac{0.000624}{0.001560} = \mathbf{0.40} \ (40\%)">w<sub>D</sub><sup>*</sup> = (0.000624) ÷ (0.001560) = \mathbf{0.40} \ (40%)</span>，<span class="math-inline" data-latex="w_E^* = 1 - 0.40 = \mathbf{0.60} \ (60\%)">w<sub>E</sub><sup>*</sup> = 1 - 0.40 = \mathbf{0.60} \ (60%)</span>。</li>
 </ul>
-<li><strong>求 <span class="math-inline">P<sup>*</sup></span> 的期望收益、标准差与夏普比率</strong>：</li>
+<li><strong>求 <span class="math-inline" data-latex="P^*">P<sup>*</sup></span> 的期望收益、标准差与夏普比率</strong>：</li>
 <ul>
-<li><span class="math-inline">E(r<sub>P<sup>*</sup></sub>) = 0.4 × 8% + 0.6 × 13% = \mathbf{11.00%}</span></li>
-<li><span class="math-inline">σ<sub>P<sup>*</sup></sub><sup>2</sup> = 0.4<sup>2</sup> × 0.0144 + 0.6<sup>2</sup> × 0.0400 + 2 × 0.4 × 0.6 × 0.0072 = 0.002304 + 0.0144 + 0.003456 = \mathbf{0.020160}</span></li>
-<li><span class="math-inline">σ<sub>P<sup>*</sup></sub> = \sqrt{0.020160} ≈ \mathbf{14.20%} \ (14.1986%)</span></li>
-<li><span class="math-inline">S<sub>P<sup>*</sup></sub> = (0.11 - 0.05) ÷ (0.141986) ≈ \mathbf{0.4226}</span>（课件约取 <span class="math-inline">0.42</span>）</li>
+<li><span class="math-inline" data-latex="E(r_{P^*}) = 0.4 \times 8\% + 0.6 \times 13\% = \mathbf{11.00\%}">E(r<sub>P<sup>*</sup></sub>) = 0.4 × 8% + 0.6 × 13% = \mathbf{11.00%}</span></li>
+<li><span class="math-inline" data-latex="\sigma_{P^*}^2 = 0.4^2 \times 0.0144 + 0.6^2 \times 0.0400 + 2 \times 0.4 \times 0.6 \times 0.0072 = 0.002304 + 0.0144 + 0.003456 = \mathbf{0.020160}">σ<sub>P<sup>*</sup></sub><sup>2</sup> = 0.4<sup>2</sup> × 0.0144 + 0.6<sup>2</sup> × 0.0400 + 2 × 0.4 × 0.6 × 0.0072 = 0.002304 + 0.0144 + 0.003456 = \mathbf{0.020160}</span></li>
+<li><span class="math-inline" data-latex="\sigma_{P^*} = \sqrt{0.020160} \approx \mathbf{14.20\%} \ (14.1986\%)">σ<sub>P<sup>*</sup></sub> = \sqrt{0.020160} ≈ \mathbf{14.20%} \ (14.1986%)</span></li>
+<li><span class="math-inline" data-latex="S_{P^*} = \frac{0.11 - 0.05}{0.141986} \approx \mathbf{0.4226}">S<sub>P<sup>*</sup></sub> = (0.11 - 0.05) ÷ (0.141986) ≈ \mathbf{0.4226}</span>（课件约取 <span class="math-inline" data-latex="0.42">0.42</span>）</li>
 </ul>
-<li><strong>结合 <span class="math-inline">A = 4</span> 求最优风险资产总占比 <span class="math-inline">y<sup>*</sup></span></strong>：<br><span class="math-inline">y<sup>*</sup> = \frac{E(r<sub>P<sup>*</sup></sub>) - r<sub>f</sub>}{A σ<sub>P<sup>*</sup></sub><sup>2</sup>} = (0.11 - 0.05) ÷ (4 × 0.020160) = (0.06) ÷ (0.08064) ≈ \mathbf{0.7440} \ (74.40%)</span><br>&gt; <strong>易错避坑</strong>：课件第 31 页因采用四舍五入的 <span class="math-inline">S<sub>P</sub> = 0.42</span> 计算得 <span class="math-inline">0.7439</span>，考试时建议直接用未开方的<strong>精确方差 <span class="math-inline">σ<sub>P<sup>*</sup></sub><sup>2</sup></span></strong> 代入 <span class="math-inline">y<sup>*</sup> = \frac{E(r<sub>P<sup>*</sup></sub>) - r<sub>f</sub>}{A σ<sub>P<sup>*</sup></sub><sup>2</sup>}</span>，既省去开方误差，结果又精准！同时切记公式中 <span class="math-inline">E(r)</span> 与 <span class="math-inline">σ</span> <strong>必须统一用小数</strong>（若用百分数，效用函数需写为 <span class="math-inline">U = E(r) - 0.005 A σ<sup>2</sup></span>）。</li>
-<li><strong>求三类资产在总资金中的最终配置比例及完整组合 <span class="math-inline">C<sup>*</sup></span> 绩效</strong>：</li>
+<li><strong>结合 <span class="math-inline" data-latex="A = 4">A = 4</span> 求最优风险资产总占比 <span class="math-inline" data-latex="y^*">y<sup>*</sup></span></strong>：<br><span class="math-inline" data-latex="y^* = \frac{E(r_{P^*}) - r_f}{A \sigma_{P^*}^2} = \frac{0.11 - 0.05}{4 \times 0.020160} = \frac{0.06}{0.08064} \approx \mathbf{0.7440} \ (74.40\%)">y<sup>*</sup> = \frac{E(r<sub>P<sup>*</sup></sub>) - r<sub>f</sub>}{A σ<sub>P<sup>*</sup></sub><sup>2</sup>} = (0.11 - 0.05) ÷ (4 × 0.020160) = (0.06) ÷ (0.08064) ≈ \mathbf{0.7440} \ (74.40%)</span><br>&gt; <strong>易错避坑</strong>：课件第 31 页因采用四舍五入的 <span class="math-inline" data-latex="S_P = 0.42">S<sub>P</sub> = 0.42</span> 计算得 <span class="math-inline" data-latex="0.7439">0.7439</span>，考试时建议直接用未开方的<strong>精确方差 <span class="math-inline" data-latex="\sigma_{P^*}^2">σ<sub>P<sup>*</sup></sub><sup>2</sup></span></strong> 代入 <span class="math-inline" data-latex="y^* = \frac{E(r_{P^*}) - r_f}{A \sigma_{P^*}^2}">y<sup>*</sup> = \frac{E(r<sub>P<sup>*</sup></sub>) - r<sub>f</sub>}{A σ<sub>P<sup>*</sup></sub><sup>2</sup>}</span>，既省去开方误差，结果又精准！同时切记公式中 <span class="math-inline" data-latex="E(r)">E(r)</span> 与 <span class="math-inline" data-latex="\sigma">σ</span> <strong>必须统一用小数</strong>（若用百分数，效用函数需写为 <span class="math-inline" data-latex="U = E(r) - 0.005 A \sigma^2">U = E(r) - 0.005 A σ<sup>2</sup></span>）。</li>
+<li><strong>求三类资产在总资金中的最终配置比例及完整组合 <span class="math-inline" data-latex="C^*">C<sup>*</sup></span> 绩效</strong>：</li>
 <ul>
-<li><strong>无风险资产（国库券）</strong>：<span class="math-inline">1 - y<sup>*</sup> = 1 - 74.40% = \mathbf{25.60%}</span></li>
-<li><strong>债券基金 <span class="math-inline">D</span></strong>：<span class="math-inline">y<sup>*</sup> · w<sub>D</sub><sup>*</sup> = 74.40% × 40% = \mathbf{29.76%}</span></li>
-<li><strong>股票基金 <span class="math-inline">E</span></strong>：<span class="math-inline">y<sup>*</sup> · w<sub>E</sub><sup>*</sup> = 74.40% × 60% = \mathbf{44.64%}</span></li>
-<li>（验算总和：<span class="math-inline">25.60% + 29.76% + 44.64% = 100.00%</span> ✓）</li>
-<li>完整组合期望收益：<span class="math-inline">E(r<sub>C<sup>*</sup></sub>) = 5% + 0.7440 × (11% - 5%) ≈ \mathbf{9.46%}</span></li>
-<li>完整组合标准差：<span class="math-inline">σ<sub>C<sup>*</sup></sub> = 0.7440 × 14.1986% ≈ \mathbf{10.56%}</span></li>
+<li><strong>无风险资产（国库券）</strong>：<span class="math-inline" data-latex="1 - y^* = 1 - 74.40\% = \mathbf{25.60\%}">1 - y<sup>*</sup> = 1 - 74.40% = \mathbf{25.60%}</span></li>
+<li><strong>债券基金 <span class="math-inline" data-latex="D">D</span></strong>：<span class="math-inline" data-latex="y^* \cdot w_D^* = 74.40\% \times 40\% = \mathbf{29.76\%}">y<sup>*</sup> · w<sub>D</sub><sup>*</sup> = 74.40% × 40% = \mathbf{29.76%}</span></li>
+<li><strong>股票基金 <span class="math-inline" data-latex="E">E</span></strong>：<span class="math-inline" data-latex="y^* \cdot w_E^* = 74.40\% \times 60\% = \mathbf{44.64\%}">y<sup>*</sup> · w<sub>E</sub><sup>*</sup> = 74.40% × 60% = \mathbf{44.64%}</span></li>
+<li>（验算总和：<span class="math-inline" data-latex="25.60\% + 29.76\% + 44.64\% = 100.00\%">25.60% + 29.76% + 44.64% = 100.00%</span> ✓）</li>
+<li>完整组合期望收益：<span class="math-inline" data-latex="E(r_{C^*}) = 5\% + 0.7440 \times (11\% - 5\%) \approx \mathbf{9.46\%}">E(r<sub>C<sup>*</sup></sub>) = 5% + 0.7440 × (11% - 5%) ≈ \mathbf{9.46%}</span></li>
+<li>完整组合标准差：<span class="math-inline" data-latex="\sigma_{C^*} = 0.7440 \times 14.1986\% \approx \mathbf{10.56\%}">σ<sub>C<sup>*</sup></sub> = 0.7440 × 14.1986% ≈ \mathbf{10.56%}</span></li>
 </ul>
 </ol>
 </article>
@@ -252,9 +253,9 @@
     <span class="star-badge s4">★★★★ 高频重点</span>
   </div>
   <h4>1. 投资机会集、最小方差前沿与有效前沿</h4>
-<p>在存在 <span class="math-inline">N</span> 种风险资产的市场上，将两资产组合推广至多资产组合（马科维茨均值-方差模型）：</p>
+<p>在存在 <span class="math-inline" data-latex="N">N</span> 种风险资产的市场上，将两资产组合推广至多资产组合（马科维茨均值-方差模型）：</p>
 <ul>
-<li><strong>投资机会集（Investment Opportunity Set）</strong>：由所有可行的风险资产组合在 <span class="math-inline">E(r)-σ</span> 平面上构成的可行区域（子弹形/伞形区域）。</li>
+<li><strong>投资机会集（Investment Opportunity Set）</strong>：由所有可行的风险资产组合在 <span class="math-inline" data-latex="E(r)-\sigma">E(r)-σ</span> 平面上构成的可行区域（子弹形/伞形区域）。</li>
 <li><strong>最小方差前沿（Minimum-Variance Frontier）</strong>：在<strong>每一个给定的期望收益率水平</strong>下，能够达到<strong>最小方差（标准差）</strong>的组合轨迹，构成可行区域的左边界。</li>
 <li><strong>全局最小方差组合（GMVP）</strong>：最小方差前沿上最左端的顶点（方差绝对最小）。</li>
 <li><strong>有效前沿 / 有效集（Efficient Frontier / Set）</strong>：<strong>最小方差前沿上位于全局最小方差组合（GMVP）及其上方的上半支曲线</strong>。</li>
@@ -265,18 +266,18 @@
 <h4>2. 构造最优完整组合的三个步骤（课件第 38 页）</h4>
 <ol>
 <li><strong>识别证券特征</strong>：估计所有备选证券的期望收益率、方差以及两两之间的协方差；</li>
-<li><strong>构建最优风险资产组合 <span class="math-inline">P<sup>*</sup></span></strong>：生成有效前沿，找出与从 <span class="math-inline">r<sub>f</sub></span> 出发的 CAL 相切的最优风险组合 <span class="math-inline">P<sup>*</sup></span>；</li>
-<li><strong>资本配置</strong>：根据投资者的风险厌恶系数 <span class="math-inline">A</span>，在无风险资产和最优风险组合 <span class="math-inline">P<sup>*</sup></span> 之间分配资金比例 <span class="math-inline">y<sup>*</sup></span>。</li>
+<li><strong>构建最优风险资产组合 <span class="math-inline" data-latex="P^*">P<sup>*</sup></span></strong>：生成有效前沿，找出与从 <span class="math-inline" data-latex="r_f">r<sub>f</sub></span> 出发的 CAL 相切的最优风险组合 <span class="math-inline" data-latex="P^*">P<sup>*</sup></span>；</li>
+<li><strong>资本配置</strong>：根据投资者的风险厌恶系数 <span class="math-inline" data-latex="A">A</span>，在无风险资产和最优风险组合 <span class="math-inline" data-latex="P^*">P<sup>*</sup></span> 之间分配资金比例 <span class="math-inline" data-latex="y^*">y<sup>*</sup></span>。</li>
 </ol>
 <h4>3. 马科维茨模型需要估计的参数个数（高频选择题！为 Ch8 埋伏笔）</h4>
-<p>若市场上有 <span class="math-inline">N</span> 种风险证券，运行马科维茨模型需要估计的输入参数列表（Input List）包括：</p>
+<p>若市场上有 <span class="math-inline" data-latex="N">N</span> 种风险证券，运行马科维茨模型需要估计的输入参数列表（Input List）包括：</p>
 <ul>
-<li><strong><span class="math-inline">N</span> 个期望收益率</strong> <span class="math-inline">E(r<sub>i</sub>)</span>；</li>
-<li><strong><span class="math-inline">N</span> 个方差</strong> <span class="math-inline">σ<sub>i</sub><sup>2</sup></span>；</li>
-<li><strong><span class="math-inline">(N(N-1)) ÷ (2)</span> 个协方差</strong> <span class="math-inline">Cov(r<sub>i</sub>, r<sub>j</sub>)</span>（因为协方差矩阵对称，<span class="math-inline">σ<sub>ij</sub> = σ<sub>ji</sub></span>）。</li>
-<li><strong>总计参数个数</strong>：<br><span class="math-inline">N + N + (N(N-1)) ÷ (2) = (N(N+3)) ÷ (2)</span></li>
+<li><strong><span class="math-inline" data-latex="N">N</span> 个期望收益率</strong> <span class="math-inline" data-latex="E(r_i)">E(r<sub>i</sub>)</span>；</li>
+<li><strong><span class="math-inline" data-latex="N">N</span> 个方差</strong> <span class="math-inline" data-latex="\sigma_i^2">σ<sub>i</sub><sup>2</sup></span>；</li>
+<li><strong><span class="math-inline" data-latex="\frac{N(N-1)}{2}">(N(N-1)) ÷ (2)</span> 个协方差</strong> <span class="math-inline" data-latex="\text{Cov}(r_i, r_j)">Cov(r<sub>i</sub>, r<sub>j</sub>)</span>（因为协方差矩阵对称，<span class="math-inline" data-latex="\sigma_{ij} = \sigma_{ji}">σ<sub>ij</sub> = σ<sub>ji</sub></span>）。</li>
+<li><strong>总计参数个数</strong>：<br><span class="math-inline" data-latex="N + N + \frac{N(N-1)}{2} = \frac{N(N+3)}{2}">N + N + (N(N-1)) ÷ (2) = (N(N+3)) ÷ (2)</span></li>
 </ul>
-<div class="callout exam"><p><strong>考情提示</strong>：当 <span class="math-inline">N = 50</span> 时，需估计 <span class="math-inline">50 + 50 + 1225 = \mathbf{1325}</span> 个参数；当 <span class="math-inline">N = 100</span> 时，需估计 <span class="math-inline">100 + 100 + 4950 = \mathbf{5150}</span> 个参数。如此庞大的协方差估计量不仅计算繁琐，而且微小估计误差会导致权重剧烈失真——这正是第 8 章引入<strong>单指数模型（只需 <span class="math-inline">3N+2</span> 个参数）</strong>的直接动机！</p></div>
+<div class="callout exam"><p><strong>考情提示</strong>：当 <span class="math-inline" data-latex="N = 50">N = 50</span> 时，需估计 <span class="math-inline" data-latex="50 + 50 + 1225 = \mathbf{1325}">50 + 50 + 1225 = \mathbf{1325}</span> 个参数；当 <span class="math-inline" data-latex="N = 100">N = 100</span> 时，需估计 <span class="math-inline" data-latex="100 + 100 + 4950 = \mathbf{5150}">100 + 100 + 4950 = \mathbf{5150}</span> 个参数。如此庞大的协方差估计量不仅计算繁琐，而且微小估计误差会导致权重剧烈失真——这正是第 8 章引入<strong>单指数模型（只需 <span class="math-inline" data-latex="3N+2">3N+2</span> 个参数）</strong>的直接动机！</p></div>
 </article>
 <article class="card kp-card" data-stars="5">
   <div class="card-header">
@@ -286,24 +287,24 @@
   <h4>1. 分离定理的核心内容（高频简答题必背！）</h4>
 <p><strong>分离定理（Separation Property，托宾分离定理）</strong>指出：当存在无风险资产且投资者可以以相同的无风险利率自由借贷时，最优投资组合的选择问题可以<strong>完全分离为两个相互独立的步骤</strong>：</p>
 <ol>
-<li><strong>第一步（技术性任务 / 客观决策）</strong>：确定<strong>唯一的最优风险资产组合 <span class="math-inline">P<sup>*</sup></span></strong>（有效前沿与 CAL 的切点）。</li>
+<li><strong>第一步（技术性任务 / 客观决策）</strong>：确定<strong>唯一的最优风险资产组合 <span class="math-inline" data-latex="P^*">P<sup>*</sup></span></strong>（有效前沿与 CAL 的切点）。</li>
 <ul>
-<li>该步骤仅取决于证券的预期收益、方差、协方差以及无风险利率 <span class="math-inline">r<sub>f</sub></span>，<strong>对所有投资者完全相同，与投资者的个人风险厌恶程度（<span class="math-inline">A</span>）无关</strong>。</li>
-<li>实务意义：专业基金经理只需为所有客户共同管理一个最优风险基金 <span class="math-inline">P<sup>*</sup></span>（实现投资管理的规模经济，无需为每个客户单独挑选股票）。</li>
+<li>该步骤仅取决于证券的预期收益、方差、协方差以及无风险利率 <span class="math-inline" data-latex="r_f">r<sub>f</sub></span>，<strong>对所有投资者完全相同，与投资者的个人风险厌恶程度（<span class="math-inline" data-latex="A">A</span>）无关</strong>。</li>
+<li>实务意义：专业基金经理只需为所有客户共同管理一个最优风险基金 <span class="math-inline" data-latex="P^*">P<sup>*</sup></span>（实现投资管理的规模经济，无需为每个客户单独挑选股票）。</li>
 </ul>
-<li><strong>第二步（个人偏好任务 / 主观决策）</strong>：确定<strong>无风险资产与最优风险组合 <span class="math-inline">P<sup>*</sup></span> 之间的资金配置比例 <span class="math-inline">y<sup>*</sup></span></strong>。</li>
+<li><strong>第二步（个人偏好任务 / 主观决策）</strong>：确定<strong>无风险资产与最优风险组合 <span class="math-inline" data-latex="P^*">P<sup>*</sup></span> 之间的资金配置比例 <span class="math-inline" data-latex="y^*">y<sup>*</sup></span></strong>。</li>
 <ul>
-<li>该步骤完全取决于投资者的个人风险厌恶系数 <span class="math-inline">A</span>（效用函数/无差异曲线与 CAL 的切点），<strong>客户本人是决策者</strong>。</li>
-<li>风险厌恶程度高（<span class="math-inline">A</span> 大）的投资者：选择较小的 <span class="math-inline">y<sup>*</sup></span>（多买国库券，少买 <span class="math-inline">P<sup>*</sup></span>）；</li>
-<li>风险厌恶程度低（<span class="math-inline">A</span> 小）的投资者：选择较大的 <span class="math-inline">y<sup>*</sup></span>（甚至 <span class="math-inline">y<sup>*</sup> &gt; 1</span>，以无风险利率借钱加杠杆投资 <span class="math-inline">P<sup>*</sup></span>）。</li>
+<li>该步骤完全取决于投资者的个人风险厌恶系数 <span class="math-inline" data-latex="A">A</span>（效用函数/无差异曲线与 CAL 的切点），<strong>客户本人是决策者</strong>。</li>
+<li>风险厌恶程度高（<span class="math-inline" data-latex="A">A</span> 大）的投资者：选择较小的 <span class="math-inline" data-latex="y^*">y<sup>*</sup></span>（多买国库券，少买 <span class="math-inline" data-latex="P^*">P<sup>*</sup></span>）；</li>
+<li>风险厌恶程度低（<span class="math-inline" data-latex="A">A</span> 小）的投资者：选择较大的 <span class="math-inline" data-latex="y^*">y<sup>*</sup></span>（甚至 <span class="math-inline" data-latex="y^* &gt; 1">y<sup>*</sup> &gt; 1</span>，以无风险利率借钱加杠杆投资 <span class="math-inline" data-latex="P^*">P<sup>*</sup></span>）。</li>
 </ul>
 </ol>
-<h4>2. 拓展：借入利率高于借出利率（<span class="math-inline">r<sub>B</sub> &gt; r<sub>L</sub></span>）时的组合选择（课件第 40–41 页）</h4>
-<p>现实中投资者借入资金的利率 <span class="math-inline">r<sub>B</sub></span>（课件记为 <span class="math-inline">r<sub>f2</sub></span>）通常高于无风险借出/存款利率 <span class="math-inline">r<sub>L</sub></span>（课件记为 <span class="math-inline">r<sub>f1</sub></span>），此时有效边界呈<strong>三段折线/曲线结构</strong>，<strong>分离定理不再严格成立</strong>：</p>
+<h4>2. 拓展：借入利率高于借出利率（<span class="math-inline" data-latex="r_B &gt; r_L">r<sub>B</sub> &gt; r<sub>L</sub></span>）时的组合选择（课件第 40–41 页）</h4>
+<p>现实中投资者借入资金的利率 <span class="math-inline" data-latex="r_B">r<sub>B</sub></span>（课件记为 <span class="math-inline" data-latex="r_{f2}">r<sub>f2</sub></span>）通常高于无风险借出/存款利率 <span class="math-inline" data-latex="r_L">r<sub>L</sub></span>（课件记为 <span class="math-inline" data-latex="r_{f1}">r<sub>f1</sub></span>），此时有效边界呈<strong>三段折线/曲线结构</strong>，<strong>分离定理不再严格成立</strong>：</p>
 <ul>
-<li><strong>低风险忍耐（保守型）投资者</strong>：无差异曲线切于从 <span class="math-inline">r<sub>f1</sub></span> 出发的借出线段（<span class="math-inline">r<sub>f1</sub> → P</span>），持有国库券 + 切点组合 <span class="math-inline">P</span>；</li>
-<li><strong>中等风险忍耐投资者</strong>：既不借入也不借出，无差异曲线直接切于有效前沿曲线段 <strong><span class="math-inline">P → Q</span> 之间</strong>（不同投资者持有不同的纯风险组合）；</li>
-<li><strong>高风险忍耐（激进型）投资者</strong>：以较高利率 <span class="math-inline">r<sub>f2</sub></span> 借入资金，无差异曲线切于从 <span class="math-inline">Q</span> 向右上方延伸的借入射线（斜率更平缓），杠杆持有切点组合 <span class="math-inline">Q</span>。</li>
+<li><strong>低风险忍耐（保守型）投资者</strong>：无差异曲线切于从 <span class="math-inline" data-latex="r_{f1}">r<sub>f1</sub></span> 出发的借出线段（<span class="math-inline" data-latex="r_{f1} \to P">r<sub>f1</sub> → P</span>），持有国库券 + 切点组合 <span class="math-inline" data-latex="P">P</span>；</li>
+<li><strong>中等风险忍耐投资者</strong>：既不借入也不借出，无差异曲线直接切于有效前沿曲线段 <strong><span class="math-inline" data-latex="P \to Q">P → Q</span> 之间</strong>（不同投资者持有不同的纯风险组合）；</li>
+<li><strong>高风险忍耐（激进型）投资者</strong>：以较高利率 <span class="math-inline" data-latex="r_{f2}">r<sub>f2</sub></span> 借入资金，无差异曲线切于从 <span class="math-inline" data-latex="Q">Q</span> 向右上方延伸的借入射线（斜率更平缓），杠杆持有切点组合 <span class="math-inline" data-latex="Q">Q</span>。</li>
 </ul>
 </article>
 <div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
@@ -315,38 +316,38 @@
 </div>
 <article class="qa-item mcq">
   <div class="qa-meta"><span class="qa-type">单选题 1</span></div>
-  <div class="qa-question"><p>假设一个等权重投资组合包含 <span class="math-inline">N</span> 种方差均为 <span class="math-inline">σ<sup>2</sup></span>、两两相关系数均为 <span class="math-inline">ρ</span>（<span class="math-inline">ρ &gt; 0</span>）的风险证券。当证券数量 <span class="math-inline">N</span> 趋近于无穷大时，该投资组合的方差将收敛于（ ）。 A. <span class="math-inline">0</span> B. <span class="math-inline">σ<sup>2</sup></span> C. <span class="math-inline">ρ σ<sup>2</sup></span> D. <span class="math-inline">(1-ρ)σ<sup>2</sup></span></p></div>
+  <div class="qa-question"><p>假设一个等权重投资组合包含 <span class="math-inline" data-latex="N">N</span> 种方差均为 <span class="math-inline" data-latex="\sigma^2">σ<sup>2</sup></span>、两两相关系数均为 <span class="math-inline" data-latex="\rho">ρ</span>（<span class="math-inline" data-latex="\rho &gt; 0">ρ &gt; 0</span>）的风险证券。当证券数量 <span class="math-inline" data-latex="N">N</span> 趋近于无穷大时，该投资组合的方差将收敛于（ ）。 A. <span class="math-inline" data-latex="0">0</span> B. <span class="math-inline" data-latex="\sigma^2">σ<sup>2</sup></span> C. <span class="math-inline" data-latex="\rho \sigma^2">ρ σ<sup>2</sup></span> D. <span class="math-inline" data-latex="(1-\rho)\sigma^2">(1-ρ)σ<sup>2</sup></span></p></div>
   <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
   <div class="qa-answer"><p><strong>答案：C</strong></p>
-<p><strong>解析</strong>：由等权重 <span class="math-inline">N</span> 资产组合方差公式 <span class="math-inline">σ<sub>p</sub><sup>2</sup> = (1) ÷ (N)σ<sup>2</sup> + ≤ft(1 - (1) ÷ (N)\right)ρσ<sup>2</sup></span>，当 <span class="math-inline">N → ∞</span> 时，非系统风险项 <span class="math-inline">(1) ÷ (N)σ<sup>2</sup> → 0</span>，系统风险项收敛于证券间的平均协方差 <span class="math-inline">Cov = ρσ<sup>2</sup></span>。只有当 <span class="math-inline">ρ = 0</span> 时组合方差才趋近于 <span class="math-inline">0</span>。</p></div>
+<p><strong>解析</strong>：由等权重 <span class="math-inline" data-latex="N">N</span> 资产组合方差公式 <span class="math-inline" data-latex="\sigma_p^2 = \frac{1}{N}\sigma^2 + \left(1 - \frac{1}{N}\right)\rho\sigma^2">σ<sub>p</sub><sup>2</sup> = (1) ÷ (N)σ<sup>2</sup> + ≤ft(1 - (1) ÷ (N)\right)ρσ<sup>2</sup></span>，当 <span class="math-inline" data-latex="N \to \infty">N → ∞</span> 时，非系统风险项 <span class="math-inline" data-latex="\frac{1}{N}\sigma^2 \to 0">(1) ÷ (N)σ<sup>2</sup> → 0</span>，系统风险项收敛于证券间的平均协方差 <span class="math-inline" data-latex="\text{Cov} = \rho\sigma^2">Cov = ρσ<sup>2</sup></span>。只有当 <span class="math-inline" data-latex="\rho = 0">ρ = 0</span> 时组合方差才趋近于 <span class="math-inline" data-latex="0">0</span>。</p></div>
 </article>
 <article class="qa-item mcq">
   <div class="qa-meta"><span class="qa-type">单选题 2</span></div>
-  <div class="qa-question"><p>关于两种风险资产 <span class="math-inline">A</span> 和 <span class="math-inline">B</span> 构成的投资组合，以下说法<strong>错误</strong>的是（ ）。 A. 当相关系数 <span class="math-inline">ρ<sub>AB</sub> = +1</span> 时，组合标准差等于两种资产标准差的加权平均，不存在分散化收益 B. 当相关系数 <span class="math-inline">ρ<sub>AB</sub> = -1</span> 时，可以通过适当配置权重构建出方差为零的无风险对冲组合 C. 只要相关系数 <span class="math-inline">ρ<sub>AB</sub> &lt; +1</span>，组合的期望收益率就会高于单资产期望收益率的加权平均 D. 相关系数 <span class="math-inline">ρ<sub>AB</sub></span> 越小，两种资产构成的投资机会集向左凸出的弯曲程度越大</p></div>
+  <div class="qa-question"><p>关于两种风险资产 <span class="math-inline" data-latex="A">A</span> 和 <span class="math-inline" data-latex="B">B</span> 构成的投资组合，以下说法<strong>错误</strong>的是（ ）。 A. 当相关系数 <span class="math-inline" data-latex="\rho_{AB} = +1">ρ<sub>AB</sub> = +1</span> 时，组合标准差等于两种资产标准差的加权平均，不存在分散化收益 B. 当相关系数 <span class="math-inline" data-latex="\rho_{AB} = -1">ρ<sub>AB</sub> = -1</span> 时，可以通过适当配置权重构建出方差为零的无风险对冲组合 C. 只要相关系数 <span class="math-inline" data-latex="\rho_{AB} &lt; +1">ρ<sub>AB</sub> &lt; +1</span>，组合的期望收益率就会高于单资产期望收益率的加权平均 D. 相关系数 <span class="math-inline" data-latex="\rho_{AB}">ρ<sub>AB</sub></span> 越小，两种资产构成的投资机会集向左凸出的弯曲程度越大</p></div>
   <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
   <div class="qa-answer"><p><strong>答案：C</strong></p>
-<p><strong>解析</strong>：投资组合的<strong>期望收益率</strong>永远等于各资产期望收益率的线性加权平均 <span class="math-inline">E(r<sub>p</sub>) = w<sub>A</sub> E(r<sub>A</sub>) + w<sub>B</sub> E(r<sub>B</sub>)</span>，<strong>与相关系数 <span class="math-inline">ρ<sub>AB</sub></span> 无关</strong>；相关系数只影响组合的方差/标准差（只要 <span class="math-inline">ρ<sub>AB</sub> &lt; +1</span>，组合标准差就严格小于单资产标准差的加权平均）。故 C 错误。</p></div>
+<p><strong>解析</strong>：投资组合的<strong>期望收益率</strong>永远等于各资产期望收益率的线性加权平均 <span class="math-inline" data-latex="E(r_p) = w_A E(r_A) + w_B E(r_B)">E(r<sub>p</sub>) = w<sub>A</sub> E(r<sub>A</sub>) + w<sub>B</sub> E(r<sub>B</sub>)</span>，<strong>与相关系数 <span class="math-inline" data-latex="\rho_{AB}">ρ<sub>AB</sub></span> 无关</strong>；相关系数只影响组合的方差/标准差（只要 <span class="math-inline" data-latex="\rho_{AB} &lt; +1">ρ<sub>AB</sub> &lt; +1</span>，组合标准差就严格小于单资产标准差的加权平均）。故 C 错误。</p></div>
 </article>
 <article class="qa-item mcq">
   <div class="qa-meta"><span class="qa-type">单选题 3</span></div>
-  <div class="qa-question"><p>在马科维茨投资组合选择模型中，若证券池共有 <span class="math-inline">60</span> 只股票，为了构建有效前沿，分析师总共需要估计多少个输入参数（包括期望收益率、方差和协方差）？（ ） A. <span class="math-inline">180</span> B. <span class="math-inline">1830</span> C. <span class="math-inline">1890</span> D. <span class="math-inline">3720</span></p></div>
+  <div class="qa-question"><p>在马科维茨投资组合选择模型中，若证券池共有 <span class="math-inline" data-latex="60">60</span> 只股票，为了构建有效前沿，分析师总共需要估计多少个输入参数（包括期望收益率、方差和协方差）？（ ） A. <span class="math-inline" data-latex="180">180</span> B. <span class="math-inline" data-latex="1830">1830</span> C. <span class="math-inline" data-latex="1890">1890</span> D. <span class="math-inline" data-latex="3720">3720</span></p></div>
   <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
   <div class="qa-answer"><p><strong>答案：C</strong></p>
-<p><strong>解析</strong>：马科维茨模型需要估计 <span class="math-inline">N</span> 个期望收益 + <span class="math-inline">N</span> 个方差 + <span class="math-inline">(N(N-1)) ÷ (2)</span> 个协方差。代入 <span class="math-inline">N = 60</span>： <span class="math-inline">60 + 60 + (60 × 59) ÷ (2) = 120 + 1770 = \mathbf{1890}</span> 注意不要漏算方差，也不要忘记协方差矩阵对称需除以 <span class="math-inline">2</span>。</p></div>
+<p><strong>解析</strong>：马科维茨模型需要估计 <span class="math-inline" data-latex="N">N</span> 个期望收益 + <span class="math-inline" data-latex="N">N</span> 个方差 + <span class="math-inline" data-latex="\frac{N(N-1)}{2}">(N(N-1)) ÷ (2)</span> 个协方差。代入 <span class="math-inline" data-latex="N = 60">N = 60</span>： <span class="math-inline" data-latex="60 + 60 + \frac{60 \times 59}{2} = 120 + 1770 = \mathbf{1890}">60 + 60 + (60 × 59) ÷ (2) = 120 + 1770 = \mathbf{1890}</span> 注意不要漏算方差，也不要忘记协方差矩阵对称需除以 <span class="math-inline" data-latex="2">2</span>。</p></div>
 </article>
 <article class="qa-item mcq">
   <div class="qa-meta"><span class="qa-type">单选题 4</span></div>
-  <div class="qa-question"><p>在存在无风险资产且允许以无风险利率自由借贷的条件下，关于<strong>最优风险资产组合 <span class="math-inline">P<sup>*</sup></span></strong> 的说法，正确的是（ ）。 A. <span class="math-inline">P<sup>*</sup></span> 是风险资产最小方差前沿上方差最小的点 B. <span class="math-inline">P<sup>*</sup></span> 是使资本配置线（CAL）斜率（夏普比率）最大的点，即 CAL 与有效前沿的切点 C. 风险厌恶系数 <span class="math-inline">A</span> 越大的投资者，其选择的最优风险资产组合 <span class="math-inline">P<sup>*</sup></span> 中债券权重越高 D. <span class="math-inline">P<sup>*</sup></span> 位于有效前沿下方，但被无风险资产线性占优</p></div>
+  <div class="qa-question"><p>在存在无风险资产且允许以无风险利率自由借贷的条件下，关于<strong>最优风险资产组合 <span class="math-inline" data-latex="P^*">P<sup>*</sup></span></strong> 的说法，正确的是（ ）。 A. <span class="math-inline" data-latex="P^*">P<sup>*</sup></span> 是风险资产最小方差前沿上方差最小的点 B. <span class="math-inline" data-latex="P^*">P<sup>*</sup></span> 是使资本配置线（CAL）斜率（夏普比率）最大的点，即 CAL 与有效前沿的切点 C. 风险厌恶系数 <span class="math-inline" data-latex="A">A</span> 越大的投资者，其选择的最优风险资产组合 <span class="math-inline" data-latex="P^*">P<sup>*</sup></span> 中债券权重越高 D. <span class="math-inline" data-latex="P^*">P<sup>*</sup></span> 位于有效前沿下方，但被无风险资产线性占优</p></div>
   <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
   <div class="qa-answer"><p><strong>答案：B</strong></p>
-<p><strong>解析</strong>：<span class="math-inline">P<sup>*</sup></span> 是从 <span class="math-inline">r<sub>f</sub></span> 出发的 CAL 与有效前沿的切点，其核心特征是<strong>夏普比率（CAL 斜率）最大化</strong>（B 正确）。A 混淆了全局最小方差组合（MVP）与切点组合 <span class="math-inline">P<sup>*</sup></span>；根据<strong>分离定理</strong>，<span class="math-inline">P<sup>*</sup></span> 对所有投资者完全相同，与个人风险厌恶系数 <span class="math-inline">A</span> 无关（C 错误）；<span class="math-inline">P<sup>*</sup></span> 位于有效前沿之上（D 错误）。</p></div>
+<p><strong>解析</strong>：<span class="math-inline" data-latex="P^*">P<sup>*</sup></span> 是从 <span class="math-inline" data-latex="r_f">r<sub>f</sub></span> 出发的 CAL 与有效前沿的切点，其核心特征是<strong>夏普比率（CAL 斜率）最大化</strong>（B 正确）。A 混淆了全局最小方差组合（MVP）与切点组合 <span class="math-inline" data-latex="P^*">P<sup>*</sup></span>；根据<strong>分离定理</strong>，<span class="math-inline" data-latex="P^*">P<sup>*</sup></span> 对所有投资者完全相同，与个人风险厌恶系数 <span class="math-inline" data-latex="A">A</span> 无关（C 错误）；<span class="math-inline" data-latex="P^*">P<sup>*</sup></span> 位于有效前沿之上（D 错误）。</p></div>
 </article>
 <article class="qa-item mcq">
   <div class="qa-meta"><span class="qa-type">单选题 5</span></div>
-  <div class="qa-question"><p>关于风险集合（Risk Pooling）与风险共享（Risk Sharing），下列说法正确的是（ ）。 A. 保险公司不断增加销售互不相关的保单，其组合的总风险标准差会不断下降至零 B. 风险集合中，随着独立风险项目数量 <span class="math-inline">n</span> 增加，总风险增速慢于总收益增速，夏普比率上升 C. 真正的风险分散化是指不断借钱买入更多种类的风险资产，扩大风险资产总规模 D. 风险共享与风险集合相互排斥，保险行业只需使用风险集合即可</p></div>
+  <div class="qa-question"><p>关于风险集合（Risk Pooling）与风险共享（Risk Sharing），下列说法正确的是（ ）。 A. 保险公司不断增加销售互不相关的保单，其组合的总风险标准差会不断下降至零 B. 风险集合中，随着独立风险项目数量 <span class="math-inline" data-latex="n">n</span> 增加，总风险增速慢于总收益增速，夏普比率上升 C. 真正的风险分散化是指不断借钱买入更多种类的风险资产，扩大风险资产总规模 D. 风险共享与风险集合相互排斥，保险行业只需使用风险集合即可</p></div>
   <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
   <div class="qa-answer"><p><strong>答案：B</strong></p>
-<p><strong>解析</strong>：当投资规模随独立保单数 <span class="math-inline">n</span> 同比例扩大时（风险集合），总收益 <span class="math-inline">nE(r)</span> 与总标准差 <span class="math-inline">\sqrt{n}σ</span> 均增加，但风险增速（<span class="math-inline">\sqrt{n}</span>）低于收益增速（<span class="math-inline">n</span>），夏普比率随 <span class="math-inline">n</span> 严格递增（B 正确，A 错误）。真正的分散化是保持风险投资<strong>规模固定</strong>并分散配置于多种资产（C 错误）；风险集合与风险共享是互补的，共同构成保险业核心（D 错误）。</p></div>
+<p><strong>解析</strong>：当投资规模随独立保单数 <span class="math-inline" data-latex="n">n</span> 同比例扩大时（风险集合），总收益 <span class="math-inline" data-latex="nE(r)">nE(r)</span> 与总标准差 <span class="math-inline" data-latex="\sqrt{n}\sigma">\sqrt{n}σ</span> 均增加，但风险增速（<span class="math-inline" data-latex="\sqrt{n}">\sqrt{n}</span>）低于收益增速（<span class="math-inline" data-latex="n">n</span>），夏普比率随 <span class="math-inline" data-latex="n">n</span> 严格递增（B 正确，A 错误）。真正的分散化是保持风险投资<strong>规模固定</strong>并分散配置于多种资产（C 错误）；风险集合与风险共享是互补的，共同构成保险业核心（D 错误）。</p></div>
 </article>
 <article class="qa-item short">
   <div class="qa-meta"><span class="qa-type">简答题 1</span></div>
@@ -357,24 +358,24 @@
 <li><strong>核心定义（2 分）</strong>：分离定理指出，当市场存在无风险资产且允许投资者以相同的无风险利率自由借贷时，投资组合选择问题可以完全分离为<strong>两个相互独立的决策任务</strong>。</li>
 <li><strong>两个独立步骤（4 分）</strong>：</li>
 <ul>
-<li><strong>第一步（技术性/客观任务）</strong>：确定唯一的最优风险资产组合 <span class="math-inline">P<sup>*</sup></span>（即最大化夏普比率、使 CAL 与有效前沿相切的切点组合）。该步骤仅依赖证券的收益分布特征（期望收益、方差、协方差）与无风险利率 <span class="math-inline">r<sub>f</sub></span>，<strong>对所有投资者完全相同，与个人风险厌恶程度无关</strong>。</li>
-<li><strong>第二步（个人偏好/主观任务）</strong>：确定无风险资产与最优风险组合 <span class="math-inline">P<sup>*</sup></span> 的资金配置比例 <span class="math-inline">y<sup>*</sup> = \frac{E(r<sub>P<sup>*</sup></sub>) - r<sub>f</sub>}{Aσ<sub>P<sup>*</sup></sub><sup>2</sup>}</span>。该步骤完全取决于投资者的个人风险厌恶系数 <span class="math-inline">A</span>（效用最大化），投资者本人是决策者。</li>
+<li><strong>第一步（技术性/客观任务）</strong>：确定唯一的最优风险资产组合 <span class="math-inline" data-latex="P^*">P<sup>*</sup></span>（即最大化夏普比率、使 CAL 与有效前沿相切的切点组合）。该步骤仅依赖证券的收益分布特征（期望收益、方差、协方差）与无风险利率 <span class="math-inline" data-latex="r_f">r<sub>f</sub></span>，<strong>对所有投资者完全相同，与个人风险厌恶程度无关</strong>。</li>
+<li><strong>第二步（个人偏好/主观任务）</strong>：确定无风险资产与最优风险组合 <span class="math-inline" data-latex="P^*">P<sup>*</sup></span> 的资金配置比例 <span class="math-inline" data-latex="y^* = \frac{E(r_{P^*}) - r_f}{A\sigma_{P^*}^2}">y<sup>*</sup> = \frac{E(r<sub>P<sup>*</sup></sub>) - r<sub>f</sub>}{Aσ<sub>P<sup>*</sup></sub><sup>2</sup>}</span>。该步骤完全取决于投资者的个人风险厌恶系数 <span class="math-inline" data-latex="A">A</span>（效用最大化），投资者本人是决策者。</li>
 </ul>
-<li><strong>实务意义（2 分）</strong>：基金公司/投资顾问只需为所有客户集中研究并构造<strong>同一个最优风险资产组合 <span class="math-inline">P<sup>*</sup></span></strong>（例如一只共同基金），无需针对不同客户的偏好分别挑股，极大降低了管理成本并实现了专业化与规模经济；不同风险偏好的客户只需通过调整国库券与该基金的配置比例 <span class="math-inline">y<sup>*</sup></span> 即可实现各自效用最大化。</li>
+<li><strong>实务意义（2 分）</strong>：基金公司/投资顾问只需为所有客户集中研究并构造<strong>同一个最优风险资产组合 <span class="math-inline" data-latex="P^*">P<sup>*</sup></span></strong>（例如一只共同基金），无需针对不同客户的偏好分别挑股，极大降低了管理成本并实现了专业化与规模经济；不同风险偏好的客户只需通过调整国库券与该基金的配置比例 <span class="math-inline" data-latex="y^*">y<sup>*</sup></span> 即可实现各自效用最大化。</li>
 </ol></div>
 </article>
 <article class="qa-item short">
   <div class="qa-meta"><span class="qa-type">简答题 2</span></div>
-  <div class="qa-question"><p>请分析两风险资产的<strong>相关系数 <span class="math-inline">ρ</span></strong> 如何影响投资组合的风险分散化效果及投资机会集的几何形状，并说明<strong>最小方差前沿</strong>与<strong>有效前沿</strong>的区别。</p></div>
+  <div class="qa-question"><p>请分析两风险资产的<strong>相关系数 <span class="math-inline" data-latex="\rho">ρ</span></strong> 如何影响投资组合的风险分散化效果及投资机会集的几何形状，并说明<strong>最小方差前沿</strong>与<strong>有效前沿</strong>的区别。</p></div>
   <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
   <div class="qa-answer"><p><strong>参考答案与采分点</strong>：</p>
 <ol>
-<li><strong>相关系数 <span class="math-inline">ρ</span> 对分散化效果与机会集形状的影响（5 分）</strong>：</li>
+<li><strong>相关系数 <span class="math-inline" data-latex="\rho">ρ</span> 对分散化效果与机会集形状的影响（5 分）</strong>：</li>
 <ul>
-<li>组合期望收益 <span class="math-inline">E(r<sub>p</sub>)</span> 仅是权重的线性加权平均，与 <span class="math-inline">ρ</span> 无关；组合方差 <span class="math-inline">σ<sub>p</sub><sup>2</sup> = w<sub>1</sub><sup>2</sup>σ<sub>1</sub><sup>2</sup> + w<sub>2</sub><sup>2</sup>σ<sub>2</sub><sup>2</sup> + 2w<sub>1w</sub><sub>2</sub>ρσ<sub>1</sub>σ<sub>2</sub></span> 随 <span class="math-inline">ρ</span> 减小而单调递减。</li>
-<li><strong><span class="math-inline">ρ = +1</span></strong>：<span class="math-inline">σ<sub>p</sub> = w<sub>1</sub>σ<sub>1</sub> + w<sub>2</sub>σ<sub>2</sub></span>，机会集为连接两点的<strong>直线</strong>，<strong>无任何分散化效果</strong>。</li>
-<li><strong><span class="math-inline">-1 &lt; ρ &lt; +1</span></strong>：机会集为向左凸出的<strong>双曲线</strong>，<span class="math-inline">ρ</span> 越小（尤其是负相关时），曲线向左弯曲程度越大，分散化降低风险的效果越显著。</li>
-<li><strong><span class="math-inline">ρ = -1</span></strong>：机会集退化为触及纵轴（<span class="math-inline">σ<sub>p</sub> = 0</span>）的<strong>两条折线</strong>，按 <span class="math-inline">w<sub>1</sub> = (σ<sub>2</sub>) ÷ (σ<sub>1</sub>+σ<sub>2</sub>)</span> 配置可<strong>完全消除组合风险</strong>。</li>
+<li>组合期望收益 <span class="math-inline" data-latex="E(r_p)">E(r<sub>p</sub>)</span> 仅是权重的线性加权平均，与 <span class="math-inline" data-latex="\rho">ρ</span> 无关；组合方差 <span class="math-inline" data-latex="\sigma_p^2 = w_1^2\sigma_1^2 + w_2^2\sigma_2^2 + 2w_1w_2\rho\sigma_1\sigma_2">σ<sub>p</sub><sup>2</sup> = w<sub>1</sub><sup>2</sup>σ<sub>1</sub><sup>2</sup> + w<sub>2</sub><sup>2</sup>σ<sub>2</sub><sup>2</sup> + 2w<sub>1w</sub><sub>2</sub>ρσ<sub>1</sub>σ<sub>2</sub></span> 随 <span class="math-inline" data-latex="\rho">ρ</span> 减小而单调递减。</li>
+<li><strong><span class="math-inline" data-latex="\rho = +1">ρ = +1</span></strong>：<span class="math-inline" data-latex="\sigma_p = w_1\sigma_1 + w_2\sigma_2">σ<sub>p</sub> = w<sub>1</sub>σ<sub>1</sub> + w<sub>2</sub>σ<sub>2</sub></span>，机会集为连接两点的<strong>直线</strong>，<strong>无任何分散化效果</strong>。</li>
+<li><strong><span class="math-inline" data-latex="-1 &lt; \rho &lt; +1">-1 &lt; ρ &lt; +1</span></strong>：机会集为向左凸出的<strong>双曲线</strong>，<span class="math-inline" data-latex="\rho">ρ</span> 越小（尤其是负相关时），曲线向左弯曲程度越大，分散化降低风险的效果越显著。</li>
+<li><strong><span class="math-inline" data-latex="\rho = -1">ρ = -1</span></strong>：机会集退化为触及纵轴（<span class="math-inline" data-latex="\sigma_p = 0">σ<sub>p</sub> = 0</span>）的<strong>两条折线</strong>，按 <span class="math-inline" data-latex="w_1 = \frac{\sigma_2}{\sigma_1+\sigma_2}">w<sub>1</sub> = (σ<sub>2</sub>) ÷ (σ<sub>1</sub>+σ<sub>2</sub>)</span> 配置可<strong>完全消除组合风险</strong>。</li>
 </ul>
 <li><strong>最小方差前沿与有效前沿的区别（3 分）</strong>：</li>
 <ul>
@@ -385,91 +386,91 @@
 </article>
 <article class="qa-item short">
   <div class="qa-meta"><span class="qa-type">计算大题 1（标准常规配置，$0 &lt; y^* &lt; 1$）</span></div>
-  <div class="qa-question"><p>市场上存在一只债券基金 <span class="math-inline">D</span> 和一只股票基金 <span class="math-inline">E</span>，其预期收益率与标准差如下表所示：</p>
-<div class="table-wrap"><table><thead><tr><th>资产</th><th>期望收益率 <span class="math-inline">E(r)</span></th><th>标准差 <span class="math-inline">σ</span></th></tr></thead><tbody><tr><td>债券基金 <span class="math-inline">D</span></td><td><span class="math-inline">8%</span></td><td><span class="math-inline">12%</span></td></tr><tr><td>股票基金 <span class="math-inline">E</span></td><td><span class="math-inline">15%</span></td><td><span class="math-inline">24%</span></td></tr></tbody></table></div>
-<p>已知两基金收益率的相关系数 <span class="math-inline">ρ<sub>DE</sub> = 0.25</span>，无风险国库券利率 <span class="math-inline">r<sub>f</sub> = 5%</span>。</p>
+  <div class="qa-question"><p>市场上存在一只债券基金 <span class="math-inline" data-latex="D">D</span> 和一只股票基金 <span class="math-inline" data-latex="E">E</span>，其预期收益率与标准差如下表所示：</p>
+<div class="table-wrap"><table><thead><tr><th>资产</th><th>期望收益率 <span class="math-inline" data-latex="E(r)">E(r)</span></th><th>标准差 <span class="math-inline" data-latex="\sigma">σ</span></th></tr></thead><tbody><tr><td>债券基金 <span class="math-inline" data-latex="D">D</span></td><td><span class="math-inline" data-latex="8\%">8%</span></td><td><span class="math-inline" data-latex="12\%">12%</span></td></tr><tr><td>股票基金 <span class="math-inline" data-latex="E">E</span></td><td><span class="math-inline" data-latex="15\%">15%</span></td><td><span class="math-inline" data-latex="24\%">24%</span></td></tr></tbody></table></div>
+<p>已知两基金收益率的相关系数 <span class="math-inline" data-latex="\rho_{DE} = 0.25">ρ<sub>DE</sub> = 0.25</span>，无风险国库券利率 <span class="math-inline" data-latex="r_f = 5\%">r<sub>f</sub> = 5%</span>。</p>
 <ol>
-<li>计算债券基金 <span class="math-inline">D</span> 与股票基金 <span class="math-inline">E</span> 收益率的协方差 <span class="math-inline">Cov(r<sub>D</sub>, r<sub>E</sub>)</span>。</li>
-<li>计算由 <span class="math-inline">D</span> 和 <span class="math-inline">E</span> 构成的<strong>最小方差组合（MVP）</strong>的权重、期望收益率和标准差。</li>
-<li>计算<strong>最优风险资产组合（切点组合 <span class="math-inline">P<sup>*</sup></span>）</strong>的权重、期望收益率、标准差及夏普比率。</li>
-<li>若某投资者的效用函数为 <span class="math-inline">U = E(r) - (1) ÷ (2)Aσ<sup>2</sup></span>，且风险厌恶系数 <span class="math-inline">A = 4</span>，求其最优完整组合 <span class="math-inline">C<sup>*</sup></span> 中投入风险组合的比例 <span class="math-inline">y<sup>*</sup></span>，以及<strong>国库券、债券基金 <span class="math-inline">D</span>、股票基金 <span class="math-inline">E</span></strong> 在其总资金中的最终占比，并计算完整组合的期望收益率与标准差。</li>
+<li>计算债券基金 <span class="math-inline" data-latex="D">D</span> 与股票基金 <span class="math-inline" data-latex="E">E</span> 收益率的协方差 <span class="math-inline" data-latex="\text{Cov}(r_D, r_E)">Cov(r<sub>D</sub>, r<sub>E</sub>)</span>。</li>
+<li>计算由 <span class="math-inline" data-latex="D">D</span> 和 <span class="math-inline" data-latex="E">E</span> 构成的<strong>最小方差组合（MVP）</strong>的权重、期望收益率和标准差。</li>
+<li>计算<strong>最优风险资产组合（切点组合 <span class="math-inline" data-latex="P^*">P<sup>*</sup></span>）</strong>的权重、期望收益率、标准差及夏普比率。</li>
+<li>若某投资者的效用函数为 <span class="math-inline" data-latex="U = E(r) - \frac{1}{2}A\sigma^2">U = E(r) - (1) ÷ (2)Aσ<sup>2</sup></span>，且风险厌恶系数 <span class="math-inline" data-latex="A = 4">A = 4</span>，求其最优完整组合 <span class="math-inline" data-latex="C^*">C<sup>*</sup></span> 中投入风险组合的比例 <span class="math-inline" data-latex="y^*">y<sup>*</sup></span>，以及<strong>国库券、债券基金 <span class="math-inline" data-latex="D">D</span>、股票基金 <span class="math-inline" data-latex="E">E</span></strong> 在其总资金中的最终占比，并计算完整组合的期望收益率与标准差。</li>
 </ol></div>
   <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
   <div class="qa-answer"><p><strong>标准解答（Python 验算无误，保留小数点后四位/百分数两位）</strong>：</p>
-<p><strong>（1）计算协方差（2 分）</strong> <span class="math-inline">Cov(r<sub>D</sub>, r<sub>E</sub>) = ρ<sub>DE</sub>σ<sub>D</sub>σ<sub>E</sub> = 0.25 × 0.12 × 0.24 = \mathbf{0.0072}</span> 另记 <span class="math-inline">σ<sub>D</sub><sup>2</sup> = 0.0144</span>，<span class="math-inline">σ<sub>E</sub><sup>2</sup> = 0.0576</span>。</p>
-<p><strong>（2）最小方差组合 MVP（4 分）</strong> <span class="math-inline">w<sub>D</sub>(\min) = (σ<sub>E</sub><sup>2</sup> - Cov(r<sub>D</sub>, r<sub>E</sub>)) ÷ (σ<sub>D</sub><sup>2</sup> + σ<sub>E</sub><sup>2</sup> - 2Cov(r<sub>D</sub>, r<sub>E</sub>)) = (0.0576 - 0.0072) ÷ (0.0144 + 0.0576 - 2 × 0.0072) = (0.0504) ÷ (0.0576) = \mathbf{0.8750} \ (87.50%)</span> <span class="math-inline">w<sub>E</sub>(\min) = 1 - 0.8750 = \mathbf{0.1250} \ (12.50%)</span></p>
+<p><strong>（1）计算协方差（2 分）</strong> <span class="math-inline" data-latex="\text{Cov}(r_D, r_E) = \rho_{DE}\sigma_D\sigma_E = 0.25 \times 0.12 \times 0.24 = \mathbf{0.0072}">Cov(r<sub>D</sub>, r<sub>E</sub>) = ρ<sub>DE</sub>σ<sub>D</sub>σ<sub>E</sub> = 0.25 × 0.12 × 0.24 = \mathbf{0.0072}</span> 另记 <span class="math-inline" data-latex="\sigma_D^2 = 0.0144">σ<sub>D</sub><sup>2</sup> = 0.0144</span>，<span class="math-inline" data-latex="\sigma_E^2 = 0.0576">σ<sub>E</sub><sup>2</sup> = 0.0576</span>。</p>
+<p><strong>（2）最小方差组合 MVP（4 分）</strong> <span class="math-inline" data-latex="w_D(\min) = \frac{\sigma_E^2 - \text{Cov}(r_D, r_E)}{\sigma_D^2 + \sigma_E^2 - 2\text{Cov}(r_D, r_E)} = \frac{0.0576 - 0.0072}{0.0144 + 0.0576 - 2 \times 0.0072} = \frac{0.0504}{0.0576} = \mathbf{0.8750} \ (87.50\%)">w<sub>D</sub>(\min) = (σ<sub>E</sub><sup>2</sup> - Cov(r<sub>D</sub>, r<sub>E</sub>)) ÷ (σ<sub>D</sub><sup>2</sup> + σ<sub>E</sub><sup>2</sup> - 2Cov(r<sub>D</sub>, r<sub>E</sub>)) = (0.0576 - 0.0072) ÷ (0.0144 + 0.0576 - 2 × 0.0072) = (0.0504) ÷ (0.0576) = \mathbf{0.8750} \ (87.50%)</span> <span class="math-inline" data-latex="w_E(\min) = 1 - 0.8750 = \mathbf{0.1250} \ (12.50\%)">w<sub>E</sub>(\min) = 1 - 0.8750 = \mathbf{0.1250} \ (12.50%)</span></p>
 <ul>
-<li>期望收益率：<span class="math-inline">E(r<sub>\min</sub>) = 0.875 × 8% + 0.125 × 15% = \mathbf{8.88%}</span>（精确值 <span class="math-inline">8.875%</span>）</li>
-<li>方差与标准差：<br><span class="math-inline">σ<sub>\min</sub><sup>2</sup> = 0.875<sup>2</sup> × 0.0144 + 0.125<sup>2</sup> × 0.0576 + 2 × 0.875 × 0.125 × 0.0072 = 0.011025 + 0.000900 + 0.001575 = 0.013500</span><br><span class="math-inline">σ<sub>\min</sub> = \sqrt{0.013500} ≈ \mathbf{11.62%}</span></li>
+<li>期望收益率：<span class="math-inline" data-latex="E(r_{\min}) = 0.875 \times 8\% + 0.125 \times 15\% = \mathbf{8.88\%}">E(r<sub>\min</sub>) = 0.875 × 8% + 0.125 × 15% = \mathbf{8.88%}</span>（精确值 <span class="math-inline" data-latex="8.875\%">8.875%</span>）</li>
+<li>方差与标准差：<br><span class="math-inline" data-latex="\sigma_{\min}^2 = 0.875^2 \times 0.0144 + 0.125^2 \times 0.0576 + 2 \times 0.875 \times 0.125 \times 0.0072 = 0.011025 + 0.000900 + 0.001575 = 0.013500">σ<sub>\min</sub><sup>2</sup> = 0.875<sup>2</sup> × 0.0144 + 0.125<sup>2</sup> × 0.0576 + 2 × 0.875 × 0.125 × 0.0072 = 0.011025 + 0.000900 + 0.001575 = 0.013500</span><br><span class="math-inline" data-latex="\sigma_{\min} = \sqrt{0.013500} \approx \mathbf{11.62\%}">σ<sub>\min</sub> = \sqrt{0.013500} ≈ \mathbf{11.62%}</span></li>
 </ul>
-<p><strong>（3）最优风险资产组合 <span class="math-inline">P<sup>*</sup></span>（5 分）</strong> 先算超额收益率：<span class="math-inline">E(R<sub>D</sub>) = 8% - 5% = 0.03</span>，<span class="math-inline">E(R<sub>E</sub>) = 15% - 5% = 0.10</span>。</p>
+<p><strong>（3）最优风险资产组合 <span class="math-inline" data-latex="P^*">P<sup>*</sup></span>（5 分）</strong> 先算超额收益率：<span class="math-inline" data-latex="E(R_D) = 8\% - 5\% = 0.03">E(R<sub>D</sub>) = 8% - 5% = 0.03</span>，<span class="math-inline" data-latex="E(R_E) = 15\% - 5\% = 0.10">E(R<sub>E</sub>) = 15% - 5% = 0.10</span>。</p>
 <ul>
-<li><span class="math-inline">D</span> 的分子：<span class="math-inline">N<sub>D</sub> = E(R<sub>D</sub>)σ<sub>E</sub><sup>2</sup> - E(R<sub>E</sub>)Cov = 0.03 × 0.0576 - 0.10 × 0.0072 = 0.001728 - 0.000720 = 0.001008</span></li>
-<li><span class="math-inline">E</span> 的分子：<span class="math-inline">N<sub>E</sub> = E(R<sub>E</sub>)σ<sub>D</sub><sup>2</sup> - E(R<sub>D</sub>)Cov = 0.10 × 0.0144 - 0.03 × 0.0072 = 0.001440 - 0.000216 = 0.001224</span></li>
-<li>分母：<span class="math-inline">N<sub>D</sub> + N<sub>E</sub> = 0.001008 + 0.001224 = 0.002232</span></li>
-<li>最优权重：<br><span class="math-inline">w<sub>D</sub><sup>*</sup> = (0.001008) ÷ (0.002232) ≈ \mathbf{0.4516} \ (45.16%), \qquad w<sub>E</sub><sup>*</sup> = 1 - 0.4516 = \mathbf{0.5484} \ (54.84%)</span></li>
-<li>期望收益率：<span class="math-inline">E(r<sub>P<sup>*</sup></sub>) = 0.4516 × 8% + 0.5484 × 15% ≈ \mathbf{11.84%}</span></li>
-<li>方差与标准差：<br><span class="math-inline">σ<sub>P<sup>*</sup></sub><sup>2</sup> = 0.4516<sup>2</sup> × 0.0144 + 0.5484<sup>2</sup> × 0.0576 + 2 × 0.4516 × 0.5484 × 0.0072 ≈ \mathbf{0.023825}</span><br><span class="math-inline">σ<sub>P<sup>*</sup></sub> = \sqrt{0.023825} ≈ \mathbf{15.44%}</span></li>
-<li>夏普比率：<span class="math-inline">S<sub>P<sup>*</sup></sub> = (0.118387 - 0.05) ÷ (0.154354) ≈ \mathbf{0.4431}</span></li>
+<li><span class="math-inline" data-latex="D">D</span> 的分子：<span class="math-inline" data-latex="N_D = E(R_D)\sigma_E^2 - E(R_E)\text{Cov} = 0.03 \times 0.0576 - 0.10 \times 0.0072 = 0.001728 - 0.000720 = 0.001008">N<sub>D</sub> = E(R<sub>D</sub>)σ<sub>E</sub><sup>2</sup> - E(R<sub>E</sub>)Cov = 0.03 × 0.0576 - 0.10 × 0.0072 = 0.001728 - 0.000720 = 0.001008</span></li>
+<li><span class="math-inline" data-latex="E">E</span> 的分子：<span class="math-inline" data-latex="N_E = E(R_E)\sigma_D^2 - E(R_D)\text{Cov} = 0.10 \times 0.0144 - 0.03 \times 0.0072 = 0.001440 - 0.000216 = 0.001224">N<sub>E</sub> = E(R<sub>E</sub>)σ<sub>D</sub><sup>2</sup> - E(R<sub>D</sub>)Cov = 0.10 × 0.0144 - 0.03 × 0.0072 = 0.001440 - 0.000216 = 0.001224</span></li>
+<li>分母：<span class="math-inline" data-latex="N_D + N_E = 0.001008 + 0.001224 = 0.002232">N<sub>D</sub> + N<sub>E</sub> = 0.001008 + 0.001224 = 0.002232</span></li>
+<li>最优权重：<br><span class="math-inline" data-latex="w_D^* = \frac{0.001008}{0.002232} \approx \mathbf{0.4516} \ (45.16\%), \qquad w_E^* = 1 - 0.4516 = \mathbf{0.5484} \ (54.84\%)">w<sub>D</sub><sup>*</sup> = (0.001008) ÷ (0.002232) ≈ \mathbf{0.4516} \ (45.16%), \qquad w<sub>E</sub><sup>*</sup> = 1 - 0.4516 = \mathbf{0.5484} \ (54.84%)</span></li>
+<li>期望收益率：<span class="math-inline" data-latex="E(r_{P^*}) = 0.4516 \times 8\% + 0.5484 \times 15\% \approx \mathbf{11.84\%}">E(r<sub>P<sup>*</sup></sub>) = 0.4516 × 8% + 0.5484 × 15% ≈ \mathbf{11.84%}</span></li>
+<li>方差与标准差：<br><span class="math-inline" data-latex="\sigma_{P^*}^2 = 0.4516^2 \times 0.0144 + 0.5484^2 \times 0.0576 + 2 \times 0.4516 \times 0.5484 \times 0.0072 \approx \mathbf{0.023825}">σ<sub>P<sup>*</sup></sub><sup>2</sup> = 0.4516<sup>2</sup> × 0.0144 + 0.5484<sup>2</sup> × 0.0576 + 2 × 0.4516 × 0.5484 × 0.0072 ≈ \mathbf{0.023825}</span><br><span class="math-inline" data-latex="\sigma_{P^*} = \sqrt{0.023825} \approx \mathbf{15.44\%}">σ<sub>P<sup>*</sup></sub> = \sqrt{0.023825} ≈ \mathbf{15.44%}</span></li>
+<li>夏普比率：<span class="math-inline" data-latex="S_{P^*} = \frac{0.118387 - 0.05}{0.154354} \approx \mathbf{0.4431}">S<sub>P<sup>*</sup></sub> = (0.118387 - 0.05) ÷ (0.154354) ≈ \mathbf{0.4431}</span></li>
 </ul>
-<p><strong>（4）最优完整组合 <span class="math-inline">C<sup>*</sup></span> 与最终三类资产配置（4 分）</strong></p>
+<p><strong>（4）最优完整组合 <span class="math-inline" data-latex="C^*">C<sup>*</sup></span> 与最终三类资产配置（4 分）</strong></p>
 <ul>
-<li>风险资产总占比：<br><span class="math-inline">y<sup>*</sup> = \frac{E(r<sub>P<sup>*</sup></sub>) - r<sub>f</sub>}{Aσ<sub>P<sup>*</sup></sub><sup>2</sup>} = (0.118387 - 0.05) ÷ (4 × 0.023825) ≈ \mathbf{0.7176} \ (71.76%)</span></li>
+<li>风险资产总占比：<br><span class="math-inline" data-latex="y^* = \frac{E(r_{P^*}) - r_f}{A\sigma_{P^*}^2} = \frac{0.118387 - 0.05}{4 \times 0.023825} \approx \mathbf{0.7176} \ (71.76\%)">y<sup>*</sup> = \frac{E(r<sub>P<sup>*</sup></sub>) - r<sub>f</sub>}{Aσ<sub>P<sup>*</sup></sub><sup>2</sup>} = (0.118387 - 0.05) ÷ (4 × 0.023825) ≈ \mathbf{0.7176} \ (71.76%)</span></li>
 <li>最终三类资产配置比例：</li>
 <ul>
-<li><strong>国库券（无风险资产）</strong>：<span class="math-inline">1 - y<sup>*</sup> = 1 - 71.76% = \mathbf{28.24%}</span></li>
-<li><strong>债券基金 <span class="math-inline">D</span></strong>：<span class="math-inline">y<sup>*</sup> · w<sub>D</sub><sup>*</sup> = 71.76% × 45.16% = \mathbf{32.41%}</span></li>
-<li><strong>股票基金 <span class="math-inline">E</span></strong>：<span class="math-inline">y<sup>*</sup> · w<sub>E</sub><sup>*</sup> = 71.76% × 54.84% = \mathbf{39.35%}</span></li>
-<li>（核验：<span class="math-inline">28.24% + 32.41% + 39.35% = 100.00%</span> ✓）</li>
+<li><strong>国库券（无风险资产）</strong>：<span class="math-inline" data-latex="1 - y^* = 1 - 71.76\% = \mathbf{28.24\%}">1 - y<sup>*</sup> = 1 - 71.76% = \mathbf{28.24%}</span></li>
+<li><strong>债券基金 <span class="math-inline" data-latex="D">D</span></strong>：<span class="math-inline" data-latex="y^* \cdot w_D^* = 71.76\% \times 45.16\% = \mathbf{32.41\%}">y<sup>*</sup> · w<sub>D</sub><sup>*</sup> = 71.76% × 45.16% = \mathbf{32.41%}</span></li>
+<li><strong>股票基金 <span class="math-inline" data-latex="E">E</span></strong>：<span class="math-inline" data-latex="y^* \cdot w_E^* = 71.76\% \times 54.84\% = \mathbf{39.35\%}">y<sup>*</sup> · w<sub>E</sub><sup>*</sup> = 71.76% × 54.84% = \mathbf{39.35%}</span></li>
+<li>（核验：<span class="math-inline" data-latex="28.24\% + 32.41\% + 39.35\% = 100.00\%">28.24% + 32.41% + 39.35% = 100.00%</span> ✓）</li>
 </ul>
 <li>完整组合绩效：</li>
 <ul>
-<li><span class="math-inline">E(r<sub>C<sup>*</sup></sub>) = 5% + 0.7176 × (11.8387% - 5%) ≈ \mathbf{9.91%}</span></li>
-<li><span class="math-inline">σ<sub>C<sup>*</sup></sub> = 0.7176 × 15.4354% ≈ \mathbf{11.08%}</span></li>
+<li><span class="math-inline" data-latex="E(r_{C^*}) = 5\% + 0.7176 \times (11.8387\% - 5\%) \approx \mathbf{9.91\%}">E(r<sub>C<sup>*</sup></sub>) = 5% + 0.7176 × (11.8387% - 5%) ≈ \mathbf{9.91%}</span></li>
+<li><span class="math-inline" data-latex="\sigma_{C^*} = 0.7176 \times 15.4354\% \approx \mathbf{11.08\%}">σ<sub>C<sup>*</sup></sub> = 0.7176 × 15.4354% ≈ \mathbf{11.08%}</span></li>
 </ul>
 </ul></div>
 </article>
 <article class="qa-item short">
   <div class="qa-meta"><span class="qa-type">计算大题 2（负相关避坑 + 杠杆配置 $y^* &gt; 1$）</span></div>
-  <div class="qa-question"><p>设有两只负相关的风险股票 <span class="math-inline">A</span> 和 <span class="math-inline">B</span>：</p>
+  <div class="qa-question"><p>设有两只负相关的风险股票 <span class="math-inline" data-latex="A">A</span> 和 <span class="math-inline" data-latex="B">B</span>：</p>
 <ul>
-<li>股票 <span class="math-inline">A</span>：<span class="math-inline">E(r<sub>A</sub>) = 10%</span>，<span class="math-inline">σ<sub>A</sub> = 20%</span>；</li>
-<li>股票 <span class="math-inline">B</span>：<span class="math-inline">E(r<sub>B</sub>) = 16%</span>，<span class="math-inline">σ<sub>B</sub> = 30%</span>；</li>
-<li>两股票相关系数 <span class="math-inline">ρ<sub>AB</sub> = -0.2</span>；无风险利率 <span class="math-inline">r<sub>f</sub> = 4%</span>（允许以 <span class="math-inline">r<sub>f</sub></span> 自由借贷）。</li>
+<li>股票 <span class="math-inline" data-latex="A">A</span>：<span class="math-inline" data-latex="E(r_A) = 10\%">E(r<sub>A</sub>) = 10%</span>，<span class="math-inline" data-latex="\sigma_A = 20\%">σ<sub>A</sub> = 20%</span>；</li>
+<li>股票 <span class="math-inline" data-latex="B">B</span>：<span class="math-inline" data-latex="E(r_B) = 16\%">E(r<sub>B</sub>) = 16%</span>，<span class="math-inline" data-latex="\sigma_B = 30\%">σ<sub>B</sub> = 30%</span>；</li>
+<li>两股票相关系数 <span class="math-inline" data-latex="\rho_{AB} = -0.2">ρ<sub>AB</sub> = -0.2</span>；无风险利率 <span class="math-inline" data-latex="r_f = 4\%">r<sub>f</sub> = 4%</span>（允许以 <span class="math-inline" data-latex="r_f">r<sub>f</sub></span> 自由借贷）。</li>
 </ul>
 <ol>
-<li>计算由 <span class="math-inline">A</span> 和 <span class="math-inline">B</span> 构成的<strong>最小方差组合（MVP）</strong>的权重与最小标准差。</li>
-<li>计算<strong>最优风险资产组合（切点组合 <span class="math-inline">P<sup>*</sup></span>）</strong>的权重、期望收益率、标准差与夏普比率。</li>
-<li>若某激进型投资者的风险厌恶系数 <span class="math-inline">A = 3</span>，求其最优风险资产占比 <span class="math-inline">y<sup>*</sup></span>、最终三类资产配置比例，并解释 <span class="math-inline">1 - y<sup>*</sup> &lt; 0</span> 的经济含义。</li>
+<li>计算由 <span class="math-inline" data-latex="A">A</span> 和 <span class="math-inline" data-latex="B">B</span> 构成的<strong>最小方差组合（MVP）</strong>的权重与最小标准差。</li>
+<li>计算<strong>最优风险资产组合（切点组合 <span class="math-inline" data-latex="P^*">P<sup>*</sup></span>）</strong>的权重、期望收益率、标准差与夏普比率。</li>
+<li>若某激进型投资者的风险厌恶系数 <span class="math-inline" data-latex="A = 3">A = 3</span>，求其最优风险资产占比 <span class="math-inline" data-latex="y^*">y<sup>*</sup></span>、最终三类资产配置比例，并解释 <span class="math-inline" data-latex="1 - y^* &lt; 0">1 - y<sup>*</sup> &lt; 0</span> 的经济含义。</li>
 </ol></div>
   <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
   <div class="qa-answer"><p><strong>标准解答（Python 验算无误，特别注意负协方差符号！）</strong>：</p>
-<p><strong>前期准备</strong>：<span class="math-inline">σ<sub>A</sub><sup>2</sup> = 0.0400</span>，<span class="math-inline">σ<sub>B</sub><sup>2</sup> = 0.0900</span>， <span class="math-inline">Cov(r<sub>A</sub>, r<sub>B</sub>) = ρ<sub>AB</sub>σ<sub>A</sub>σ<sub>B</sub> = (-0.2) × 0.20 × 0.30 = \mathbf{-0.0120}</span></p>
-<p><strong>（1）最小方差组合 MVP（4 分）</strong> <span class="math-inline">w<sub>A</sub>(\min) = (0.0900 - (-0.0120)) ÷ (0.0400 + 0.0900 - 2 × (-0.0120)) = (0.1020) ÷ (0.1540) ≈ \mathbf{0.6623} \ (66.23%)</span> <span class="math-inline">w<sub>B</sub>(\min) = 1 - 0.6623 = \mathbf{0.3377} \ (33.77%)</span></p>
+<p><strong>前期准备</strong>：<span class="math-inline" data-latex="\sigma_A^2 = 0.0400">σ<sub>A</sub><sup>2</sup> = 0.0400</span>，<span class="math-inline" data-latex="\sigma_B^2 = 0.0900">σ<sub>B</sub><sup>2</sup> = 0.0900</span>， <span class="math-inline" data-latex="\text{Cov}(r_A, r_B) = \rho_{AB}\sigma_A\sigma_B = (-0.2) \times 0.20 \times 0.30 = \mathbf{-0.0120}">Cov(r<sub>A</sub>, r<sub>B</sub>) = ρ<sub>AB</sub>σ<sub>A</sub>σ<sub>B</sub> = (-0.2) × 0.20 × 0.30 = \mathbf{-0.0120}</span></p>
+<p><strong>（1）最小方差组合 MVP（4 分）</strong> <span class="math-inline" data-latex="w_A(\min) = \frac{0.0900 - (-0.0120)}{0.0400 + 0.0900 - 2 \times (-0.0120)} = \frac{0.1020}{0.1540} \approx \mathbf{0.6623} \ (66.23\%)">w<sub>A</sub>(\min) = (0.0900 - (-0.0120)) ÷ (0.0400 + 0.0900 - 2 × (-0.0120)) = (0.1020) ÷ (0.1540) ≈ \mathbf{0.6623} \ (66.23%)</span> <span class="math-inline" data-latex="w_B(\min) = 1 - 0.6623 = \mathbf{0.3377} \ (33.77\%)">w<sub>B</sub>(\min) = 1 - 0.6623 = \mathbf{0.3377} \ (33.77%)</span></p>
 <ul>
-<li>最小方差与标准差：<br><span class="math-inline">σ<sub>\min</sub><sup>2</sup> = 0.6623<sup>2</sup> × 0.04 + 0.3377<sup>2</sup> × 0.09 + 2 × 0.6623 × 0.3377 × (-0.0120) ≈ 0.022442</span><br><span class="math-inline">σ<sub>\min</sub> = \sqrt{0.022442} ≈ \mathbf{14.98%}</span><br>（注：由于负相关，MVP 标准差 <span class="math-inline">14.98%</span> 远低于单只股票最低标准差 <span class="math-inline">20%</span>！）</li>
+<li>最小方差与标准差：<br><span class="math-inline" data-latex="\sigma_{\min}^2 = 0.6623^2 \times 0.04 + 0.3377^2 \times 0.09 + 2 \times 0.6623 \times 0.3377 \times (-0.0120) \approx 0.022442">σ<sub>\min</sub><sup>2</sup> = 0.6623<sup>2</sup> × 0.04 + 0.3377<sup>2</sup> × 0.09 + 2 × 0.6623 × 0.3377 × (-0.0120) ≈ 0.022442</span><br><span class="math-inline" data-latex="\sigma_{\min} = \sqrt{0.022442} \approx \mathbf{14.98\%}">σ<sub>\min</sub> = \sqrt{0.022442} ≈ \mathbf{14.98%}</span><br>（注：由于负相关，MVP 标准差 <span class="math-inline" data-latex="14.98\%">14.98%</span> 远低于单只股票最低标准差 <span class="math-inline" data-latex="20\%">20%</span>！）</li>
 </ul>
-<p><strong>（2）最优风险资产组合 <span class="math-inline">P<sup>*</sup></span>（5 分）</strong> 超额收益：<span class="math-inline">E(R<sub>A</sub>) = 10% - 4% = 0.06</span>，<span class="math-inline">E(R<sub>B</sub>) = 16% - 4% = 0.12</span>。</p>
+<p><strong>（2）最优风险资产组合 <span class="math-inline" data-latex="P^*">P<sup>*</sup></span>（5 分）</strong> 超额收益：<span class="math-inline" data-latex="E(R_A) = 10\% - 4\% = 0.06">E(R<sub>A</sub>) = 10% - 4% = 0.06</span>，<span class="math-inline" data-latex="E(R_B) = 16\% - 4\% = 0.12">E(R<sub>B</sub>) = 16% - 4% = 0.12</span>。</p>
 <ul>
-<li><span class="math-inline">A</span> 的分子：<span class="math-inline">N<sub>A</sub> = 0.06 × 0.0900 - 0.12 × (-0.0120) = 0.0054 + 0.00144 = 0.00684</span></li>
-<li><span class="math-inline">B</span> 的分子：<span class="math-inline">N<sub>B</sub> = 0.12 × 0.0400 - 0.06 × (-0.0120) = 0.0048 + 0.00072 = 0.00552</span></li>
-<li>分母：<span class="math-inline">N<sub>A</sub> + N<sub>B</sub> = 0.00684 + 0.00552 = 0.01236</span></li>
-<li>权重：<br><span class="math-inline">w<sub>A</sub><sup>*</sup> = (0.00684) ÷ (0.01236) ≈ \mathbf{0.5534} \ (55.34%), \qquad w<sub>B</sub><sup>*</sup> = 1 - 0.5534 = \mathbf{0.4466} \ (44.66%)</span></li>
-<li>期望收益率：<span class="math-inline">E(r<sub>P<sup>*</sup></sub>) = 0.5534 × 10% + 0.4466 × 16% ≈ \mathbf{12.68%}</span></li>
-<li>方差与标准差：<br><span class="math-inline">σ<sub>P<sup>*</sup></sub><sup>2</sup> = 0.5534<sup>2</sup> × 0.04 + 0.4466<sup>2</sup> × 0.09 + 2 × 0.5534 × 0.4466 × (-0.0120) ≈ \mathbf{0.024269}</span><br><span class="math-inline">σ<sub>P<sup>*</sup></sub> = \sqrt{0.024269} ≈ \mathbf{15.58%}</span></li>
-<li>夏普比率：<span class="math-inline">S<sub>P<sup>*</sup></sub> = (0.126796 - 0.04) ÷ (0.155786) ≈ \mathbf{0.5572}</span></li>
+<li><span class="math-inline" data-latex="A">A</span> 的分子：<span class="math-inline" data-latex="N_A = 0.06 \times 0.0900 - 0.12 \times (-0.0120) = 0.0054 + 0.00144 = 0.00684">N<sub>A</sub> = 0.06 × 0.0900 - 0.12 × (-0.0120) = 0.0054 + 0.00144 = 0.00684</span></li>
+<li><span class="math-inline" data-latex="B">B</span> 的分子：<span class="math-inline" data-latex="N_B = 0.12 \times 0.0400 - 0.06 \times (-0.0120) = 0.0048 + 0.00072 = 0.00552">N<sub>B</sub> = 0.12 × 0.0400 - 0.06 × (-0.0120) = 0.0048 + 0.00072 = 0.00552</span></li>
+<li>分母：<span class="math-inline" data-latex="N_A + N_B = 0.00684 + 0.00552 = 0.01236">N<sub>A</sub> + N<sub>B</sub> = 0.00684 + 0.00552 = 0.01236</span></li>
+<li>权重：<br><span class="math-inline" data-latex="w_A^* = \frac{0.00684}{0.01236} \approx \mathbf{0.5534} \ (55.34\%), \qquad w_B^* = 1 - 0.5534 = \mathbf{0.4466} \ (44.66\%)">w<sub>A</sub><sup>*</sup> = (0.00684) ÷ (0.01236) ≈ \mathbf{0.5534} \ (55.34%), \qquad w<sub>B</sub><sup>*</sup> = 1 - 0.5534 = \mathbf{0.4466} \ (44.66%)</span></li>
+<li>期望收益率：<span class="math-inline" data-latex="E(r_{P^*}) = 0.5534 \times 10\% + 0.4466 \times 16\% \approx \mathbf{12.68\%}">E(r<sub>P<sup>*</sup></sub>) = 0.5534 × 10% + 0.4466 × 16% ≈ \mathbf{12.68%}</span></li>
+<li>方差与标准差：<br><span class="math-inline" data-latex="\sigma_{P^*}^2 = 0.5534^2 \times 0.04 + 0.4466^2 \times 0.09 + 2 \times 0.5534 \times 0.4466 \times (-0.0120) \approx \mathbf{0.024269}">σ<sub>P<sup>*</sup></sub><sup>2</sup> = 0.5534<sup>2</sup> × 0.04 + 0.4466<sup>2</sup> × 0.09 + 2 × 0.5534 × 0.4466 × (-0.0120) ≈ \mathbf{0.024269}</span><br><span class="math-inline" data-latex="\sigma_{P^*} = \sqrt{0.024269} \approx \mathbf{15.58\%}">σ<sub>P<sup>*</sup></sub> = \sqrt{0.024269} ≈ \mathbf{15.58%}</span></li>
+<li>夏普比率：<span class="math-inline" data-latex="S_{P^*} = \frac{0.126796 - 0.04}{0.155786} \approx \mathbf{0.5572}">S<sub>P<sup>*</sup></sub> = (0.126796 - 0.04) ÷ (0.155786) ≈ \mathbf{0.5572}</span></li>
 </ul>
-<p><strong>（3）激进型投资者（<span class="math-inline">A = 3</span>）的杠杆配置与经济含义（5 分）</strong></p>
+<p><strong>（3）激进型投资者（<span class="math-inline" data-latex="A = 3">A = 3</span>）的杠杆配置与经济含义（5 分）</strong></p>
 <ul>
-<li>最优风险资产占比：<br><span class="math-inline">y<sup>*</sup> = (0.126796 - 0.04) ÷ (3 × 0.024269) ≈ \mathbf{1.1921} \ (119.21%)</span></li>
+<li>最优风险资产占比：<br><span class="math-inline" data-latex="y^* = \frac{0.126796 - 0.04}{3 \times 0.024269} \approx \mathbf{1.1921} \ (119.21\%)">y<sup>*</sup> = (0.126796 - 0.04) ÷ (3 × 0.024269) ≈ \mathbf{1.1921} \ (119.21%)</span></li>
 <li>最终三类资产配置比例：</li>
 <ul>
-<li><strong>无风险资产</strong>：<span class="math-inline">1 - y<sup>*</sup> = 1 - 119.21% = \mathbf{-19.21%}</span></li>
-<li><strong>股票 <span class="math-inline">A</span></strong>：<span class="math-inline">y<sup>*</sup> · w<sub>A</sub><sup>*</sup> = 119.21% × 55.34% = \mathbf{65.97%}</span></li>
-<li><strong>股票 <span class="math-inline">B</span></strong>：<span class="math-inline">y<sup>*</sup> · w<sub>B</sub><sup>*</sup> = 119.21% × 44.66% = \mathbf{53.24%}</span></li>
-<li>（完整组合绩效：<span class="math-inline">E(r<sub>C<sup>*</sup></sub>) = 4% + 1.1921 × (12.6796% - 4%) ≈ \mathbf{14.35%}</span>，<span class="math-inline">σ<sub>C<sup>*</sup></sub> = 1.1921 × 15.5786% ≈ \mathbf{18.57%}</span>）</li>
+<li><strong>无风险资产</strong>：<span class="math-inline" data-latex="1 - y^* = 1 - 119.21\% = \mathbf{-19.21\%}">1 - y<sup>*</sup> = 1 - 119.21% = \mathbf{-19.21%}</span></li>
+<li><strong>股票 <span class="math-inline" data-latex="A">A</span></strong>：<span class="math-inline" data-latex="y^* \cdot w_A^* = 119.21\% \times 55.34\% = \mathbf{65.97\%}">y<sup>*</sup> · w<sub>A</sub><sup>*</sup> = 119.21% × 55.34% = \mathbf{65.97%}</span></li>
+<li><strong>股票 <span class="math-inline" data-latex="B">B</span></strong>：<span class="math-inline" data-latex="y^* \cdot w_B^* = 119.21\% \times 44.66\% = \mathbf{53.24\%}">y<sup>*</sup> · w<sub>B</sub><sup>*</sup> = 119.21% × 44.66% = \mathbf{53.24%}</span></li>
+<li>（完整组合绩效：<span class="math-inline" data-latex="E(r_{C^*}) = 4\% + 1.1921 \times (12.6796\% - 4\%) \approx \mathbf{14.35\%}">E(r<sub>C<sup>*</sup></sub>) = 4% + 1.1921 × (12.6796% - 4%) ≈ \mathbf{14.35%}</span>，<span class="math-inline" data-latex="\sigma_{C^*} = 1.1921 \times 15.5786\% \approx \mathbf{18.57\%}">σ<sub>C<sup>*</sup></sub> = 1.1921 × 15.5786% ≈ \mathbf{18.57%}</span>）</li>
 </ul>
-<li><strong><span class="math-inline">1 - y<sup>*</sup> = -19.21% &lt; 0</span> 的经济含义</strong>：表示该投资者风险承受能力较高，在投入全部自有资金（<span class="math-inline">100%</span>）后，还<strong>以 <span class="math-inline">4%</span> 的无风险利率借入相当于自有资金 <span class="math-inline">19.21%</span> 的资金（加杠杆）</strong>，将总计 <span class="math-inline">119.21%</span> 的资金按 <span class="math-inline">P<sup>*</sup></span> 的比例分别买入股票 <span class="math-inline">A</span>（<span class="math-inline">65.97%</span>）与股票 <span class="math-inline">B</span>（<span class="math-inline">53.24%</span>）。</li>
+<li><strong><span class="math-inline" data-latex="1 - y^* = -19.21\% &lt; 0">1 - y<sup>*</sup> = -19.21% &lt; 0</span> 的经济含义</strong>：表示该投资者风险承受能力较高，在投入全部自有资金（<span class="math-inline" data-latex="100\%">100%</span>）后，还<strong>以 <span class="math-inline" data-latex="4\%">4%</span> 的无风险利率借入相当于自有资金 <span class="math-inline" data-latex="19.21\%">19.21%</span> 的资金（加杠杆）</strong>，将总计 <span class="math-inline" data-latex="119.21\%">119.21%</span> 的资金按 <span class="math-inline" data-latex="P^*">P<sup>*</sup></span> 的比例分别买入股票 <span class="math-inline" data-latex="A">A</span>（<span class="math-inline" data-latex="65.97\%">65.97%</span>）与股票 <span class="math-inline" data-latex="B">B</span>（<span class="math-inline" data-latex="53.24\%">53.24%</span>）。</li>
 </ul></div>
 </article>
 </section>
@@ -493,6 +494,7 @@
     </div>
   </footer>
 
+  <script src="../vendor/katex/katex.min.js"></script>
   <script src="../vendor/mermaid.min.js"></script>
   <script src="../unit.js"></script>
 </body>

@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>第11章 有效市场假说与行为金融（Market Efficiency and Behavioral Finance）</title>
+  <link rel="stylesheet" href="../vendor/katex/katex.min.css">
   <link rel="stylesheet" href="../unit.css">
 </head>
 <body data-unit-id="11">
@@ -122,7 +123,7 @@
 <li><strong>已有信息已完全反映</strong>：任何可用于预测未来表现的已知信息，都已经即刻反映在当前股价之中；</li>
 <li><strong>股价只对“新信息”作出反应</strong>：给定已有信息后，股价变动仅由新到达的信息驱动；</li>
 <li><strong>新信息必然不可预测</strong>：如果新信息是可预测的，它就属于“今天已知信息”并早已被计入价格；</li>
-<li><strong>结论</strong>：新信息随机到达 <span class="math-inline">⇒</span> 股价变动不可预测 <span class="math-inline">⇒</span> 股价呈现 <strong>随机漫步</strong>。因此，<strong>股价的随机性正是市场有效性的最好佐证</strong>。</li>
+<li><strong>结论</strong>：新信息随机到达 <span class="math-inline" data-latex="\Rightarrow">⇒</span> 股价变动不可预测 <span class="math-inline" data-latex="\Rightarrow">⇒</span> 股价呈现 <strong>随机漫步</strong>。因此，<strong>股价的随机性正是市场有效性的最好佐证</strong>。</li>
 </ol>
 <li><strong>有效市场假说（EMH）核心定义</strong>：证券价格已经<strong>充分、迅速地反映了所有可得信息</strong>，证券价格代表其真实内在价值，投资者无法利用已有信息持续获得<strong>超额收益</strong>。</li>
 <li><strong>市场有效性的根本来源</strong>：<strong>投资者的竞争</strong>。正是大量财力雄厚、高薪且有野心的分析师投入时间和金钱搜集并分析信息，彼此激烈竞争，才迫使股价迅速反映所有信息，保证了市场的有效。</li>
@@ -198,8 +199,8 @@
 <div class="table-wrap"><table><thead><tr><th>形态类型</th><th>价格已充分反映的信息集</th><th>技术分析是否有效</th><th>基本面分析是否有效</th><th>内幕交易是否有效</th></tr></thead><tbody><tr><td><strong>弱式有效（Weak-Form EMH）</strong></td><td>仅<strong>历史交易信息</strong>（股价、成交量等）</td><td><strong>无效</strong></td><td><strong>可能有效</strong></td><td><strong>可能有效</strong></td></tr><tr><td><strong>半强式有效（Semistrong-Form EMH）</strong></td><td>全部<strong>公开可用信息</strong>（历史交易 + 财报、公告、宏观新闻等）</td><td><strong>无效</strong></td><td><strong>无效</strong></td><td><strong>可能有效</strong></td></tr><tr><td><strong>强式有效（Strong-Form EMH）</strong></td><td>全部<strong>公开信息 + 内幕（非公开）信息</strong></td><td><strong>无效</strong></td><td><strong>无效</strong></td><td><strong>无效</strong></td></tr></tbody></table></div>
 <div class="callout warn"><p><strong>易错避坑（高频陷阱！）</strong>：注意区分<strong>信息集包含关系</strong>与<strong>市场有效假说的逻辑包含关系</strong>！</p>
 <ul>
-<li><strong>信息集范围</strong>：历史交易信息（第 Ⅲ 类）<span class="math-inline">\subset</span> 全部公开信息（第 Ⅱ 类）<span class="math-inline">\subset</span> 全部信息（第 Ⅰ 类）。</li>
-<li><strong>假说成立的逻辑包含关系</strong>：<strong>强式有效 <span class="math-inline">\subset</span> 半强式有效 <span class="math-inline">\subset</span> 弱式有效</strong>。即<strong>强式有效要求最苛刻</strong>：若市场是强式有效的，则必然是半强式有效和弱式有效的；反之，若市场是弱式有效的，<strong>不一定</strong>是半强式或强式有效的！</li>
+<li><strong>信息集范围</strong>：历史交易信息（第 Ⅲ 类）<span class="math-inline" data-latex="\subset">\subset</span> 全部公开信息（第 Ⅱ 类）<span class="math-inline" data-latex="\subset">\subset</span> 全部信息（第 Ⅰ 类）。</li>
+<li><strong>假说成立的逻辑包含关系</strong>：<strong>强式有效 <span class="math-inline" data-latex="\subset">\subset</span> 半强式有效 <span class="math-inline" data-latex="\subset">\subset</span> 弱式有效</strong>。即<strong>强式有效要求最苛刻</strong>：若市场是强式有效的，则必然是半强式有效和弱式有效的；反之，若市场是弱式有效的，<strong>不一定</strong>是半强式或强式有效的！</li>
 </ul></div>
 <h4>3. 课件课堂思考题精解</h4>
 <ol>
@@ -265,11 +266,11 @@
 <ol>
 <li><strong>用“价值函数（Value Function）”替代传统“效用函数（Utility Function）”</strong>：</li>
 <ul>
-<li>传统效用函数以<strong>最终财富水平 <span class="math-inline">W</span></strong> 为自变量，全程凹形（边际效用递减，处处风险厌恶）。</li>
+<li>传统效用函数以<strong>最终财富水平 <span class="math-inline" data-latex="W">W</span></strong> 为自变量，全程凹形（边际效用递减，处处风险厌恶）。</li>
 <li>前景理论的价值函数以<strong>参考点（Reference Point，如买入成本价）</strong>为中心，关注的是<strong>相对收益与损失</strong>：</li>
 <ul>
-<li><strong>收益区（参考点右侧）</strong>：曲线呈<strong>凹形（Concave）</strong> <span class="math-inline">⇒</span> 投资者表现为<strong>风险厌恶（见好就收）</strong>；</li>
-<li><strong>损失区（参考点左侧）</strong>：曲线呈<strong>凸形（Convex）</strong> <span class="math-inline">⇒</span> 投资者表现为<strong>风险偏好（亏了想搏一把回本）</strong>；</li>
+<li><strong>收益区（参考点右侧）</strong>：曲线呈<strong>凹形（Concave）</strong> <span class="math-inline" data-latex="\Rightarrow">⇒</span> 投资者表现为<strong>风险厌恶（见好就收）</strong>；</li>
+<li><strong>损失区（参考点左侧）</strong>：曲线呈<strong>凸形（Convex）</strong> <span class="math-inline" data-latex="\Rightarrow">⇒</span> 投资者表现为<strong>风险偏好（亏了想搏一把回本）</strong>；</li>
 <li><strong>损失厌恶（Loss Aversion）</strong>：在参考点附近，<strong>损失区的斜率远陡于收益区</strong>，即损失一单位带来的痛苦远大于获得同等收益带来的快乐，整体呈不对称的 <strong>S 型曲线</strong>。</li>
 </ul>
 </ul>
@@ -280,8 +281,8 @@
 </ul>
 <li><strong>阿莱悖论（Allais Paradox）——违背期望效用理论的经典实证</strong>：</li>
 <ul>
-<li><strong>实验 1</strong>：A（25% 概率赢 $3,000，期望值 <span class="math-inline">$750</span>） vs B（20% 概率赢 $4,000，期望值 <span class="math-inline">$800</span>） <span class="math-inline">⇒</span> 多数人选 <strong>B</strong>。</li>
-<li><strong>实验 2</strong>：C（100% 概率赢 $3,000，期望值 <span class="math-inline">$3,000</span>） vs D（80% 概率赢 $4,000，期望值 <span class="math-inline">$3,200</span>） <span class="math-inline">⇒</span> 多数人选 <strong>C</strong>。</li>
+<li><strong>实验 1</strong>：A（25% 概率赢 $3,000，期望值 <span class="math-inline" data-latex="\$750">$750</span>） vs B（20% 概率赢 $4,000，期望值 <span class="math-inline" data-latex="\$800">$800</span>） <span class="math-inline" data-latex="\Rightarrow">⇒</span> 多数人选 <strong>B</strong>。</li>
+<li><strong>实验 2</strong>：C（100% 概率赢 $3,000，期望值 <span class="math-inline" data-latex="\$3,000">$3,000</span>） vs D（80% 概率赢 $4,000，期望值 <span class="math-inline" data-latex="\$3,200">$3,200</span>） <span class="math-inline" data-latex="\Rightarrow">⇒</span> 多数人选 <strong>C</strong>。</li>
 <li><strong>矛盾与解释</strong>：实验 2 只是将实验 1 中两个选项的获奖概率同时放大了 4 倍，按传统期望效用理论（独立性公理），选 B 者必选 D。但现实中人们却转向选 C，说明<strong>人在决策时对“结果确定（100%）”的现象过度重视</strong>（确定性效应），这正是权重函数扭曲概率的体现。</li>
 </ul>
 </ol>
@@ -376,10 +377,10 @@
 </ul>
 <li><strong>三种有效市场形态及与投资分析的关系（5 分）</strong>：</li>
 <ul>
-<li><strong>弱式有效</strong>：股价反映所有<strong>历史交易信息</strong>（价格、成交量等） <span class="math-inline">⇒</span> <strong>技术分析无效</strong>，基本面分析与内幕信息可能有效；</li>
-<li><strong>半强式有效</strong>：股价反映所有<strong>公开可用信息</strong>（历史交易 + 财报、公告、宏观政策等） <span class="math-inline">⇒</span> <strong>技术分析与基本面分析均无效</strong>，仅内幕信息可能有效；</li>
-<li><strong>强式有效</strong>：股价反映所有<strong>公开信息及非公开内幕信息</strong> <span class="math-inline">⇒</span> <strong>技术分析、基本面分析与内幕交易均无效</strong>；</li>
-<li><strong>包含关系</strong>：强式有效 <span class="math-inline">\subset</span> 半强式有效 <span class="math-inline">\subset</span> 弱式有效（强式成立必然推出半强式与弱式成立）。</li>
+<li><strong>弱式有效</strong>：股价反映所有<strong>历史交易信息</strong>（价格、成交量等） <span class="math-inline" data-latex="\Rightarrow">⇒</span> <strong>技术分析无效</strong>，基本面分析与内幕信息可能有效；</li>
+<li><strong>半强式有效</strong>：股价反映所有<strong>公开可用信息</strong>（历史交易 + 财报、公告、宏观政策等） <span class="math-inline" data-latex="\Rightarrow">⇒</span> <strong>技术分析与基本面分析均无效</strong>，仅内幕信息可能有效；</li>
+<li><strong>强式有效</strong>：股价反映所有<strong>公开信息及非公开内幕信息</strong> <span class="math-inline" data-latex="\Rightarrow">⇒</span> <strong>技术分析、基本面分析与内幕交易均无效</strong>；</li>
+<li><strong>包含关系</strong>：强式有效 <span class="math-inline" data-latex="\subset">\subset</span> 半强式有效 <span class="math-inline" data-latex="\subset">\subset</span> 弱式有效（强式成立必然推出半强式与弱式成立）。</li>
 </ul>
 </ol></div>
 </article>
@@ -434,6 +435,7 @@
     </div>
   </footer>
 
+  <script src="../vendor/katex/katex.min.js"></script>
   <script src="../vendor/mermaid.min.js"></script>
   <script src="../unit.js"></script>
 </body>

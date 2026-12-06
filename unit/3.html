@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>第3章 证券如何交易（How Securities Are Traded）</title>
+  <link rel="stylesheet" href="../vendor/katex/katex.min.css">
   <link rel="stylesheet" href="../unit.css">
 </head>
 <body data-unit-id="3">
@@ -85,7 +86,7 @@
   <div class="card-header">
     <h2>全章高频核心公式速查</h2>
   </div>
-  <div class="table-wrap"><table><thead><tr><th>考点模块</th><th>核心公式</th><th>关键变量与考场速记</th></tr></thead><tbody><tr><td><strong>IPO 市盈率定价</strong></td><td><span class="math-inline">P = EPS × 同类平均  P/E</span></td><td><strong>加权平均法</strong>分母为：原股本 <span class="math-inline">+ 新股 × (12 - 发行月份 + 1) ÷ (12)</span></td></tr><tr><td><strong>融资买入保证金比率</strong></td><td><span class="math-inline">保证金比率 = (Q · P - L) ÷ (Q · P)</span></td><td><span class="math-inline">Q</span> 为股数，<span class="math-inline">P</span> 为现价，<span class="math-inline">L</span> 为<strong>借入资金</strong>（含利息时用 <span class="math-inline">L(1+r)</span>）</td></tr><tr><td><strong>融资追保触发价</strong></td><td><span class="math-inline">P<sup>*</sup><sub>融资</sub> = (L) ÷ (Q(1 - m))</span></td><td><span class="math-inline">m</span> 为<strong>维持保证金比率</strong>；股价<strong>跌破</strong> <span class="math-inline">P<sup>*</sup></span> 触发催缴</td></tr><tr><td><strong>融券卖空保证金比率</strong></td><td><span class="math-inline">保证金比率 = (S<sub>0</sub> + M<sub>0</sub> - Q · P) ÷ (Q · P)</span></td><td><span class="math-inline">S<sub>0</sub></span> 为卖出所得，<span class="math-inline">M<sub>0</sub></span> 为初始保证金，<span class="math-inline">S<sub>0</sub> + M<sub>0</sub></span> 为抵押总资金</td></tr><tr><td><strong>融券追保触发价</strong></td><td><span class="math-inline">P<sup>*</sup><sub>融券</sub> = (S<sub>0</sub> + M<sub>0</sub>) ÷ (Q(1 + m))</span></td><td>股价<strong>涨破</strong> <span class="math-inline">P<sup>*</sup></span> 触发催缴；注意分母是 <span class="math-inline">(1+m)</span></td></tr><tr><td><strong>杠杆收益率（融资）</strong></td><td><span class="math-inline">r = (Q · P<sub>1</sub> + D - L(1 + r<sub>L</sub>) - E<sub>0</sub>) ÷ (E<sub>0</sub>)</span></td><td>分子为<strong>净收益</strong>（含股利 <span class="math-inline">D</span>、扣利息 <span class="math-inline">L · r<sub>L</sub></span>），分母为<strong>自有初始资金 <span class="math-inline">E<sub>0</sub></span></strong></td></tr><tr><td><strong>A股交易保本卖出价</strong></td><td><span class="math-inline">卖出净收入 ≥ 买入总支出</span></td><td><strong>佣金</strong>双向、<strong>过户费</strong>沪市双向、<strong>印花税</strong>仅<strong>卖方单边</strong>；结果向上取分</td></tr></tbody></table></div>
+  <div class="table-wrap"><table><thead><tr><th>考点模块</th><th>核心公式</th><th>关键变量与考场速记</th></tr></thead><tbody><tr><td><strong>IPO 市盈率定价</strong></td><td><span class="math-inline" data-latex="P = \text{EPS} \times \text{同类平均 } P/E">P = EPS × 同类平均  P/E</span></td><td><strong>加权平均法</strong>分母为：原股本 <span class="math-inline" data-latex="+ \text{新股} \times \frac{12 - \text{发行月份} + 1}{12}">+ 新股 × (12 - 发行月份 + 1) ÷ (12)</span></td></tr><tr><td><strong>融资买入保证金比率</strong></td><td><span class="math-inline" data-latex="\text{保证金比率} = \frac{Q \cdot P - L}{Q \cdot P}">保证金比率 = (Q · P - L) ÷ (Q · P)</span></td><td><span class="math-inline" data-latex="Q">Q</span> 为股数，<span class="math-inline" data-latex="P">P</span> 为现价，<span class="math-inline" data-latex="L">L</span> 为<strong>借入资金</strong>（含利息时用 <span class="math-inline" data-latex="L(1+r)">L(1+r)</span>）</td></tr><tr><td><strong>融资追保触发价</strong></td><td><span class="math-inline" data-latex="P^*_{\text{融资}} = \frac{L}{Q(1 - m)}">P<sup>*</sup><sub>融资</sub> = (L) ÷ (Q(1 - m))</span></td><td><span class="math-inline" data-latex="m">m</span> 为<strong>维持保证金比率</strong>；股价<strong>跌破</strong> <span class="math-inline" data-latex="P^*">P<sup>*</sup></span> 触发催缴</td></tr><tr><td><strong>融券卖空保证金比率</strong></td><td><span class="math-inline" data-latex="\text{保证金比率} = \frac{S_0 + M_0 - Q \cdot P}{Q \cdot P}">保证金比率 = (S<sub>0</sub> + M<sub>0</sub> - Q · P) ÷ (Q · P)</span></td><td><span class="math-inline" data-latex="S_0">S<sub>0</sub></span> 为卖出所得，<span class="math-inline" data-latex="M_0">M<sub>0</sub></span> 为初始保证金，<span class="math-inline" data-latex="S_0 + M_0">S<sub>0</sub> + M<sub>0</sub></span> 为抵押总资金</td></tr><tr><td><strong>融券追保触发价</strong></td><td><span class="math-inline" data-latex="P^*_{\text{融券}} = \frac{S_0 + M_0}{Q(1 + m)}">P<sup>*</sup><sub>融券</sub> = (S<sub>0</sub> + M<sub>0</sub>) ÷ (Q(1 + m))</span></td><td>股价<strong>涨破</strong> <span class="math-inline" data-latex="P^*">P<sup>*</sup></span> 触发催缴；注意分母是 <span class="math-inline" data-latex="(1+m)">(1+m)</span></td></tr><tr><td><strong>杠杆收益率（融资）</strong></td><td><span class="math-inline" data-latex="r = \frac{Q \cdot P_1 + D - L(1 + r_L) - E_0}{E_0}">r = (Q · P<sub>1</sub> + D - L(1 + r<sub>L</sub>) - E<sub>0</sub>) ÷ (E<sub>0</sub>)</span></td><td>分子为<strong>净收益</strong>（含股利 <span class="math-inline" data-latex="D">D</span>、扣利息 <span class="math-inline" data-latex="L \cdot r_L">L · r<sub>L</sub></span>），分母为<strong>自有初始资金 <span class="math-inline" data-latex="E_0">E<sub>0</sub></span></strong></td></tr><tr><td><strong>A股交易保本卖出价</strong></td><td><span class="math-inline" data-latex="\text{卖出净收入} \ge \text{买入总支出}">卖出净收入 ≥ 买入总支出</span></td><td><strong>佣金</strong>双向、<strong>过户费</strong>沪市双向、<strong>印花税</strong>仅<strong>卖方单边</strong>；结果向上取分</td></tr></tbody></table></div>
 </article>
 </section>
 <section class="section" id="section-tab2">
@@ -177,14 +178,14 @@
 </ul>
 <h4>4. IPO 定价方式与计算例题</h4>
 <ul>
-<li><strong>方式一：议价（Negotiated）</strong>——发行人与投行协商定价，常用<strong>市盈率法（P/E）</strong>和<strong>市净率法（P/B）</strong>（要求公司业绩稳定）：<br><span class="math-inline">发行参考价 = 每股税后利润（EPS） × 同类上市公司平均市盈率</span></li>
+<li><strong>方式一：议价（Negotiated）</strong>——发行人与投行协商定价，常用<strong>市盈率法（P/E）</strong>和<strong>市净率法（P/B）</strong>（要求公司业绩稳定）：<br><span class="math-inline" data-latex="\text{发行参考价} = \text{每股税后利润（EPS）} \times \text{同类上市公司平均市盈率}">发行参考价 = 每股税后利润（EPS） × 同类上市公司平均市盈率</span></li>
 <ul>
-<li><strong>全面摊薄法</strong>：<span class="math-inline">EPS = (全年预测税后利润) ÷ (发行后总股本)</span></li>
-<li><strong>加权平均法（更合理）</strong>：<span class="math-inline">EPS = (全年预测税后利润) ÷ (发行前总股本 + 新发行股本 × \frac{12 - 发行月份 + 1){12}}</span></li>
+<li><strong>全面摊薄法</strong>：<span class="math-inline" data-latex="\text{EPS} = \frac{\text{全年预测税后利润}}{\text{发行后总股本}}">EPS = (全年预测税后利润) ÷ (发行后总股本)</span></li>
+<li><strong>加权平均法（更合理）</strong>：<span class="math-inline" data-latex="\text{EPS} = \frac{\text{全年预测税后利润}}{\text{发行前总股本} + \text{新发行股本} \times \frac{12 - \text{发行月份} + 1}{12}}">EPS = (全年预测税后利润) ÷ (发行前总股本 + 新发行股本 × \frac{12 - 发行月份 + 1){12}}</span></li>
 <li><strong>课件例题</strong>：某公司 2026 年 8 月发行新股 4,000 万股，原有股本 1 亿股，2026 年预测税后利润 5,000 万元，按 20 倍市盈率定价：</li>
 <ul>
-<li>全面摊薄法：<span class="math-inline">EPS = (5000) ÷ (10000+4000) ≈ 0.3571</span>（课件取 0.36）元，发行价 <span class="math-inline">= 0.36 × 20 = 7.20</span> 元（精确值 7.14 元）。</li>
-<li>加权平均法：<span class="math-inline">EPS = (5000) ÷ (10000 + 4000 × \frac{12-8+1){12}} = (5000) ÷ (11666.67) = 0.4286</span> 元，发行价 <span class="math-inline">= 0.4286 × 20 = 8.57</span> 元。</li>
+<li>全面摊薄法：<span class="math-inline" data-latex="\text{EPS} = \frac{5000}{10000+4000} \approx 0.3571">EPS = (5000) ÷ (10000+4000) ≈ 0.3571</span>（课件取 0.36）元，发行价 <span class="math-inline" data-latex="= 0.36 \times 20 = 7.20">= 0.36 × 20 = 7.20</span> 元（精确值 7.14 元）。</li>
+<li>加权平均法：<span class="math-inline" data-latex="\text{EPS} = \frac{5000}{10000 + 4000 \times \frac{12-8+1}{12}} = \frac{5000}{11666.67} = 0.4286">EPS = (5000) ÷ (10000 + 4000 × \frac{12-8+1){12}} = (5000) ÷ (11666.67) = 0.4286</span> 元，发行价 <span class="math-inline" data-latex="= 0.4286 \times 20 = 8.57">= 0.4286 × 20 = 8.57</span> 元。</li>
 </ul>
 </ul>
 <li><strong>方式二：竞价（Competitive Bid）</strong>——按报价从高到低配售至售完：</li>
@@ -246,16 +247,16 @@
 </ul>
 <h4>2. 四类核心委托指令（必考选择与简答！）</h4>
 <div class="callout term"><p><strong>术语对照</strong>：<em>Market Order</em>（市价指令）；<em>Limit Order</em>（限价指令）；<em>Stop-loss / Stop-buy Order</em>（止损卖出/止损买入指令）；<em>Stop-limit Order</em>（止损限价指令）。</p></div>
-<div class="table-wrap"><table><thead><tr><th>委托类型</th><th>含义与触发条件</th><th>优点</th><th>缺点</th><th>典型适用场景</th></tr></thead><tbody><tr><td><strong>市价指令</strong></td><td>不指定具体价格，按当时市场最优价立即成交（我国受涨跌停限制）</td><td><strong>成交迅速、把握性大</strong>（优先于限价单）</td><td>价格波动大时易<strong>高买低卖</strong>，成交价不确定</td><td>急于建仓或<strong>跌势中急于脱手离场</strong></td></tr><tr><td><strong>限价指令</strong></td><td>买入限定<strong>最高价</strong>（<span class="math-inline">≤</span>现价）；卖出限定<strong>最低价</strong>（<span class="math-inline">≥</span>现价）</td><td>锁定理想成交价，可低买高卖</td><td>若限价偏离市价，可能<strong>无法成交</strong>错失良机</td><td>不急于成交、希望控制成本或锁定目标卖价</td></tr><tr><td><strong>止损指令</strong></td><td>股价触及预设止损价时，<strong>自动转为市价指令</strong>执行</td><td><strong>保障既得利润、防止更大亏损</strong></td><td>① 价位设太近易被“洗出”增加成本；② 暴跌/暴涨时实际成交价可能<strong>大幅偏离止损价</strong></td><td>① <strong>止损卖出</strong>（多头防暴跌锁利）；② <strong>止损买入</strong>（空头防暴涨平仓止损）</td></tr><tr><td><strong>止损限价指令</strong></td><td>止损与限价结合：先设<strong>止损触发价</strong>，触发后转为<strong>限价指令</strong>而非市价单</td><td>既控制风险又<strong>防止极端滑点（价差损失）</strong></td><td>极端行情下若跳过限价区间，存在<strong>无法成交</strong>的风险</td><td>既想触发止损，又拒绝接受极端不利成交价</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>委托类型</th><th>含义与触发条件</th><th>优点</th><th>缺点</th><th>典型适用场景</th></tr></thead><tbody><tr><td><strong>市价指令</strong></td><td>不指定具体价格，按当时市场最优价立即成交（我国受涨跌停限制）</td><td><strong>成交迅速、把握性大</strong>（优先于限价单）</td><td>价格波动大时易<strong>高买低卖</strong>，成交价不确定</td><td>急于建仓或<strong>跌势中急于脱手离场</strong></td></tr><tr><td><strong>限价指令</strong></td><td>买入限定<strong>最高价</strong>（<span class="math-inline" data-latex="\le">≤</span>现价）；卖出限定<strong>最低价</strong>（<span class="math-inline" data-latex="\ge">≥</span>现价）</td><td>锁定理想成交价，可低买高卖</td><td>若限价偏离市价，可能<strong>无法成交</strong>错失良机</td><td>不急于成交、希望控制成本或锁定目标卖价</td></tr><tr><td><strong>止损指令</strong></td><td>股价触及预设止损价时，<strong>自动转为市价指令</strong>执行</td><td><strong>保障既得利润、防止更大亏损</strong></td><td>① 价位设太近易被“洗出”增加成本；② 暴跌/暴涨时实际成交价可能<strong>大幅偏离止损价</strong></td><td>① <strong>止损卖出</strong>（多头防暴跌锁利）；② <strong>止损买入</strong>（空头防暴涨平仓止损）</td></tr><tr><td><strong>止损限价指令</strong></td><td>止损与限价结合：先设<strong>止损触发价</strong>，触发后转为<strong>限价指令</strong>而非市价单</td><td>既控制风险又<strong>防止极端滑点（价差损失）</strong></td><td>极端行情下若跳过限价区间，存在<strong>无法成交</strong>的风险</td><td>既想触发止损，又拒绝接受极端不利成交价</td></tr></tbody></table></div>
 <ul>
 <li><strong>限价指令 vs 止损指令 2×2 终极区分矩阵（极易混淆！）</strong>：</li>
 </ul>
-<div class="table-wrap"><table><thead><tr><th>买卖方向</th><th>设定价格 <strong>低于</strong> 当前市价（<span class="math-inline">P<sub>设</sub> &lt; P<sub>现</sub></span>）</th><th>设定价格 <strong>高于</strong> 当前市价（<span class="math-inline">P<sub>设</sub> &gt; P<sub>现</sub></span>）</th></tr></thead><tbody><tr><td><strong>买入（Buy）</strong></td><td><strong>限价买入（Limit-Buy）</strong>：等跌到低价再逢低吸纳</td><td><strong>止损买入（Stop-Buy）</strong>：防股价上涨（常用于<strong>卖空者锁定利润或止损平仓</strong>）</td></tr><tr><td><strong>卖出（Sell）</strong></td><td><strong>止损卖出（Stop-Loss）</strong>：防股价下跌（常用于<strong>持股者保住既得利润或止损</strong>）</td><td><strong>限价卖出（Limit-Sell）</strong>：等涨到高价再逢高套现</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>买卖方向</th><th>设定价格 <strong>低于</strong> 当前市价（<span class="math-inline" data-latex="P_{\text{设}} &lt; P_{\text{现}}">P<sub>设</sub> &lt; P<sub>现</sub></span>）</th><th>设定价格 <strong>高于</strong> 当前市价（<span class="math-inline" data-latex="P_{\text{设}} &gt; P_{\text{现}}">P<sub>设</sub> &gt; P<sub>现</sub></span>）</th></tr></thead><tbody><tr><td><strong>买入（Buy）</strong></td><td><strong>限价买入（Limit-Buy）</strong>：等跌到低价再逢低吸纳</td><td><strong>止损买入（Stop-Buy）</strong>：防股价上涨（常用于<strong>卖空者锁定利润或止损平仓</strong>）</td></tr><tr><td><strong>卖出（Sell）</strong></td><td><strong>止损卖出（Stop-Loss）</strong>：防股价下跌（常用于<strong>持股者保住既得利润或止损</strong>）</td><td><strong>限价卖出（Limit-Sell）</strong>：等涨到高价再逢高套现</td></tr></tbody></table></div>
 <p><em>课件经典情景示例</em>：</p>
 <ul>
 <li><strong>止损买入</strong>：30 元卖空，现价跌至 20 元（浮盈 10 元），担心反弹可下达“22 元止损买入”，若反弹至 22 元自动市价买回平仓，仍保住约 8 元利润；若继续下跌则赚更多。</li>
 <li><strong>止损卖出</strong>：20 元买入，现价涨至 30 元（浮盈 10 元），可下达“28 元止损卖出”，若跌至 28 元自动市价卖出，锁定约 8 元利润；若继续上涨则继续享受收益。</li>
-<li><strong>止损限价</strong>：指令“买入，22 元止损—24 元限价”，股价涨至 22 元时触发指令，但仅在成交价 <strong><span class="math-inline">≤ 24</span> 元</strong> 时才执行。</li>
+<li><strong>止损限价</strong>：指令“买入，22 元止损—24 元限价”，股价涨至 22 元时触发指令，但仅在成交价 <strong><span class="math-inline" data-latex="\le 24">≤ 24</span> 元</strong> 时才执行。</li>
 </ul>
 </article>
 <article class="card kp-card" data-stars="5">
@@ -295,25 +296,25 @@
 </ul>
 </ul>
 <p><em>课件撮合例题拆解</em>：昨收 10.13 元，各价位买卖申报统计如下：</p>
-<div class="table-wrap"><table><thead><tr><th>申报价（元）</th><th>买盘（手）</th><th>累计买盘（由高到低）</th><th>卖盘（手）</th><th>累计卖盘（由低到高）</th><th>最大可成交量 <span class="math-inline">\min(累买,累卖)</span></th></tr></thead><tbody><tr><td>10.30</td><td>150</td><td>150</td><td>300</td><td>1100</td><td>150</td></tr><tr><td><strong>10.20</strong></td><td><strong>150</strong></td><td><strong>300</strong></td><td><strong>500</strong></td><td><strong>800</strong></td><td><strong>300（最大）</strong></td></tr><tr><td><strong>10.10</strong></td><td><strong>200</strong></td><td><strong>500</strong></td><td><strong>200</strong></td><td><strong>300</strong></td><td><strong>300（最大）</strong></td></tr><tr><td>10.00</td><td>300</td><td>800</td><td>100</td><td>100</td><td>100</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>申报价（元）</th><th>买盘（手）</th><th>累计买盘（由高到低）</th><th>卖盘（手）</th><th>累计卖盘（由低到高）</th><th>最大可成交量 <span class="math-inline" data-latex="\min(\text{累买},\text{累卖})">\min(累买,累卖)</span></th></tr></thead><tbody><tr><td>10.30</td><td>150</td><td>150</td><td>300</td><td>1100</td><td>150</td></tr><tr><td><strong>10.20</strong></td><td><strong>150</strong></td><td><strong>300</strong></td><td><strong>500</strong></td><td><strong>800</strong></td><td><strong>300（最大）</strong></td></tr><tr><td><strong>10.10</strong></td><td><strong>200</strong></td><td><strong>500</strong></td><td><strong>200</strong></td><td><strong>300</strong></td><td><strong>300（最大）</strong></td></tr><tr><td>10.00</td><td>300</td><td>800</td><td>100</td><td>100</td><td>100</td></tr></tbody></table></div>
 <ul>
 <li><strong>判定</strong>：10.20 元和 10.10 元均可实现最大成交量 <strong>300 手</strong>，且均满足规则 2 与规则 3：</li>
 <ul>
-<li><strong>深交所</strong>：10.10 元距昨收 10.13 元最近 <span class="math-inline">⇒</span> 开盘价 <strong>10.10 元</strong>，成交 300 手。</li>
-<li><strong>上交所</strong>：10.10 元处未成交量 = <span class="math-inline">500 - 300 = 200</span> 手；10.20 元处未成交量 = <span class="math-inline">800 - 300 = 500</span> 手，10.10 元未成交量更小 <span class="math-inline">⇒</span> 开盘价 <strong>10.10 元</strong>，成交 300 手。（若昨收为 10.18 元，则深交所选 10.20 元，上交所仍选 10.10 元！）</li>
+<li><strong>深交所</strong>：10.10 元距昨收 10.13 元最近 <span class="math-inline" data-latex="\Rightarrow">⇒</span> 开盘价 <strong>10.10 元</strong>，成交 300 手。</li>
+<li><strong>上交所</strong>：10.10 元处未成交量 = <span class="math-inline" data-latex="500 - 300 = 200">500 - 300 = 200</span> 手；10.20 元处未成交量 = <span class="math-inline" data-latex="800 - 300 = 500">800 - 300 = 500</span> 手，10.10 元未成交量更小 <span class="math-inline" data-latex="\Rightarrow">⇒</span> 开盘价 <strong>10.10 元</strong>，成交 300 手。（若昨收为 10.18 元，则深交所选 10.20 元，上交所仍选 10.10 元！）</li>
 </ul>
 </ul>
 <h4>3. 连续竞价的三条成交规则</h4>
 <ol>
-<li>最高买价 <span class="math-inline">=</span> 最低卖价：以<strong>该价格</strong>成交；</li>
-<li>买入申报价 <span class="math-inline">&gt;</span> 即时最低卖价：以<strong>即时最低卖价</strong>成交（计入<strong>外盘 B</strong>，主动性买盘）；</li>
-<li>卖出申报价 <span class="math-inline">&lt;</span> 即时最高买价：以<strong>即时最高买价</strong>成交（计入<strong>内盘 S</strong>，主动性卖盘）。</li>
+<li>最高买价 <span class="math-inline" data-latex="=">=</span> 最低卖价：以<strong>该价格</strong>成交；</li>
+<li>买入申报价 <span class="math-inline" data-latex="&gt;">&gt;</span> 即时最低卖价：以<strong>即时最低卖价</strong>成交（计入<strong>外盘 B</strong>，主动性买盘）；</li>
+<li>卖出申报价 <span class="math-inline" data-latex="&lt;">&lt;</span> 即时最高买价：以<strong>即时最高买价</strong>成交（计入<strong>内盘 S</strong>，主动性卖盘）。</li>
 </ol>
 <p><em>接上例</em>：集合竞价后盘口剩余买盘为 10.10 元（200手）、10.00 元（300手）、9.90 元（500手）。此时新进一笔 <strong>9.90 元卖出 900 手</strong>：按价格优先依次吃掉最高买盘，共成交 3 笔——<strong>10.10 元成交 200 手、10.00 元成交 300 手、9.90 元成交 400 手</strong>。</p>
 <h4>4. 盘口常见术语速查</h4>
 <ul>
-<li><strong>委比</strong> <span class="math-inline">= (委买手数 - 委卖手数) ÷ (委买手数 + 委卖手数) × 100%</span>（<span class="math-inline">&gt;0</span> 买盘强，<span class="math-inline">&lt;0</span> 抛盘强）。</li>
-<li><strong>量比</strong>：当日开市后每分钟平均成交量与过去 5 个交易日每分钟平均成交量之比（<span class="math-inline">&gt;1</span> 放量火爆）。</li>
+<li><strong>委比</strong> <span class="math-inline" data-latex="= \frac{\text{委买手数} - \text{委卖手数}}{\text{委买手数} + \text{委卖手数}} \times 100\%">= (委买手数 - 委卖手数) ÷ (委买手数 + 委卖手数) × 100%</span>（<span class="math-inline" data-latex="&gt;0">&gt;0</span> 买盘强，<span class="math-inline" data-latex="&lt;0">&lt;0</span> 抛盘强）。</li>
+<li><strong>量比</strong>：当日开市后每分钟平均成交量与过去 5 个交易日每分钟平均成交量之比（<span class="math-inline" data-latex="&gt;1">&gt;1</span> 放量火爆）。</li>
 <li><strong>特别处理与行情标识</strong>：<strong>ST</strong>（特别处理）、<strong>*ST</strong>（退市风险警示，连亏2年等）、<strong>PT</strong>（特别转让）、<strong>N</strong>（上市首日新股）、<strong>XR</strong>（除权日）、<strong>XD</strong>（除息日）、<strong>DR/RD</strong>（除权除息日）。</li>
 </ul>
 </article>
@@ -325,16 +326,16 @@
   <h4>1. 显性成本 vs 隐性成本</h4>
 <ul>
 <li><strong>显性成本（Explicit Cost）</strong>：<strong>佣金（Commission）</strong>，支付给经纪商的代理费用（折扣经纪人仅执行交易/托管/融资；综合服务经纪人额外提供投顾服务）。</li>
-<li><strong>隐性成本（Implicit Cost）</strong>：<strong>买卖价差（Bid-Ask Spread）</strong>，做市商市场中 <span class="math-inline">Ask - Bid</span> 的差额。</li>
+<li><strong>隐性成本（Implicit Cost）</strong>：<strong>买卖价差（Bid-Ask Spread）</strong>，做市商市场中 <span class="math-inline" data-latex="\text{Ask} - \text{Bid}">Ask - Bid</span> 的差额。</li>
 </ul>
 <h4>2. 我国证券交易三大费用（必背单/双边征收规则！）</h4>
 <div class="table-wrap"><table><thead><tr><th>费用项目</th><th>征收方向</th><th>我国标准（以课件口径为准）</th><th>备注与易错点</th></tr></thead><tbody><tr><td><strong>佣金</strong></td><td><strong>买卖双向</strong></td><td>不高于成交金额的 <strong>3‰</strong>（向下浮动），A股/基金每笔<strong>起点 5 元</strong></td><td>含经纪佣金、交易所手续费、监管费</td></tr><tr><td><strong>过户费</strong></td><td><strong>买卖双向</strong></td><td><strong>上交所 A 股</strong>：按<strong>成交面额（1元/股）的 1‰</strong>，起点 1 元；<strong>深交所 A 股</strong>：免收</td><td>基金不收过户费；注意是按<strong>面额</strong>（即股数×1元）而非成交金额！</td></tr><tr><td><strong>印花税</strong></td><td><strong>卖方单边</strong></td><td><strong>卖出时</strong>按成交金额的 <strong>1‰</strong>（0.1%）征收（注：2008年9月19日起改为单边；基金、债券<strong>免征</strong>）</td><td>上调印花税利空股市（如 2007“5·30”暴跌），下调或改单边利好股市（如 2008“9·18”涨停）</td></tr></tbody></table></div>
-<div class="callout warn"><p><strong>易错避坑</strong>：计算 A 股保本卖出价时，一定要逐项核对三笔费用：① <strong>佣金</strong>买卖两边都算（按成交金额）；② <strong>印花税</strong>只在<strong>卖出</strong>时算（按卖出金额）；③ <strong>过户费</strong>看题目给的交易所与基数（课件沪市按<strong>面额 1‰</strong>，即 <span class="math-inline">10000 × 1 × 0.001 = 10</span> 元，买卖各一次）；④ 最后求出的最低保本价需<strong>向上进位到分</strong>（因最小报价单位为 0.01 元）。</p></div>
-<p><em>课件例题（P73）</em>：在<strong>上交所</strong>以 12 元/股买入 A 股 10,000 股，佣金 2‰，印花税卖方 1‰，过户费按面额 1‰，求最低保本卖出价 <span class="math-inline">P</span>：</p>
+<div class="callout warn"><p><strong>易错避坑</strong>：计算 A 股保本卖出价时，一定要逐项核对三笔费用：① <strong>佣金</strong>买卖两边都算（按成交金额）；② <strong>印花税</strong>只在<strong>卖出</strong>时算（按卖出金额）；③ <strong>过户费</strong>看题目给的交易所与基数（课件沪市按<strong>面额 1‰</strong>，即 <span class="math-inline" data-latex="10000 \times 1 \times 0.001 = 10">10000 × 1 × 0.001 = 10</span> 元，买卖各一次）；④ 最后求出的最低保本价需<strong>向上进位到分</strong>（因最小报价单位为 0.01 元）。</p></div>
+<p><em>课件例题（P73）</em>：在<strong>上交所</strong>以 12 元/股买入 A 股 10,000 股，佣金 2‰，印花税卖方 1‰，过户费按面额 1‰，求最低保本卖出价 <span class="math-inline" data-latex="P">P</span>：</p>
 <ol>
-<li><strong>买入总支出</strong> <span class="math-inline">= 10000 × 12 + 10000 × 12 × 0.002 + 10000 × 0.001 = 120000 + 240 + 10 = 120250</span> 元。</li>
-<li><strong>卖出净收入</strong> <span class="math-inline">= 10000 P - 10000 P × (0.002 + 0.001) - 10000 × 0.001 = 9970 P - 10</span> 元。</li>
-<li><strong>令卖出净收入 <span class="math-inline">≥</span> 买入总支出</strong>：<span class="math-inline">9970 P - 10 ≥ 120250 ⇒ P ≥ (120260) ÷ (9970) = 12.0622</span> 元 <span class="math-inline">⇒</span> 最低保本卖出价为 <strong>12.07 元</strong>。</li>
+<li><strong>买入总支出</strong> <span class="math-inline" data-latex="= 10000 \times 12 + 10000 \times 12 \times 0.002 + 10000 \times 0.001 = 120000 + 240 + 10 = 120250">= 10000 × 12 + 10000 × 12 × 0.002 + 10000 × 0.001 = 120000 + 240 + 10 = 120250</span> 元。</li>
+<li><strong>卖出净收入</strong> <span class="math-inline" data-latex="= 10000 P - 10000 P \times (0.002 + 0.001) - 10000 \times 0.001 = 9970 P - 10">= 10000 P - 10000 P × (0.002 + 0.001) - 10000 × 0.001 = 9970 P - 10</span> 元。</li>
+<li><strong>令卖出净收入 <span class="math-inline" data-latex="\ge">≥</span> 买入总支出</strong>：<span class="math-inline" data-latex="9970 P - 10 \ge 120250 \Rightarrow P \ge \frac{120260}{9970} = 12.0622">9970 P - 10 ≥ 120250 ⇒ P ≥ (120260) ÷ (9970) = 12.0622</span> 元 <span class="math-inline" data-latex="\Rightarrow">⇒</span> 最低保本卖出价为 <strong>12.07 元</strong>。</li>
 </ol>
 </article>
 <div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
@@ -349,31 +350,31 @@
 <h4>1. 三个核心比率与资产负债表</h4>
 <ul>
 <li><strong>初始保证金比率（Initial Margin）</strong>：开仓时自有资金占证券总市值的最低比例（通常 50%–100%，由央行/监管规定）。</li>
-<li><strong>维持保证金比率（Maintenance Margin, <span class="math-inline">m</span>）</strong>：持仓期间自有净权益占当前证券市值的<strong>最低警戒线</strong>。</li>
-<li><strong>追加保证金通知（Margin Call）</strong>：当保证金比率<strong>跌破</strong>维持保证金比率 <span class="math-inline">m</span> 时，经纪商要求投资者追加现金或证券，否则强制平仓。</li>
+<li><strong>维持保证金比率（Maintenance Margin, <span class="math-inline" data-latex="m">m</span>）</strong>：持仓期间自有净权益占当前证券市值的<strong>最低警戒线</strong>。</li>
+<li><strong>追加保证金通知（Margin Call）</strong>：当保证金比率<strong>跌破</strong>维持保证金比率 <span class="math-inline" data-latex="m">m</span> 时，经纪商要求投资者追加现金或证券，否则强制平仓。</li>
 </ul>
-<div class="table-wrap"><table><thead><tr><th>资产（Assets）</th><th>负债与所有者权益（Liabilities &amp; Equity）</th></tr></thead><tbody><tr><td>当前股票市值 <span class="math-inline">= Q · P</span></td><td>借入资金（负债）<span class="math-inline">= L</span>（含利息时为 <span class="math-inline">L(1+r<sub>L</sub>)</span>）</td></tr><tr><td></td><td><strong>自有净权益（Equity）</strong><span class="math-inline">= Q · P - L</span></td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>资产（Assets）</th><th>负债与所有者权益（Liabilities &amp; Equity）</th></tr></thead><tbody><tr><td>当前股票市值 <span class="math-inline" data-latex="= Q \cdot P">= Q · P</span></td><td>借入资金（负债）<span class="math-inline" data-latex="= L">= L</span>（含利息时为 <span class="math-inline" data-latex="L(1+r_L)">L(1+r<sub>L</sub>)</span>）</td></tr><tr><td></td><td><strong>自有净权益（Equity）</strong><span class="math-inline" data-latex="= Q \cdot P - L">= Q · P - L</span></td></tr></tbody></table></div>
 <h4>2. 核心公式推导（不用死记硬背，一条定义全推导！）</h4>
 <ul>
-<li><strong>统一定义</strong>：<br><span class="math-inline">保证金比率 = (自有净权益) ÷ (当前股票市值) = (Q · P - L) ÷ (Q · P)</span></li>
-<li><strong>追加保证金触发价 <span class="math-inline">P<sup>*</sup></span></strong>（令保证金比率 <span class="math-inline">= m</span>）：<br><span class="math-inline">(Q · P<sup>*</sup> - L) ÷ (Q · P<sup>*</sup>) = m \implies Q · P<sup>*</sup>(1 - m) = L \implies P<sup>*</sup> = (L) ÷ (Q(1 - m))</span></li>
-<li><strong>杠杆收益率（含股利与贷款利息）</strong>：<br><span class="math-inline">r = (期末净权益 - 期初自有资金) ÷ (期初自有资金) = ((Q · P<sub>1</sub> - Q · P<sub>0</sub>) + D - L · r<sub>L</sub>) ÷ (E<sub>0</sub>)</span></li>
+<li><strong>统一定义</strong>：<br><span class="math-inline" data-latex="\text{保证金比率} = \frac{\text{自有净权益}}{\text{当前股票市值}} = \frac{Q \cdot P - L}{Q \cdot P}">保证金比率 = (自有净权益) ÷ (当前股票市值) = (Q · P - L) ÷ (Q · P)</span></li>
+<li><strong>追加保证金触发价 <span class="math-inline" data-latex="P^*">P<sup>*</sup></span></strong>（令保证金比率 <span class="math-inline" data-latex="= m">= m</span>）：<br><span class="math-inline" data-latex="\frac{Q \cdot P^* - L}{Q \cdot P^*} = m \implies Q \cdot P^*(1 - m) = L \implies P^* = \frac{L}{Q(1 - m)}">(Q · P<sup>*</sup> - L) ÷ (Q · P<sup>*</sup>) = m \implies Q · P<sup>*</sup>(1 - m) = L \implies P<sup>*</sup> = (L) ÷ (Q(1 - m))</span></li>
+<li><strong>杠杆收益率（含股利与贷款利息）</strong>：<br><span class="math-inline" data-latex="r = \frac{\text{期末净权益} - \text{期初自有资金}}{\text{期初自有资金}} = \frac{(Q \cdot P_1 - Q \cdot P_0) + D - L \cdot r_L}{E_0}">r = (期末净权益 - 期初自有资金) ÷ (期初自有资金) = ((Q · P<sub>1</sub> - Q · P<sub>0</sub>) + D - L · r<sub>L</sub>) ÷ (E<sub>0</sub>)</span></li>
 </ul>
 <h4>3. 课件经典例题（X Corp，P92–95）</h4>
 <div class="callout tip"><p><strong>题干</strong>：以 70 美元/股融资买入 1,000 股，初始保证金 50%，维持保证金 40%（忽略股利、利息与佣金）。</p></div>
 <ol>
-<li><strong>初始头寸</strong>：股票市值 <span class="math-inline">$70,000</span>，自有权益 <span class="math-inline">E<sub>0</sub> = $35,000</span>，借入资金 <span class="math-inline">L = $35,000</span>。</li>
-<li><strong>股价跌至 $60</strong>：市值 <span class="math-inline">$60,000</span>，净权益 <span class="math-inline">= 60000 - 35000 = $25,000</span>：</li>
+<li><strong>初始头寸</strong>：股票市值 <span class="math-inline" data-latex="\$70,000">$70,000</span>，自有权益 <span class="math-inline" data-latex="E_0 = \$35,000">E<sub>0</sub> = $35,000</span>，借入资金 <span class="math-inline" data-latex="L = \$35,000">L = $35,000</span>。</li>
+<li><strong>股价跌至 $60</strong>：市值 <span class="math-inline" data-latex="\$60,000">$60,000</span>，净权益 <span class="math-inline" data-latex="= 60000 - 35000 = \$25,000">= 60000 - 35000 = $25,000</span>：</li>
 <ul>
-<li>保证金比率 <span class="math-inline">= (25000) ÷ (60000) = \mathbf{41.67%} &gt; 40%</span>（暂不追保）；</li>
-<li>融资收益率 <span class="math-inline">= (60000 - 70000) ÷ (35000) = \mathbf{-28.57%}</span>（全自有资金收益率为 <span class="math-inline">-14.29%</span>，<strong>亏损放大 2 倍</strong>）。</li>
+<li>保证金比率 <span class="math-inline" data-latex="= \frac{25000}{60000} = \mathbf{41.67\%} &gt; 40\%">= (25000) ÷ (60000) = \mathbf{41.67%} &gt; 40%</span>（暂不追保）；</li>
+<li>融资收益率 <span class="math-inline" data-latex="= \frac{60000 - 70000}{35000} = \mathbf{-28.57\%}">= (60000 - 70000) ÷ (35000) = \mathbf{-28.57%}</span>（全自有资金收益率为 <span class="math-inline" data-latex="-14.29\%">-14.29%</span>，<strong>亏损放大 2 倍</strong>）。</li>
 </ul>
-<li><strong>股价涨至 $80</strong>：市值 <span class="math-inline">$80,000</span>，净权益 <span class="math-inline">= $45,000</span>：</li>
+<li><strong>股价涨至 $80</strong>：市值 <span class="math-inline" data-latex="\$80,000">$80,000</span>，净权益 <span class="math-inline" data-latex="= \$45,000">= $45,000</span>：</li>
 <ul>
-<li>保证金比率 <span class="math-inline">= (45000) ÷ (80000) = \mathbf{56.25%}</span>；</li>
-<li>融资收益率 <span class="math-inline">= (80000 - 70000) ÷ (35000) = \mathbf{+28.57%}</span>（全自有资金为 <span class="math-inline">+14.29%</span>，<strong>收益放大 2 倍</strong>）。</li>
+<li>保证金比率 <span class="math-inline" data-latex="= \frac{45000}{80000} = \mathbf{56.25\%}">= (45000) ÷ (80000) = \mathbf{56.25%}</span>；</li>
+<li>融资收益率 <span class="math-inline" data-latex="= \frac{80000 - 70000}{35000} = \mathbf{+28.57\%}">= (80000 - 70000) ÷ (35000) = \mathbf{+28.57%}</span>（全自有资金为 <span class="math-inline" data-latex="+14.29\%">+14.29%</span>，<strong>收益放大 2 倍</strong>）。</li>
 </ul>
-<li><strong>追加保证金触发价</strong>：<br><span class="math-inline">(1000 P<sup>*</sup> - 35000) ÷ (1000 P<sup>*</sup>) = 40% \implies P<sup>*</sup> = (35000) ÷ (1000 × (1 - 0.4)) = \mathbf{$58.33}</span></li>
+<li><strong>追加保证金触发价</strong>：<br><span class="math-inline" data-latex="\frac{1000 P^* - 35000}{1000 P^*} = 40\% \implies P^* = \frac{35000}{1000 \times (1 - 0.4)} = \mathbf{\$58.33}">(1000 P<sup>*</sup> - 35000) ÷ (1000 P<sup>*</sup>) = 40% \implies P<sup>*</sup> = (35000) ÷ (1000 × (1 - 0.4)) = \mathbf{$58.33}</span></li>
 </ol>
 </article>
 <article class="card kp-card" data-stars="5">
@@ -383,30 +384,30 @@
   </div>
   <h4>1. 卖空交易机制（先借后卖，低价买回平仓）</h4>
 <ol>
-<li><strong>借股卖出</strong>：向交易商借入股票并在市场卖出，获得<strong>卖出所得 <span class="math-inline">S<sub>0</sub> = Q · P<sub>0</sub></span></strong>（<strong>不能提走，须留在券商账户作为抵押</strong>）。</li>
-<li><strong>缴纳初始保证金</strong>：额外存入自有资金作为<strong>初始保证金 <span class="math-inline">M<sub>0</sub> = 初始保证金比率 × S<sub>0</sub></span></strong>。因此抵押在券商账户的总资金 <span class="math-inline">= S<sub>0</sub> + M<sub>0</sub></span>。</li>
+<li><strong>借股卖出</strong>：向交易商借入股票并在市场卖出，获得<strong>卖出所得 <span class="math-inline" data-latex="S_0 = Q \cdot P_0">S<sub>0</sub> = Q · P<sub>0</sub></span></strong>（<strong>不能提走，须留在券商账户作为抵押</strong>）。</li>
+<li><strong>缴纳初始保证金</strong>：额外存入自有资金作为<strong>初始保证金 <span class="math-inline" data-latex="M_0 = \text{初始保证金比率} \times S_0">M<sub>0</sub> = 初始保证金比率 × S<sub>0</sub></span></strong>。因此抵押在券商账户的总资金 <span class="math-inline" data-latex="= S_0 + M_0">= S<sub>0</sub> + M<sub>0</sub></span>。</li>
 <li><strong>平仓（Closing out）</strong>：未来股价下跌时在市场买回股票还给券商，赚取差价；若股价<strong>上涨</strong>，买回成本上升导致亏损（<strong>理论亏损无上限</strong>）。</li>
 </ol>
-<div class="table-wrap"><table><thead><tr><th>资产（Assets，留在券商账户）</th><th>负债与所有者权益（Liabilities &amp; Equity）</th></tr></thead><tbody><tr><td>卖出股票所得 <span class="math-inline">S<sub>0</sub> = Q · P<sub>0</sub></span></td><td>欠还股票当前市值（负债）<span class="math-inline">= Q · P</span></td></tr><tr><td>初始保证金 <span class="math-inline">M<sub>0</sub></span></td><td><strong>自有净权益（Net Equity）</strong><span class="math-inline">= (S<sub>0</sub> + M<sub>0</sub>) - Q · P</span></td></tr><tr><td><strong>资产合计</strong> <span class="math-inline">= S<sub>0</sub> + M<sub>0</sub></span></td><td></td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>资产（Assets，留在券商账户）</th><th>负债与所有者权益（Liabilities &amp; Equity）</th></tr></thead><tbody><tr><td>卖出股票所得 <span class="math-inline" data-latex="S_0 = Q \cdot P_0">S<sub>0</sub> = Q · P<sub>0</sub></span></td><td>欠还股票当前市值（负债）<span class="math-inline" data-latex="= Q \cdot P">= Q · P</span></td></tr><tr><td>初始保证金 <span class="math-inline" data-latex="M_0">M<sub>0</sub></span></td><td><strong>自有净权益（Net Equity）</strong><span class="math-inline" data-latex="= (S_0 + M_0) - Q \cdot P">= (S<sub>0</sub> + M<sub>0</sub>) - Q · P</span></td></tr><tr><td><strong>资产合计</strong> <span class="math-inline" data-latex="= S_0 + M_0">= S<sub>0</sub> + M<sub>0</sub></span></td><td></td></tr></tbody></table></div>
 <h4>2. 核心公式推导</h4>
 <ul>
-<li><strong>统一定义</strong>：<br><span class="math-inline">保证金比率 = (自有净权益) ÷ (欠还股票当前市值) = ((S<sub>0</sub> + M<sub>0</sub>) - Q · P) ÷ (Q · P)</span></li>
-<li><strong>卖空追加保证金触发价 <span class="math-inline">P<sup>*</sup></span></strong>（令保证金比率 <span class="math-inline">= m</span>）：<br><span class="math-inline">(S<sub>0</sub> + M<sub>0</sub> - Q · P<sup>*</sup>) ÷ (Q · P<sup>*</sup>) = m \implies Q · P<sup>*</sup>(1 + m) = S<sub>0</sub> + M<sub>0</sub> \implies P<sup>*</sup> = (S<sub>0</sub> + M<sub>0</sub>) ÷ (Q(1 + m))</span></li>
-<li><strong>卖空收益率</strong>（若期间有股利 <span class="math-inline">D</span>，<strong>卖空者须自掏腰包向原股东补发股利</strong>）：<br><span class="math-inline">r = (S<sub>0</sub> - Q · P<sub>1</sub> - D) ÷ (M<sub>0</sub>)</span></li>
+<li><strong>统一定义</strong>：<br><span class="math-inline" data-latex="\text{保证金比率} = \frac{\text{自有净权益}}{\text{欠还股票当前市值}} = \frac{(S_0 + M_0) - Q \cdot P}{Q \cdot P}">保证金比率 = (自有净权益) ÷ (欠还股票当前市值) = ((S<sub>0</sub> + M<sub>0</sub>) - Q · P) ÷ (Q · P)</span></li>
+<li><strong>卖空追加保证金触发价 <span class="math-inline" data-latex="P^*">P<sup>*</sup></span></strong>（令保证金比率 <span class="math-inline" data-latex="= m">= m</span>）：<br><span class="math-inline" data-latex="\frac{S_0 + M_0 - Q \cdot P^*}{Q \cdot P^*} = m \implies Q \cdot P^*(1 + m) = S_0 + M_0 \implies P^* = \frac{S_0 + M_0}{Q(1 + m)}">(S<sub>0</sub> + M<sub>0</sub> - Q · P<sup>*</sup>) ÷ (Q · P<sup>*</sup>) = m \implies Q · P<sup>*</sup>(1 + m) = S<sub>0</sub> + M<sub>0</sub> \implies P<sup>*</sup> = (S<sub>0</sub> + M<sub>0</sub>) ÷ (Q(1 + m))</span></li>
+<li><strong>卖空收益率</strong>（若期间有股利 <span class="math-inline" data-latex="D">D</span>，<strong>卖空者须自掏腰包向原股东补发股利</strong>）：<br><span class="math-inline" data-latex="r = \frac{S_0 - Q \cdot P_1 - D}{M_0}">r = (S<sub>0</sub> - Q · P<sub>1</sub> - D) ÷ (M<sub>0</sub>)</span></li>
 </ul>
 <h4>3. 课件经典例题（Z Corp，P98–100）</h4>
 <div class="callout tip"><p><strong>题干</strong>：以 100 美元/股卖空 100 股，初始保证金 50%，维持保证金 30%。</p></div>
 <ol>
-<li><strong>初始头寸</strong>：卖出所得 <span class="math-inline">S<sub>0</sub> = $10,000</span>，初始保证金 <span class="math-inline">M<sub>0</sub> = $5,000</span>，账户总资产 <span class="math-inline">= $15,000</span>，欠股负债 <span class="math-inline">= $10,000</span>。</li>
-<li><strong>股价涨至 $110</strong>：欠股市值 <span class="math-inline">= $11,000</span>，净权益 <span class="math-inline">= 15000 - 11000 = $4,000</span>：</li>
+<li><strong>初始头寸</strong>：卖出所得 <span class="math-inline" data-latex="S_0 = \$10,000">S<sub>0</sub> = $10,000</span>，初始保证金 <span class="math-inline" data-latex="M_0 = \$5,000">M<sub>0</sub> = $5,000</span>，账户总资产 <span class="math-inline" data-latex="= \$15,000">= $15,000</span>，欠股负债 <span class="math-inline" data-latex="= \$10,000">= $10,000</span>。</li>
+<li><strong>股价涨至 $110</strong>：欠股市值 <span class="math-inline" data-latex="= \$11,000">= $11,000</span>，净权益 <span class="math-inline" data-latex="= 15000 - 11000 = \$4,000">= 15000 - 11000 = $4,000</span>：</li>
 <ul>
-<li>保证金比率 <span class="math-inline">= (4000) ÷ (11000) = \mathbf{36.36%} &gt; 30%</span>（暂不追保）；</li>
-<li>收益率 <span class="math-inline">= (10000 - 11000) ÷ (5000) = \mathbf{-20%}</span>。</li>
+<li>保证金比率 <span class="math-inline" data-latex="= \frac{4000}{11000} = \mathbf{36.36\%} &gt; 30\%">= (4000) ÷ (11000) = \mathbf{36.36%} &gt; 30%</span>（暂不追保）；</li>
+<li>收益率 <span class="math-inline" data-latex="= \frac{10000 - 11000}{5000} = \mathbf{-20\%}">= (10000 - 11000) ÷ (5000) = \mathbf{-20%}</span>。</li>
 </ul>
-<li><strong>追加保证金触发价</strong>：<br><span class="math-inline">(15000 - 100 P<sup>*</sup>) ÷ (100 P<sup>*</sup>) = 30% \implies P<sup>*</sup> = (15000) ÷ (100 × (1 + 0.3)) = \mathbf{$115.38}</span></li>
+<li><strong>追加保证金触发价</strong>：<br><span class="math-inline" data-latex="\frac{15000 - 100 P^*}{100 P^*} = 30\% \implies P^* = \frac{15000}{100 \times (1 + 0.3)} = \mathbf{\$115.38}">(15000 - 100 P<sup>*</sup>) ÷ (100 P<sup>*</sup>) = 30% \implies P<sup>*</sup> = (15000) ÷ (100 × (1 + 0.3)) = \mathbf{$115.38}</span></li>
 </ol>
 <h4>4. 融资买入 vs 融券卖空终极对比表</h4>
-<div class="table-wrap"><table><thead><tr><th>对比维度</th><th>融资买入（做多，Buying on Margin）</th><th>融券卖空（做空，Short Sales）</th></tr></thead><tbody><tr><td><strong>市场预期</strong></td><td>看涨（低买高卖）</td><td>看跌（高卖低买）</td></tr><tr><td><strong>借入对象</strong></td><td>借入<strong>资金</strong>（支付利息）</td><td>借入<strong>股票</strong>（期间若派息需代偿股利）</td></tr><tr><td><strong>自有净权益公式</strong></td><td><span class="math-inline">Q · P - L</span></td><td><span class="math-inline">(S<sub>0</sub> + M<sub>0</sub>) - Q · P</span></td></tr><tr><td><strong>保证金比率通用式</strong></td><td><span class="math-inline">\dfrac{自有净权益}{Q · P}</span></td><td><span class="math-inline">\dfrac{自有净权益}{Q · P}</span></td></tr><tr><td><strong>触发追保方向</strong></td><td>股价<strong>下跌</strong>至 <span class="math-inline">P<sup>*</sup></span> 以下</td><td>股价<strong>上涨</strong>至 <span class="math-inline">P<sup>*</sup></span> 以上</td></tr><tr><td><strong>追保触发价公式</strong></td><td><span class="math-inline">P<sup>*</sup> = \dfrac{L}{Q(1 - m)}</span>（分母减 <span class="math-inline">m</span>）</td><td><span class="math-inline">P<sup>*</sup> = \dfrac{S<sub>0</sub> + M<sub>0</sub>}{Q(1 + m)}</span>（分母加 <span class="math-inline">m</span>）</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>对比维度</th><th>融资买入（做多，Buying on Margin）</th><th>融券卖空（做空，Short Sales）</th></tr></thead><tbody><tr><td><strong>市场预期</strong></td><td>看涨（低买高卖）</td><td>看跌（高卖低买）</td></tr><tr><td><strong>借入对象</strong></td><td>借入<strong>资金</strong>（支付利息）</td><td>借入<strong>股票</strong>（期间若派息需代偿股利）</td></tr><tr><td><strong>自有净权益公式</strong></td><td><span class="math-inline" data-latex="Q \cdot P - L">Q · P - L</span></td><td><span class="math-inline" data-latex="(S_0 + M_0) - Q \cdot P">(S<sub>0</sub> + M<sub>0</sub>) - Q · P</span></td></tr><tr><td><strong>保证金比率通用式</strong></td><td><span class="math-inline" data-latex="\dfrac{\text{自有净权益}}{Q \cdot P}">\dfrac{自有净权益}{Q · P}</span></td><td><span class="math-inline" data-latex="\dfrac{\text{自有净权益}}{Q \cdot P}">\dfrac{自有净权益}{Q · P}</span></td></tr><tr><td><strong>触发追保方向</strong></td><td>股价<strong>下跌</strong>至 <span class="math-inline" data-latex="P^*">P<sup>*</sup></span> 以下</td><td>股价<strong>上涨</strong>至 <span class="math-inline" data-latex="P^*">P<sup>*</sup></span> 以上</td></tr><tr><td><strong>追保触发价公式</strong></td><td><span class="math-inline" data-latex="P^* = \dfrac{L}{Q(1 - m)}">P<sup>*</sup> = \dfrac{L}{Q(1 - m)}</span>（分母减 <span class="math-inline" data-latex="m">m</span>）</td><td><span class="math-inline" data-latex="P^* = \dfrac{S_0 + M_0}{Q(1 + m)}">P<sup>*</sup> = \dfrac{S<sub>0</sub> + M<sub>0</sub>}{Q(1 + m)}</span>（分母加 <span class="math-inline" data-latex="m">m</span>）</td></tr></tbody></table></div>
 </article>
 <article class="card kp-card" data-stars="2">
   <div class="card-header">
@@ -457,7 +458,7 @@
 <p><strong>解析</strong>：</p>
 <ul>
 <li>做市商报价站在做市商立场：做市商最高只愿以 <strong>42.50 元（Bid）</strong> 买入股票，最低愿以 <strong>42.80 元（Ask）</strong> 卖出股票。</li>
-<li>投资者限价 42.65 元卖出，意味着投资者要求成交价 <span class="math-inline">≥ 42.65</span> 元，高于做市商的买入报价 42.50 元，因此<strong>无法立即成交</strong>。</li>
+<li>投资者限价 42.65 元卖出，意味着投资者要求成交价 <span class="math-inline" data-latex="\ge 42.65">≥ 42.65</span> 元，高于做市商的买入报价 42.50 元，因此<strong>无法立即成交</strong>。</li>
 </ul></div>
 </article>
 <article class="qa-item mcq">
@@ -509,7 +510,7 @@
 </ul>
 <li><strong>限价指令（Limit Order）</strong>（2分）：</li>
 <ul>
-<li><strong>含义</strong>：投资者限定买入的<strong>最高价</strong>（<span class="math-inline">≤</span>现价）或卖出的<strong>最低价</strong>（<span class="math-inline">≥</span>现价），仅在市价满足限价条件时成交。</li>
+<li><strong>含义</strong>：投资者限定买入的<strong>最高价</strong>（<span class="math-inline" data-latex="\le">≤</span>现价）或卖出的<strong>最低价</strong>（<span class="math-inline" data-latex="\ge">≥</span>现价），仅在市价满足限价条件时成交。</li>
 <li><strong>优缺点</strong>：优点是能锁定理想价格、控制成本；缺点是若限价偏离市价，可能<strong>无法成交</strong>而错失良机。</li>
 <li><strong>适用情境</strong>：不急于成交、对成本或目标收益有明确要求时选用。</li>
 </ul>
@@ -565,34 +566,34 @@
   <div class="qa-answer"><p><strong>分步解答与采分点（已通过 Python 精确验算）</strong>：</p>
 <p><strong>（1）初始资产负债表</strong>（2分）：</p>
 <ul>
-<li>初始股票市值 <span class="math-inline">= 2000 × 50 = \mathbf{100,000 元}</span></li>
-<li>自有初始权益 <span class="math-inline">E<sub>0</sub> = 100,000 × 60% = \mathbf{60,000 元}</span></li>
-<li>借入资金 <span class="math-inline">L = 100,000 - 60,000 = \mathbf{40,000 元}</span></li>
+<li>初始股票市值 <span class="math-inline" data-latex="= 2000 \times 50 = \mathbf{100,000\text{ 元}}">= 2000 × 50 = \mathbf{100,000 元}</span></li>
+<li>自有初始权益 <span class="math-inline" data-latex="E_0 = 100,000 \times 60\% = \mathbf{60,000\text{ 元}}">E<sub>0</sub> = 100,000 × 60% = \mathbf{60,000 元}</span></li>
+<li>借入资金 <span class="math-inline" data-latex="L = 100,000 - 60,000 = \mathbf{40,000\text{ 元}}">L = 100,000 - 60,000 = \mathbf{40,000 元}</span></li>
 </ul>
 <div class="table-wrap"><table><thead><tr><th>资产</th><th>金额（元）</th><th>负债与权益</th><th>金额（元）</th></tr></thead><tbody><tr><td>股票市值</td><td>100,000</td><td>借入资金（负债）</td><td>40,000</td></tr><tr><td></td><td></td><td>自有净权益</td><td>60,000</td></tr><tr><td><strong>合计</strong></td><td><strong>100,000</strong></td><td><strong>合计</strong></td><td><strong>100,000</strong></td></tr></tbody></table></div>
 <p><strong>（2）追加保证金触发价格（忽略利息）</strong>（3分）：</p>
 <ul>
-<li>根据 <span class="math-inline">\dfrac{Q · P<sup>*</sup> - L}{Q · P<sup>*</sup>} = m</span>，代入数据：<br><span class="math-inline">(2000 P<sup>*</sup> - 40000) ÷ (2000 P<sup>*</sup>) = 30% \implies P<sup>*</sup> = (40000) ÷ (2000 × (1 - 0.30)) = (40000) ÷ (1400) ≈ \mathbf{28.57 元}</span></li>
+<li>根据 <span class="math-inline" data-latex="\dfrac{Q \cdot P^* - L}{Q \cdot P^*} = m">\dfrac{Q · P<sup>*</sup> - L}{Q · P<sup>*</sup>} = m</span>，代入数据：<br><span class="math-inline" data-latex="\frac{2000 P^* - 40000}{2000 P^*} = 30\% \implies P^* = \frac{40000}{2000 \times (1 - 0.30)} = \frac{40000}{1400} \approx \mathbf{28.57\text{ 元}}">(2000 P<sup>*</sup> - 40000) ÷ (2000 P<sup>*</sup>) = 30% \implies P<sup>*</sup> = (40000) ÷ (2000 × (1 - 0.30)) = (40000) ÷ (1400) ≈ \mathbf{28.57 元}</span></li>
 <li>即股价跌破 <strong>28.57 元</strong>时触发追加保证金通知。</li>
 </ul>
 <p><strong>（3）1 年后股价涨至 60 元（含股利与利息）的收益率对比</strong>（4分）：</p>
 <ul>
-<li>期末股票市值 <span class="math-inline">= 2000 × 60 = 120,000</span> 元</li>
-<li>收到现金股利 <span class="math-inline">D = 2000 × 1 = 2,000</span> 元</li>
-<li>1 年后需偿还本息 <span class="math-inline">= 40,000 × (1 + 8%) = 43,200</span> 元（其中利息 <span class="math-inline">3,200</span> 元）</li>
-<li>期末自有净权益 <span class="math-inline">= 120,000 + 2,000 - 43,200 = 78,800</span> 元</li>
-<li><strong>融资买入实际收益率</strong>：<br><span class="math-inline">r<sub>融资</sub> = (78,800 - 60,000) ÷ (60,000) = (18,800) ÷ (60,000) ≈ \mathbf{31.33%}</span></li>
-<li><strong>全自有资金购买收益率</strong>：<br><span class="math-inline">r<sub>现金</sub> = (120,000 + 2,000 - 100,000) ÷ (100,000) = \mathbf{22.00%}</span></li>
+<li>期末股票市值 <span class="math-inline" data-latex="= 2000 \times 60 = 120,000">= 2000 × 60 = 120,000</span> 元</li>
+<li>收到现金股利 <span class="math-inline" data-latex="D = 2000 \times 1 = 2,000">D = 2000 × 1 = 2,000</span> 元</li>
+<li>1 年后需偿还本息 <span class="math-inline" data-latex="= 40,000 \times (1 + 8\%) = 43,200">= 40,000 × (1 + 8%) = 43,200</span> 元（其中利息 <span class="math-inline" data-latex="3,200">3,200</span> 元）</li>
+<li>期末自有净权益 <span class="math-inline" data-latex="= 120,000 + 2,000 - 43,200 = 78,800">= 120,000 + 2,000 - 43,200 = 78,800</span> 元</li>
+<li><strong>融资买入实际收益率</strong>：<br><span class="math-inline" data-latex="r_{\text{融资}} = \frac{78,800 - 60,000}{60,000} = \frac{18,800}{60,000} \approx \mathbf{31.33\%}">r<sub>融资</sub> = (78,800 - 60,000) ÷ (60,000) = (18,800) ÷ (60,000) ≈ \mathbf{31.33%}</span></li>
+<li><strong>全自有资金购买收益率</strong>：<br><span class="math-inline" data-latex="r_{\text{现金}} = \frac{120,000 + 2,000 - 100,000}{100,000} = \mathbf{22.00\%}">r<sub>现金</sub> = (120,000 + 2,000 - 100,000) ÷ (100,000) = \mathbf{22.00%}</span></li>
 <li><strong>结论</strong>：因股票投资回报率（22%）高于融资利率（8%），融资杠杆使投资者收益率放大了 9.33 个百分点。</li>
 </ul>
 <p><strong>（4）1 年后股价跌至 28 元（含 1 年利息）的追保判定与补足金额</strong>（4分）：</p>
 <ul>
-<li>期末股票市值 <span class="math-inline">= 2000 × 28 = 56,000</span> 元</li>
-<li>期末贷款本息合计 <span class="math-inline">= 40,000 × 1.08 = 43,200</span> 元</li>
-<li>期末自有净权益 <span class="math-inline">= 56,000 - 43,200 = 12,800</span> 元</li>
-<li><strong>实际保证金比率</strong>：<br><span class="math-inline">Margin = (12,800) ÷ (56,000) ≈ \mathbf{22.86%} &lt; 30%</span></li>
+<li>期末股票市值 <span class="math-inline" data-latex="= 2000 \times 28 = 56,000">= 2000 × 28 = 56,000</span> 元</li>
+<li>期末贷款本息合计 <span class="math-inline" data-latex="= 40,000 \times 1.08 = 43,200">= 40,000 × 1.08 = 43,200</span> 元</li>
+<li>期末自有净权益 <span class="math-inline" data-latex="= 56,000 - 43,200 = 12,800">= 56,000 - 43,200 = 12,800</span> 元</li>
+<li><strong>实际保证金比率</strong>：<br><span class="math-inline" data-latex="\text{Margin} = \frac{12,800}{56,000} \approx \mathbf{22.86\%} &lt; 30\%">Margin = (12,800) ÷ (56,000) ≈ \mathbf{22.86%} &lt; 30%</span></li>
 <li><strong>判定</strong>：<strong>触发</strong>追加保证金通知。</li>
-<li><strong>需追加现金 <span class="math-inline">X</span></strong>（追回后使净权益达到市值的 30%）：<br><span class="math-inline">(12,800 + X) ÷ (56,000) = 30% \implies 12,800 + X = 16,800 \implies X = \mathbf{4,000 元}</span></li>
+<li><strong>需追加现金 <span class="math-inline" data-latex="X">X</span></strong>（追回后使净权益达到市值的 30%）：<br><span class="math-inline" data-latex="\frac{12,800 + X}{56,000} = 30\% \implies 12,800 + X = 16,800 \implies X = \mathbf{4,000\text{ 元}}">(12,800 + X) ÷ (56,000) = 30% \implies 12,800 + X = 16,800 \implies X = \mathbf{4,000 元}</span></li>
 </ul></div>
 </article>
 <article class="qa-item short">
@@ -610,30 +611,30 @@
 <ol>
 <li><strong>初始账户结构</strong>（2分）：</li>
 <ul>
-<li>卖出所得 <span class="math-inline">S<sub>0</sub> = 500 × 80 = \mathbf{40,000 元}</span></li>
-<li>初始保证金 <span class="math-inline">M<sub>0</sub> = 40,000 × 50% = \mathbf{20,000 元}</span></li>
-<li>抵押在券商账户的总资金 <span class="math-inline">= S<sub>0</sub> + M<sub>0</sub> = \mathbf{60,000 元}</span></li>
+<li>卖出所得 <span class="math-inline" data-latex="S_0 = 500 \times 80 = \mathbf{40,000\text{ 元}}">S<sub>0</sub> = 500 × 80 = \mathbf{40,000 元}</span></li>
+<li>初始保证金 <span class="math-inline" data-latex="M_0 = 40,000 \times 50\% = \mathbf{20,000\text{ 元}}">M<sub>0</sub> = 40,000 × 50% = \mathbf{20,000 元}</span></li>
+<li>抵押在券商账户的总资金 <span class="math-inline" data-latex="= S_0 + M_0 = \mathbf{60,000\text{ 元}}">= S<sub>0</sub> + M<sub>0</sub> = \mathbf{60,000 元}</span></li>
 </ul>
 <li><strong>股价跌至 64 元时的账户状况</strong>（3分）：</li>
 <ul>
-<li>欠还股票当前市值 <span class="math-inline">= 500 × 64 = 32,000</span> 元</li>
-<li>自有净权益 <span class="math-inline">= 60,000 - 32,000 = \mathbf{28,000 元}</span></li>
-<li>保证金比率 <span class="math-inline">= \dfrac{28,000}{32,000} = \mathbf{87.50%}</span></li>
-<li>卖空收益率 <span class="math-inline">= \dfrac{40,000 - 32,000}{20,000} = \dfrac{8,000}{20,000} = \mathbf{+40.00%}</span></li>
+<li>欠还股票当前市值 <span class="math-inline" data-latex="= 500 \times 64 = 32,000">= 500 × 64 = 32,000</span> 元</li>
+<li>自有净权益 <span class="math-inline" data-latex="= 60,000 - 32,000 = \mathbf{28,000\text{ 元}}">= 60,000 - 32,000 = \mathbf{28,000 元}</span></li>
+<li>保证金比率 <span class="math-inline" data-latex="= \dfrac{28,000}{32,000} = \mathbf{87.50\%}">= \dfrac{28,000}{32,000} = \mathbf{87.50%}</span></li>
+<li>卖空收益率 <span class="math-inline" data-latex="= \dfrac{40,000 - 32,000}{20,000} = \dfrac{8,000}{20,000} = \mathbf{+40.00\%}">= \dfrac{40,000 - 32,000}{20,000} = \dfrac{8,000}{20,000} = \mathbf{+40.00%}</span></li>
 </ul>
 <li><strong>追加保证金触发价格</strong>（2分）：</li>
 <ul>
-<li>根据 <span class="math-inline">\dfrac{S<sub>0</sub> + M<sub>0</sub> - Q · P<sup>*</sup>}{Q · P<sup>*</sup>} = m</span>：<br><span class="math-inline">(60,000 - 500 P<sup>*</sup>) ÷ (500 P<sup>*</sup>) = 30% \implies P<sup>*</sup> = (60,000) ÷ (500 × (1 + 0.30)) = (60,000) ÷ (650) ≈ \mathbf{92.31 元}</span></li>
+<li>根据 <span class="math-inline" data-latex="\dfrac{S_0 + M_0 - Q \cdot P^*}{Q \cdot P^*} = m">\dfrac{S<sub>0</sub> + M<sub>0</sub> - Q · P<sup>*</sup>}{Q · P<sup>*</sup>} = m</span>：<br><span class="math-inline" data-latex="\frac{60,000 - 500 P^*}{500 P^*} = 30\% \implies P^* = \frac{60,000}{500 \times (1 + 0.30)} = \frac{60,000}{650} \approx \mathbf{92.31\text{ 元}}">(60,000 - 500 P<sup>*</sup>) ÷ (500 P<sup>*</sup>) = 30% \implies P<sup>*</sup> = (60,000) ÷ (500 × (1 + 0.30)) = (60,000) ÷ (650) ≈ \mathbf{92.31 元}</span></li>
 <li>当股价涨破 <strong>92.31 元</strong>时触发追加保证金通知。</li>
 </ul>
 </ol>
 <p><strong>第二部分：A 股交易费用保本卖出价测算</strong>（5分）</p>
 <ul>
-<li>设最低卖出价格为每股 <span class="math-inline">P</span> 元：</li>
+<li>设最低卖出价格为每股 <span class="math-inline" data-latex="P">P</span> 元：</li>
 <ol>
-<li><strong>买入总支出</strong>（含买入佣金 + 买入过户费）：<br><span class="math-inline">买入支出 = 5000 × 20 + 5000 × 20 × 0.0015 + 5000 × 1 × 0.001 = 100,000 + 150 + 5 = \mathbf{100,155 元}</span></li>
-<li><strong>卖出净收入</strong>（扣除卖出佣金、卖方印花税、卖出过户费）：<br><span class="math-inline">卖出收入 = 5000 P - 5000 P × (0.0015 + 0.001) - 5000 × 1 × 0.001 = 4987.5 P - 5 元</span></li>
-<li><strong>保本条件</strong>（卖出净收入 <span class="math-inline">≥</span> 买入总支出）：<br><span class="math-inline">4987.5 P - 5 ≥ 100,155 \implies 4987.5 P ≥ 100,160 \implies P ≥ (100,160) ÷ (4987.5) ≈ 20.0822 元</span></li>
+<li><strong>买入总支出</strong>（含买入佣金 + 买入过户费）：<br><span class="math-inline" data-latex="\text{买入支出} = 5000 \times 20 + 5000 \times 20 \times 0.0015 + 5000 \times 1 \times 0.001 = 100,000 + 150 + 5 = \mathbf{100,155\text{ 元}}">买入支出 = 5000 × 20 + 5000 × 20 × 0.0015 + 5000 × 1 × 0.001 = 100,000 + 150 + 5 = \mathbf{100,155 元}</span></li>
+<li><strong>卖出净收入</strong>（扣除卖出佣金、卖方印花税、卖出过户费）：<br><span class="math-inline" data-latex="\text{卖出收入} = 5000 P - 5000 P \times (0.0015 + 0.001) - 5000 \times 1 \times 0.001 = 4987.5 P - 5\text{ 元}">卖出收入 = 5000 P - 5000 P × (0.0015 + 0.001) - 5000 × 1 × 0.001 = 4987.5 P - 5 元</span></li>
+<li><strong>保本条件</strong>（卖出净收入 <span class="math-inline" data-latex="\ge">≥</span> 买入总支出）：<br><span class="math-inline" data-latex="4987.5 P - 5 \ge 100,155 \implies 4987.5 P \ge 100,160 \implies P \ge \frac{100,160}{4987.5} \approx 20.0822\text{ 元}">4987.5 P - 5 ≥ 100,155 \implies 4987.5 P ≥ 100,160 \implies P ≥ (100,160) ÷ (4987.5) ≈ 20.0822 元</span></li>
 </ol>
 <li><strong>结论</strong>：因 A 股最小报价单位为 0.01 元，向上取分，该投资者至少需以每股 <strong>20.09 元</strong>卖出才能保本。</li>
 </ul></div>
@@ -659,6 +660,7 @@
     </div>
   </footer>
 
+  <script src="../vendor/katex/katex.min.js"></script>
   <script src="../vendor/mermaid.min.js"></script>
   <script src="../unit.js"></script>
 </body>

@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>第四章 共同基金与其他投资公司（Mutual Funds and Other Investment Companies）</title>
+  <link rel="stylesheet" href="../vendor/katex/katex.min.css">
   <link rel="stylesheet" href="../unit.css">
 </head>
 <body data-unit-id="4">
@@ -84,7 +85,7 @@
   <div class="card-header">
     <h2>本章考点星级速查</h2>
   </div>
-  <div class="table-wrap"><table><thead><tr><th>考点编号</th><th>考点名称</th><th>重要程度</th><th>常考题型</th><th>核心记忆点</th></tr></thead><tbody><tr><td>考点 1</td><td>投资公司的定义、功能与主要参与者</td><td>★★★</td><td>单选</td><td>四大功能；投资者、基金管理人、商业银行托管人</td></tr><tr><td>考点 2</td><td>资产净值（NAV）与换手率计算</td><td>★★★★★</td><td>单选、计算</td><td><span class="math-inline">NAV = (总资产市值 - 负债) / 总份额</span>；换手率与双边交易成本拖累</td></tr><tr><td>考点 3</td><td>开放式 vs 封闭式基金及其他投资机构</td><td>★★★★★</td><td>单选、<strong>简答</strong></td><td>份额规模、交易场所、折溢价、存续期、投资策略与流动性要求</td></tr><tr><td>考点 4</td><td>ETF 与 LOF 的定义及核心对比</td><td>★★★★★</td><td>单选、简答</td><td>实物申赎 vs 现金申赎；IOPV 15秒报价 vs 日终净值；T+0 vs T+2</td></tr><tr><td>考点 5</td><td>ETF 一二级市场套利原理与经典案例</td><td>★★★★★</td><td><strong>简答</strong>、单选</td><td>溢价套利（买股→申购ETF→卖ETF）与折价套利（买ETF→赎回股→卖股）</td></tr><tr><td>考点 6</td><td>基金投资策略与常见类别识别</td><td>★★★★</td><td>单选</td><td>货币/股票/债券/平衡/资产配置/指数/国际/行业/QDII/FOF 特征识别</td></tr><tr><td>考点 7</td><td>基金费用结构、交易原则与违规交易</td><td>★★★★</td><td>单选</td><td>前端/后端/运营费/12b-1费；未知价 vs 确定价；延迟交易 vs 市场择时</td></tr><tr><td>考点 8</td><td>外扣法认购/申购、赎回与收益率计算</td><td>★★★★★</td><td><strong>计算</strong>、单选</td><td>外扣法公式、场内取整退款、后端收费扣除、含费率持有期净收益率</td></tr></tbody></table></div>
+  <div class="table-wrap"><table><thead><tr><th>考点编号</th><th>考点名称</th><th>重要程度</th><th>常考题型</th><th>核心记忆点</th></tr></thead><tbody><tr><td>考点 1</td><td>投资公司的定义、功能与主要参与者</td><td>★★★</td><td>单选</td><td>四大功能；投资者、基金管理人、商业银行托管人</td></tr><tr><td>考点 2</td><td>资产净值（NAV）与换手率计算</td><td>★★★★★</td><td>单选、计算</td><td><span class="math-inline" data-latex="NAV = (\text{总资产市值} - \text{负债}) / \text{总份额}">NAV = (总资产市值 - 负债) / 总份额</span>；换手率与双边交易成本拖累</td></tr><tr><td>考点 3</td><td>开放式 vs 封闭式基金及其他投资机构</td><td>★★★★★</td><td>单选、<strong>简答</strong></td><td>份额规模、交易场所、折溢价、存续期、投资策略与流动性要求</td></tr><tr><td>考点 4</td><td>ETF 与 LOF 的定义及核心对比</td><td>★★★★★</td><td>单选、简答</td><td>实物申赎 vs 现金申赎；IOPV 15秒报价 vs 日终净值；T+0 vs T+2</td></tr><tr><td>考点 5</td><td>ETF 一二级市场套利原理与经典案例</td><td>★★★★★</td><td><strong>简答</strong>、单选</td><td>溢价套利（买股→申购ETF→卖ETF）与折价套利（买ETF→赎回股→卖股）</td></tr><tr><td>考点 6</td><td>基金投资策略与常见类别识别</td><td>★★★★</td><td>单选</td><td>货币/股票/债券/平衡/资产配置/指数/国际/行业/QDII/FOF 特征识别</td></tr><tr><td>考点 7</td><td>基金费用结构、交易原则与违规交易</td><td>★★★★</td><td>单选</td><td>前端/后端/运营费/12b-1费；未知价 vs 确定价；延迟交易 vs 市场择时</td></tr><tr><td>考点 8</td><td>外扣法认购/申购、赎回与收益率计算</td><td>★★★★★</td><td><strong>计算</strong>、单选</td><td>外扣法公式、场内取整退款、后端收费扣除、含费率持有期净收益率</td></tr></tbody></table></div>
 </article>
 </section>
 <section class="section" id="section-tab2">
@@ -115,21 +116,21 @@
   </div>
   <h4>1. 共同基金资产净值（Net Asset Value, NAV）</h4>
 <p><strong>资产净值（NAV）</strong> 是衡量投资公司每份基金内在价值的基准，也是开放式基金<strong>销售新份额（申购）</strong>与<strong>赎回现有份额</strong>的定价依据：</p>
-<div class="formula-box">NAV = (总资产市场价值 - 总负债) ÷ (发行在外的总份额)</div>
-<div class="callout exam"><p><strong>教材与课件原题验算</strong>：某共同基金管理着市场价值为 <span class="math-inline">1.2 亿美元</span> 的资产组合，欠投资顾问 <span class="math-inline">400 万美元</span>，另欠租金、应付工资及杂费 <span class="math-inline">100 万美元</span>，发行在外总份额为 <span class="math-inline">500 万份</span>。则： <span class="math-inline">NAV = (120 - 4 - 1) ÷ (5) = $23/份</span></p></div>
+<div class="formula-box" data-latex="NAV = \frac{\text{总资产市场价值} - \text{总负债}}{\text{发行在外的总份额}}">NAV = (总资产市场价值 - 总负债) ÷ (发行在外的总份额)</div>
+<div class="callout exam"><p><strong>教材与课件原题验算</strong>：某共同基金管理着市场价值为 <span class="math-inline" data-latex="1.2\text{ 亿美元}">1.2 亿美元</span> 的资产组合，欠投资顾问 <span class="math-inline" data-latex="400\text{ 万美元}">400 万美元</span>，另欠租金、应付工资及杂费 <span class="math-inline" data-latex="100\text{ 万美元}">100 万美元</span>，发行在外总份额为 <span class="math-inline" data-latex="500\text{ 万份}">500 万份</span>。则： <span class="math-inline" data-latex="NAV = \frac{120 - 4 - 1}{5} = \$23/\text{份}">NAV = (120 - 4 - 1) ÷ (5) = $23/份</span></p></div>
 <h4>2. 换手率（Turnover Rate）与交易成本拖累</h4>
 <p><strong>换手率</strong> 衡量基金经理在一年内替换投资组合资产的频繁程度：</p>
-<div class="formula-box">换手率 = (年度替换（买入或卖出）证券价值) ÷ (基金资产组合总市值)</div>
+<div class="formula-box" data-latex="\text{换手率} = \frac{\text{年度替换（买入或卖出）证券价值}}{\text{基金资产组合总市值}}">换手率 = (年度替换（买入或卖出）证券价值) ÷ (基金资产组合总市值)</div>
 <ul>
-<li><strong>交易成本对收益率的拖累</strong>：每完成一次“卖出一只股票 + 买入另一只股票”的资产替换，涉及<strong>双边交易（一卖一买共 2 次）</strong>。若单边交易成本率为 <span class="math-inline">c</span>，则：</li>
+<li><strong>交易成本对收益率的拖累</strong>：每完成一次“卖出一只股票 + 买入另一只股票”的资产替换，涉及<strong>双边交易（一卖一买共 2 次）</strong>。若单边交易成本率为 <span class="math-inline" data-latex="c">c</span>，则：</li>
 </ul>
-<div class="formula-box">交易成本导致的收益率下降 = 2 × c × 换手率</div>
-<div class="callout exam"><p><strong>课件原题验算（第 75 页）</strong>：上述资产组合市值为 <span class="math-inline">1.2 亿美元</span> 的基金，年内卖出原持有股票并替换为价值 <span class="math-inline">3000 万美元</span> 的另一股票，单边交易成本为成交额的 <span class="math-inline">0.4%</span>。</p>
+<div class="formula-box" data-latex="\text{交易成本导致的收益率下降} = 2 \times c \times \text{换手率}">交易成本导致的收益率下降 = 2 × c × 换手率</div>
+<div class="callout exam"><p><strong>课件原题验算（第 75 页）</strong>：上述资产组合市值为 <span class="math-inline" data-latex="1.2\text{ 亿美元}">1.2 亿美元</span> 的基金，年内卖出原持有股票并替换为价值 <span class="math-inline" data-latex="3000\text{ 万美元}">3000 万美元</span> 的另一股票，单边交易成本为成交额的 <span class="math-inline" data-latex="0.4\%">0.4%</span>。</p>
 <ul>
-<li>换手率 <span class="math-inline">= (30) ÷ (120) = 25%</span>；</li>
-<li>交易成本拖累收益率 <span class="math-inline">= (30 × 2 × 0.4%) ÷ (120) = 2 × 0.4% × 25% = 0.2%</span>。</li>
+<li>换手率 <span class="math-inline" data-latex="= \frac{30}{120} = 25\%">= (30) ÷ (120) = 25%</span>；</li>
+<li>交易成本拖累收益率 <span class="math-inline" data-latex="= \frac{30 \times 2 \times 0.4\%}{120} = 2 \times 0.4\% \times 25\% = 0.2\%">= (30 × 2 × 0.4%) ÷ (120) = 2 × 0.4% × 25% = 0.2%</span>。</li>
 </ul></div>
-<div class="callout warn"><p><strong>易错避坑</strong>：计算换手率对收益率的拖累时，<strong>切勿漏乘 2</strong>！因为替换股票包含“卖出旧股”与“买入新股”两次交易，单边成本为 <span class="math-inline">c</span>，双边成本为 <span class="math-inline">2c</span>。</p></div>
+<div class="callout warn"><p><strong>易错避坑</strong>：计算换手率对收益率的拖累时，<strong>切勿漏乘 2</strong>！因为替换股票包含“卖出旧股”与“买入新股”两次交易，单边成本为 <span class="math-inline" data-latex="c">c</span>，双边成本为 <span class="math-inline" data-latex="2c">2c</span>。</p></div>
 </article>
 <article class="card kp-card" data-stars="5">
   <div class="card-header">
@@ -140,10 +141,10 @@
 <p>投资公司主要分为两大类：<strong>单位投资信托（Unit Investment Trusts, UIT）</strong> 与 <strong>投资管理公司（Managed Investment Companies）</strong>。</p>
 <ul>
 <li><strong>单位投资信托（UIT）</strong>：发起人买入一个证券组合存入信托，向公众出售“单位”或份额，所有本金与收益由受托人派发给持有人。其核心特点是<strong>无需主动管理（Unmanaged）</strong>，存续期内<strong>资产组合构成固定</strong>。</li>
-<li><strong>投资管理公司</strong>：基金董事会聘请专业管理公司管理资产，通常按资产总额收取 <strong><span class="math-inline">0.2% \sim 1.5%</span> 的年度管理费</strong>。核心特点是<strong>有专业管理</strong>，进一步分为<strong>开放式基金</strong>与<strong>封闭式基金</strong>。</li>
+<li><strong>投资管理公司</strong>：基金董事会聘请专业管理公司管理资产，通常按资产总额收取 <strong><span class="math-inline" data-latex="0.2\% \sim 1.5\%">0.2% \sim 1.5%</span> 的年度管理费</strong>。核心特点是<strong>有专业管理</strong>，进一步分为<strong>开放式基金</strong>与<strong>封闭式基金</strong>。</li>
 </ul>
 <h4>2. 开放式基金 vs 封闭式基金的核心区别（高频简答题！）</h4>
-<div class="table-wrap"><table><thead><tr><th>对比维度</th><th>封闭式基金（Closed-End Funds）</th><th>开放式基金（Open-End Funds）</th></tr></thead><tbody><tr><td><strong>份额规模</strong></td><td><strong>固定不变</strong>（成立时确定总份额，募资达 80% 以上即成立并封闭，除非增发）</td><td><strong>不固定</strong>（随时因投资者申购而增加、因赎回而减少）</td></tr><tr><td><strong>存续期限</strong></td><td><strong>固定</strong>（有明确的封闭存续期，到期可清盘、续期或“封转开”）</td><td><strong>不固定</strong>（通常无固定存续期限，可永续运作）</td></tr><tr><td><strong>交易场所</strong></td><td><strong>二级市场（证券交易所）</strong> 撮合买卖</td><td><strong>场外（基金管理公司、银行及代销机构）</strong> 直接申购与赎回</td></tr><tr><td><strong>赎回限制</strong></td><td>封闭期内<strong>不可向基金公司赎回</strong>，只能通过在交易所卖出变现</td><td>成立后每个交易日均可<strong>随时申购或赎回</strong></td></tr><tr><td><strong>交易价格</strong></td><td>由二级市场供求决定，通常<strong>相对 NAV 存在折价（Discount）或溢价（Premium）</strong></td><td>严格以<strong>基金资产净值（NAV）</strong> 为基准定价（加减申赎费）</td></tr><tr><td><strong>交易成本</strong></td><td>支付二级市场<strong>交易佣金</strong>（如成交金额的 <span class="math-inline">3‰</span> 及以下）</td><td>支付<strong>前端申购费</strong>（我国一般 <span class="math-inline">≤ 5%</span>）和<strong>后端赎回费</strong>（一般 <span class="math-inline">≤ 3%</span>）</td></tr><tr><td><strong>投资策略与流动性要求</strong></td><td>无日常赎回压力，资金稳定，可进行<strong>长期投资</strong>、满仓运作及配置流动性较低的资产</td><td>面临随时赎回压力，必须<strong>兼顾流动性与风险</strong>（通常保留 <span class="math-inline">4% \sim 5%</span> 现金/货币工具），长短期投资结合</td></tr><tr><td><strong>收益分配方式</strong></td><td>通常以<strong>现金分红</strong>为主</td><td>可选择<strong>现金分红</strong>或<strong>红利再投资</strong></td></tr><tr><td><strong>信息披露频率</strong></td><td>相对较低（传统规定如<strong>每周公布一次</strong>净值）</td><td>要求更高，<strong>每个交易日</strong>公布基金份额净值</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>对比维度</th><th>封闭式基金（Closed-End Funds）</th><th>开放式基金（Open-End Funds）</th></tr></thead><tbody><tr><td><strong>份额规模</strong></td><td><strong>固定不变</strong>（成立时确定总份额，募资达 80% 以上即成立并封闭，除非增发）</td><td><strong>不固定</strong>（随时因投资者申购而增加、因赎回而减少）</td></tr><tr><td><strong>存续期限</strong></td><td><strong>固定</strong>（有明确的封闭存续期，到期可清盘、续期或“封转开”）</td><td><strong>不固定</strong>（通常无固定存续期限，可永续运作）</td></tr><tr><td><strong>交易场所</strong></td><td><strong>二级市场（证券交易所）</strong> 撮合买卖</td><td><strong>场外（基金管理公司、银行及代销机构）</strong> 直接申购与赎回</td></tr><tr><td><strong>赎回限制</strong></td><td>封闭期内<strong>不可向基金公司赎回</strong>，只能通过在交易所卖出变现</td><td>成立后每个交易日均可<strong>随时申购或赎回</strong></td></tr><tr><td><strong>交易价格</strong></td><td>由二级市场供求决定，通常<strong>相对 NAV 存在折价（Discount）或溢价（Premium）</strong></td><td>严格以<strong>基金资产净值（NAV）</strong> 为基准定价（加减申赎费）</td></tr><tr><td><strong>交易成本</strong></td><td>支付二级市场<strong>交易佣金</strong>（如成交金额的 <span class="math-inline" data-latex="3‰">3‰</span> 及以下）</td><td>支付<strong>前端申购费</strong>（我国一般 <span class="math-inline" data-latex="\le 5\%">≤ 5%</span>）和<strong>后端赎回费</strong>（一般 <span class="math-inline" data-latex="\le 3\%">≤ 3%</span>）</td></tr><tr><td><strong>投资策略与流动性要求</strong></td><td>无日常赎回压力，资金稳定，可进行<strong>长期投资</strong>、满仓运作及配置流动性较低的资产</td><td>面临随时赎回压力，必须<strong>兼顾流动性与风险</strong>（通常保留 <span class="math-inline" data-latex="4\% \sim 5\%">4% \sim 5%</span> 现金/货币工具），长短期投资结合</td></tr><tr><td><strong>收益分配方式</strong></td><td>通常以<strong>现金分红</strong>为主</td><td>可选择<strong>现金分红</strong>或<strong>红利再投资</strong></td></tr><tr><td><strong>信息披露频率</strong></td><td>相对较低（传统规定如<strong>每周公布一次</strong>净值）</td><td>要求更高，<strong>每个交易日</strong>公布基金份额净值</td></tr></tbody></table></div>
 <div class="callout exam"><p><strong>考情提示</strong>：简答题若问“开放式基金与封闭式基金的主要区别”，务必从<strong>份额规模、存续期、交易场所、交易价格（NAV vs 折溢价）、投资策略与流动性要求</strong>这 5 个核心维度分条作答，再补充交易成本与信息披露即可拿满分！</p></div>
 <h4>3. 其他投资机构（Other Investment Organizations）</h4>
 <ol>
@@ -177,7 +178,7 @@
 </ul>
 <h4>2. ETF 与 LOF 核心异同对比表</h4>
 <div class="callout tip"><p><strong>共同点</strong>：二者本质上均属于开放式基金，同时具备<strong>场内（二级市场）</strong> 与<strong>场外/一级市场</strong>双重交易渠道，从而为投资者提供了<strong>一二级市场套利</strong>的可能。</p></div>
-<div class="table-wrap"><table><thead><tr><th>对比维度</th><th>ETF（交易型开放式指数基金）</th><th>LOF（上市型开放式基金）</th></tr></thead><tbody><tr><td><strong>投资管理方式</strong></td><td>通常为<strong>完全被动式管理</strong>，严格拟合目标指数</td><td>既可以是<strong>主动管理型基金</strong>，也可以是指数基金</td></tr><tr><td><strong>一级市场申赎标的</strong></td><td><strong>实物申赎</strong>：基金份额与<strong>“一篮子股票”</strong>交换</td><td><strong>现金申赎</strong>：基金份额与<strong>现金</strong>的对价交换</td></tr><tr><td><strong>一级市场参与门槛</strong></td><td><strong>门槛极高</strong>（通常要求 50 万份或 100 万份以上，主要为机构与大户）</td><td><strong>门槛极低</strong>（如 1000 份起，中小散户均可直接参与）</td></tr><tr><td><strong>二级市场交易方式</strong></td><td>交易所像股票一样实时撮合买卖</td><td>交易所实时撮合买卖</td></tr><tr><td><strong>净值披露频率</strong></td><td>盘中每 <strong>15 秒</strong>实时公布一次<strong>参考净值（IOPV）</strong></td><td><strong>每天收盘后</strong>公布一次基金份额净值（NAV）</td></tr><tr><td><strong>套利效率与折溢价</strong></td><td><strong>极高</strong>：实物申赎可实现 <strong>T+0 瞬时套利</strong>，二级市场<strong>折溢价极小</strong></td><td><strong>较低</strong>：需办理<strong>跨系统转托管（T+2）</strong>，存在时间敞口，<strong>折溢价相对较大</strong></td></tr><tr><td><strong>管理费率</strong></td><td><strong>低</strong>（年管理费约 <span class="math-inline">0.15% \sim 0.5%</span>）</td><td><strong>较高</strong>（主动型管理费约 <span class="math-inline">1% \sim 1.5%</span>）</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>对比维度</th><th>ETF（交易型开放式指数基金）</th><th>LOF（上市型开放式基金）</th></tr></thead><tbody><tr><td><strong>投资管理方式</strong></td><td>通常为<strong>完全被动式管理</strong>，严格拟合目标指数</td><td>既可以是<strong>主动管理型基金</strong>，也可以是指数基金</td></tr><tr><td><strong>一级市场申赎标的</strong></td><td><strong>实物申赎</strong>：基金份额与<strong>“一篮子股票”</strong>交换</td><td><strong>现金申赎</strong>：基金份额与<strong>现金</strong>的对价交换</td></tr><tr><td><strong>一级市场参与门槛</strong></td><td><strong>门槛极高</strong>（通常要求 50 万份或 100 万份以上，主要为机构与大户）</td><td><strong>门槛极低</strong>（如 1000 份起，中小散户均可直接参与）</td></tr><tr><td><strong>二级市场交易方式</strong></td><td>交易所像股票一样实时撮合买卖</td><td>交易所实时撮合买卖</td></tr><tr><td><strong>净值披露频率</strong></td><td>盘中每 <strong>15 秒</strong>实时公布一次<strong>参考净值（IOPV）</strong></td><td><strong>每天收盘后</strong>公布一次基金份额净值（NAV）</td></tr><tr><td><strong>套利效率与折溢价</strong></td><td><strong>极高</strong>：实物申赎可实现 <strong>T+0 瞬时套利</strong>，二级市场<strong>折溢价极小</strong></td><td><strong>较低</strong>：需办理<strong>跨系统转托管（T+2）</strong>，存在时间敞口，<strong>折溢价相对较大</strong></td></tr><tr><td><strong>管理费率</strong></td><td><strong>低</strong>（年管理费约 <span class="math-inline" data-latex="0.15\% \sim 0.5\%">0.15% \sim 0.5%</span>）</td><td><strong>较高</strong>（主动型管理费约 <span class="math-inline" data-latex="1\% \sim 1.5\%">1% \sim 1.5%</span>）</td></tr></tbody></table></div>
 </article>
 <article class="card kp-card" data-stars="5">
   <div class="card-header">
@@ -188,9 +189,9 @@
 <p>ETF 存在两个市场和两个价格：</p>
 <ul>
 <li><strong>一级市场（申购/赎回市场）</strong>：机构投资者直接向基金公司用<strong>一篮子成分股</strong>按<strong>基金净值（NAV / 盘中参考净值 IOPV）</strong> 申购或赎回 ETF 份额。</li>
-<li><strong>二级市场（证券交易所）</strong>：普通投资者与机构在交易所用<strong>现金</strong>按<strong>二级市场成交价（市价 <span class="math-inline">P</span>）</strong> 实时买卖 ETF 份额。</li>
+<li><strong>二级市场（证券交易所）</strong>：普通投资者与机构在交易所用<strong>现金</strong>按<strong>二级市场成交价（市价 <span class="math-inline" data-latex="P">P</span>）</strong> 实时买卖 ETF 份额。</li>
 </ul>
-<p>当二级市场价格 <span class="math-inline">P</span> 偏离一级市场净值 <span class="math-inline">NAV</span>（且偏离幅度超过交易成本）时，套利者便会介入，通过<strong>低买高卖</strong>获取无风险/低风险套利收益，并迅速推动 <span class="math-inline">P</span> 向 <span class="math-inline">NAV</span> 回归。</p>
+<p>当二级市场价格 <span class="math-inline" data-latex="P">P</span> 偏离一级市场净值 <span class="math-inline" data-latex="NAV">NAV</span>（且偏离幅度超过交易成本）时，套利者便会介入，通过<strong>低买高卖</strong>获取无风险/低风险套利收益，并迅速推动 <span class="math-inline" data-latex="P">P</span> 向 <span class="math-inline" data-latex="NAV">NAV</span> 回归。</p>
 <h4>2. 溢价套利与折价套利闭环（重点简答题！）</h4>
 <div class="mermaid-wrap"><div class="mermaid">flowchart TD
   S[&quot;比较二级市场市价 P 与一级市场净值 NAV/IOPV&quot;] --&gt; C1{&quot;P &gt; NAV（溢价）&quot;}
@@ -216,19 +217,19 @@
   class C2,D1,D2,D3 s4
   class P4,D4 s3</div></div>
 <ul>
-<li><strong>溢价套利（当二级市场市价 <span class="math-inline">P &gt; IOPV/NAV</span> 时）</strong>：</li>
+<li><strong>溢价套利（当二级市场市价 <span class="math-inline" data-latex="P &gt; \text{IOPV/NAV}">P &gt; IOPV/NAV</span> 时）</strong>：</li>
 <ol>
-<li>在二级市场按市价<strong>买入一篮子成分股</strong>（成本 <span class="math-inline">≈ NAV</span>）；</li>
+<li>在二级市场按市价<strong>买入一篮子成分股</strong>（成本 <span class="math-inline" data-latex="\approx NAV">≈ NAV</span>）；</li>
 <li>在一级市场向基金公司提交该篮子股票，<strong>申购 ETF 份额</strong>；</li>
-<li>立即在二级市场按市价 <span class="math-inline">P</span> <strong>卖出 ETF 份额</strong>，锁定价差收益（扣除交易费用后获利）。</li>
-<li><strong>均衡结果</strong>：股票买盘推高 <span class="math-inline">NAV</span>、ETF 卖盘压低市价 <span class="math-inline">P</span>，溢价迅速收敛。</li>
+<li>立即在二级市场按市价 <span class="math-inline" data-latex="P">P</span> <strong>卖出 ETF 份额</strong>，锁定价差收益（扣除交易费用后获利）。</li>
+<li><strong>均衡结果</strong>：股票买盘推高 <span class="math-inline" data-latex="NAV">NAV</span>、ETF 卖盘压低市价 <span class="math-inline" data-latex="P">P</span>，溢价迅速收敛。</li>
 </ol>
-<li><strong>折价套利（当二级市场市价 <span class="math-inline">P &lt; IOPV/NAV</span> 时）</strong>：</li>
+<li><strong>折价套利（当二级市场市价 <span class="math-inline" data-latex="P &lt; \text{IOPV/NAV}">P &lt; IOPV/NAV</span> 时）</strong>：</li>
 <ol>
-<li>在二级市场按较低市价 <span class="math-inline">P</span> <strong>买入 ETF 份额</strong>；</li>
+<li>在二级市场按较低市价 <span class="math-inline" data-latex="P">P</span> <strong>买入 ETF 份额</strong>；</li>
 <li>在一级市场向基金公司申请<strong>赎回一篮子成分股</strong>；</li>
-<li>立即在二级市场<strong>卖出该篮子股票</strong>（收入 <span class="math-inline">≈ NAV</span>），锁定价差收益。</li>
-<li><strong>均衡结果</strong>：ETF 买盘推高市价 <span class="math-inline">P</span>、股票卖盘压低 <span class="math-inline">NAV</span>，折价迅速收敛。</li>
+<li>立即在二级市场<strong>卖出该篮子股票</strong>（收入 <span class="math-inline" data-latex="\approx NAV">≈ NAV</span>），锁定价差收益。</li>
+<li><strong>均衡结果</strong>：ETF 买盘推高市价 <span class="math-inline" data-latex="P">P</span>、股票卖盘压低 <span class="math-inline" data-latex="NAV">NAV</span>，折价迅速收敛。</li>
 </ol>
 </ul>
 <div class="callout term"><p><strong>术语对照</strong>：<strong>IOPV（Indicative Optimized Portfolio Value）</strong> 即基金份额参考净值，交易所每 15 秒计算并发布一次，是盘中判断 ETF 是否存在折溢价套利机会的核心锚点。</p></div>
@@ -249,7 +250,7 @@
   </div>
   <p>每一只共同基金都在其<strong>招募说明书（Prospectus）</strong> 中明确规定投资策略。考试常给出一只基金的投资标的或运作特征，要求准确判断其所属类别。</p>
 <h4>1. 核心基金类别与特征识别对照表</h4>
-<div class="table-wrap"><table><thead><tr><th>基金类别</th><th>核心投资标的与策略特征</th><th>关键识别词 / 考点提示</th></tr></thead><tbody><tr><td><strong>货币市场基金（Money Market Funds）</strong></td><td>投资于<strong>短期、低风险</strong>的货币市场工具（国库券、商业票据、大额存单等）</td><td><strong>NAV 固定为 1 美元（我国为 1 元）</strong>；提供<strong>支票簿提领（Check-writing）</strong> 功能；“确定价”原则</td></tr><tr><td><strong>股票/股权基金（Equity Funds）</strong></td><td>主要投资于股票，同时通常留存 <strong><span class="math-inline">4% \sim 5%</span> 的货币市场证券</strong>以应对赎回流动性需求</td><td>细分：<strong>收入型基金（Income Funds）</strong> 偏好高股利股票；<strong>成长型基金（Growth Funds）</strong> 放弃当前股利，专注未来<strong>资本利得</strong></td></tr><tr><td><strong>固定收益/债券基金（Fixed Income / Bond Funds）</strong></td><td>专门投资于固定收益证券（公司债、国债、抵押支持证券 MBS、市政债）</td><td>期限覆盖短期到长期，风险覆盖高安全性国债到高风险<strong>高收益债（垃圾债）</strong></td></tr><tr><td><strong>混合/平衡与收入基金（Balanced &amp; Income Funds）</strong></td><td>同时持有股票和固定收益证券，且<strong>股债配置比例相对固定</strong></td><td><strong>收益基金</strong>侧重本金安全与优厚当前收入；<strong>平衡基金</strong>追求风险最小化同时兼顾长期增长与当前收入</td></tr><tr><td><strong>资产配置基金（Asset Allocation Funds）</strong></td><td>同样同时持有股票和债券，但<strong>各类资产比例随市场预期大幅动态调整</strong></td><td>与平衡基金的核心区别：<strong>比例不固定、择时操作、非低风险投资工具</strong></td></tr><tr><td><strong>指数基金（Indexed Funds）</strong></td><td>按目标指数成分股的市值权重等比例买入证券，复制指数表现</td><td><strong>消极/被动投资策略</strong>；管理费与交易成本极低，适合中小投资者</td></tr><tr><td><strong>特定行业基金（Specialized Sector Funds）</strong></td><td>集中投资于<strong>单一特定行业</strong>（如生物工程、公用事业、贵金属、电信业）</td><td>行业集中度高，非系统性风险较大</td></tr><tr><td><strong>国际类基金（International &amp; Global）</strong></td><td>按地域细分为四类（见下文辨析）</td><td>注意区分 <strong>Global（含美国）</strong> 与 <strong>International（不含美国）</strong></td></tr><tr><td><strong>QDII 基金（合格境内机构投资者基金）</strong></td><td>经监管批准，在境内募集资金并<strong>投资于境外证券市场</strong>（如美股、港股、全球债券）的公募基金</td><td>境内投资者配置海外资产的主要合规通道，面临<strong>汇率风险</strong>与境外市场风险</td></tr><tr><td><strong>FOF（Fund of Funds，基金中基金）</strong></td><td>将绝大部分资产<strong>投资于其他证券投资基金</strong>而非直接买卖股票债券</td><td>实现<strong>二次风险分散</strong>、专业精选基金经理，但可能存在一定<strong>双重收费</strong>问题</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>基金类别</th><th>核心投资标的与策略特征</th><th>关键识别词 / 考点提示</th></tr></thead><tbody><tr><td><strong>货币市场基金（Money Market Funds）</strong></td><td>投资于<strong>短期、低风险</strong>的货币市场工具（国库券、商业票据、大额存单等）</td><td><strong>NAV 固定为 1 美元（我国为 1 元）</strong>；提供<strong>支票簿提领（Check-writing）</strong> 功能；“确定价”原则</td></tr><tr><td><strong>股票/股权基金（Equity Funds）</strong></td><td>主要投资于股票，同时通常留存 <strong><span class="math-inline" data-latex="4\% \sim 5\%">4% \sim 5%</span> 的货币市场证券</strong>以应对赎回流动性需求</td><td>细分：<strong>收入型基金（Income Funds）</strong> 偏好高股利股票；<strong>成长型基金（Growth Funds）</strong> 放弃当前股利，专注未来<strong>资本利得</strong></td></tr><tr><td><strong>固定收益/债券基金（Fixed Income / Bond Funds）</strong></td><td>专门投资于固定收益证券（公司债、国债、抵押支持证券 MBS、市政债）</td><td>期限覆盖短期到长期，风险覆盖高安全性国债到高风险<strong>高收益债（垃圾债）</strong></td></tr><tr><td><strong>混合/平衡与收入基金（Balanced &amp; Income Funds）</strong></td><td>同时持有股票和固定收益证券，且<strong>股债配置比例相对固定</strong></td><td><strong>收益基金</strong>侧重本金安全与优厚当前收入；<strong>平衡基金</strong>追求风险最小化同时兼顾长期增长与当前收入</td></tr><tr><td><strong>资产配置基金（Asset Allocation Funds）</strong></td><td>同样同时持有股票和债券，但<strong>各类资产比例随市场预期大幅动态调整</strong></td><td>与平衡基金的核心区别：<strong>比例不固定、择时操作、非低风险投资工具</strong></td></tr><tr><td><strong>指数基金（Indexed Funds）</strong></td><td>按目标指数成分股的市值权重等比例买入证券，复制指数表现</td><td><strong>消极/被动投资策略</strong>；管理费与交易成本极低，适合中小投资者</td></tr><tr><td><strong>特定行业基金（Specialized Sector Funds）</strong></td><td>集中投资于<strong>单一特定行业</strong>（如生物工程、公用事业、贵金属、电信业）</td><td>行业集中度高，非系统性风险较大</td></tr><tr><td><strong>国际类基金（International &amp; Global）</strong></td><td>按地域细分为四类（见下文辨析）</td><td>注意区分 <strong>Global（含美国）</strong> 与 <strong>International（不含美国）</strong></td></tr><tr><td><strong>QDII 基金（合格境内机构投资者基金）</strong></td><td>经监管批准，在境内募集资金并<strong>投资于境外证券市场</strong>（如美股、港股、全球债券）的公募基金</td><td>境内投资者配置海外资产的主要合规通道，面临<strong>汇率风险</strong>与境外市场风险</td></tr><tr><td><strong>FOF（Fund of Funds，基金中基金）</strong></td><td>将绝大部分资产<strong>投资于其他证券投资基金</strong>而非直接买卖股票债券</td><td>实现<strong>二次风险分散</strong>、专业精选基金经理，但可能存在一定<strong>双重收费</strong>问题</td></tr></tbody></table></div>
 <h4>2. 国际类基金四小类精准辨析（单选易混点！）</h4>
 <ul>
 <li><strong>环球基金（Global Funds）</strong>：投资于全球证券市场，<strong>包含美国本土市场</strong>。</li>
@@ -269,9 +270,9 @@
   </div>
   <h4>1. 共同基金四大费用结构</h4>
 <ol>
-<li><strong>前端收费（Front-end Load）</strong>：在<strong>购买/申购基金时</strong>一次性支付的销售佣金，美国规定上限 <strong><span class="math-inline">&lt; 8.5%</span></strong>（我国开放式基金申购费通常 <span class="math-inline">≤ 5%</span>，实际多为 <span class="math-inline">1% \sim 1.5%</span>）。</li>
-<li><strong>后端收费（Back-end Load / 赎回费）</strong>：在<strong>卖出/赎回基金时</strong>支付的费用，美国上限 <strong><span class="math-inline">&lt; 5%</span></strong>（我国赎回费通常 <span class="math-inline">≤ 3%</span>，且通常随持有期限延长而递减，持有满一定年限可免除）。</li>
-<li><strong>运营费用（Operating Expenses）</strong>：基金管理人每日从基金资产中计提的日常运作成本（含管理费、托管费、审计费等），年费率通常为资产总额的 <strong><span class="math-inline">0.2% \sim 2%</span></strong>，直接反映在每日公布的 NAV 扣减中。</li>
+<li><strong>前端收费（Front-end Load）</strong>：在<strong>购买/申购基金时</strong>一次性支付的销售佣金，美国规定上限 <strong><span class="math-inline" data-latex="&lt; 8.5\%">&lt; 8.5%</span></strong>（我国开放式基金申购费通常 <span class="math-inline" data-latex="\le 5\%">≤ 5%</span>，实际多为 <span class="math-inline" data-latex="1\% \sim 1.5\%">1% \sim 1.5%</span>）。</li>
+<li><strong>后端收费（Back-end Load / 赎回费）</strong>：在<strong>卖出/赎回基金时</strong>支付的费用，美国上限 <strong><span class="math-inline" data-latex="&lt; 5\%">&lt; 5%</span></strong>（我国赎回费通常 <span class="math-inline" data-latex="\le 3\%">≤ 3%</span>，且通常随持有期限延长而递减，持有满一定年限可免除）。</li>
+<li><strong>运营费用（Operating Expenses）</strong>：基金管理人每日从基金资产中计提的日常运作成本（含管理费、托管费、审计费等），年费率通常为资产总额的 <strong><span class="math-inline" data-latex="0.2\% \sim 2\%">0.2% \sim 2%</span></strong>，直接反映在每日公布的 NAV 扣减中。</li>
 <li><strong>12b-1 费用（12b-1 Charges）</strong>：SEC 允许基金管理人每年从基金资产中提取一定比例，用于支付<strong>分销成本</strong>（如<em>广告费、年度报告与招募说明书宣传费、支付给经纪人的持续佣金</em>）。</li>
 </ol>
 <h4>2. 我国开放式基金交易原则与收益分配</h4>
@@ -298,57 +299,57 @@
   <h4>1. 募集期认购份额：外扣法 vs 内扣法</h4>
 <p>自 <strong>2007 年 3 月 15 日</strong>起，我国基金公司统一采用<strong>外扣法</strong>计算认购与申购份额（对投资者更有利，费用略低、所得份额略多）。</p>
 <ul>
-<li><strong>外扣法（现行统一标准，必背！）</strong>：<br><span class="math-inline">净认购金额 = (认购金额) ÷ (1 + 认购费率)</span><br><span class="math-inline">认购费用 = 认购金额 - 净认购金额</span><br><span class="math-inline">认购利息 = 认购金额 × 同业存款利率 × (天数) ÷ (365)</span><br><span class="math-inline">认购份额 = (净认购金额 + 认购利息) ÷ (基金单位面值（通常为1元）)</span></li>
-<li><strong>内扣法（已废止，仅用于对比防错）</strong>：<br><span class="math-inline">认购费用 = 认购金额 × 认购费率, \quad 净认购金额 = 认购金额 - 认购费用</span></li>
+<li><strong>外扣法（现行统一标准，必背！）</strong>：<br><span class="math-inline" data-latex="\text{净认购金额} = \frac{\text{认购金额}}{1 + \text{认购费率}}">净认购金额 = (认购金额) ÷ (1 + 认购费率)</span><br><span class="math-inline" data-latex="\text{认购费用} = \text{认购金额} - \text{净认购金额}">认购费用 = 认购金额 - 净认购金额</span><br><span class="math-inline" data-latex="\text{认购利息} = \text{认购金额} \times \text{同业存款利率} \times \frac{\text{天数}}{365}">认购利息 = 认购金额 × 同业存款利率 × (天数) ÷ (365)</span><br><span class="math-inline" data-latex="\text{认购份额} = \frac{\text{净认购金额} + \text{认购利息}}{\text{基金单位面值（通常为1元）}}">认购份额 = (净认购金额 + 认购利息) ÷ (基金单位面值（通常为1元）)</span></li>
+<li><strong>内扣法（已废止，仅用于对比防错）</strong>：<br><span class="math-inline" data-latex="\text{认购费用} = \text{认购金额} \times \text{认购费率}, \quad \text{净认购金额} = \text{认购金额} - \text{认购费用}">认购费用 = 认购金额 × 认购费率, \quad 净认购金额 = 认购金额 - 认购费用</span></li>
 </ul>
-<div class="callout exam"><p><strong>课件原题验算（第 68 页）</strong>：投资者认购基金 <span class="math-inline">100,000 元</span>，认购费率 <span class="math-inline">1%</span>，募集期利息 <span class="math-inline">10 元</span>，面值 <span class="math-inline">1 元</span>：</p>
+<div class="callout exam"><p><strong>课件原题验算（第 68 页）</strong>：投资者认购基金 <span class="math-inline" data-latex="100,000\text{ 元}">100,000 元</span>，认购费率 <span class="math-inline" data-latex="1\%">1%</span>，募集期利息 <span class="math-inline" data-latex="10\text{ 元}">10 元</span>，面值 <span class="math-inline" data-latex="1\text{ 元}">1 元</span>：</p>
 <ul>
-<li><strong>内扣法</strong>：<span class="math-inline">100,000 - 100,000 × 1% + 10 = 99,010.00 份</span>；</li>
-<li><strong>外扣法</strong>：<span class="math-inline">(100,000) ÷ (1 + 1%) + 10 = 99,009.90 + 10 = 99,019.90 份</span>（若为<strong>场内认购</strong>，份额保留至整数份得 <span class="math-inline">99,019 份</span>，不足 1 份的零头 <span class="math-inline">0.90 元</span> 返还给投资者）。</li>
+<li><strong>内扣法</strong>：<span class="math-inline" data-latex="100,000 - 100,000 \times 1\% + 10 = 99,010.00\text{ 份}">100,000 - 100,000 × 1% + 10 = 99,010.00 份</span>；</li>
+<li><strong>外扣法</strong>：<span class="math-inline" data-latex="\frac{100,000}{1 + 1\%} + 10 = 99,009.90 + 10 = 99,019.90\text{ 份}">(100,000) ÷ (1 + 1%) + 10 = 99,009.90 + 10 = 99,019.90 份</span>（若为<strong>场内认购</strong>，份额保留至整数份得 <span class="math-inline" data-latex="99,019\text{ 份}">99,019 份</span>，不足 1 份的零头 <span class="math-inline" data-latex="0.90\text{ 元}">0.90 元</span> 返还给投资者）。</li>
 </ul></div>
 <h4>2. 存续期申购（外扣法）与场内取整退款</h4>
-<div class="formula-box">净申购金额 = (申购金额) ÷ (1 + 申购费率), \quad 申购费用 = 申购金额 - 净申购金额</div>
-<div class="formula-box">申购份额 = (净申购金额) ÷ (申购当日基金份额净值  NAV<sub>0</sub>)</div>
-<div class="callout exam"><p><strong>课件原题验算（第 71 页，场内申购 LOF）</strong>：投资者通过<strong>场内</strong>投资 <span class="math-inline">10,000 元</span> 申购 LOF，申购费率 <span class="math-inline">1.50%</span>，当日 <span class="math-inline">NAV<sub>0</sub> = 1.0250 元</span>：</p>
+<div class="formula-box" data-latex="\text{净申购金额} = \frac{\text{申购金额}}{1 + \text{申购费率}}, \quad \text{申购费用} = \text{申购金额} - \text{净申购金额}">净申购金额 = (申购金额) ÷ (1 + 申购费率), \quad 申购费用 = 申购金额 - 净申购金额</div>
+<div class="formula-box" data-latex="\text{申购份额} = \frac{\text{净申购金额}}{\text{申购当日基金份额净值 } NAV_0}">申购份额 = (净申购金额) ÷ (申购当日基金份额净值  NAV<sub>0</sub>)</div>
+<div class="callout exam"><p><strong>课件原题验算（第 71 页，场内申购 LOF）</strong>：投资者通过<strong>场内</strong>投资 <span class="math-inline" data-latex="10,000\text{ 元}">10,000 元</span> 申购 LOF，申购费率 <span class="math-inline" data-latex="1.50\%">1.50%</span>，当日 <span class="math-inline" data-latex="NAV_0 = 1.0250\text{ 元}">NAV<sub>0</sub> = 1.0250 元</span>：</p>
 <ol>
-<li>净申购金额 <span class="math-inline">= 10,000 \div (1 + 1.5%) = 9,852.22 元</span>；</li>
-<li>申购手续费 <span class="math-inline">= 10,000 - 9,852.22 = 147.78 元</span>；</li>
-<li>理论申购份额 <span class="math-inline">= 9,852.22 \div 1.0250 = 9,611.92 份</span>；</li>
-<li><strong>场内份额保留至整数份</strong>：实得份额 <span class="math-inline">= 9,611 份</span>；</li>
-<li>实际净申购金额 <span class="math-inline">= 9,611 × 1.0250 = 9,851.275 ≈ 9,851.28 元</span>；</li>
-<li>退款金额 <span class="math-inline">= 10,000 - 9,851.28 - 147.78 = 0.94 元</span>。</li>
+<li>净申购金额 <span class="math-inline" data-latex="= 10,000 \div (1 + 1.5\%) = 9,852.22\text{ 元}">= 10,000 \div (1 + 1.5%) = 9,852.22 元</span>；</li>
+<li>申购手续费 <span class="math-inline" data-latex="= 10,000 - 9,852.22 = 147.78\text{ 元}">= 10,000 - 9,852.22 = 147.78 元</span>；</li>
+<li>理论申购份额 <span class="math-inline" data-latex="= 9,852.22 \div 1.0250 = 9,611.92\text{ 份}">= 9,852.22 \div 1.0250 = 9,611.92 份</span>；</li>
+<li><strong>场内份额保留至整数份</strong>：实得份额 <span class="math-inline" data-latex="= 9,611\text{ 份}">= 9,611 份</span>；</li>
+<li>实际净申购金额 <span class="math-inline" data-latex="= 9,611 \times 1.0250 = 9,851.275 \approx 9,851.28\text{ 元}">= 9,611 × 1.0250 = 9,851.275 ≈ 9,851.28 元</span>；</li>
+<li>退款金额 <span class="math-inline" data-latex="= 10,000 - 9,851.28 - 147.78 = 0.94\text{ 元}">= 10,000 - 9,851.28 - 147.78 = 0.94 元</span>。</li>
 </ol></div>
 <h4>3. 存续期赎回金额计算（前端模式 vs 后端收费模式）</h4>
 <ul>
-<li><strong>常规（前端已缴费）赎回</strong>：<br><span class="math-inline">赎回总额 = 赎回份额 × 赎回当日  NAV<sub>1</sub></span><br><span class="math-inline">赎回费用 = 赎回总额 × 赎回费率</span><br><span class="math-inline">净赎回金额 = 赎回总额 - 赎回费用</span></li>
-<li><strong>后端收费模式下赎回</strong>（需补扣后端申购费，通常按申购当日净值计算）：<br><span class="math-inline">后端收费金额 = 赎回份额 × 申购当日  NAV<sub>0</sub> × 后端申购费率</span><br><span class="math-inline">净赎回金额 = 赎回总额 - 赎回费用 - 后端收费金额</span></li>
+<li><strong>常规（前端已缴费）赎回</strong>：<br><span class="math-inline" data-latex="\text{赎回总额} = \text{赎回份额} \times \text{赎回当日 } NAV_1">赎回总额 = 赎回份额 × 赎回当日  NAV<sub>1</sub></span><br><span class="math-inline" data-latex="\text{赎回费用} = \text{赎回总额} \times \text{赎回费率}">赎回费用 = 赎回总额 × 赎回费率</span><br><span class="math-inline" data-latex="\text{净赎回金额} = \text{赎回总额} - \text{赎回费用}">净赎回金额 = 赎回总额 - 赎回费用</span></li>
+<li><strong>后端收费模式下赎回</strong>（需补扣后端申购费，通常按申购当日净值计算）：<br><span class="math-inline" data-latex="\text{后端收费金额} = \text{赎回份额} \times \text{申购当日 } NAV_0 \times \text{后端申购费率}">后端收费金额 = 赎回份额 × 申购当日  NAV<sub>0</sub> × 后端申购费率</span><br><span class="math-inline" data-latex="\text{净赎回金额} = \text{赎回总额} - \text{赎回费用} - \text{后端收费金额}">净赎回金额 = 赎回总额 - 赎回费用 - 后端收费金额</span></li>
 </ul>
-<div class="callout exam"><p><strong>课件原题验算（第 72 页）</strong>：投资者赎回 LOF <span class="math-inline">10,000 份</span>，赎回费率 <span class="math-inline">0.50%</span>，赎回当日 <span class="math-inline">NAV<sub>1</sub> = 1.0250 元</span>：</p>
+<div class="callout exam"><p><strong>课件原题验算（第 72 页）</strong>：投资者赎回 LOF <span class="math-inline" data-latex="10,000\text{ 份}">10,000 份</span>，赎回费率 <span class="math-inline" data-latex="0.50\%">0.50%</span>，赎回当日 <span class="math-inline" data-latex="NAV_1 = 1.0250\text{ 元}">NAV<sub>1</sub> = 1.0250 元</span>：</p>
 <ul>
-<li>赎回总额 <span class="math-inline">= 10,000 × 1.0250 = 10,250.00 元</span>；</li>
-<li>赎回手续费 <span class="math-inline">= 10,250 × 0.50% = 51.25 元</span>；</li>
-<li>常规净赎回金额 <span class="math-inline">= 10,250 - 51.25 = 10,198.75 元</span>。</li>
-<li>若采用<strong>后端收费</strong>（申购当日 <span class="math-inline">NAV<sub>0</sub> = 1.0150 元</span>，后端申购费率 <span class="math-inline">1%</span>）：</li>
+<li>赎回总额 <span class="math-inline" data-latex="= 10,000 \times 1.0250 = 10,250.00\text{ 元}">= 10,000 × 1.0250 = 10,250.00 元</span>；</li>
+<li>赎回手续费 <span class="math-inline" data-latex="= 10,250 \times 0.50\% = 51.25\text{ 元}">= 10,250 × 0.50% = 51.25 元</span>；</li>
+<li>常规净赎回金额 <span class="math-inline" data-latex="= 10,250 - 51.25 = 10,198.75\text{ 元}">= 10,250 - 51.25 = 10,198.75 元</span>。</li>
+<li>若采用<strong>后端收费</strong>（申购当日 <span class="math-inline" data-latex="NAV_0 = 1.0150\text{ 元}">NAV<sub>0</sub> = 1.0150 元</span>，后端申购费率 <span class="math-inline" data-latex="1\%">1%</span>）：</li>
 <ul>
-<li>后端收费金额 <span class="math-inline">= 10,000 × 1.0150 × 1% = 101.50 元</span>；</li>
-<li>净赎回金额 <span class="math-inline">= 10,250 - 51.25 - 101.50 = 10,097.25 元</span>。</li>
+<li>后端收费金额 <span class="math-inline" data-latex="= 10,000 \times 1.0150 \times 1\% = 101.50\text{ 元}">= 10,000 × 1.0150 × 1% = 101.50 元</span>；</li>
+<li>净赎回金额 <span class="math-inline" data-latex="= 10,250 - 51.25 - 101.50 = 10,097.25\text{ 元}">= 10,250 - 51.25 - 101.50 = 10,097.25 元</span>。</li>
 </ul>
 </ul></div>
 <h4>4. 共同基金持有期收益率计算</h4>
 <ul>
-<li><strong>不含申赎费用的基础持有期收益率</strong>：<br><span class="math-inline">r = (NAV<sub>1</sub> - NAV<sub>0</sub> + 收入分配 + 资本利得分配) ÷ (NAV<sub>0</sub>)</span></li>
+<li><strong>不含申赎费用的基础持有期收益率</strong>：<br><span class="math-inline" data-latex="r = \frac{NAV_1 - NAV_0 + \text{收入分配} + \text{资本利得分配}}{NAV_0}">r = (NAV<sub>1</sub> - NAV<sub>0</sub> + 收入分配 + 资本利得分配) ÷ (NAV<sub>0</sub>)</span></li>
 <li><strong>计入前端费用与后端费用后的收益率</strong>：</li>
 <ul>
-<li><strong>口径 A（按实际总投入与总收回现金流计算，适用于给出总申购金额的综合题）</strong>：<br><span class="math-inline">r<sub>净</sub> = (净赎回金额 + 现金分红总额 - 初始申购总金额) ÷ (初始申购总金额)</span></li>
-<li><strong>口径 B（按单份基金简化计算，见课件第 74 页例题）</strong>：<br><span class="math-inline">r<sub>净</sub> = \frac{NAV<sub>1</sub> - NAV<sub>0</sub> + 分红分配 - NAV<sub>0</sub> × f<sub>前</sub> - NAV<sub>1</sub> × f<sub>后</sub>}{NAV<sub>0</sub>}</span></li>
+<li><strong>口径 A（按实际总投入与总收回现金流计算，适用于给出总申购金额的综合题）</strong>：<br><span class="math-inline" data-latex="r_{\text{净}} = \frac{\text{净赎回金额} + \text{现金分红总额} - \text{初始申购总金额}}{\text{初始申购总金额}}">r<sub>净</sub> = (净赎回金额 + 现金分红总额 - 初始申购总金额) ÷ (初始申购总金额)</span></li>
+<li><strong>口径 B（按单份基金简化计算，见课件第 74 页例题）</strong>：<br><span class="math-inline" data-latex="r_{\text{净}} = \frac{NAV_1 - NAV_0 + \text{分红分配} - NAV_0 \times f_{\text{前}} - NAV_1 \times f_{\text{后}}}{NAV_0}">r<sub>净</sub> = \frac{NAV<sub>1</sub> - NAV<sub>0</sub> + 分红分配 - NAV<sub>0</sub> × f<sub>前</sub> - NAV<sub>1</sub> × f<sub>后</sub>}{NAV<sub>0</sub>}</span></li>
 </ul>
 </ul>
-<div class="callout term"><p><strong>课件原题验算（第 74 页）</strong>：某基金月初 <span class="math-inline">NAV<sub>0</sub> = $20</span>，月末 <span class="math-inline">NAV<sub>1</sub> = $20.10</span>，期间收入分配 <span class="math-inline">$0.15</span>，资本利得分配 <span class="math-inline">$0.05</span>。</p>
+<div class="callout term"><p><strong>课件原题验算（第 74 页）</strong>：某基金月初 <span class="math-inline" data-latex="NAV_0 = \$20">NAV<sub>0</sub> = $20</span>，月末 <span class="math-inline" data-latex="NAV_1 = \$20.10">NAV<sub>1</sub> = $20.10</span>，期间收入分配 <span class="math-inline" data-latex="\$0.15">$0.15</span>，资本利得分配 <span class="math-inline" data-latex="\$0.05">$0.05</span>。</p>
 <ul>
-<li>不含费用月收益率 <span class="math-inline">= (20.10 - 20 + 0.15 + 0.05) ÷ (20) = (0.30) ÷ (20) = 1.50%</span>；</li>
-<li>若前端收费率 <span class="math-inline">1.5%</span>、后端收费率 <span class="math-inline">0.5%</span>（按课件单份口径）：<br><span class="math-inline">r = (20.10 - 20 + 0.15 + 0.05 - 20 × 1.5% - 20.10 × 0.5%) ÷ (20) = (-0.1005) ÷ (20) = -0.5025% ≈ -0.50%</span></li>
+<li>不含费用月收益率 <span class="math-inline" data-latex="= \frac{20.10 - 20 + 0.15 + 0.05}{20} = \frac{0.30}{20} = 1.50\%">= (20.10 - 20 + 0.15 + 0.05) ÷ (20) = (0.30) ÷ (20) = 1.50%</span>；</li>
+<li>若前端收费率 <span class="math-inline" data-latex="1.5\%">1.5%</span>、后端收费率 <span class="math-inline" data-latex="0.5\%">0.5%</span>（按课件单份口径）：<br><span class="math-inline" data-latex="r = \frac{20.10 - 20 + 0.15 + 0.05 - 20 \times 1.5\% - 20.10 \times 0.5\%}{20} = \frac{-0.1005}{20} = -0.5025\% \approx -0.50\%">r = (20.10 - 20 + 0.15 + 0.05 - 20 × 1.5% - 20.10 × 0.5%) ÷ (20) = (-0.1005) ÷ (20) = -0.5025% ≈ -0.50%</span></li>
 </ul></div>
-<div class="callout warn"><p><strong>易错避坑</strong>：考试若给出<strong>总申购金额</strong>（如 50,000 元），务必严格按<strong>“外扣法求份额 → 求净赎回金额与现金分红 → 除以初始总投入”</strong>计算真实收益率；若仅给出<strong>单份 <span class="math-inline">NAV<sub>0</sub></span> 与 <span class="math-inline">NAV<sub>1</sub></span></strong> 未给总金额，则按课件第 74 页单份公式计算。</p></div>
+<div class="callout warn"><p><strong>易错避坑</strong>：考试若给出<strong>总申购金额</strong>（如 50,000 元），务必严格按<strong>“外扣法求份额 → 求净赎回金额与现金分红 → 除以初始总投入”</strong>计算真实收益率；若仅给出<strong>单份 <span class="math-inline" data-latex="NAV_0">NAV<sub>0</sub></span> 与 <span class="math-inline" data-latex="NAV_1">NAV<sub>1</sub></span></strong> 未给总金额，则按课件第 74 页单份公式计算。</p></div>
 </article>
 <div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
 </section>
@@ -363,7 +364,7 @@
 <p>A. 2.40 元 B. 2.50 元 C. 2.60 元 D. 2.52 元</p></div>
   <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
   <div class="qa-answer"><p><strong>【答案】B</strong></p>
-<p><strong>【解析】</strong> 总资产市场价值 <span class="math-inline">= 2.5 + 0.1 = 2.6 亿元</span>，总负债 <span class="math-inline">= 0.08 + 0.02 = 0.10 亿元</span>。 <span class="math-inline">NAV = (2.6 - 0.10) ÷ (1) = 2.50 元/份</span></p></div>
+<p><strong>【解析】</strong> 总资产市场价值 <span class="math-inline" data-latex="= 2.5 + 0.1 = 2.6\text{ 亿元}">= 2.5 + 0.1 = 2.6 亿元</span>，总负债 <span class="math-inline" data-latex="= 0.08 + 0.02 = 0.10\text{ 亿元}">= 0.08 + 0.02 = 0.10 亿元</span>。 <span class="math-inline" data-latex="NAV = \frac{2.6 - 0.10}{1} = 2.50\text{ 元/份}">NAV = (2.6 - 0.10) ÷ (1) = 2.50 元/份</span></p></div>
 </article>
 <article class="qa-item mcq">
   <div class="qa-meta"><span class="qa-type">单选</span></div>
@@ -375,7 +376,7 @@
 <ul>
 <li>A 错：封闭式基金在二级市场交易，价格由供求决定，常相对 NAV 存在折价或溢价；</li>
 <li>B 错：开放式基金份额随申购赎回随时增减，封闭式基金份额才固定不变；</li>
-<li>C 对：开放式基金必须兼顾流动性与风险，通常保留 <span class="math-inline">4% \sim 5%</span> 的货币市场工具应对赎回；</li>
+<li>C 对：开放式基金必须兼顾流动性与风险，通常保留 <span class="math-inline" data-latex="4\% \sim 5\%">4% \sim 5%</span> 的货币市场工具应对赎回；</li>
 <li>D 错：封闭式基金封闭期内不可赎回，在证券交易所二级市场撮合买卖。</li>
 </ul></div>
 </article>
@@ -413,7 +414,7 @@
 <li><strong>交易场所</strong>：封闭式基金在<strong>证券交易所（二级市场）</strong> 投资者之间撮合买卖；开放式基金主要在<strong>场外（基金管理公司、银行及代销机构）</strong> 直接办理申购与赎回。（2 分）</li>
 <li><strong>交易价格</strong>：封闭式基金交易价格由二级市场供求决定，通常<strong>相对资产净值（NAV）存在折价或溢价</strong>；开放式基金严格以当日<strong>基金资产净值（NAV）</strong> 为基准定价（加减申赎费）。（2 分）</li>
 <li><strong>存续期限</strong>：封闭式基金具有<strong>固定的封闭存续期</strong>；开放式基金一般<strong>无固定存续期</strong>，可长期永续运作。（2 分）</li>
-<li><strong>投资策略与流动性要求</strong>：封闭式基金封闭期内不可赎回，资金稳定，可实施<strong>长期投资</strong>并配置流动性较低的资产；开放式基金面临随时赎回压力，必须<strong>兼顾流动性与风险</strong>，通常需保留 <span class="math-inline">4% \sim 5%</span> 的现金或货币市场工具以应对赎回，投资策略需长短期结合。（2 分）</li>
+<li><strong>投资策略与流动性要求</strong>：封闭式基金封闭期内不可赎回，资金稳定，可实施<strong>长期投资</strong>并配置流动性较低的资产；开放式基金面临随时赎回压力，必须<strong>兼顾流动性与风险</strong>，通常需保留 <span class="math-inline" data-latex="4\% \sim 5\%">4% \sim 5%</span> 的现金或货币市场工具以应对赎回，投资策略需长短期结合。（2 分）</li>
 </ol></div>
 </article>
 <article class="qa-item short">
@@ -425,16 +426,16 @@
 <li><strong>双重交易机制</strong>（2 分）：</li>
 <ul>
 <li><strong>一级市场</strong>：机构投资者直接向基金公司用<strong>一篮子成分股（实物）</strong> 按基金净值（NAV/IOPV）申购或赎回 ETF 份额；</li>
-<li><strong>二级市场</strong>：投资者在证券交易所用现金按实时<strong>市场价格（<span class="math-inline">P</span>）</strong> 像股票一样买卖 ETF 份额。</li>
+<li><strong>二级市场</strong>：投资者在证券交易所用现金按实时<strong>市场价格（<span class="math-inline" data-latex="P">P</span>）</strong> 像股票一样买卖 ETF 份额。</li>
 </ul>
-<li><strong>溢价套利流程（当二级市场市价 <span class="math-inline">P &gt; IOPV/NAV</span> 且价差覆盖交易成本时）</strong>（3 分）：</li>
+<li><strong>溢价套利流程（当二级市场市价 <span class="math-inline" data-latex="P &gt; \text{IOPV/NAV}">P &gt; IOPV/NAV</span> 且价差覆盖交易成本时）</strong>（3 分）：</li>
 <ul>
 <li>第一步：在二级市场<strong>买入一篮子成分股</strong>；</li>
 <li>第二步：在一级市场用该篮子股票向基金公司<strong>实物申购 ETF 份额</strong>；</li>
 <li>第三步：立即在二级市场按较高市价<strong>卖出 ETF 份额</strong>，锁定溢价套利收益。</li>
 <li>结果：ETF 卖压使其市价回落、股票买盘推高净值，溢价迅速收敛。</li>
 </ul>
-<li><strong>折价套利流程（当二级市场市价 <span class="math-inline">P &lt; IOPV/NAV</span> 且价差覆盖交易成本时）</strong>（3 分）：</li>
+<li><strong>折价套利流程（当二级市场市价 <span class="math-inline" data-latex="P &lt; \text{IOPV/NAV}">P &lt; IOPV/NAV</span> 且价差覆盖交易成本时）</strong>（3 分）：</li>
 <ul>
 <li>第一步：在二级市场按较低市价<strong>买入 ETF 份额</strong>；</li>
 <li>第二步：在一级市场向基金公司申请<strong>实物赎回一篮子成分股</strong>；</li>
@@ -460,23 +461,23 @@
   <div class="qa-answer"><p><strong>【分步解答与采分点】</strong></p>
 <p><strong>（1）计算单位资产净值（NAV）</strong>（3 分）：</p>
 <ul>
-<li>总资产市场价值 <span class="math-inline">= 4.8 + 0.2 = 5.0 亿元</span>；</li>
-<li>总负债 <span class="math-inline">= 0.12 + 0.08 = 0.20 亿元</span>；</li>
+<li>总资产市场价值 <span class="math-inline" data-latex="= 4.8 + 0.2 = 5.0\text{ 亿元}">= 4.8 + 0.2 = 5.0 亿元</span>；</li>
+<li>总负债 <span class="math-inline" data-latex="= 0.12 + 0.08 = 0.20\text{ 亿元}">= 0.12 + 0.08 = 0.20 亿元</span>；</li>
 </ul>
-<div class="formula-box">NAV = (5.0 - 0.20) ÷ (2) = 2.40 元/份</div>
-<p><strong>（2）计算年换手率</strong>（3 分）： <span class="math-inline">换手率 = (替换证券价值) ÷ (基金总资产) = (1.5) ÷ (5.0) = 30.00%</span></p>
+<div class="formula-box" data-latex="NAV = \frac{5.0 - 0.20}{2} = 2.40\text{ 元/份}">NAV = (5.0 - 0.20) ÷ (2) = 2.40 元/份</div>
+<p><strong>（2）计算年换手率</strong>（3 分）： <span class="math-inline" data-latex="\text{换手率} = \frac{\text{替换证券价值}}{\text{基金总资产}} = \frac{1.5}{5.0} = 30.00\%">换手率 = (替换证券价值) ÷ (基金总资产) = (1.5) ÷ (5.0) = 30.00%</span></p>
 <p><strong>（3）计算交易成本导致的收益率下降</strong>（4 分）：</p>
 <ul>
-<li>替换股票包含<strong>卖出旧股</strong>与<strong>买入新股</strong>共 <strong>2 次单边交易</strong>，双边交易总金额 <span class="math-inline">= 1.5 × 2 = 3.0 亿元</span>；</li>
-<li>交易总成本 <span class="math-inline">= 3.0 × 0.3% = 0.009 亿元</span>；</li>
+<li>替换股票包含<strong>卖出旧股</strong>与<strong>买入新股</strong>共 <strong>2 次单边交易</strong>，双边交易总金额 <span class="math-inline" data-latex="= 1.5 \times 2 = 3.0\text{ 亿元}">= 1.5 × 2 = 3.0 亿元</span>；</li>
+<li>交易总成本 <span class="math-inline" data-latex="= 3.0 \times 0.3\% = 0.009\text{ 亿元}">= 3.0 × 0.3% = 0.009 亿元</span>；</li>
 <li>收益率下降幅度：</li>
 </ul>
-<div class="formula-box">Δ r = (1.5 × 2 × 0.3%) ÷ (5.0) = 2 × 0.3% × 30% = 0.18%</div>
+<div class="formula-box" data-latex="\Delta r = \frac{1.5 \times 2 \times 0.3\%}{5.0} = 2 \times 0.3\% \times 30\% = 0.18\%">Δ r = (1.5 × 2 × 0.3%) ÷ (5.0) = 2 × 0.3% × 30% = 0.18%</div>
 <p>即上述调仓交易使基金年收益率下降了 <strong>0.18%</strong>（18 个基点）。</p></div>
 </article>
 <article class="qa-item short">
   <div class="qa-meta"><span class="qa-type">计算</span></div>
-  <div class="qa-question"><p><strong>9. 某投资者于 2025 年 1 月 5 日通过场外渠道以 50,000 元申购某开放式股票基金（采用前端收费，外扣法），申购当日基金份额净值 <span class="math-inline">NAV<sub>0</sub> = 1.2500</span> 元，申购费率为 1.5%。持有期间该基金进行过一次现金分红，每份分红 0.08 元（投资者选择现金分红）。一年后投资者申请全部赎回，赎回当日基金份额净值 <span class="math-inline">NAV<sub>1</sub> = 1.4000</span> 元，赎回费率为 0.5%。</strong></p>
+  <div class="qa-question"><p><strong>9. 某投资者于 2025 年 1 月 5 日通过场外渠道以 50,000 元申购某开放式股票基金（采用前端收费，外扣法），申购当日基金份额净值 <span class="math-inline" data-latex="NAV_0 = 1.2500">NAV<sub>0</sub> = 1.2500</span> 元，申购费率为 1.5%。持有期间该基金进行过一次现金分红，每份分红 0.08 元（投资者选择现金分红）。一年后投资者申请全部赎回，赎回当日基金份额净值 <span class="math-inline" data-latex="NAV_1 = 1.4000">NAV<sub>1</sub> = 1.4000</span> 元，赎回费率为 0.5%。</strong></p>
 <ul>
 <li><strong>（1）按外扣法计算投资者可获得的申购份额与缴纳的申购费用（结果保留两位小数）。</strong></li>
 <li><strong>（2）若错误采用内扣法计算，投资者得到的申购份额会比外扣法少多少份？</strong></li>
@@ -486,31 +487,31 @@
   <div class="qa-answer"><p><strong>【分步解答与采分点】</strong></p>
 <p><strong>（1）外扣法计算申购费用与申购份额</strong>（4 分）：</p>
 <ul>
-<li>净申购金额 <span class="math-inline">= \dfrac{50,000}{1 + 1.5%} = \dfrac{50,000}{1.015} ≈ 49,261.08 元</span>；</li>
-<li>申购费用 <span class="math-inline">= 50,000 - 49,261.08 = 738.92 元</span>；</li>
-<li>申购份额 <span class="math-inline">= \dfrac{49,261.08}{1.2500} = 39,408.864 ≈ 39,408.86 份</span>。</li>
+<li>净申购金额 <span class="math-inline" data-latex="= \dfrac{50,000}{1 + 1.5\%} = \dfrac{50,000}{1.015} \approx 49,261.08\text{ 元}">= \dfrac{50,000}{1 + 1.5%} = \dfrac{50,000}{1.015} ≈ 49,261.08 元</span>；</li>
+<li>申购费用 <span class="math-inline" data-latex="= 50,000 - 49,261.08 = 738.92\text{ 元}">= 50,000 - 49,261.08 = 738.92 元</span>；</li>
+<li>申购份额 <span class="math-inline" data-latex="= \dfrac{49,261.08}{1.2500} = 39,408.864 \approx 39,408.86\text{ 份}">= \dfrac{49,261.08}{1.2500} = 39,408.864 ≈ 39,408.86 份</span>。</li>
 </ul>
 <p><strong>（2）内扣法对比防错</strong>（2 分）：</p>
 <ul>
 <li>若错误采用内扣法：</li>
 <ul>
-<li>申购费用 <span class="math-inline">= 50,000 × 1.5% = 750.00 元</span>；</li>
-<li>净申购金额 <span class="math-inline">= 50,000 - 750.00 = 49,250.00 元</span>；</li>
-<li>内扣法份额 <span class="math-inline">= \dfrac{49,250.00}{1.2500} = 39,400.00 份</span>；</li>
+<li>申购费用 <span class="math-inline" data-latex="= 50,000 \times 1.5\% = 750.00\text{ 元}">= 50,000 × 1.5% = 750.00 元</span>；</li>
+<li>净申购金额 <span class="math-inline" data-latex="= 50,000 - 750.00 = 49,250.00\text{ 元}">= 50,000 - 750.00 = 49,250.00 元</span>；</li>
+<li>内扣法份额 <span class="math-inline" data-latex="= \dfrac{49,250.00}{1.2500} = 39,400.00\text{ 份}">= \dfrac{49,250.00}{1.2500} = 39,400.00 份</span>；</li>
 </ul>
-<li>差额 <span class="math-inline">= 39,408.86 - 39,400.00 = 8.86 份</span>（即错误使用内扣法会少得 <strong>8.86 份</strong>）。</li>
+<li>差额 <span class="math-inline" data-latex="= 39,408.86 - 39,400.00 = 8.86\text{ 份}">= 39,408.86 - 39,400.00 = 8.86 份</span>（即错误使用内扣法会少得 <strong>8.86 份</strong>）。</li>
 </ul>
 <p><strong>（3）计算净赎回金额与持有期总净收益率</strong>（4 分）：</p>
 <ul>
-<li>赎回总额 <span class="math-inline">= 39,408.86 × 1.4000 = 55,172.404 ≈ 55,172.40 元</span>；</li>
-<li>赎回费用 <span class="math-inline">= 55,172.40 × 0.5% = 275.862 ≈ 275.86 元</span>；</li>
-<li><strong>净赎回金额</strong> <span class="math-inline">= 55,172.40 - 275.86 = 54,896.54 元</span>；</li>
-<li>持有期现金分红总额 <span class="math-inline">= 39,408.86 × 0.08 = 3,152.7088 ≈ 3,152.71 元</span>；</li>
-<li>收回资金总额 <span class="math-inline">= 54,896.54 + 3,152.71 = 58,049.25 元</span>；</li>
-<li>净收益 <span class="math-inline">= 58,049.25 - 50,000 = 8,049.25 元</span>；</li>
+<li>赎回总额 <span class="math-inline" data-latex="= 39,408.86 \times 1.4000 = 55,172.404 \approx 55,172.40\text{ 元}">= 39,408.86 × 1.4000 = 55,172.404 ≈ 55,172.40 元</span>；</li>
+<li>赎回费用 <span class="math-inline" data-latex="= 55,172.40 \times 0.5\% = 275.862 \approx 275.86\text{ 元}">= 55,172.40 × 0.5% = 275.862 ≈ 275.86 元</span>；</li>
+<li><strong>净赎回金额</strong> <span class="math-inline" data-latex="= 55,172.40 - 275.86 = 54,896.54\text{ 元}">= 55,172.40 - 275.86 = 54,896.54 元</span>；</li>
+<li>持有期现金分红总额 <span class="math-inline" data-latex="= 39,408.86 \times 0.08 = 3,152.7088 \approx 3,152.71\text{ 元}">= 39,408.86 × 0.08 = 3,152.7088 ≈ 3,152.71 元</span>；</li>
+<li>收回资金总额 <span class="math-inline" data-latex="= 54,896.54 + 3,152.71 = 58,049.25\text{ 元}">= 54,896.54 + 3,152.71 = 58,049.25 元</span>；</li>
+<li>净收益 <span class="math-inline" data-latex="= 58,049.25 - 50,000 = 8,049.25\text{ 元}">= 58,049.25 - 50,000 = 8,049.25 元</span>；</li>
 <li><strong>持有期总净收益率</strong>：</li>
 </ul>
-<div class="formula-box">r<sub>净</sub> = (8,049.25) ÷ (50,000) × 100% = 16.0985% ≈ 16.10%</div></div>
+<div class="formula-box" data-latex="r_{\text{净}} = \frac{8,049.25}{50,000} \times 100\% = 16.0985\% \approx 16.10\%">r<sub>净</sub> = (8,049.25) ÷ (50,000) × 100% = 16.0985% ≈ 16.10%</div></div>
 </article>
 </section>
 <section class="section" id="section-raw-materials">
@@ -533,6 +534,7 @@
     </div>
   </footer>
 
+  <script src="../vendor/katex/katex.min.js"></script>
   <script src="../vendor/mermaid.min.js"></script>
   <script src="../unit.js"></script>
 </body>

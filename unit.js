@@ -59,8 +59,29 @@ function renderVisibleMermaid() {
   window.mermaid.run({ nodes }).catch(() => {});
 }
 
-document.addEventListener('DOMContentLoaded', renderVisibleMermaid);
+function renderMath() {
+  if (!window.katex) return;
+  document.querySelectorAll('.math-inline[data-latex], .formula-box[data-latex]').forEach(el => {
+    if (el.dataset.mathRendered === 'true') return;
+    const latex = el.dataset.latex;
+    if (!latex) return;
+    try {
+      window.katex.render(latex, el, {
+        displayMode: el.classList.contains('formula-box'),
+        throwOnError: false,
+        strict: false
+      });
+      el.dataset.mathRendered = 'true';
+    } catch {}
+  });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  renderMath();
+  renderVisibleMermaid();
+});
 if (document.readyState !== 'loading') {
+  renderMath();
   renderVisibleMermaid();
 }
 
