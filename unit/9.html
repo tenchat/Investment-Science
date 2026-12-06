@@ -111,20 +111,20 @@
 <ol>
 <li><strong>分离定理的均衡推论</strong>：在均衡状态下（供给 = 需求），所有投资者的最优风险资产组合完全相同；若某证券不在该组合中，则无人需求，其价格必下跌直至期望收益足够高、重新被纳入组合。因此，该切点组合必须<strong>包含市场上的所有风险证券</strong>。</li>
 <li><strong>市值加权原则</strong>：均衡时每种证券在市场组合中的权重，必然等于<strong>该证券总市值占全部风险证券总市值的比例</strong>：<br><span class="math-inline">w<sub>iM</sub> = (证券  i  的总市值) ÷ (市场全部风险证券总市值)</span></li>
-<li><strong>风险性质</strong>：市场组合 <span class="math-inline">M</span> 是<strong>充分分散化的最优风险组合</strong>，其非系统风险已被完全消除，因此市场组合方差 <span class="math-inline">\sigma<sub>M</sub><sup>2</sup></span> 即代表<strong>整个市场的系统风险</strong>。</li>
+<li><strong>风险性质</strong>：市场组合 <span class="math-inline">M</span> 是<strong>充分分散化的最优风险组合</strong>，其非系统风险已被完全消除，因此市场组合方差 <span class="math-inline">σ<sub>M</sub><sup>2</sup></span> 即代表<strong>整个市场的系统风险</strong>。</li>
 <li><strong>实践替代指标</strong>：现实中理论市场组合 <span class="math-inline">M</span> 不可直接观测，常用宽基指数近似替代，如美国的 <em>S&amp;P 500 指数</em>、中国的<em>上证综合指数</em>和<em>深证综合指数</em>。</li>
 </ol>
 <h4>2. 被动策略有效性与资本市场线（CML）</h4>
 <ul>
-<li>**被动策略有效（<em>The Passive Strategy Is Efficient</em>）<strong>：均衡状态下，市场组合 <span class="math-inline">M</span> 不仅是风险资产有效边界上的点，而且是所有投资者共同持有的</strong>最优风险资产组合（夏普比率最大）**。因此，投资者只需被动持有市场组合 <span class="math-inline">M</span> 并结合无风险资产配置，即可实现最优组合，无需耗费成本进行主动选股。</li>
-<li><strong>资本市场线（CML）方程</strong>：由无风险资产 <span class="math-inline">r<sub>f</sub></span> 与市场组合 <span class="math-inline">M</span> 构成的<strong>有效投资组合</strong> <span class="math-inline">C</span> 的收益-风险关系为：<br><span class="math-inline">E(r<sub>C</sub>) = r<sub>f</sub> + (E(r<sub>M</sub>) - r<sub>f</sub>) ÷ (\sigma<sub>M</sub>) · \sigma<sub>C</sub></span></li>
+<li><strong>被动策略有效（<em>The Passive Strategy Is Efficient</em>）</strong>：均衡状态下，市场组合 <span class="math-inline">M</span> 不仅是风险资产有效边界上的点，而且是所有投资者共同持有的<strong>最优风险资产组合（夏普比率最大）</strong>。因此，投资者只需被动持有市场组合 <span class="math-inline">M</span> 并结合无风险资产配置，即可实现最优组合，无需耗费成本进行主动选股。</li>
+<li><strong>资本市场线（CML）方程</strong>：由无风险资产 <span class="math-inline">r<sub>f</sub></span> 与市场组合 <span class="math-inline">M</span> 构成的<strong>有效投资组合</strong> <span class="math-inline">C</span> 的收益-风险关系为：<br><span class="math-inline">E(r<sub>C</sub>) = r<sub>f</sub> + (E(r<sub>M</sub>) - r<sub>f</sub>) ÷ (σ<sub>M</sub>) · σ<sub>C</sub></span></li>
 <ul>
-<li><strong>纵轴</strong>：有效组合期望收益率 <span class="math-inline">E(r<sub>C</sub>)</span>；<strong>横轴</strong>：有效组合标准差 <span class="math-inline">\sigma<sub>C</sub></span>（总风险）。</li>
-<li><strong>截距</strong>：无风险利率 <span class="math-inline">r<sub>f</sub></span>；<strong>斜率</strong>：市场组合的<strong>夏普比率（Sharpe Ratio）</strong> <span class="math-inline">S<sub>M</sub> = (E(r<sub>M</sub>) - r<sub>f</sub>) ÷ (\sigma<sub>M</sub>)</span>。</li>
+<li><strong>纵轴</strong>：有效组合期望收益率 <span class="math-inline">E(r<sub>C</sub>)</span>；<strong>横轴</strong>：有效组合标准差 <span class="math-inline">σ<sub>C</sub></span>（总风险）。</li>
+<li><strong>截距</strong>：无风险利率 <span class="math-inline">r<sub>f</sub></span>；<strong>斜率</strong>：市场组合的<strong>夏普比率（Sharpe Ratio）</strong> <span class="math-inline">S<sub>M</sub> = (E(r<sub>M</sub>) - r<sub>f</sub>) ÷ (σ<sub>M</sub>)</span>。</li>
 </ul>
 <li><strong>切点唯一性反证</strong>：若 CML 与风险有效边界相交而非相切于 <span class="math-inline">M</span>，则必存在另一条斜率更大的 <span class="math-inline">CAL<sub>i</sub></span> 与有效边界相切，导致投资者转向新切点而不再持有 <span class="math-inline">M</span>，与市场均衡矛盾。</li>
 </ul>
-<div class="callout warn"><p><strong>易错避坑</strong>：<strong>单个证券不可能位于资本市场线（CML）上！</strong> 因为 CML 上每一点都是非系统风险已完全分散的<strong>有效资产组合</strong>；单个证券包含非系统风险，不是有效组合，因此在 <span class="math-inline">(E(r), \sigma)</span> 平面上只能位于 <strong>CML 下方</strong>。</p></div>
+<div class="callout warn"><p><strong>易错避坑</strong>：<strong>单个证券不可能位于资本市场线（CML）上！</strong> 因为 CML 上每一点都是非系统风险已完全分散的<strong>有效资产组合</strong>；单个证券包含非系统风险，不是有效组合，因此在 <span class="math-inline">(E(r), σ)</span> 平面上只能位于 <strong>CML 下方</strong>。</p></div>
 </article>
 <article class="card kp-card" data-stars="5">
   <div class="card-header">
@@ -134,19 +134,19 @@
   <h4>1. 建立 SML 的核心思想：为什么单资产不用标准差度量风险？</h4>
 <ol>
 <li><strong>只有系统风险获得补偿</strong>：在均衡市场上，<strong>非系统风险</strong>可通过分散化消除，不产生风险溢价；<strong>只有系统风险</strong>才能得到期望收益补偿。</li>
-<li><strong>有效组合 vs 单个证券</strong>：有效组合的非系统风险已完全分散，其总风险（标准差 <span class="math-inline">\sigma<sub>p</sub></span>）等于系统风险；但单个证券总风险包含非系统风险，不能用 <span class="math-inline">\sigma<sub>i</sub></span> 定价，而必须用<strong>该证券对市场组合方差的边际贡献度</strong>来度量。</li>
-<li><strong>协方差贡献度</strong>：市场组合方差可分解为各证券与市场组合协方差的加权和：<br><span class="math-inline">\sigma<sub>M</sub><sup>2</sup> = Σ<sub>i=1</sub>^n Σ<sub>j=1</sub>^n w<sub>iM</sub> w<sub>jM</sub> \sigma<sub>ij</sub> = Σ<sub>i=1</sub>^n w<sub>iM</sub> Cov(r<sub>i</sub>, r<sub>M</sub>) = Σ<sub>i=1</sub>^n w<sub>iM</sub> \sigma<sub>iM</sub></span><br>因此，衡量单个证券 <span class="math-inline">i</span> 的有回报风险的指标不是其自身方差 <span class="math-inline">\sigma<sub>i</sub><sup>2</sup></span>，而是<strong>证券 <span class="math-inline">i</span> 与市场组合的协方差 <span class="math-inline">\sigma<sub>iM</sub> = Cov(r<sub>i</sub>, r<sub>M</sub>)</span></strong>。高总风险证券未必有高期望收益，低总风险证券也未必低期望收益。</li>
+<li><strong>有效组合 vs 单个证券</strong>：有效组合的非系统风险已完全分散，其总风险（标准差 <span class="math-inline">σ<sub>p</sub></span>）等于系统风险；但单个证券总风险包含非系统风险，不能用 <span class="math-inline">σ<sub>i</sub></span> 定价，而必须用<strong>该证券对市场组合方差的边际贡献度</strong>来度量。</li>
+<li><strong>协方差贡献度</strong>：市场组合方差可分解为各证券与市场组合协方差的加权和：<br><span class="math-inline">σ<sub>M</sub><sup>2</sup> = Σ<sub>i=1</sub>^n Σ<sub>j=1</sub>^n w<sub>iM</sub> w<sub>jM</sub> σ<sub>ij</sub> = Σ<sub>i=1</sub>^n w<sub>iM</sub> Cov(r<sub>i</sub>, r<sub>M</sub>) = Σ<sub>i=1</sub>^n w<sub>iM</sub> σ<sub>iM</sub></span><br>因此，衡量单个证券 <span class="math-inline">i</span> 的有回报风险的指标不是其自身方差 <span class="math-inline">σ<sub>i</sub><sup>2</sup></span>，而是<strong>证券 <span class="math-inline">i</span> 与市场组合的协方差 <span class="math-inline">σ<sub>iM</sub> = Cov(r<sub>i</sub>, r<sub>M</sub>)</span></strong>。高总风险证券未必有高期望收益，低总风险证券也未必低期望收益。</li>
 </ol>
 <h4>2. 证券市场线（SML）的严格推导步骤（必懂）</h4>
 <p>构建由市场组合 <span class="math-inline">M</span>（权重 <span class="math-inline">x</span>）与任意单个证券 <span class="math-inline">i</span>（权重 <span class="math-inline">1-x</span>）组成的组合 <span class="math-inline">G</span>：</p>
 <ul>
 <li>期望收益：<span class="math-inline">E(r<sub>G</sub>) = x E(r<sub>M</sub>) + (1-x) E(r<sub>i</sub>)</span></li>
-<li>标准差：<span class="math-inline">\sigma<sub>G</sub> = \sqrt{x<sup>2</sup> \sigma<sub>M</sub><sup>2</sup> + (1-x)<sup>2</sup> \sigma<sub>i</sub><sup>2</sup> + 2x(1-x)\sigma<sub>iM</sub>}</span></li>
+<li>标准差：<span class="math-inline">σ<sub>G</sub> = \sqrt{x<sup>2</sup> σ<sub>M</sub><sup>2</sup> + (1-x)<sup>2</sup> σ<sub>i</sub><sup>2</sup> + 2x(1-x)σ<sub>iM</sub>}</span></li>
 <li><strong>相切条件</strong>：曲线 <span class="math-inline">iM</span> 在 <span class="math-inline">x=1</span> 处经过点 <span class="math-inline">M</span>；因 <span class="math-inline">iM</span> 属于可行集，不可能穿越有效集 CML，故曲线 <span class="math-inline">iM</span> 在点 <span class="math-inline">M</span> 处必然与 <strong>CML 相切</strong>，即二者在 <span class="math-inline">x=1</span> 处斜率相等：</li>
 <ol>
-<li>对参数 <span class="math-inline">x</span> 求导并在 <span class="math-inline">x=1</span> 处取值：<br><span class="math-inline">≤ft.(dE(r<sub>G</sub>)) ÷ (d\sigma<sub>G</sub>)\right|<sub>x=1</sub> = (E(r<sub>M</sub>) - E(r<sub>i</sub>)) ÷ (\frac{\sigma<sub>M</sub><sup>2</sup> - \sigma<sub>iM)</sub>{\sigma<sub>M</sub>}} = ([E(r<sub>M</sub>) - E(r<sub>i</sub>)]\sigma<sub>M</sub>) ÷ (\sigma<sub>M</sub><sup>2</sup> - \sigma<sub>iM)</sub></span></li>
-<li>令其等于 CML 的斜率 <span class="math-inline">(E(r<sub>M</sub>) - r<sub>f</sub>) ÷ (\sigma<sub>M</sub>)</span>：<br><span class="math-inline">([E(r<sub>M</sub>) - E(r<sub>i</sub>)]\sigma<sub>M</sub>) ÷ (\sigma<sub>M</sub><sup>2</sup> - \sigma<sub>iM)</sub> = (E(r<sub>M</sub>) - r<sub>f</sub>) ÷ (\sigma<sub>M</sub>)</span></li>
-<li>化简整理，定义 <strong>贝塔系数（Beta）</strong> <span class="math-inline">β<sub>i</sub> = (Cov(r<sub>i</sub>, r<sub>M</sub>)) ÷ (\sigma<sub>M</sub><sup>2</sup>) = \frac{\sigma<sub>iM</sub>}{\sigma<sub>M</sub><sup>2</sup>} = \rho<sub>iM</sub> (\sigma<sub>i</sub>) ÷ (\sigma<sub>M</sub>)</span>，即得 <strong>CAPM / 证券市场线（SML）方程</strong>：<br><span class="math-inline">E(r<sub>i</sub>) = r<sub>f</sub> + β<sub>i</sub> [E(r<sub>M</sub>) - r<sub>f</sub>]</span></li>
+<li>对参数 <span class="math-inline">x</span> 求导并在 <span class="math-inline">x=1</span> 处取值：<br><span class="math-inline">≤ft.(dE(r<sub>G</sub>)) ÷ (dσ<sub>G</sub>)\right|<sub>x=1</sub> = (E(r<sub>M</sub>) - E(r<sub>i</sub>)) ÷ (\frac{σ<sub>M</sub><sup>2</sup> - σ<sub>iM)</sub>{σ<sub>M</sub>}} = ([E(r<sub>M</sub>) - E(r<sub>i</sub>)]σ<sub>M</sub>) ÷ (σ<sub>M</sub><sup>2</sup> - σ<sub>iM)</sub></span></li>
+<li>令其等于 CML 的斜率 <span class="math-inline">(E(r<sub>M</sub>) - r<sub>f</sub>) ÷ (σ<sub>M</sub>)</span>：<br><span class="math-inline">([E(r<sub>M</sub>) - E(r<sub>i</sub>)]σ<sub>M</sub>) ÷ (σ<sub>M</sub><sup>2</sup> - σ<sub>iM)</sub> = (E(r<sub>M</sub>) - r<sub>f</sub>) ÷ (σ<sub>M</sub>)</span></li>
+<li>化简整理，定义 <strong>贝塔系数（Beta）</strong> <span class="math-inline">β<sub>i</sub> = (Cov(r<sub>i</sub>, r<sub>M</sub>)) ÷ (σ<sub>M</sub><sup>2</sup>) = \frac{σ<sub>iM</sub>}{σ<sub>M</sub><sup>2</sup>} = ρ<sub>iM</sub> (σ<sub>i</sub>) ÷ (σ<sub>M</sub>)</span>，即得 <strong>CAPM / 证券市场线（SML）方程</strong>：<br><span class="math-inline">E(r<sub>i</sub>) = r<sub>f</sub> + β<sub>i</sub> [E(r<sub>M</sub>) - r<sub>f</sub>]</span></li>
 </ol>
 </ul>
 <h4>3. SML 方程的经济学含义与证券分类</h4>
@@ -167,19 +167,19 @@
 <h4>4. 证券组合的 CAPM（线性可加性）</h4>
 <p>对任意由 <span class="math-inline">n</span> 只证券按权重 <span class="math-inline">w<sub>i</sub></span>（<span class="math-inline">Σ w<sub>i</sub> = 1</span>）构成的证券组合 <span class="math-inline">P</span>，<strong>组合的 <span class="math-inline">β</span> 等于成分证券 <span class="math-inline">β</span> 的加权平均</strong>，且组合同样严格满足 SML 方程： <span class="math-inline">β<sub>P</sub> = Σ<sub>i=1</sub>^n w<sub>i</sub> β<sub>i</sub>, \qquad E(r<sub>P</sub>) = r<sub>f</sub> + β<sub>P</sub> [E(r<sub>M</sub>) - r<sub>f</sub>]</span></p>
 <h4>【课件经典例题 1：计算 β 值与 SML 期望收益】</h4>
-<div class="callout tip"><p><strong>题干</strong>：无风险利率（国库券利率）<span class="math-inline">r<sub>f</sub> = 6\%</span>，市场组合期望收益 <span class="math-inline">E(r<sub>M</sub>) = 12\%</span>，标准差 <span class="math-inline">\sigma<sub>M</sub> = 12\%</span>。证券 A：<span class="math-inline">\rho<sub>AM</sub>=0.9, \sigma<sub>A</sub>=20\%</span>；证券 B：<span class="math-inline">\rho<sub>BM</sub>=0.8, \sigma<sub>B</sub>=9\%</span>。求两只证券的 <span class="math-inline">β</span> 值、SML 方程及期望收益率。</p>
+<div class="callout tip"><p><strong>题干</strong>：无风险利率（国库券利率）<span class="math-inline">r<sub>f</sub> = 6%</span>，市场组合期望收益 <span class="math-inline">E(r<sub>M</sub>) = 12%</span>，标准差 <span class="math-inline">σ<sub>M</sub> = 12%</span>。证券 A：<span class="math-inline">ρ<sub>AM</sub>=0.9, σ<sub>A</sub>=20%</span>；证券 B：<span class="math-inline">ρ<sub>BM</sub>=0.8, σ<sub>B</sub>=9%</span>。求两只证券的 <span class="math-inline">β</span> 值、SML 方程及期望收益率。</p>
 <p><strong>精解（Python 验算无误）</strong>：</p>
 <ol>
-<li>计算贝塔值（用 <span class="math-inline">β<sub>i</sub> = \rho<sub>iM</sub>(\sigma<sub>i</sub>) ÷ (\sigma<sub>M</sub>)</span>）：</li>
+<li>计算贝塔值（用 <span class="math-inline">β<sub>i</sub> = ρ<sub>iM</sub>(σ<sub>i</sub>) ÷ (σ<sub>M</sub>)</span>）：</li>
 <ul>
 <li><span class="math-inline">β<sub>A</sub> = (0.9 × 0.20) ÷ (0.12) = \mathbf{1.5}</span>（攻击性证券）</li>
 <li><span class="math-inline">β<sub>B</sub> = (0.8 × 0.09) ÷ (0.12) = \mathbf{0.6}</span>（防御性证券）</li>
 </ul>
-<li>写出 SML 方程：<span class="math-inline">E(r<sub>i</sub>) = 6\% + (12\% - 6\%)β<sub>i</sub> = 6\% + 6\%β<sub>i</sub></span>。</li>
+<li>写出 SML 方程：<span class="math-inline">E(r<sub>i</sub>) = 6% + (12% - 6%)β<sub>i</sub> = 6% + 6%β<sub>i</sub></span>。</li>
 <li>计算均衡期望收益率：</li>
 <ul>
-<li><span class="math-inline">E(r<sub>A</sub>) = 6\% + 6\% × 1.5 = \mathbf{15\%}</span></li>
-<li><span class="math-inline">E(r<sub>B</sub>) = 6\% + 6\% × 0.6 = \mathbf{9.6\%}</span></li>
+<li><span class="math-inline">E(r<sub>A</sub>) = 6% + 6% × 1.5 = \mathbf{15%}</span></li>
+<li><span class="math-inline">E(r<sub>B</sub>) = 6% + 6% × 0.6 = \mathbf{9.6%}</span></li>
 </ul>
 </ol></div>
 </article>
@@ -207,26 +207,26 @@
 </ul>
 <h4>【课件经典例题精讲（附勘误与 Python 验算）】</h4>
 <ol>
-<li><strong>例题 2（单一股票求 <span class="math-inline">α</span>）</strong>：<span class="math-inline">r<sub>f</sub> = 6\%</span>，<span class="math-inline">E(r<sub>M</sub>) = 14\%</span>，某股票 <span class="math-inline">β = 1.2</span>，投资者预测其实际收益率为 <span class="math-inline">17\%</span>。</li>
+<li><strong>例题 2（单一股票求 <span class="math-inline">α</span>）</strong>：<span class="math-inline">r<sub>f</sub> = 6%</span>，<span class="math-inline">E(r<sub>M</sub>) = 14%</span>，某股票 <span class="math-inline">β = 1.2</span>，投资者预测其实际收益率为 <span class="math-inline">17%</span>。</li>
 <ul>
-<li>正常期望收益率：<span class="math-inline">E(r)<sub>正</sub> = 6\% + 1.2 × (14\% - 6\%) = \mathbf{15.6\%}</span>。</li>
-<li><span class="math-inline">α = 17\% - 15.6\% = \mathbf{+1.4\% &gt; 0}</span>，位于 SML 上方，<strong>被低估，应买入</strong>。</li>
+<li>正常期望收益率：<span class="math-inline">E(r)<sub>正</sub> = 6% + 1.2 × (14% - 6%) = \mathbf{15.6%}</span>。</li>
+<li><span class="math-inline">α = 17% - 15.6% = \mathbf{+1.4% &gt; 0}</span>，位于 SML 上方，<strong>被低估，应买入</strong>。</li>
 </ul>
-<li><strong>例题 3（Wilson 评价 Furhman 与 Garten 股票）</strong>：<span class="math-inline">r<sub>f</sub> = 5\%</span>，<span class="math-inline">E(r<sub>M</sub>) = 11.5\%</span>；Furhman（<span class="math-inline">β<sub>F</sub>=1.5</span>，预测 <span class="math-inline">13.25\%</span>），Garten（<span class="math-inline">β<sub>G</sub>=0.8</span>，预测 <span class="math-inline">11.25\%</span>）。</li>
+<li><strong>例题 3（Wilson 评价 Furhman 与 Garten 股票）</strong>：<span class="math-inline">r<sub>f</sub> = 5%</span>，<span class="math-inline">E(r<sub>M</sub>) = 11.5%</span>；Furhman（<span class="math-inline">β<sub>F</sub>=1.5</span>，预测 <span class="math-inline">13.25%</span>），Garten（<span class="math-inline">β<sub>G</sub>=0.8</span>，预测 <span class="math-inline">11.25%</span>）。</li>
 <ul>
-<li><span class="math-inline">E(r<sub>F</sub>)<sub>正</sub> = 5\% + 1.5 × (11.5\% - 5\%) = \mathbf{14.75\%}</span>，<span class="math-inline">α<sub>F</sub> = 13.25\% - 14.75\% = \mathbf{-1.50\% &lt; 0}</span>（<strong>被高估</strong>；<em>注：课件第 41 页误印为 <span class="math-inline">-0.0155</span>，正确值为 <span class="math-inline">-0.0150</span></em>）。</li>
-<li><span class="math-inline">E(r<sub>G</sub>)<sub>正</sub> = 5\% + 0.8 × (11.5\% - 5\%) = \mathbf{10.20\%}</span>，<span class="math-inline">α<sub>G</sub> = 11.25\% - 10.20\% = \mathbf{+1.05\% &gt; 0}</span>（<strong>被低估</strong>）。</li>
+<li><span class="math-inline">E(r<sub>F</sub>)<sub>正</sub> = 5% + 1.5 × (11.5% - 5%) = \mathbf{14.75%}</span>，<span class="math-inline">α<sub>F</sub> = 13.25% - 14.75% = \mathbf{-1.50% &lt; 0}</span>（<strong>被高估</strong>；<em>注：课件第 41 页误印为 <span class="math-inline">-0.0155</span>，正确值为 <span class="math-inline">-0.0150</span></em>）。</li>
+<li><span class="math-inline">E(r<sub>G</sub>)<sub>正</sub> = 5% + 0.8 × (11.5% - 5%) = \mathbf{10.20%}</span>，<span class="math-inline">α<sub>G</sub> = 11.25% - 10.20% = \mathbf{+1.05% &gt; 0}</span>（<strong>被低估</strong>）。</li>
 </ul>
-<li><strong>例题 4（概念检查 9-4：XYZ vs ABC）</strong>：<span class="math-inline">r<sub>f</sub> = 5\%</span>，<span class="math-inline">E(r<sub>M</sub>) = 11\%</span>；XYZ（<span class="math-inline">β=1.0</span>，预测 <span class="math-inline">12\%</span>），ABC（<span class="math-inline">β=1.5</span>，预测 <span class="math-inline">13\%</span>）。</li>
+<li><strong>例题 4（概念检查 9-4：XYZ vs ABC）</strong>：<span class="math-inline">r<sub>f</sub> = 5%</span>，<span class="math-inline">E(r<sub>M</sub>) = 11%</span>；XYZ（<span class="math-inline">β=1.0</span>，预测 <span class="math-inline">12%</span>），ABC（<span class="math-inline">β=1.5</span>，预测 <span class="math-inline">13%</span>）。</li>
 <ul>
-<li>SML：<span class="math-inline">E(r<sub>i</sub>) = 5\% + 6\%β<sub>i</sub></span>。</li>
-<li>XYZ：<span class="math-inline">E(r<sub>XYZ</sub>)<sub>正</sub> = 11\%</span>，<span class="math-inline">α<sub>XYZ</sub> = 12\% - 11\% = \mathbf{+1\% &gt; 0}</span>（<strong>被低估，更好买点</strong>；<em>注：课件第 44 页图上误标为 <span class="math-inline">-0.01</span>，实为 <span class="math-inline">+0.01</span></em>）。</li>
-<li>ABC：<span class="math-inline">E(r<sub>ABC</sub>)<sub>正</sub> = 14\%</span>，<span class="math-inline">α<sub>ABC</sub> = 13\% - 14\% = \mathbf{-1\% &lt; 0}</span>（<strong>被高估</strong>）。</li>
+<li>SML：<span class="math-inline">E(r<sub>i</sub>) = 5% + 6%β<sub>i</sub></span>。</li>
+<li>XYZ：<span class="math-inline">E(r<sub>XYZ</sub>)<sub>正</sub> = 11%</span>，<span class="math-inline">α<sub>XYZ</sub> = 12% - 11% = \mathbf{+1% &gt; 0}</span>（<strong>被低估，更好买点</strong>；<em>注：课件第 44 页图上误标为 <span class="math-inline">-0.01</span>，实为 <span class="math-inline">+0.01</span></em>）。</li>
+<li>ABC：<span class="math-inline">E(r<sub>ABC</sub>)<sub>正</sub> = 14%</span>，<span class="math-inline">α<sub>ABC</sub> = 13% - 14% = \mathbf{-1% &lt; 0}</span>（<strong>被高估</strong>）。</li>
 </ul>
-<li><strong>例题 5（概念检查 9-5：项目 IRR 决策）</strong>：<span class="math-inline">r<sub>f</sub> = 8\%</span>，<span class="math-inline">E(r<sub>M</sub>) = 16\%</span>，项目 <span class="math-inline">β = 1.3</span>，预期 <span class="math-inline">IRR = 19\%</span>。</li>
+<li><strong>例题 5（概念检查 9-5：项目 IRR 决策）</strong>：<span class="math-inline">r<sub>f</sub> = 8%</span>，<span class="math-inline">E(r<sub>M</sub>) = 16%</span>，项目 <span class="math-inline">β = 1.3</span>，预期 <span class="math-inline">IRR = 19%</span>。</li>
 <ul>
-<li>要求收益率：<span class="math-inline">E(r) = 8\% + 1.3 × (16\% - 8\%) = \mathbf{18.4\%}</span>。</li>
-<li>因为 <span class="math-inline">IRR = 19\% &gt; 18.4\%</span>，故<strong>应当接受并投资该项目</strong>。</li>
+<li>要求收益率：<span class="math-inline">E(r) = 8% + 1.3 × (16% - 8%) = \mathbf{18.4%}</span>。</li>
+<li>因为 <span class="math-inline">IRR = 19% &gt; 18.4%</span>，故<strong>应当接受并投资该项目</strong>。</li>
 </ul>
 </ol>
 </article>
@@ -246,10 +246,10 @@
 
     classDef s5 fill:#fff1f2,stroke:#e11d48,color:#881337,font-weight:bold
     class CAL,CML,SML,SCL s5</div></div>
-<div class="table-wrap"><table><thead><tr><th>对比维度</th><th><strong>CAL（资本配置线）</strong> <em>Capital Allocation Line</em></th><th><strong>CML（资本市场线）</strong> <em>Capital Market Line</em></th><th><strong>SML（证券市场线）</strong> <em>Security Market Line</em></th><th><strong>SCL（证券特征线）</strong> <em>Security Characteristic Line</em></th></tr></thead><tbody><tr><td><strong>纵轴（Y）</strong></td><td>组合期望收益率 <span class="math-inline">E(r<sub>C</sub>)</span></td><td>有效组合期望收益率 <span class="math-inline">E(r<sub>C</sub>)</span></td><td>任意证券/组合期望收益率 <span class="math-inline">E(r<sub>i</sub>)</span></td><td>证券超额收益率 <span class="math-inline">R<sub>i</sub> = r<sub>i</sub> - r<sub>f</sub></span></td></tr><tr><td><strong>横轴（X）</strong></td><td>组合标准差 <span class="math-inline">\sigma<sub>C</sub></span>（<strong>总风险</strong>）</td><td>有效组合标准差 <span class="math-inline">\sigma<sub>C</sub></span>（<strong>总风险</strong>）</td><td>贝塔系数 <span class="math-inline">β<sub>i</sub></span>（<strong>系统风险</strong>）</td><td>市场指数超额收益率 <span class="math-inline">R<sub>M</sub> = r<sub>M</sub> - r<sub>f</sub></span></td></tr><tr><td><strong>直线方程</strong></td><td><span class="math-inline">E(r<sub>C</sub>) = r<sub>f</sub> + (E(r<sub>P</sub>)-r<sub>f</sub>) ÷ (\sigma<sub>P</sub>)\sigma<sub>C</sub></span></td><td><span class="math-inline">E(r<sub>C</sub>) = r<sub>f</sub> + (E(r<sub>M</sub>)-r<sub>f</sub>) ÷ (\sigma<sub>M</sub>)\sigma<sub>C</sub></span></td><td><span class="math-inline">E(r<sub>i</sub>) = r<sub>f</sub> + [E(r<sub>M</sub>)-r<sub>f</sub>]β<sub>i</sub></span></td><td><span class="math-inline">R<sub>i</sub> = α<sub>i</sub> + β<sub>i</sub> R<sub>M</sub> + e<sub>i</sub></span></td></tr><tr><td><strong>纵轴截距</strong></td><td>无风险利率 <span class="math-inline">r<sub>f</sub></span></td><td>无风险利率 <span class="math-inline">r<sub>f</sub></span></td><td>无风险利率 <span class="math-inline">r<sub>f</sub></span></td><td>证券的 <strong><span class="math-inline">α<sub>i</sub></span>（超额截距）</strong></td></tr><tr><td><strong>直线斜率</strong></td><td>风险组合 <span class="math-inline">P</span> 的<strong>夏普比率</strong> <span class="math-inline">S<sub>P</sub> = (E(r<sub>P</sub>)-r<sub>f</sub>) ÷ (\sigma<sub>P</sub>)</span></td><td>市场组合 <span class="math-inline">M</span> 的<strong>夏普比率</strong> <span class="math-inline">S<sub>M</sub> = (E(r<sub>M</sub>)-r<sub>f</sub>) ÷ (\sigma<sub>M</sub>)</span></td><td><strong>市场风险溢价</strong> <span class="math-inline">E(r<sub>M</sub>) - r<sub>f</sub></span></td><td>证券的 <strong>贝塔系数 <span class="math-inline">β<sub>i</sub></span></strong></td></tr><tr><td><strong>适用对象</strong></td><td>无风险资产与<strong>任意风险资产（组合）<span class="math-inline">P</span></strong> 的组合</td><td><strong>仅限有效投资组合</strong>（无风险资产 + 市场组合 <span class="math-inline">M</span>）</td><td><strong>所有单个证券与任意投资组合</strong>（无论是否有效）</td><td>任意单个证券或投资组合（单指数回归）</td></tr><tr><td><strong>是否均衡</strong></td><td>不要求市场均衡（个人配置工具）</td><td><strong>要求市场均衡</strong>（CAPM 均衡产物）</td><td><strong>要求市场均衡</strong>（CAPM 核心定价方程）</td><td><strong>不要求市场均衡</strong>（一般市场状态，允许 <span class="math-inline">α \ne 0</span>）</td></tr><tr><td><strong>核心用途</strong></td><td>刻画个人在无风险与风险组合间的资金配置</td><td>刻画均衡时全市场最高夏普比率的有效前沿</td><td>确定单资产公平期望收益、计算 <span class="math-inline">α</span> 判断高低估</td><td>用历史数据回归估计 <span class="math-inline">α<sub>i</sub></span>、<span class="math-inline">β<sub>i</sub></span> 与残差风险</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>对比维度</th><th><strong>CAL（资本配置线）</strong> <em>Capital Allocation Line</em></th><th><strong>CML（资本市场线）</strong> <em>Capital Market Line</em></th><th><strong>SML（证券市场线）</strong> <em>Security Market Line</em></th><th><strong>SCL（证券特征线）</strong> <em>Security Characteristic Line</em></th></tr></thead><tbody><tr><td><strong>纵轴（Y）</strong></td><td>组合期望收益率 <span class="math-inline">E(r<sub>C</sub>)</span></td><td>有效组合期望收益率 <span class="math-inline">E(r<sub>C</sub>)</span></td><td>任意证券/组合期望收益率 <span class="math-inline">E(r<sub>i</sub>)</span></td><td>证券超额收益率 <span class="math-inline">R<sub>i</sub> = r<sub>i</sub> - r<sub>f</sub></span></td></tr><tr><td><strong>横轴（X）</strong></td><td>组合标准差 <span class="math-inline">σ<sub>C</sub></span>（<strong>总风险</strong>）</td><td>有效组合标准差 <span class="math-inline">σ<sub>C</sub></span>（<strong>总风险</strong>）</td><td>贝塔系数 <span class="math-inline">β<sub>i</sub></span>（<strong>系统风险</strong>）</td><td>市场指数超额收益率 <span class="math-inline">R<sub>M</sub> = r<sub>M</sub> - r<sub>f</sub></span></td></tr><tr><td><strong>直线方程</strong></td><td><span class="math-inline">E(r<sub>C</sub>) = r<sub>f</sub> + (E(r<sub>P</sub>)-r<sub>f</sub>) ÷ (σ<sub>P</sub>)σ<sub>C</sub></span></td><td><span class="math-inline">E(r<sub>C</sub>) = r<sub>f</sub> + (E(r<sub>M</sub>)-r<sub>f</sub>) ÷ (σ<sub>M</sub>)σ<sub>C</sub></span></td><td><span class="math-inline">E(r<sub>i</sub>) = r<sub>f</sub> + [E(r<sub>M</sub>)-r<sub>f</sub>]β<sub>i</sub></span></td><td><span class="math-inline">R<sub>i</sub> = α<sub>i</sub> + β<sub>i</sub> R<sub>M</sub> + e<sub>i</sub></span></td></tr><tr><td><strong>纵轴截距</strong></td><td>无风险利率 <span class="math-inline">r<sub>f</sub></span></td><td>无风险利率 <span class="math-inline">r<sub>f</sub></span></td><td>无风险利率 <span class="math-inline">r<sub>f</sub></span></td><td>证券的 <strong><span class="math-inline">α<sub>i</sub></span>（超额截距）</strong></td></tr><tr><td><strong>直线斜率</strong></td><td>风险组合 <span class="math-inline">P</span> 的<strong>夏普比率</strong> <span class="math-inline">S<sub>P</sub> = (E(r<sub>P</sub>)-r<sub>f</sub>) ÷ (σ<sub>P</sub>)</span></td><td>市场组合 <span class="math-inline">M</span> 的<strong>夏普比率</strong> <span class="math-inline">S<sub>M</sub> = (E(r<sub>M</sub>)-r<sub>f</sub>) ÷ (σ<sub>M</sub>)</span></td><td><strong>市场风险溢价</strong> <span class="math-inline">E(r<sub>M</sub>) - r<sub>f</sub></span></td><td>证券的 <strong>贝塔系数 <span class="math-inline">β<sub>i</sub></span></strong></td></tr><tr><td><strong>适用对象</strong></td><td>无风险资产与<strong>任意风险资产（组合）<span class="math-inline">P</span></strong> 的组合</td><td><strong>仅限有效投资组合</strong>（无风险资产 + 市场组合 <span class="math-inline">M</span>）</td><td><strong>所有单个证券与任意投资组合</strong>（无论是否有效）</td><td>任意单个证券或投资组合（单指数回归）</td></tr><tr><td><strong>是否均衡</strong></td><td>不要求市场均衡（个人配置工具）</td><td><strong>要求市场均衡</strong>（CAPM 均衡产物）</td><td><strong>要求市场均衡</strong>（CAPM 核心定价方程）</td><td><strong>不要求市场均衡</strong>（一般市场状态，允许 <span class="math-inline">α \ne 0</span>）</td></tr><tr><td><strong>核心用途</strong></td><td>刻画个人在无风险与风险组合间的资金配置</td><td>刻画均衡时全市场最高夏普比率的有效前沿</td><td>确定单资产公平期望收益、计算 <span class="math-inline">α</span> 判断高低估</td><td>用历史数据回归估计 <span class="math-inline">α<sub>i</sub></span>、<span class="math-inline">β<sub>i</sub></span> 与残差风险</td></tr></tbody></table></div>
 <div class="callout warn"><p><strong>易错避坑</strong>：</p>
 <ol>
-<li><strong>斜率最易混</strong>：CML 的斜率是<strong>夏普比率</strong> <span class="math-inline">(E(r<sub>M</sub>)-r<sub>f</sub>) ÷ (\sigma<sub>M</sub>)</span>，SML 的斜率是<strong>市场风险溢价</strong> <span class="math-inline">E(r<sub>M</sub>)-r<sub>f</sub></span>，SCL 的斜率是<strong>贝塔系数</strong> <span class="math-inline">β<sub>i</sub></span>！</li>
+<li><strong>斜率最易混</strong>：CML 的斜率是<strong>夏普比率</strong> <span class="math-inline">(E(r<sub>M</sub>)-r<sub>f</sub>) ÷ (σ<sub>M</sub>)</span>，SML 的斜率是<strong>市场风险溢价</strong> <span class="math-inline">E(r<sub>M</sub>)-r<sub>f</sub></span>，SCL 的斜率是<strong>贝塔系数</strong> <span class="math-inline">β<sub>i</sub></span>！</li>
 <li><strong>适用范围最易混</strong>：单个证券或非有效组合<strong>不能落在 CML 上</strong>（必在 CML 下方），但只要定价公平，<strong>一定落在 SML 上</strong>！</li>
 </ol></div>
 </article>
@@ -266,7 +266,7 @@
 <li><strong>CAPM（超额期望收益形式）</strong>：<span class="math-inline">E(R<sub>i</sub>) = β<sub>i</sub> E(R<sub>M</sub>)</span>，其中 <span class="math-inline">R<sub>i</sub> = r<sub>i</sub> - r<sub>f</sub></span>，<span class="math-inline">R<sub>M</sub> = r<sub>M</sub> - r<sub>f</sub></span>。</li>
 <li><strong>单指数模型（实现收益形式）</strong>：<span class="math-inline">R<sub>i</sub> = α<sub>i</sub> + β<sub>i</sub> R<sub>M</sub> + e<sub>i</sub></span>；两边取期望得：<span class="math-inline">E(R<sub>i</sub>) = α<sub>i</sub> + β<sub>i</sub> E(R<sub>M</sub>)</span>。</li>
 </ul>
-<li><strong>贝塔系数完全相同</strong>：在单指数模型中，由于 <span class="math-inline">Cov(R<sub>i</sub>, R<sub>M</sub>) = β<sub>i</sub> \sigma<sub>M</sub><sup>2</sup></span>，解得 <span class="math-inline">β<sub>i</sub> = (Cov(R<sub>i</sub>, R<sub>M</sub>)) ÷ (\sigma<sub>M</sub><sup>2</sup>)</span>，与 CAPM 中的 <span class="math-inline">β<sub>i</sub></span> 定义<strong>完全一致</strong>。</li>
+<li><strong>贝塔系数完全相同</strong>：在单指数模型中，由于 <span class="math-inline">Cov(R<sub>i</sub>, R<sub>M</sub>) = β<sub>i</sub> σ<sub>M</sub><sup>2</sup></span>，解得 <span class="math-inline">β<sub>i</sub> = (Cov(R<sub>i</sub>, R<sub>M</sub>)) ÷ (σ<sub>M</sub><sup>2</sup>)</span>，与 CAPM 中的 <span class="math-inline">β<sub>i</sub></span> 定义<strong>完全一致</strong>。</li>
 <li><strong>特例关系</strong>：比较期望形式可知，二者唯一的表达式差别就是单指数模型多了一个截距项 <strong><span class="math-inline">α<sub>i</sub></span></strong>。当市场处于均衡状态、所有证券定价公平时，必有 <strong><span class="math-inline">α<sub>i</sub> = 0</span></strong>，此时单指数模型退化为 CAPM。因此，<strong>CAPM 是单指数模型在市场均衡状态（<span class="math-inline">α<sub>i</sub> = 0</span>）下的特例</strong>。</li>
 </ol>
 <h4>2. 二者的五大核心区别（必背对比表）</h4>
@@ -320,7 +320,7 @@
 <h4>2. 考虑工资收入与非交易型资产的 CAPM —— <em>David Mayers, 1972</em></h4>
 <ul>
 <li><strong>放松的假设</strong>：取消 <strong>“所有风险资产均可公开交易”</strong>（假设 3），现实中存在两类极其重要的<strong>不可任意交易资产</strong>：<strong>人力资本</strong>和<strong>私营企业</strong>。</li>
-<li><strong>核心公式</strong>：<br><span class="math-inline">E(R<sub>i</sub>) = E(R<sub>M</sub>) · (P<sub>M</sub> Cov(R<sub>i</sub>, R<sub>M</sub>) + P<sub>H</sub> Cov(R<sub>i</sub>, R<sub>H</sub>)) ÷ (P<sub>M</sub> \sigma<sub>M</sub><sup>2</sup> + P<sub>H</sub> Cov(R<sub>M</sub>, R<sub>H</sub>))</span><br>其中 <span class="math-inline">P<sub>H</sub></span> 为人力资本价值，<span class="math-inline">P<sub>M</sub></span> 为可交易资产总市值，<span class="math-inline">R<sub>H</sub></span> 为人力资本超额回报率。</li>
+<li><strong>核心公式</strong>：<br><span class="math-inline">E(R<sub>i</sub>) = E(R<sub>M</sub>) · (P<sub>M</sub> Cov(R<sub>i</sub>, R<sub>M</sub>) + P<sub>H</sub> Cov(R<sub>i</sub>, R<sub>H</sub>)) ÷ (P<sub>M</sub> σ<sub>M</sub><sup>2</sup> + P<sub>H</sub> Cov(R<sub>M</sub>, R<sub>H</sub>))</span><br>其中 <span class="math-inline">P<sub>H</sub></span> 为人力资本价值，<span class="math-inline">P<sub>M</sub></span> 为可交易资产总市值，<span class="math-inline">R<sub>H</sub></span> 为人力资本超额回报率。</li>
 </ul>
 <h4>3. 跨期多要素 CAPM（ICAPM）—— <em>Robert Merton</em></h4>
 <ul>
@@ -335,7 +335,7 @@
 <h4>5. 存在税收时的 CAPM</h4>
 <ul>
 <li><strong>放松的假设</strong>：取消 <strong>“无税收”</strong>（假设 4）。现实中<strong>股息分红税率通常高于资本利得税率</strong>，投资者依据<strong>税后收益</strong>决策，因此高股息股票需要更高的税前期望收益来补偿税负。</li>
-<li><strong>核心公式</strong>：<br><span class="math-inline">E(r<sub>i</sub>) = r<sub>f</sub> + β<sub>i</sub> [E(r<sub>M</sub>) - r<sub>f</sub> - \lambda(\rho<sub>M</sub> - r<sub>f</sub>)] + \lambda(\rho<sub>i</sub> - r<sub>f</sub>)</span><br>其中 <span class="math-inline">\rho<sub>M</sub>, \rho<sub>i</sub></span> 分别为市场组合和证券 <span class="math-inline">i</span> 的股息率，<span class="math-inline">\lambda</span> 度量股息相对资本利得的额外税负。</li>
+<li><strong>核心公式</strong>：<br><span class="math-inline">E(r<sub>i</sub>) = r<sub>f</sub> + β<sub>i</sub> [E(r<sub>M</sub>) - r<sub>f</sub> - λ(ρ<sub>M</sub> - r<sub>f</sub>)] + λ(ρ<sub>i</sub> - r<sub>f</sub>)</span><br>其中 <span class="math-inline">ρ<sub>M</sub>, ρ<sub>i</sub></span> 分别为市场组合和证券 <span class="math-inline">i</span> 的股息率，<span class="math-inline">λ</span> 度量股息相对资本利得的额外税负。</li>
 </ul>
 <h4>6. 流动性与 CAPM（Liquidity-Adjusted CAPM）</h4>
 <ul>
@@ -376,8 +376,8 @@
   <div class="qa-answer"><p><strong>答案：B</strong> <strong>解析</strong>：</p>
 <ol>
 <li>该股票 <span class="math-inline">β = 1.25 &gt; 1</span>，属于<strong>攻击性证券</strong>（<span class="math-inline">β &lt; 1</span> 为防御性，<span class="math-inline">β = 1</span> 为中性）。</li>
-<li>由 SML 计算正常期望收益率：<span class="math-inline">E(r)<sub>正</sub> = 4\% + 1.25 × (12\% - 4\%) = 14\%</span>。</li>
-<li>计算 <span class="math-inline">α = 15\% - 14\% = +1\% &gt; 0</span>，落在 SML 上方，说明当前市场价格<strong>被低估</strong>，应买入。</li>
+<li>由 SML 计算正常期望收益率：<span class="math-inline">E(r)<sub>正</sub> = 4% + 1.25 × (12% - 4%) = 14%</span>。</li>
+<li>计算 <span class="math-inline">α = 15% - 14% = +1% &gt; 0</span>，落在 SML 上方，说明当前市场价格<strong>被低估</strong>，应买入。</li>
 </ol></div>
 </article>
 <article class="qa-item mcq">
@@ -405,7 +405,7 @@
 <li>CAPM 变形为超额收益形式为 <span class="math-inline">E(R<sub>i</sub>) = β<sub>i</sub> E(R<sub>M</sub>)</span>；</li>
 <li>两者唯一的表达式区别在于截距项 <span class="math-inline">α<sub>i</sub></span>。当市场均衡（<span class="math-inline">α<sub>i</sub> = 0</span>）时，单指数模型退化为 CAPM。</li>
 </ul>
-<li><strong>贝塔系数定义完全一致</strong>：两者均有 <span class="math-inline">β<sub>i</sub> = (Cov(R<sub>i</sub>, R<sub>M</sub>)) ÷ (\sigma<sub>M</sub><sup>2</sup>)</span>，均用 <span class="math-inline">β</span> 度量证券对市场系统风险的敏感度。</li>
+<li><strong>贝塔系数定义完全一致</strong>：两者均有 <span class="math-inline">β<sub>i</sub> = (Cov(R<sub>i</sub>, R<sub>M</sub>)) ÷ (σ<sub>M</sub><sup>2</sup>)</span>，均用 <span class="math-inline">β</span> 度量证券对市场系统风险的敏感度。</li>
 </ol>
 <p><strong>二、两者的五大核心区别</strong></p>
 <ol>
@@ -426,67 +426,67 @@
   <div class="qa-question"><p>请详细对比投资学中的四条核心直线：<strong>资本配置线（CAL）</strong>、<strong>资本市场线（CML）</strong>、<strong>证券市场线（SML）</strong> 与 <strong>证券特征线（SCL）</strong>，说明各自的横纵轴、截距、斜率、适用对象及核心经济含义。</p></div>
   <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
   <div class="qa-answer"><p><strong>参考答案（建议考场画表作答，条理最清晰）</strong>：</p>
-<div class="table-wrap"><table><thead><tr><th>对比维度</th><th><strong>CAL（资本配置线）</strong></th><th><strong>CML（资本市场线）</strong></th><th><strong>SML（证券市场线）</strong></th><th><strong>SCL（证券特征线）</strong></th></tr></thead><tbody><tr><td><strong>纵轴</strong></td><td>组合期望收益 <span class="math-inline">E(r<sub>C</sub>)</span></td><td>有效组合期望收益 <span class="math-inline">E(r<sub>C</sub>)</span></td><td>任意证券/组合期望收益 <span class="math-inline">E(r<sub>i</sub>)</span></td><td>证券超额收益 <span class="math-inline">R<sub>i</sub> = r<sub>i</sub> - r<sub>f</sub></span></td></tr><tr><td><strong>横轴</strong></td><td>组合标准差 <span class="math-inline">\sigma<sub>C</sub></span>（总风险）</td><td>有效组合标准差 <span class="math-inline">\sigma<sub>C</sub></span>（总风险）</td><td>贝塔系数 <span class="math-inline">β<sub>i</sub></span>（系统风险）</td><td>市场超额收益 <span class="math-inline">R<sub>M</sub> = r<sub>M</sub> - r<sub>f</sub></span></td></tr><tr><td><strong>截距</strong></td><td>无风险利率 <span class="math-inline">r<sub>f</sub></span></td><td>无风险利率 <span class="math-inline">r<sub>f</sub></span></td><td>无风险利率 <span class="math-inline">r<sub>f</sub></span></td><td>证券阿尔法值 <span class="math-inline">α<sub>i</sub></span></td></tr><tr><td><strong>斜率</strong></td><td>风险组合 <span class="math-inline">P</span> 的<strong>夏普比率</strong> <span class="math-inline">(E(r<sub>P</sub>)-r<sub>f</sub>) ÷ (\sigma<sub>P</sub>)</span></td><td>市场组合 <span class="math-inline">M</span> 的<strong>夏普比率</strong> <span class="math-inline">(E(r<sub>M</sub>)-r<sub>f</sub>) ÷ (\sigma<sub>M</sub>)</span></td><td><strong>市场风险溢价</strong> <span class="math-inline">E(r<sub>M</sub>) - r<sub>f</sub></span></td><td>证券<strong>贝塔系数</strong> <span class="math-inline">β<sub>i</sub></span></td></tr><tr><td><strong>适用对象</strong></td><td>无风险资产 + 任意风险组合 <span class="math-inline">P</span></td><td><strong>仅限有效投资组合</strong>（无风险资产 + 市场组合 <span class="math-inline">M</span>）</td><td><strong>所有单个证券与任意投资组合</strong></td><td>任意单个证券或投资组合</td></tr><tr><td><strong>均衡要求</strong></td><td>不要求均衡</td><td><strong>要求市场均衡</strong></td><td><strong>要求市场均衡</strong></td><td>不要求均衡</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>对比维度</th><th><strong>CAL（资本配置线）</strong></th><th><strong>CML（资本市场线）</strong></th><th><strong>SML（证券市场线）</strong></th><th><strong>SCL（证券特征线）</strong></th></tr></thead><tbody><tr><td><strong>纵轴</strong></td><td>组合期望收益 <span class="math-inline">E(r<sub>C</sub>)</span></td><td>有效组合期望收益 <span class="math-inline">E(r<sub>C</sub>)</span></td><td>任意证券/组合期望收益 <span class="math-inline">E(r<sub>i</sub>)</span></td><td>证券超额收益 <span class="math-inline">R<sub>i</sub> = r<sub>i</sub> - r<sub>f</sub></span></td></tr><tr><td><strong>横轴</strong></td><td>组合标准差 <span class="math-inline">σ<sub>C</sub></span>（总风险）</td><td>有效组合标准差 <span class="math-inline">σ<sub>C</sub></span>（总风险）</td><td>贝塔系数 <span class="math-inline">β<sub>i</sub></span>（系统风险）</td><td>市场超额收益 <span class="math-inline">R<sub>M</sub> = r<sub>M</sub> - r<sub>f</sub></span></td></tr><tr><td><strong>截距</strong></td><td>无风险利率 <span class="math-inline">r<sub>f</sub></span></td><td>无风险利率 <span class="math-inline">r<sub>f</sub></span></td><td>无风险利率 <span class="math-inline">r<sub>f</sub></span></td><td>证券阿尔法值 <span class="math-inline">α<sub>i</sub></span></td></tr><tr><td><strong>斜率</strong></td><td>风险组合 <span class="math-inline">P</span> 的<strong>夏普比率</strong> <span class="math-inline">(E(r<sub>P</sub>)-r<sub>f</sub>) ÷ (σ<sub>P</sub>)</span></td><td>市场组合 <span class="math-inline">M</span> 的<strong>夏普比率</strong> <span class="math-inline">(E(r<sub>M</sub>)-r<sub>f</sub>) ÷ (σ<sub>M</sub>)</span></td><td><strong>市场风险溢价</strong> <span class="math-inline">E(r<sub>M</sub>) - r<sub>f</sub></span></td><td>证券<strong>贝塔系数</strong> <span class="math-inline">β<sub>i</sub></span></td></tr><tr><td><strong>适用对象</strong></td><td>无风险资产 + 任意风险组合 <span class="math-inline">P</span></td><td><strong>仅限有效投资组合</strong>（无风险资产 + 市场组合 <span class="math-inline">M</span>）</td><td><strong>所有单个证券与任意投资组合</strong></td><td>任意单个证券或投资组合</td></tr><tr><td><strong>均衡要求</strong></td><td>不要求均衡</td><td><strong>要求市场均衡</strong></td><td><strong>要求市场均衡</strong></td><td>不要求均衡</td></tr></tbody></table></div>
 <p><strong>核心经济含义与逻辑关系总结</strong>：</p>
 <ol>
 <li><strong>CAL <span class="math-inline">→</span> CML</strong>：CML 是市场均衡下，当风险组合 <span class="math-inline">P</span> 取为市值加权的<strong>市场组合 <span class="math-inline">M</span></strong> 时的最优 CAL，代表全市场夏普比率最高的有效前沿。</li>
-<li><strong>CML <span class="math-inline">→</span> SML</strong>：CML 只能给非系统风险已完全消除的有效组合定价（用总风险 <span class="math-inline">\sigma</span>）；SML 将均衡定价推广到<strong>任意单资产与非有效组合</strong>（仅对系统风险 <span class="math-inline">β</span> 给予补偿）。</li>
+<li><strong>CML <span class="math-inline">→</span> SML</strong>：CML 只能给非系统风险已完全消除的有效组合定价（用总风险 <span class="math-inline">σ</span>）；SML 将均衡定价推广到<strong>任意单资产与非有效组合</strong>（仅对系统风险 <span class="math-inline">β</span> 给予补偿）。</li>
 <li><strong>SML <span class="math-inline">→</span> SCL</strong>：SCL 是单指数回归线，放松了均衡假设，用历史超额收益数据回归估计单只证券的系统风险敏感度 <span class="math-inline">β<sub>i</sub></span>（斜率）与超额绩效 <span class="math-inline">α<sub>i</sub></span>（截距）。</li>
 </ol></div>
 </article>
 <article class="qa-item short">
   <div class="qa-meta"><span class="qa-type">综合计算题 1</span></div>
-  <div class="qa-question"><p>假设资本市场满足 CAPM，当前无风险利率 <span class="math-inline">r<sub>f</sub> = 4\%</span>，市场组合的期望收益率 <span class="math-inline">E(r<sub>M</sub>) = 12\%</span>，市场组合的标准差 <span class="math-inline">\sigma<sub>M</sub> = 16\%</span>。现有两只股票 X 和 Y 的相关信息如下：</p>
+  <div class="qa-question"><p>假设资本市场满足 CAPM，当前无风险利率 <span class="math-inline">r<sub>f</sub> = 4%</span>，市场组合的期望收益率 <span class="math-inline">E(r<sub>M</sub>) = 12%</span>，市场组合的标准差 <span class="math-inline">σ<sub>M</sub> = 16%</span>。现有两只股票 X 和 Y 的相关信息如下：</p>
 <ul>
-<li>股票 X：与市场组合的相关系数 <span class="math-inline">\rho<sub>XM</sub> = 0.8</span>，自身标准差 <span class="math-inline">\sigma<sub>X</sub> = 25\%</span>；分析师预测其未来期望收益率为 <span class="math-inline">15\%</span>。</li>
-<li>股票 Y：与市场组合的协方差 <span class="math-inline">Cov(r<sub>Y</sub>, r<sub>M</sub>) = 0.0192</span>；分析师预测其未来期望收益率为 <span class="math-inline">9\%</span>。</li>
+<li>股票 X：与市场组合的相关系数 <span class="math-inline">ρ<sub>XM</sub> = 0.8</span>，自身标准差 <span class="math-inline">σ<sub>X</sub> = 25%</span>；分析师预测其未来期望收益率为 <span class="math-inline">15%</span>。</li>
+<li>股票 Y：与市场组合的协方差 <span class="math-inline">Cov(r<sub>Y</sub>, r<sub>M</sub>) = 0.0192</span>；分析师预测其未来期望收益率为 <span class="math-inline">9%</span>。</li>
 </ul>
 <p>请计算： （1）股票 X 和股票 Y 的贝塔系数 <span class="math-inline">β<sub>X</sub></span>、<span class="math-inline">β<sub>Y</sub></span>； （2）写出该市场的证券市场线（SML）方程，并求股票 X 和 Y 的均衡期望收益率； （3）计算两只股票的 <span class="math-inline">α</span> 值，判断其当前市场价格是被低估还是高估，并给出投资建议。</p></div>
   <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
   <div class="qa-answer"><p><strong>分步解答（已通过 Python 验算）</strong>：</p>
 <p><strong>（1）计算两只股票的贝塔系数</strong>（3 分）</p>
 <ul>
-<li>股票 X（利用 <span class="math-inline">β<sub>X</sub> = \rho<sub>XM</sub> (\sigma<sub>X</sub>) ÷ (\sigma<sub>M</sub>)</span>）：<br><span class="math-inline">β<sub>X</sub> = (0.8 × 0.25) ÷ (0.16) = (0.20) ÷ (0.16) = \mathbf{1.25}</span></li>
-<li>股票 Y（利用 <span class="math-inline">β<sub>Y</sub> = (Cov(r<sub>Y</sub>, r<sub>M</sub>)) ÷ (\sigma<sub>M</sub><sup>2</sup>)</span>）：<br><span class="math-inline">β<sub>Y</sub> = (0.0192) ÷ (0.16<sup>2</sup>) = (0.0192) ÷ (0.0256) = \mathbf{0.75}</span></li>
+<li>股票 X（利用 <span class="math-inline">β<sub>X</sub> = ρ<sub>XM</sub> (σ<sub>X</sub>) ÷ (σ<sub>M</sub>)</span>）：<br><span class="math-inline">β<sub>X</sub> = (0.8 × 0.25) ÷ (0.16) = (0.20) ÷ (0.16) = \mathbf{1.25}</span></li>
+<li>股票 Y（利用 <span class="math-inline">β<sub>Y</sub> = (Cov(r<sub>Y</sub>, r<sub>M</sub>)) ÷ (σ<sub>M</sub><sup>2</sup>)</span>）：<br><span class="math-inline">β<sub>Y</sub> = (0.0192) ÷ (0.16<sup>2</sup>) = (0.0192) ÷ (0.0256) = \mathbf{0.75}</span></li>
 </ul>
 <p><strong>（2）证券市场线（SML）方程与均衡期望收益率</strong>（4 分）</p>
 <ul>
-<li>市场风险溢价：<span class="math-inline">E(r<sub>M</sub>) - r<sub>f</sub> = 12\% - 4\% = 8\%</span>。</li>
-<li><strong>SML 方程</strong>：<br><span class="math-inline">E(r<sub>i</sub>) = 4\% + 8\% · β<sub>i</sub></span></li>
-<li>股票 X 的均衡（正常）期望收益率：<br><span class="math-inline">E(r<sub>X</sub>)<sub>正</sub> = 4\% + 8\% × 1.25 = \mathbf{14\%}</span></li>
-<li>股票 Y 的均衡（正常）期望收益率：<br><span class="math-inline">E(r<sub>Y</sub>)<sub>正</sub> = 4\% + 8\% × 0.75 = \mathbf{10\%}</span></li>
+<li>市场风险溢价：<span class="math-inline">E(r<sub>M</sub>) - r<sub>f</sub> = 12% - 4% = 8%</span>。</li>
+<li><strong>SML 方程</strong>：<br><span class="math-inline">E(r<sub>i</sub>) = 4% + 8% · β<sub>i</sub></span></li>
+<li>股票 X 的均衡（正常）期望收益率：<br><span class="math-inline">E(r<sub>X</sub>)<sub>正</sub> = 4% + 8% × 1.25 = \mathbf{14%}</span></li>
+<li>股票 Y 的均衡（正常）期望收益率：<br><span class="math-inline">E(r<sub>Y</sub>)<sub>正</sub> = 4% + 8% × 0.75 = \mathbf{10%}</span></li>
 </ul>
 <p><strong>（3）计算 <span class="math-inline">α</span> 值与定价判断</strong>（3 分）</p>
 <ul>
-<li>股票 X：<br><span class="math-inline">α<sub>X</sub> = E(r<sub>X</sub>)<sub>实</sub> - E(r<sub>X</sub>)<sub>正</sub> = 15\% - 14\% = \mathbf{+1\% &gt; 0}</span><br>位于 SML 上方，说明股票 X 当前价格<strong>被低估</strong>，建议<strong>买入</strong>。</li>
-<li>股票 Y：<br><span class="math-inline">α<sub>Y</sub> = E(r<sub>Y</sub>)<sub>实</sub> - E(r<sub>Y</sub>)<sub>正</sub> = 9\% - 10\% = \mathbf{-1\% &lt; 0}</span><br>位于 SML 下方，说明股票 Y 当前价格<strong>被高估</strong>，建议<strong>卖出（或做空）</strong>。</li>
+<li>股票 X：<br><span class="math-inline">α<sub>X</sub> = E(r<sub>X</sub>)<sub>实</sub> - E(r<sub>X</sub>)<sub>正</sub> = 15% - 14% = \mathbf{+1% &gt; 0}</span><br>位于 SML 上方，说明股票 X 当前价格<strong>被低估</strong>，建议<strong>买入</strong>。</li>
+<li>股票 Y：<br><span class="math-inline">α<sub>Y</sub> = E(r<sub>Y</sub>)<sub>实</sub> - E(r<sub>Y</sub>)<sub>正</sub> = 9% - 10% = \mathbf{-1% &lt; 0}</span><br>位于 SML 下方，说明股票 Y 当前价格<strong>被高估</strong>，建议<strong>卖出（或做空）</strong>。</li>
 </ul></div>
 </article>
 <article class="qa-item short">
   <div class="qa-meta"><span class="qa-type">综合计算题 2</span></div>
-  <div class="qa-question"><p>已知无风险利率 <span class="math-inline">r<sub>f</sub> = 5\%</span>，市场组合期望收益率 <span class="math-inline">E(r<sub>M</sub>) = 13\%</span>。某投资组合 <span class="math-inline">P</span> 由三只股票构成：股票 A 占比 <span class="math-inline">50\%</span>（<span class="math-inline">β<sub>A</sub> = 1.5</span>），股票 B 占比 <span class="math-inline">30\%</span>（<span class="math-inline">β<sub>B</sub> = 1.0</span>），股票 C 占比 <span class="math-inline">20\%</span>（<span class="math-inline">β<sub>C</sub> = 0.75</span>）。假设市场处于 CAPM 均衡状态。 请计算： （1）投资组合 <span class="math-inline">P</span> 的贝塔系数 <span class="math-inline">β<sub>P</sub></span> 及其均衡期望收益率 <span class="math-inline">E(r<sub>P</sub>)</span>； （2）若某风险厌恶型投资者希望通过将资金配置在组合 <span class="math-inline">P</span> 与无风险资产之间，构造一个目标贝塔系数为 <span class="math-inline">β<sub>Q</sub> = 0.90</span> 的新组合 <span class="math-inline">Q</span>，求组合 <span class="math-inline">P</span> 与无风险资产各自的投资权重，以及组合 <span class="math-inline">Q</span> 的期望收益率 <span class="math-inline">E(r<sub>Q</sub>)</span>； （3）另有一只股票 D，其贝塔系数 <span class="math-inline">β<sub>D</sub> = 1.4</span>，当前股价 <span class="math-inline">P<sub>0</sub> = 25</span> 元，预计 1 年后每股发放股利 <span class="math-inline">D<sub>1</sub> = 2</span> 元，且 1 年后预期股价为 <span class="math-inline">P<sub>1</sub> = 27.5</span> 元。请判断股票 D 是否值得买入，并给出理由。</p></div>
+  <div class="qa-question"><p>已知无风险利率 <span class="math-inline">r<sub>f</sub> = 5%</span>，市场组合期望收益率 <span class="math-inline">E(r<sub>M</sub>) = 13%</span>。某投资组合 <span class="math-inline">P</span> 由三只股票构成：股票 A 占比 <span class="math-inline">50%</span>（<span class="math-inline">β<sub>A</sub> = 1.5</span>），股票 B 占比 <span class="math-inline">30%</span>（<span class="math-inline">β<sub>B</sub> = 1.0</span>），股票 C 占比 <span class="math-inline">20%</span>（<span class="math-inline">β<sub>C</sub> = 0.75</span>）。假设市场处于 CAPM 均衡状态。 请计算： （1）投资组合 <span class="math-inline">P</span> 的贝塔系数 <span class="math-inline">β<sub>P</sub></span> 及其均衡期望收益率 <span class="math-inline">E(r<sub>P</sub>)</span>； （2）若某风险厌恶型投资者希望通过将资金配置在组合 <span class="math-inline">P</span> 与无风险资产之间，构造一个目标贝塔系数为 <span class="math-inline">β<sub>Q</sub> = 0.90</span> 的新组合 <span class="math-inline">Q</span>，求组合 <span class="math-inline">P</span> 与无风险资产各自的投资权重，以及组合 <span class="math-inline">Q</span> 的期望收益率 <span class="math-inline">E(r<sub>Q</sub>)</span>； （3）另有一只股票 D，其贝塔系数 <span class="math-inline">β<sub>D</sub> = 1.4</span>，当前股价 <span class="math-inline">P<sub>0</sub> = 25</span> 元，预计 1 年后每股发放股利 <span class="math-inline">D<sub>1</sub> = 2</span> 元，且 1 年后预期股价为 <span class="math-inline">P<sub>1</sub> = 27.5</span> 元。请判断股票 D 是否值得买入，并给出理由。</p></div>
   <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
   <div class="qa-answer"><p><strong>分步解答（已通过 Python 验算）</strong>：</p>
 <p><strong>（1）求组合 <span class="math-inline">P</span> 的 <span class="math-inline">β<sub>P</sub></span> 与均衡期望收益率 <span class="math-inline">E(r<sub>P</sub>)</span></strong>（3 分）</p>
 <ul>
 <li>组合贝塔等于成分股贝塔的加权平均：<br><span class="math-inline">β<sub>P</sub> = 0.50 × 1.5 + 0.30 × 1.0 + 0.20 × 0.75 = 0.75 + 0.30 + 0.15 = \mathbf{1.20}</span></li>
-<li>由 SML 计算组合 <span class="math-inline">P</span> 的均衡期望收益率：<br><span class="math-inline">E(r<sub>P</sub>) = 5\% + 1.20 × (13\% - 5\%) = 5\% + 9.6\% = \mathbf{14.6\%}</span></li>
+<li>由 SML 计算组合 <span class="math-inline">P</span> 的均衡期望收益率：<br><span class="math-inline">E(r<sub>P</sub>) = 5% + 1.20 × (13% - 5%) = 5% + 9.6% = \mathbf{14.6%}</span></li>
 </ul>
 <p><strong>（2）构造目标 <span class="math-inline">β<sub>Q</sub> = 0.90</span> 的新组合 <span class="math-inline">Q</span></strong>（3 分）</p>
 <ul>
-<li>设投资于组合 <span class="math-inline">P</span> 的权重为 <span class="math-inline">w<sub>P</sub></span>，投资于无风险资产（<span class="math-inline">β<sub>f</sub> = 0</span>）的权重为 <span class="math-inline">w<sub>f</sub> = 1 - w<sub>P</sub></span>：<br><span class="math-inline">β<sub>Q</sub> = w<sub>P</sub> β<sub>P</sub> + (1 - w<sub>P</sub>) × 0 = 1.20 w<sub>P</sub> = 0.90 \implies w<sub>P</sub> = (0.90) ÷ (1.20) = \mathbf{75\%}</span><br><span class="math-inline">w<sub>f</sub> = 1 - 75\% = \mathbf{25\%}</span></li>
+<li>设投资于组合 <span class="math-inline">P</span> 的权重为 <span class="math-inline">w<sub>P</sub></span>，投资于无风险资产（<span class="math-inline">β<sub>f</sub> = 0</span>）的权重为 <span class="math-inline">w<sub>f</sub> = 1 - w<sub>P</sub></span>：<br><span class="math-inline">β<sub>Q</sub> = w<sub>P</sub> β<sub>P</sub> + (1 - w<sub>P</sub>) × 0 = 1.20 w<sub>P</sub> = 0.90 \implies w<sub>P</sub> = (0.90) ÷ (1.20) = \mathbf{75%}</span><br><span class="math-inline">w<sub>f</sub> = 1 - 75% = \mathbf{25%}</span></li>
 <li>组合 <span class="math-inline">Q</span> 的期望收益率（两种方法互验）：</li>
 <ul>
-<li>权重法：<span class="math-inline">E(r<sub>Q</sub>) = 75\% × 14.6\% + 25\% × 5\% = 10.95\% + 1.25\% = \mathbf{12.2\%}</span></li>
-<li>SML 法：<span class="math-inline">E(r<sub>Q</sub>) = 5\% + 0.90 × (13\% - 5\%) = 5\% + 7.2\% = \mathbf{12.2\%}</span></li>
+<li>权重法：<span class="math-inline">E(r<sub>Q</sub>) = 75% × 14.6% + 25% × 5% = 10.95% + 1.25% = \mathbf{12.2%}</span></li>
+<li>SML 法：<span class="math-inline">E(r<sub>Q</sub>) = 5% + 0.90 × (13% - 5%) = 5% + 7.2% = \mathbf{12.2%}</span></li>
 </ul>
 </ul>
 <p><strong>（3）判断股票 D 是否值得买入</strong>（4 分）</p>
 <ul>
-<li>计算股票 D 的实际预期持有期收益率：<br><span class="math-inline">E(r<sub>D</sub>)<sub>实</sub> = (D<sub>1</sub> + (P<sub>1</sub> - P<sub>0</sub>)) ÷ (P<sub>0</sub>) = (2 + (27.5 - 25)) ÷ (25) = (4.5) ÷ (25) = \mathbf{18.0\%}</span></li>
-<li>计算股票 D 的 CAPM 要求收益率：<br><span class="math-inline">E(r<sub>D</sub>)<sub>正</sub> = 5\% + 1.4 × (13\% - 5\%) = 5\% + 11.2\% = \mathbf{16.2\%}</span></li>
-<li>计算股票 D 的 <span class="math-inline">α</span> 值：<br><span class="math-inline">α<sub>D</sub> = 18.0\% - 16.2\% = \mathbf{+1.8\% &gt; 0}</span></li>
-<li><strong>结论</strong>：由于股票 D 的 <span class="math-inline">α<sub>D</sub> = +1.8\% &gt; 0</span>（位于 SML 上方），当前股价<strong>被低估</strong>，<strong>值得买入</strong>。</li>
+<li>计算股票 D 的实际预期持有期收益率：<br><span class="math-inline">E(r<sub>D</sub>)<sub>实</sub> = (D<sub>1</sub> + (P<sub>1</sub> - P<sub>0</sub>)) ÷ (P<sub>0</sub>) = (2 + (27.5 - 25)) ÷ (25) = (4.5) ÷ (25) = \mathbf{18.0%}</span></li>
+<li>计算股票 D 的 CAPM 要求收益率：<br><span class="math-inline">E(r<sub>D</sub>)<sub>正</sub> = 5% + 1.4 × (13% - 5%) = 5% + 11.2% = \mathbf{16.2%}</span></li>
+<li>计算股票 D 的 <span class="math-inline">α</span> 值：<br><span class="math-inline">α<sub>D</sub> = 18.0% - 16.2% = \mathbf{+1.8% &gt; 0}</span></li>
+<li><strong>结论</strong>：由于股票 D 的 <span class="math-inline">α<sub>D</sub> = +1.8% &gt; 0</span>（位于 SML 上方），当前股价<strong>被低估</strong>，<strong>值得买入</strong>。</li>
 </ul></div>
 </article>
 </section>
