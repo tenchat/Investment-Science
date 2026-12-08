@@ -9,3 +9,7 @@ __pycache__/
 *.fdb_latexmk
 *.fls
 *.synctex*
+node_modules/
+.vercel/
+.env
+.env.*
