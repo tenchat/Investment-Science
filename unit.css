@@ -777,6 +777,33 @@ pre.ascii-diagram {
 .formula-box .katex-display {
   margin: 4px 0;
 }
+.vec-fig svg foreignObject {
+  overflow: visible;
+}
+.vec-fig .svg-label {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  line-height: 1.25;
+  white-space: nowrap;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+.vec-fig .svg-label.align-center { justify-content: center; text-align: center; }
+.vec-fig .svg-label.align-end { justify-content: flex-end; text-align: right; }
+.vec-fig .svg-label.align-start { justify-content: flex-start; text-align: left; }
+.vec-fig svg .math-inline {
+  background: transparent;
+  border: none;
+  padding: 0 1px;
+  color: inherit;
+  font-style: normal;
+  display: inline-flex;
+  align-items: center;
+}
+.vec-fig svg .math-inline .katex {
+  font-size: 1.06em;
+  color: inherit;
+}
 
 .answer-drawer {
   margin-top: 14px;
