@@ -141,6 +141,38 @@
     <h2>考点3：总风险分解、协方差与分散化效应</h2>
     <span class="star-badge s5">★★★★★ 必考核心</span>
   </div>
+<figure class="vec-fig" data-fig-id="fig-8-2">
+<svg viewBox="0 0 660 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="单指数模型方差分解与分散化图">
+  <defs>
+    <marker id="arr-8-2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-red-8-2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+    </marker>
+    <marker id="arr-green-8-2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="660" height="250" fill="#fffdf9" rx="6"/>
+  
+    <text x="330" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="#0f3d3e">单指数模型组合方差分解：σ_P² = β_P² σ_M²（系统）+ σ²(e_P)（非系统 → 0）</text>
+    <line x1="75" y1="222" x2="75" y2="38" stroke="#334155" stroke-width="1.5" marker-end="url(#arr-8-2)"/>
+    <line x1="70" y1="215" x2="610" y2="215" stroke="#334155" stroke-width="1.5" marker-end="url(#arr-8-2)"/>
+    <text x="605" y="232" font-size="11" fill="#334155">组合内证券数量 N</text>
+    <text x="26" y="48" font-size="11" fill="#334155">组合方差 σ_P²</text>
+    <!-- Systematic area -->
+    <rect x="75" y="149.0" width="510" height="66.0" fill="#fef2f2" fill-opacity="0.75"/>
+    <line x1="75" y1="149.0" x2="585" y2="149.0" stroke="#b91c1c" stroke-width="2" stroke-dasharray="6,4"/>
+    <polyline points="75.0,50.0 89.5,99.5 104.0,116.0 118.5,124.2 133.0,129.2 147.5,132.5 162.0,134.9 176.5,136.6 191.0,138.0 205.5,139.1 220.0,140.0 234.5,140.8 249.0,141.4 263.5,141.9 278.0,142.4 292.5,142.8 307.0,143.2 321.5,143.5 336.0,143.8 350.5,144.1 365.0,144.3 379.5,144.5 394.0,144.7 408.5,144.9 423.0,145.0 437.5,145.2 452.0,145.3 466.5,145.5 481.0,145.6 495.5,145.7 510.0,145.8 524.5,145.9 539.0,146.0 553.5,146.1 568.0,146.2" fill="none" stroke="#0f3d3e" stroke-width="2.8"/>
+    <text x="330" y="185" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">系统风险方差 = β_P² · σ_M²（不随 N 衰减）</text>
+    <text x="235" y="96" font-size="11.5" font-weight="700" fill="#0f3d3e">非系统风险方差 σ²(e_P) = (1/N)·σ̄²(e) → 0</text>
+    <text x="235" y="114" font-size="10.5" fill="#475569">决定系数 R² = β²σ_M² / σ²（衡量系统风险占比）</text>
+    
+</svg>
+<figcaption><strong>图 8.2 单指数模型组合方差分解与分散化效应图</strong>（对应原课件第 27、35 页：组合系统风险 β<sub>P</sub>²σ<sub>M</sub>² 恒定，非系统风险 σ²(e<sub>P</sub>) 随 1/N 迅速趋零）</figcaption>
+</figure>
+
   <h4>1. 单只证券的风险分解与相关性公式</h4>
 <p>基于上述三大统计假设，对 <span class="math-inline" data-latex="R_i = \alpha_i + \beta_i R_M + e_i">R<sub>i</sub> = α<sub>i</sub> + β<sub>i</sub> R<sub>M</sub> + e<sub>i</sub></span> 两边取方差与协方差，直接得到<strong>必考公式组</strong>：</p>
 <ul>
@@ -199,6 +231,48 @@
     <h2>考点4：证券特征线（SCL）与 OLS 参数估计</h2>
     <span class="star-badge s5">★★★★★ 必考核心</span>
   </div>
+<figure class="vec-fig" data-fig-id="fig-8-1">
+<svg viewBox="0 0 660 285" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="证券特征线SCL回归散点图">
+  <defs>
+    <marker id="arr-8-1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-red-8-1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+    </marker>
+    <marker id="arr-green-8-1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="660" height="285" fill="#fffdf9" rx="6"/>
+  
+    <text x="330" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="#0f3d3e">证券特征线（SCL）超额收益回归图：R_i = α_i + β_i R_M + e_i</text>
+    <line x1="270" y1="262" x2="270" y2="38" stroke="#334155" stroke-width="1.5" marker-end="url(#arr-8-1)"/>
+    <line x1="75" y1="165" x2="585" y2="165" stroke="#334155" stroke-width="1.5" marker-end="url(#arr-8-1)"/>
+    <text x="580" y="182" font-size="11.5" fill="#334155">市场超额收益 R_M</text>
+    <text x="278" y="46" font-size="11.5" fill="#334155">个股超额收益 R_i</text>
+    <!-- Regression line -->
+    <line x1="88.0" y1="230.1" x2="517.0" y2="56.8" stroke="#b91c1c" stroke-width="2.8"/>
+    <!-- Scatter points -->
+    <circle cx="114.0" cy="232.2" r="4" fill="#0f3d3e" fill-opacity="0.72"/><circle cx="153.0" cy="190.2" r="4" fill="#0f3d3e" fill-opacity="0.72"/><circle cx="179.0" cy="207.0" r="4" fill="#0f3d3e" fill-opacity="0.72"/><circle cx="218.0" cy="169.2" r="4" fill="#0f3d3e" fill-opacity="0.72"/><circle cx="244.0" cy="181.8" r="4" fill="#0f3d3e" fill-opacity="0.72"/><circle cx="283.0" cy="144.0" r="4" fill="#0f3d3e" fill-opacity="0.72"/><circle cx="309.0" cy="152.4" r="4" fill="#0f3d3e" fill-opacity="0.72"/><circle cx="335.0" cy="114.6" r="4" fill="#0f3d3e" fill-opacity="0.72"/><circle cx="361.0" cy="131.4" r="4" fill="#0f3d3e" fill-opacity="0.72"/><circle cx="387.0" cy="97.8" r="4" fill="#0f3d3e" fill-opacity="0.72"/><circle cx="426.0" cy="110.4" r="4" fill="#0f3d3e" fill-opacity="0.72"/><circle cx="452.0" cy="72.6" r="4" fill="#0f3d3e" fill-opacity="0.72"/><circle cx="478.0" cy="85.2" r="4" fill="#0f3d3e" fill-opacity="0.72"/><circle cx="504.0" cy="60.0" r="4" fill="#0f3d3e" fill-opacity="0.72"/><circle cx="205.0" cy="198.6" r="4" fill="#0f3d3e" fill-opacity="0.72"/>
+    <!-- Residual e_i -->
+    <line x1="335.0" y1="114.6" x2="335.0" y2="130.3" stroke="#d97706" stroke-width="2.4" stroke-dasharray="3,2"/>
+    <text x="341.0" y="126.5" font-size="10.5" font-weight="700" fill="#d97706">残差 e_i（公司特有冲击）</text>
+    <!-- Alpha intercept -->
+    <circle cx="270.0" cy="156.6" r="4.5" fill="#059669"/>
+    <text x="260.0" y="150.6" text-anchor="end" font-size="11.5" font-weight="700" fill="#059669">截距 α_i &gt; 0</text>
+    <!-- Slope triangle -->
+    <polyline points="374.0,114.6 439.0,114.6 439.0,88.3" fill="none" stroke="#1d4ed8" stroke-width="1.6"/>
+    <text x="447.0" y="102.0" font-size="11" font-weight="700" fill="#1d4ed8">斜率 = β_i</text>
+    <rect x="62" y="48" width="185" height="66" rx="6" fill="#fef2f2" stroke="#fecaca"/>
+    <text x="154" y="66" text-anchor="middle" font-size="11" font-weight="700" fill="#991b1b">SCL 核心判读</text>
+    <text x="154" y="84" text-anchor="middle" font-size="10" fill="#7f1d1d">• 截距 α &gt; 0：被低估（值得买入）</text>
+    <text x="154" y="100" text-anchor="middle" font-size="10" fill="#7f1d1d">• 点离直线越近：R² 越高、非系统风险越小</text>
+    
+</svg>
+<figcaption><strong>图 8.1 证券特征线（SCL）超额收益回归散点图</strong>（对应原课件第 42–44 页惠普 vs 标普500 回归：纵轴截距为 α<sub>i</sub>，斜率为 β<sub>i</sub>，垂直偏离为残差 e<sub>i</sub>）</figcaption>
+</figure>
+
   <h4>1. 证券特征线（SCL）的定义与几何含义</h4>
 <p>将单指数模型写成时间序列回归方程： <span class="math-inline" data-latex="R_i(t) = \alpha_i + \beta_i R_M(t) + e_i(t)">R<sub>i</sub>(t) = α<sub>i</sub> + β<sub>i</sub> R<sub>M</sub>(t) + e<sub>i</sub>(t)</span> 以<strong>市场指数超额收益率 <span class="math-inline" data-latex="R_M">R<sub>M</sub></span> 为横轴</strong>、<strong>个股超额收益率 <span class="math-inline" data-latex="R_i">R<sub>i</sub></span> 为纵轴</strong>，利用历史样本数据通过<strong>普通最小二乘法（OLS）</strong>拟合出的回归直线，称为<strong>证券特征线（SCL, Security Characteristic Line）</strong>：</p>
 <ul>

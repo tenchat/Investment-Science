@@ -1265,3 +1265,41 @@ body.recite-mode .page-wrap .qa-answer strong.revealed {
     padding: 16px;
   }
 }
+
+
+/* Publication-grade Inline Vector SVG Figures */
+.vec-fig {
+  margin: 18px 0 20px;
+  padding: 16px 18px 14px;
+  background: #fffdf9;
+  border: 1px solid #d6d3cb;
+  border-top: 3px solid var(--theme, #0f3d3e);
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(15, 61, 62, 0.05);
+}
+
+.vec-fig svg {
+  display: block;
+  width: 100%;
+  max-width: 720px;
+  height: auto;
+  margin: 0 auto;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+.vec-fig figcaption {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed #e2dfd7;
+  font-size: 0.86rem;
+  color: #475569;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.vec-fig figcaption strong {
+  color: var(--theme, #0f3d3e);
+  background: none !important;
+  padding: 0 !important;
+  filter: none !important;
+}

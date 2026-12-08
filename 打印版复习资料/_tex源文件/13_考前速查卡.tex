@@ -1,7 +1,7 @@
-\documentclass[a4paper,9pt,fontset=fandol]{ctexart}
+\documentclass[a4paper,fontset=fandol]{ctexart}
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs,array}
-\usepackage[margin=1.1cm]{geometry}
+\usepackage[margin=1.0cm]{geometry}
 \usepackage{multicol}
 \usepackage{enumitem}
 \usepackage{xcolor}
@@ -13,9 +13,9 @@
 \definecolor{inkDark}{RGB}{20,45,60}
 \definecolor{inkAccent}{RGB}{150,40,40}
 \pagestyle{empty}
-\linespread{1.08}
-\setlist{nosep,leftmargin=1.2em}
-\setlength{\columnsep}{0.45cm}
+\linespread{1.22}
+\setlist{itemsep=3pt,parsep=0pt,topsep=0pt,partopsep=0pt,leftmargin=1.2em}
+\setlength{\columnsep}{0.5cm}
 \setlength{\parindent}{0pt}
 
 \newtcolorbox{cardbox}[1]{
@@ -23,18 +23,18 @@
   colbacktitle=white, coltitle=inkDark,
   boxrule=0.35pt, leftrule=1.8pt, arc=0mm,
   fonttitle=\bfseries\footnotesize, title={#1},
-  left=3pt, right=3pt, top=2pt, bottom=2pt,
-  before skip=3pt, after skip=3pt
+  left=4pt, right=4pt, top=3pt, bottom=3pt,
+  before skip=5pt, after skip=5pt
 }
 
 \begin{document}
 \begin{center}
-  {\large\bfseries 《投资学》考前终极一页速查卡}\quad{\footnotesize 重庆大学经管学院 · 张昱老师 · 闭卷可带计算器 · 不考基本面与技术分析}
+  {\large\bfseries 《投资学》考前终极一页速查卡}
 \end{center}
 \vspace{-4pt}
 
 \begin{multicols}{2}
-\footnotesize
+\small
 
 \begin{cardbox}{1. 核心公式速查（Ch2--Ch4 金融工具、交易与基金）}
 \begin{itemize}
@@ -78,7 +78,7 @@
 
 \begin{cardbox}{4. 四条关键直线终极对比（高频简答/画图）}
 \centering
-\scriptsize
+\footnotesize
 \begin{tabular}{@{}lllll@{}}
 \toprule
 直线 & 横/纵轴 & 截距 & 斜率 & 适用对象 \\
