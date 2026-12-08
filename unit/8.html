@@ -52,25 +52,25 @@
     R --&gt; B[&quot;8.2 单指数模型&quot;]
     R --&gt; C[&quot;8.3 参数估计与SCL&quot;]
     R --&gt; D[&quot;8.4 最优组合构建 Treynor-Black&quot;]
-    R --&gt; E[&quot;8.5 实务应用与β调整&quot;]
+    R --&gt; E[&quot;8.5 实务应用与 &lt;span class='math-inline' data-latex='\beta'&gt;β&lt;/span&gt; 调整&quot;]
 
     A --&gt; A1[&quot;马科维茨三大缺陷与估计量对比&quot;]
     A --&gt; A2[&quot;系统风险 vs 非系统风险&quot;]
 
-    B --&gt; B1[&quot;超额收益方程 R_i = α_i + β_i R_M + e_i&quot;]
+    B --&gt; B1[&quot;超额收益方程 &lt;span class='math-inline' data-latex='R_i = \alpha_i + \beta_i R_M + e_i'&gt;Ri=αi+βiRM+ei&lt;/span&gt;&quot;]
     B --&gt; B2[&quot;总风险分解与协方差公式&quot;]
-    B --&gt; B3[&quot;组合分散化极限 σ²(e_P) → 0&quot;]
+    B --&gt; B3[&quot;组合分散化极限 &lt;span class='math-inline' data-latex='\sigma^2(e_P) \to 0'&gt;σ²(eP)→0&lt;/span&gt;&quot;]
 
     C --&gt; C1[&quot;证券特征线 SCL 回归与斜率截距&quot;]
-    C --&gt; C2[&quot;决定系数 R² 与方差分析 TSS=ESS+RSS&quot;]
-    C --&gt; C3[&quot;α 值选股判断：低估/合理/高估&quot;]
+    C --&gt; C2[&quot;决定系数 &lt;span class='math-inline' data-latex='R^2'&gt;R²&lt;/span&gt; 与方差分析 &lt;span class='math-inline' data-latex='\mathrm{TSS}=\mathrm{ESS}+\mathrm{RSS}'&gt;TSS=ESS+RSS&lt;/span&gt;&quot;]
+    C --&gt; C3[&quot;&lt;span class='math-inline' data-latex='\alpha'&gt;α&lt;/span&gt; 值选股判断：低估/合理/高估&quot;]
 
     D --&gt; D1[&quot;主动组合 A + 被动指数 M&quot;]
     D --&gt; D2[&quot;信息比率 IR 与夏普比率最大化&quot;]
-    D --&gt; D3[&quot;初始权重 w_A^0 与 β 修正权重 w_A*&quot;]
+    D --&gt; D3[&quot;初始权重 &lt;span class='math-inline' data-latex='w_A^0'&gt;wA0&lt;/span&gt; 与 &lt;span class='math-inline' data-latex='\beta'&gt;β&lt;/span&gt; 修正权重 &lt;span class='math-inline' data-latex='w_A^*'&gt;wA*&lt;/span&gt;&quot;]
 
     E --&gt; E1[&quot;单指数模型 vs 全协方差模型&quot;]
-    E --&gt; E2[&quot;行业版本做法与 β 向 1 均值回归&quot;]
+    E --&gt; E2[&quot;行业版本做法与 &lt;span class='math-inline' data-latex='\beta'&gt;β&lt;/span&gt; 向 1 均值回归&quot;]
 
     classDef root fill:#1e3a8a,stroke:#1e40af,color:#ffffff,font-weight:bold
     classDef s5 fill:#fef2f2,stroke:#dc2626,color:#991b1b,font-weight:bold
@@ -332,12 +332,12 @@
 </ul>
 <h4>3. 基于单指数模型构建最优风险组合的完整步骤（必背计算流程！）</h4>
 <div class="mermaid-wrap"><div class="mermaid">flowchart TD
-    S1[&quot;第1步：证券分析获取参数 E(R_M), σ_M 及各股 α_i, β_i, σ²(e_i)&quot;] --&gt; S2[&quot;第2步：计算积极组合内各股原始头寸 w_i^0 = α_i / σ²(e_i)&quot;]
-    S2 --&gt; S3[&quot;第3步：归一化得积极组合内权重 w_i = w_i^0 / Σw_j^0&quot;]
-    S3 --&gt; S4[&quot;第4步：计算积极组合 A 的 α_A, β_A 与残差方差 σ²(e_A)&quot;]
-    S4 --&gt; S5[&quot;第5步：计算积极组合初始权重 w_A^0 = [α_A/σ²(e_A)] / [E(R_M)/σ_M²]&quot;]
-    S5 --&gt; S6[&quot;第6步：按 β_A 修正得最优权重 w_A* = w_A^0 / [1 + (1 - β_A)w_A^0]&quot;]
-    S6 --&gt; S7[&quot;第7步：得最终权重 w_M* = 1 - w_A*，个股总权重 w_i* = w_A* · w_i&quot;]
+    S1[&quot;第1步：证券分析获取参数 &lt;span class='math-inline' data-latex='E(R_M), \sigma_M'&gt;E(RM), σM&lt;/span&gt; 及各股 &lt;span class='math-inline' data-latex='\alpha_i, \beta_i, \sigma^2(e_i)'&gt;αi, βi, σ²(ei)&lt;/span&gt;&quot;] --&gt; S2[&quot;第2步：计算积极组合内各股原始头寸 &lt;span class='math-inline' data-latex='w_i^0 = \alpha_i / \sigma^2(e_i)'&gt;wi0=αi/σ²(ei)&lt;/span&gt;&quot;]
+    S2 --&gt; S3[&quot;第3步：归一化得积极组合内权重 &lt;span class='math-inline' data-latex='w_i = w_i^0 / \sum w_j^0'&gt;wi=wi0/Σwj0&lt;/span&gt;&quot;]
+    S3 --&gt; S4[&quot;第4步：计算积极组合 A 的 &lt;span class='math-inline' data-latex='\alpha_A, \beta_A'&gt;αA, βA&lt;/span&gt; 与残差方差 &lt;span class='math-inline' data-latex='\sigma^2(e_A)'&gt;σ²(eA)&lt;/span&gt;&quot;]
+    S4 --&gt; S5[&quot;第5步：计算积极组合初始权重 &lt;span class='math-inline' data-latex='w_A^0 = [\alpha_A/\sigma^2(e_A)] / [E(R_M)/\sigma_M^2]'&gt;wA0=[αA/σ²(eA)]/[E(RM)/σM²]&lt;/span&gt;&quot;]
+    S5 --&gt; S6[&quot;第6步：按 &lt;span class='math-inline' data-latex='\beta_A'&gt;βA&lt;/span&gt; 修正得最优权重 &lt;span class='math-inline' data-latex='w_A^* = w_A^0 / [1 + (1 - \beta_A)w_A^0]'&gt;wA*=wA0/[1+(1-βA)wA0]&lt;/span&gt;&quot;]
+    S6 --&gt; S7[&quot;第7步：得最终权重 &lt;span class='math-inline' data-latex='w_M^* = 1 - w_A^*'&gt;wM*=1-wA*&lt;/span&gt;，个股总权重 &lt;span class='math-inline' data-latex='w_i^* = w_A^* \cdot w_i'&gt;wi*=wA*·wi&lt;/span&gt;&quot;]
 
     classDef s5 fill:#fef2f2,stroke:#dc2626,color:#991b1b,font-weight:bold
     classDef s4 fill:#fffbeb,stroke:#d97706,color:#92400e

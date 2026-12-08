@@ -55,7 +55,7 @@
   Root --&gt; M4[&quot;APT与CAPM对比&quot;]:::s5
   Root --&gt; M5[&quot;多因素APT与Fama-French模型&quot;]:::s3
 
-  M1 --&gt; M1a[&quot;非预期宏观因子F与因子敏感度β&quot;]:::s4
+  M1 --&gt; M1a[&quot;非预期宏观因子 &lt;span class='math-inline' data-latex='F'&gt;F&lt;/span&gt; 与因子敏感度 &lt;span class='math-inline' data-latex='\beta'&gt;β&lt;/span&gt;&quot;]:::s4
   M1 --&gt; M1b[&quot;多因素SML与东北航空算例&quot;]:::s4
 
   M2 --&gt; M2a[&quot;收益由因素模型描述&quot;]:::s5
@@ -65,7 +65,7 @@
   M3 --&gt; M3a[&quot;套利组合三条件: 零投资/无风险/正收益&quot;]:::s5
   M3 --&gt; M3b[&quot;充分分散化组合严格成立 vs 单资产近似成立&quot;]:::s5
 
-  M4 --&gt; M4a[&quot;相同点: 期望收益与β呈线性关系&quot;]:::s5
+  M4 --&gt; M4a[&quot;相同点: 期望收益与 &lt;span class='math-inline' data-latex='\beta'&gt;β&lt;/span&gt; 呈线性关系&quot;]:::s5
   M4 --&gt; M4b[&quot;不同点: 推导原理/假设/市场组合/因子数/适用范围&quot;]:::s5
 
   M5 --&gt; M5a[&quot;纯因子组合 Factor Portfolios&quot;]:::s4
@@ -195,13 +195,13 @@
   <h4>1. 一价定律（Law of One Price）</h4>
 <p><strong>一价定律</strong>指出：<strong>如果两种资产在所有与经济相关的属性（如风险特征、因子敏感度 <span class="math-inline" data-latex="\beta">β</span>）上完全等价，那么它们在市场上必须具有相同的价格（或相同的期望收益率）</strong>。否则就存在无风险套利机会，市场处于非均衡状态。</p>
 <h4>2. 无套利推导 SML 的两步逻辑（结合课件例题）</h4>
-<div class="mermaid-wrap"><div class="mermaid">flowchart LR
-  S1[&quot;观察到两个充分分散化组合偏离SML&quot;]:::s4 --&gt; S2[&quot;利用无风险资产与基准组合复制目标β&quot;]:::s5
-  S2 --&gt; S3[&quot;同β但期望收益不等: 违背一价定律&quot;]:::s5
+<div class="mermaid-wrap"><div class="mermaid">flowchart TD
+  S1[&quot;观察到两个充分分散化组合偏离SML&quot;]:::s4 --&gt; S2[&quot;利用无风险资产与基准组合复制目标 &lt;span class='math-inline' data-latex='\beta'&gt;β&lt;/span&gt;&quot;]:::s5
+  S2 --&gt; S3[&quot;同 &lt;span class='math-inline' data-latex='\beta'&gt;β&lt;/span&gt; 但期望收益不等: 违背一价定律&quot;]:::s5
   S3 --&gt; S4[&quot;卖空低收益组合 + 买入高收益组合&quot;]:::s5
   S4 --&gt; S5[&quot;形成零投资/无风险/正收益套利&quot;]:::s4
   S5 --&gt; S6[&quot;套利交易推高买方价格、压低卖方价格&quot;]:::s3
-  S6 --&gt; S7[&quot;收益收敛至唯一斜率: E(r_P) = r_f + β_P RP_M&quot;]:::root
+  S6 --&gt; S7[&quot;收益收敛至唯一斜率: &lt;span class='math-inline' data-latex='E(r_P) = r_f + \beta_P RP_M'&gt;E(rP)=rf+βP·RPM&lt;/span&gt;&quot;]:::root
 
   classDef root fill:#1e3a5f,color:#ffffff,stroke:#1e3a5f,stroke-width:2px
   classDef s5 fill:#991b1b,color:#ffffff,stroke:#991b1b

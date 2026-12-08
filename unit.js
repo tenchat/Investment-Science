@@ -34,9 +34,9 @@ if (window.mermaid) {
     theme: 'base',
     flowchart: {
       curve: 'basis',
-      nodeSpacing: 26,
-      rankSpacing: 46,
-      padding: 12,
+      nodeSpacing: 24,
+      rankSpacing: 36,
+      padding: 10,
       useMaxWidth: true
     },
     themeVariables: {
@@ -56,13 +56,16 @@ function renderVisibleMermaid() {
   if (!window.mermaid) return;
   const nodes = Array.from(document.querySelectorAll('.section.active .mermaid:not([data-processed="true"])'));
   if (!nodes.length) return;
-  window.mermaid.run({ nodes }).catch(() => {});
+  window.mermaid.run({ nodes }).then(() => {
+    renderMath();
+  }).catch(() => {});
 }
 
 function renderMath() {
   if (!window.katex) return;
   document.querySelectorAll('.math-inline[data-latex], .formula-box[data-latex]').forEach(el => {
     if (el.dataset.mathRendered === 'true') return;
+    if (el.closest('.mermaid:not([data-processed="true"])')) return;
     const latex = el.dataset.latex;
     if (!latex) return;
     try {

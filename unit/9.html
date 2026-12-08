@@ -55,14 +55,14 @@
 
     A --&gt; A1[&quot;七大基本假设：价格接受者/无摩擦/同质预期/无风险借贷&quot;]
     A --&gt; A2[&quot;市场组合M与CML：被动策略有效，有效组合定价&quot;]
-    A --&gt; A3[&quot;证券市场线SML：E(ri)=rf+βi[E(rM)-rf]&quot;]
-    A --&gt; A4[&quot;α值选股与项目决策：α&gt;0低估买入，IRR&gt;要求收益&quot;]
+    A --&gt; A3[&quot;证券市场线 SML：&lt;span class='math-inline' data-latex='E(r_i)=r_f+\beta_i[E(r_M)-r_f]'&gt;E(ri)=rf+βi[E(rM)-rf]&lt;/span&gt;&quot;]
+    A --&gt; A4[&quot;&lt;span class='math-inline' data-latex='\alpha'&gt;α&lt;/span&gt; 值选股与项目决策：&lt;span class='math-inline' data-latex='\alpha&gt;0'&gt;α&gt;0&lt;/span&gt; 低估买入，IRR &gt; 要求收益&quot;]
 
-    B --&gt; B1[&quot;联系：β公式相同，CAPM是单指数模型α=0的特例&quot;]
+    B --&gt; B1[&quot;联系：&lt;span class='math-inline' data-latex='\beta'&gt;β&lt;/span&gt; 公式相同，CAPM 是单指数模型 &lt;span class='math-inline' data-latex='\alpha=0'&gt;α=0&lt;/span&gt; 的特例&quot;]
     B --&gt; B2[&quot;区别：均衡定价vs统计回归，理论M vs 市场指数&quot;]
     B --&gt; B3[&quot;四线终极对比：CAL / CML / SML / SCL&quot;]
 
-    C --&gt; C1[&quot;实证检验：市场代理指标、低β正α/高β负α、计量偏差&quot;]
+    C --&gt; C1[&quot;实证检验：市场代理指标、低 &lt;span class='math-inline' data-latex='\beta'&gt;β&lt;/span&gt; 正 &lt;span class='math-inline' data-latex='\alpha'&gt;α&lt;/span&gt; / 高 &lt;span class='math-inline' data-latex='\beta'&gt;β&lt;/span&gt; 负 &lt;span class='math-inline' data-latex='\alpha'&gt;α&lt;/span&gt;、计量偏差&quot;]
 
     D --&gt; D1[&quot;零贝塔CAPM(Black)：取消无风险借贷&quot;]
     D --&gt; D2[&quot;非交易资产(Mayers) / 跨期多要素(Merton) / 消费CCAPM&quot;]
@@ -371,12 +371,14 @@
 
   <div class="callout exam"><p><strong>考情提示</strong>：本考点是《投资学》<strong>历年期末真题简答/画图/选择必考压轴点</strong>！务必将四条直线的<strong>横纵轴、截距、斜率、适用对象、是否要求均衡</strong>烂熟于心，切勿张冠李戴！</p></div>
 <div class="mermaid-wrap"><div class="mermaid">flowchart LR
-    CAL[&quot;CAL 资本配置线：无风险资产 + 任意风险组合P&quot;] --&gt;|&quot;市场均衡时 P 变为市场组合 M&quot;| CML[&quot;CML 资本市场线：无风险资产 + 市场组合M（仅有效组合）&quot;]
-    CML --&gt;|&quot;从有效组合推广到任意单资产/组合（横轴σ换为β）&quot;| SML[&quot;SML 证券市场线：均衡期望收益 vs 系统风险β&quot;]
-    SML --&gt;|&quot;放松均衡假设（允许α≠0）并用历史实现收益回归&quot;| SCL[&quot;SCL 证券特征线：单资产超额收益 vs 市场超额收益&quot;]
+  CAL[&quot;CAL 资本配置线&lt;br/&gt;无风险资产 + 任意组合 P&quot;] --&gt;|&quot;均衡时 P&lt;br/&gt;变为市场组合 M&quot;| CML[&quot;CML 资本市场线&lt;br/&gt;无风险资产 + 市场组合 M&lt;br/&gt;（仅有效组合）&quot;]
+  CML --&gt;|&quot;推广到任意资产&lt;br/&gt;横轴 &lt;span class='math-inline' data-latex='\sigma'&gt;σ&lt;/span&gt; 换为 &lt;span class='math-inline' data-latex='\beta'&gt;β&lt;/span&gt;&quot;| SML[&quot;SML 证券市场线&lt;br/&gt;均衡期望收益 vs&lt;br/&gt;系统风险 &lt;span class='math-inline' data-latex='\beta'&gt;β&lt;/span&gt;&quot;]
+  SML --&gt;|&quot;放松均衡（允许 &lt;span class='math-inline' data-latex='\alpha \ne 0'&gt;α≠0&lt;/span&gt;）&lt;br/&gt;用历史实现收益回归&quot;| SCL[&quot;SCL 证券特征线&lt;br/&gt;单资产超额收益 vs&lt;br/&gt;市场超额收益&quot;]
 
-    classDef s5 fill:#fff1f2,stroke:#e11d48,color:#881337,font-weight:bold
-    class CAL,CML,SML,SCL s5</div></div>
+  classDef s5 fill:#991b1b,color:#ffffff,stroke:#7f1d1d,font-weight:bold
+  classDef s4 fill:#b45309,color:#ffffff,stroke:#92400e,font-weight:bold
+  class CAL,CML,SML s5
+  class SCL s4</div></div>
 <div class="table-wrap"><table><thead><tr><th>对比维度</th><th><strong>CAL（资本配置线）</strong> <em>Capital Allocation Line</em></th><th><strong>CML（资本市场线）</strong> <em>Capital Market Line</em></th><th><strong>SML（证券市场线）</strong> <em>Security Market Line</em></th><th><strong>SCL（证券特征线）</strong> <em>Security Characteristic Line</em></th></tr></thead><tbody><tr><td><strong>纵轴（Y）</strong></td><td>组合期望收益率 <span class="math-inline" data-latex="E(r_C)">E(r<sub>C</sub>)</span></td><td>有效组合期望收益率 <span class="math-inline" data-latex="E(r_C)">E(r<sub>C</sub>)</span></td><td>任意证券/组合期望收益率 <span class="math-inline" data-latex="E(r_i)">E(r<sub>i</sub>)</span></td><td>证券超额收益率 <span class="math-inline" data-latex="R_i = r_i - r_f">R<sub>i</sub> = r<sub>i</sub> - r<sub>f</sub></span></td></tr><tr><td><strong>横轴（X）</strong></td><td>组合标准差 <span class="math-inline" data-latex="\sigma_C">σ<sub>C</sub></span>（<strong>总风险</strong>）</td><td>有效组合标准差 <span class="math-inline" data-latex="\sigma_C">σ<sub>C</sub></span>（<strong>总风险</strong>）</td><td>贝塔系数 <span class="math-inline" data-latex="\beta_i">β<sub>i</sub></span>（<strong>系统风险</strong>）</td><td>市场指数超额收益率 <span class="math-inline" data-latex="R_M = r_M - r_f">R<sub>M</sub> = r<sub>M</sub> - r<sub>f</sub></span></td></tr><tr><td><strong>直线方程</strong></td><td><span class="math-inline" data-latex="E(r_C) = r_f + \frac{E(r_P)-r_f}{\sigma_P}\sigma_C">E(r<sub>C</sub>) = r<sub>f</sub> + (E(r<sub>P</sub>)-r<sub>f</sub>) ÷ (σ<sub>P</sub>)σ<sub>C</sub></span></td><td><span class="math-inline" data-latex="E(r_C) = r_f + \frac{E(r_M)-r_f}{\sigma_M}\sigma_C">E(r<sub>C</sub>) = r<sub>f</sub> + (E(r<sub>M</sub>)-r<sub>f</sub>) ÷ (σ<sub>M</sub>)σ<sub>C</sub></span></td><td><span class="math-inline" data-latex="E(r_i) = r_f + [E(r_M)-r_f]\beta_i">E(r<sub>i</sub>) = r<sub>f</sub> + [E(r<sub>M</sub>)-r<sub>f</sub>]β<sub>i</sub></span></td><td><span class="math-inline" data-latex="R_i = \alpha_i + \beta_i R_M + e_i">R<sub>i</sub> = α<sub>i</sub> + β<sub>i</sub> R<sub>M</sub> + e<sub>i</sub></span></td></tr><tr><td><strong>纵轴截距</strong></td><td>无风险利率 <span class="math-inline" data-latex="r_f">r<sub>f</sub></span></td><td>无风险利率 <span class="math-inline" data-latex="r_f">r<sub>f</sub></span></td><td>无风险利率 <span class="math-inline" data-latex="r_f">r<sub>f</sub></span></td><td>证券的 <strong><span class="math-inline" data-latex="\alpha_i">α<sub>i</sub></span>（超额截距）</strong></td></tr><tr><td><strong>直线斜率</strong></td><td>风险组合 <span class="math-inline" data-latex="P">P</span> 的<strong>夏普比率</strong> <span class="math-inline" data-latex="S_P = \frac{E(r_P)-r_f}{\sigma_P}">S<sub>P</sub> = (E(r<sub>P</sub>)-r<sub>f</sub>) ÷ (σ<sub>P</sub>)</span></td><td>市场组合 <span class="math-inline" data-latex="M">M</span> 的<strong>夏普比率</strong> <span class="math-inline" data-latex="S_M = \frac{E(r_M)-r_f}{\sigma_M}">S<sub>M</sub> = (E(r<sub>M</sub>)-r<sub>f</sub>) ÷ (σ<sub>M</sub>)</span></td><td><strong>市场风险溢价</strong> <span class="math-inline" data-latex="E(r_M) - r_f">E(r<sub>M</sub>) - r<sub>f</sub></span></td><td>证券的 <strong>贝塔系数 <span class="math-inline" data-latex="\beta_i">β<sub>i</sub></span></strong></td></tr><tr><td><strong>适用对象</strong></td><td>无风险资产与<strong>任意风险资产（组合）<span class="math-inline" data-latex="P">P</span></strong> 的组合</td><td><strong>仅限有效投资组合</strong>（无风险资产 + 市场组合 <span class="math-inline" data-latex="M">M</span>）</td><td><strong>所有单个证券与任意投资组合</strong>（无论是否有效）</td><td>任意单个证券或投资组合（单指数回归）</td></tr><tr><td><strong>是否均衡</strong></td><td>不要求市场均衡（个人配置工具）</td><td><strong>要求市场均衡</strong>（CAPM 均衡产物）</td><td><strong>要求市场均衡</strong>（CAPM 核心定价方程）</td><td><strong>不要求市场均衡</strong>（一般市场状态，允许 <span class="math-inline" data-latex="\alpha \ne 0">α \ne 0</span>）</td></tr><tr><td><strong>核心用途</strong></td><td>刻画个人在无风险与风险组合间的资金配置</td><td>刻画均衡时全市场最高夏普比率的有效前沿</td><td>确定单资产公平期望收益、计算 <span class="math-inline" data-latex="\alpha">α</span> 判断高低估</td><td>用历史数据回归估计 <span class="math-inline" data-latex="\alpha_i">α<sub>i</sub></span>、<span class="math-inline" data-latex="\beta_i">β<sub>i</sub></span> 与残差风险</td></tr></tbody></table></div>
 <div class="callout warn"><p><strong>易错避坑</strong>：</p>
 <ol>

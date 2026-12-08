@@ -50,7 +50,7 @@
     A[&quot;1. 风险与收益度量&quot;]
     B[&quot;2. 风险厌恶与效用理论&quot;]
     C[&quot;3. 资本配置线 CAL&quot;]
-    D[&quot;4. 最优资本配置 y*&quot;]
+    D[&quot;4. 最优资本配置 &lt;span class='math-inline' data-latex='y^*'&gt;y*&lt;/span&gt;&quot;]
     E[&quot;5. 消极策略与 CML&quot;]
 
     R --&gt; A
@@ -63,16 +63,16 @@
     A --&gt; A2[&quot;情景方差 vs 历史样本方差(n-1)&quot;]
     A --&gt; A3[&quot;风险溢价 / 超额收益 / 夏普比率&quot;]
 
-    B --&gt; B1[&quot;效用函数 U = E(r) - 0.5Aσ²&quot;]
+    B --&gt; B1[&quot;效用函数 &lt;span class='math-inline' data-latex='U = E(r) - \frac{1}{2}A\sigma^2'&gt;U=E(r)-0.5Aσ²&lt;/span&gt;&quot;]
     B --&gt; B2[&quot;确定等价收益率 CEQ 与三类态度&quot;]
-    B --&gt; B3[&quot;无差异曲线特征与斜率 Aσ&quot;]
+    B --&gt; B3[&quot;无差异曲线特征与斜率 &lt;span class='math-inline' data-latex='A\sigma'&gt;Aσ&lt;/span&gt;&quot;]
 
     C --&gt; C1[&quot;完整组合 C = yP + (1-y)F&quot;]
     C --&gt; C2[&quot;CAL 方程与斜率(夏普比率)&quot;]
     C --&gt; C3[&quot;借贷利率不等: 弯折 CAL&quot;]
 
     D --&gt; D1[&quot;相切条件: 无差异曲线斜率 = CAL斜率&quot;]
-    D --&gt; D2[&quot;最优比例 y* = [E(rP)-rf] / (AσP²)&quot;]
+    D --&gt; D2[&quot;最优比例 &lt;span class='math-inline' data-latex='y^* = [E(r_P)-r_f]/(A\sigma_P^2)'&gt;y*=[E(rP)-rf]/(AσP²)&lt;/span&gt;&quot;]
     D --&gt; D3[&quot;风险厌恶 A 对贷出/借入的影响&quot;]
 
     E --&gt; E1[&quot;消极策略: 国库券 + 市场指数 M&quot;]
@@ -458,13 +458,13 @@
 <h4>借入利率上升对三类投资者的影响（课件 P45 概念检查第二问！）</h4>
 <div class="mermaid-wrap"><div class="mermaid">flowchart TD
     Q[&quot;借入利率 rB &gt; rF 形成弯折 CAL&quot;]
-    Q --&gt; T1[&quot;第一类: 较厌恶风险者 (原 y* &lt;= 1)&quot;]
-    Q --&gt; T2[&quot;第二类: 中等偏激进者 (原 y* &gt; 1 但 y*_B &lt; 1)&quot;]
-    Q --&gt; T3[&quot;第三类: 极低风险厌恶者 (y*_B &gt; 1)&quot;]
+    Q --&gt; T1[&quot;第一类: 较厌恶风险者 (原 &lt;span class='math-inline' data-latex='y^* \le 1'&gt;y*≤1&lt;/span&gt;)&quot;]
+    Q --&gt; T2[&quot;第二类: 中等偏激进者 (原 &lt;span class='math-inline' data-latex='y^* &gt; 1'&gt;y*&gt;1&lt;/span&gt; 但 &lt;span class='math-inline' data-latex='y_B^* &lt; 1'&gt;yB*&lt;1&lt;/span&gt;)&quot;]
+    Q --&gt; T3[&quot;第三类: 极低风险厌恶者 (&lt;span class='math-inline' data-latex='y_B^* &gt; 1'&gt;yB*&gt;1&lt;/span&gt;)&quot;]
 
     T1 --&gt; R1[&quot;完全不受影响! 仍在借出段 (y &lt;= 1) 与原 CAL 相切&quot;]
-    T2 --&gt; R2[&quot;放弃借钱! 最优选择退回弯折点 P (y* = 1, 满仓不加杠杆)&quot;]
-    T3 --&gt; R3[&quot;继续借钱但降低杠杆! 在借入段以 rB 计算新的 y*_B&quot;]
+    T2 --&gt; R2[&quot;放弃借钱! 最优选择退回弯折点 P (&lt;span class='math-inline' data-latex='y^* = 1'&gt;y*=1&lt;/span&gt;, 满仓不加杠杆)&quot;]
+    T3 --&gt; R3[&quot;继续借钱但降低杠杆! 在借入段以 &lt;span class='math-inline' data-latex='r_B'&gt;rB&lt;/span&gt; 计算新的 &lt;span class='math-inline' data-latex='y_B^*'&gt;yB*&lt;/span&gt;&quot;]
 
     classDef s5 fill:#dc2626,stroke:#991b1b,color:#ffffff,font-weight:bold
     classDef s4 fill:#d97706,stroke:#92400e,color:#ffffff
@@ -556,10 +556,10 @@
   </div>
   <div class="callout exam"><p><strong>考情提示</strong>：张昱老师在期末复习中特别提醒，历年真题曾直接考查<strong>“画出资本配置线（CAL）、资本市场线（CML）、证券市场线（SML）等图形并阐述其区别与联系”</strong>。本章已学习 CAL 与 CML，后续第 6 章、第 8 章、第 9 章将陆续引入有效前沿、SCL 与 SML，此处先建立全局对比框架！</p></div>
 <div class="mermaid-wrap"><div class="mermaid">flowchart LR
-    P[&quot;任意风险资产组合 P + 无风险资产 F&quot;] --&gt; CAL[&quot;资本配置线 CAL (一般情形)&quot;]
-    M[&quot;市场组合 M (有效切点组合) + 无风险资产 F&quot;] --&gt; CML[&quot;资本市场线 CML (最优特例 CAL)&quot;]
-    CAL --&gt;|&quot;当风险组合 P 为最优市场组合 M 时&quot;| CML
-    CML --&gt;|&quot;从有效组合总风险 σ 推广到任意个股系统风险 β&quot;| SML[&quot;证券市场线 SML (第9章 CAPM)&quot;]
+    P[&quot;任意风险资产组合 P&lt;br/&gt;+ 无风险资产 F&quot;] --&gt; CAL[&quot;资本配置线 CAL&lt;br/&gt;（一般情形）&quot;]
+    M[&quot;市场组合 M（有效切点）&lt;br/&gt;+ 无风险资产 F&quot;] --&gt; CML[&quot;资本市场线 CML&lt;br/&gt;（最优特例 CAL）&quot;]
+    CAL --&gt;|&quot;当组合 P 为&lt;br/&gt;市场组合 M 时&quot;| CML
+    CML --&gt;|&quot;从有效组合总风险 &lt;span class='math-inline' data-latex='\sigma'&gt;σ&lt;/span&gt;&lt;br/&gt;推广到个股系统风险 &lt;span class='math-inline' data-latex='\beta'&gt;β&lt;/span&gt;&quot;| SML[&quot;证券市场线 SML&lt;br/&gt;（第9章 CAPM）&quot;]
 
     classDef s5 fill:#dc2626,stroke:#991b1b,color:#ffffff,font-weight:bold
     classDef s4 fill:#d97706,stroke:#92400e,color:#ffffff

@@ -1035,6 +1035,24 @@ pre.ascii-diagram {
   max-width: 100%;
   height: auto;
 }
+.mermaid .node foreignObject,
+.mermaid .edgeLabel foreignObject {
+  overflow: visible;
+}
+.mermaid .math-inline {
+  background: transparent;
+  border: none;
+  padding: 0 2px;
+  color: inherit;
+  font-style: normal;
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+}
+.mermaid .math-inline .katex {
+  font-size: 1.04em;
+  color: inherit;
+}
 
 .mermaid-legend {
   display: flex;

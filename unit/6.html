@@ -49,17 +49,17 @@
   </div>
   <div class="mermaid-wrap"><div class="mermaid">flowchart LR
   Root[&quot;第6章 最优风险资产组合（Optimal Risky Portfolios）&quot;] --&gt; A[&quot;6.1 分散化与组合风险&quot;]
-  Root --&gt; B[&quot;6.2 最优风险资产组合 P*&quot;]
+  Root --&gt; B[&quot;6.2 最优风险资产组合 &lt;span class='math-inline' data-latex='P^*'&gt;P*&lt;/span&gt;&quot;]
   Root --&gt; C[&quot;6.3 马科维茨模型与分离定理&quot;]
 
   A --&gt; A1[&quot;总风险 = 系统风险 + 非系统风险&quot;]
   A --&gt; A2[&quot;两风险资产期望收益与方差&quot;]
-  A --&gt; A3[&quot;相关系数 ρ 与最小方差组合 MVP&quot;]
+  A --&gt; A3[&quot;相关系数 &lt;span class='math-inline' data-latex='\rho'&gt;ρ&lt;/span&gt; 与最小方差组合 MVP&quot;]
   A --&gt; A4[&quot;风险集合、保险原理与风险共享&quot;]
 
   B --&gt; B1[&quot;目标：最大化 CAL 斜率（夏普比率）&quot;]
-  B --&gt; B2[&quot;切点组合 P* 闭合权重公式&quot;]
-  B --&gt; B3[&quot;完整两步解题流：P* → y* → 最终占比&quot;]
+  B --&gt; B2[&quot;切点组合 &lt;span class='math-inline' data-latex='P^*'&gt;P*&lt;/span&gt; 闭合权重公式&quot;]
+  B --&gt; B3[&quot;完整两步解题流：&lt;span class='math-inline' data-latex='P^* \to y^*'&gt;P* → y*&lt;/span&gt; → 最终占比&quot;]
 
   C --&gt; C1[&quot;最小方差前沿与有效前沿&quot;]
   C --&gt; C2[&quot;输入参数个数 n + n + n(n-1)/2&quot;]
@@ -280,12 +280,12 @@
 <li><strong>分母</strong>：<strong>两项交叉乘积之和 − 两者超额收益之和 × 协方差</strong>（分母对称，即 <span class="math-inline" data-latex="D">D</span> 的分子 + <span class="math-inline" data-latex="E">E</span> 的分子！考场可分别算出 <span class="math-inline" data-latex="D">D</span> 的分子 <span class="math-inline" data-latex="N_D">N<sub>D</sub></span> 和 <span class="math-inline" data-latex="E">E</span> 的分子 <span class="math-inline" data-latex="N_E">N<sub>E</sub></span>，则 <span class="math-inline" data-latex="w_D^* = \frac{N_D}{N_D + N_E}">w<sub>D</sub><sup>*</sup> = (N<sub>D</sub>) ÷ (N<sub>D</sub> + N<sub>E</sub>)</span>，极难算错！）。</li>
 </ul></div>
 <h4>2. 考试大题标准两步解题流</h4>
-<div class="mermaid-wrap"><div class="mermaid">flowchart LR
-  S0[&quot;0. 读题提取参数：E(r), σ, ρ, rf, A&quot;] --&gt; S1[&quot;1. 算协方差与超额收益：Cov 与 E(R_i)&quot;]
-  S1 --&gt; S2[&quot;2. 求切点组合 P* 权重：w_D*, w_E*&quot;]
-  S2 --&gt; S3[&quot;3. 求 P* 绩效：E(r_P*), σ_P*², σ_P*, S_P*&quot;]
-  S3 --&gt; S4[&quot;4. 结合 A 求风险占比：y* = [E(r_P*)-rf]/(Aσ_P*²)&quot;]
-  S4 --&gt; S5[&quot;5. 求最终三类资产占比：1-y*, y*·w_D*, y*·w_E*&quot;]
+<div class="mermaid-wrap"><div class="mermaid">flowchart TD
+  S0[&quot;0. 读题提取参数：&lt;span class='math-inline' data-latex='E(r), \sigma, \rho, r_f, A'&gt;E(r), σ, ρ, rf, A&lt;/span&gt;&quot;] --&gt; S1[&quot;1. 算协方差与超额收益：&lt;span class='math-inline' data-latex='\mathrm{Cov}'&gt;Cov&lt;/span&gt; 与 &lt;span class='math-inline' data-latex='E(R_i)'&gt;E(Ri)&lt;/span&gt;&quot;]
+  S1 --&gt; S2[&quot;2. 求切点组合 &lt;span class='math-inline' data-latex='P^*'&gt;P*&lt;/span&gt; 权重：&lt;span class='math-inline' data-latex='w_D^*, w_E^*'&gt;wD*, wE*&lt;/span&gt;&quot;]
+  S2 --&gt; S3[&quot;3. 求 &lt;span class='math-inline' data-latex='P^*'&gt;P*&lt;/span&gt; 绩效：&lt;span class='math-inline' data-latex='E(r_{P^*}), \sigma_{P^*}^2, \sigma_{P^*}, S_{P^*}'&gt;E(rP*), σP*², σP*, SP*&lt;/span&gt;&quot;]
+  S3 --&gt; S4[&quot;4. 结合 &lt;span class='math-inline' data-latex='A'&gt;A&lt;/span&gt; 求风险占比：&lt;span class='math-inline' data-latex='y^* = [E(r_{P^*})-r_f]/(A\sigma_{P^*}^2)'&gt;y*=[E(rP*)-rf]/(AσP*²)&lt;/span&gt;&quot;]
+  S4 --&gt; S5[&quot;5. 求最终三类资产占比：&lt;span class='math-inline' data-latex='1-y^*,\ y^* w_D^*,\ y^* w_E^*'&gt;1-y*, y*wD*, y*wE*&lt;/span&gt;&quot;]
 
   classDef s5 fill:#fee2e2,stroke:#dc2626,color:#7f1d1d,font-weight:bold
   classDef s4 fill:#fef3c7,stroke:#d97706,color:#78350f
