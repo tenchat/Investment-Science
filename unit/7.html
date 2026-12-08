@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>第7章 自上而下的证券分析：宏观、行业与财务报表</title>
+  <link rel="stylesheet" href="../vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="../unit.css">
+</head>
+<body data-unit-id="7">
+  <header class="chapter-hero">
+    <div class="chapter-hero-inner">
+      <div class="hero-top-row">
+        <span class="chapter-kicker">第7章 · 拓展选学（期末不考 · 投资实战核心）</span>
+        <span class="hero-star-pill s2">★★ 拓展选学（实战必读）</span>
+      </div>
+      <h1>第7章 自上而下的证券分析：宏观、行业与财务报表</h1>
+      <div class="hero-tags"><span class="hero-tag">🚫 期末不考（拓展选学）</span>
+        <span class="hero-tag">🌐 宏观周期与美林时钟</span>
+        <span class="hero-tag">🏭 经营杠杆与行业生命周期</span>
+        <span class="hero-tag">📊 杜邦分解、EVA与财务红旗</span></div>
+    </div>
+  </header>
+
+  <div class="nav-bar-wrap">
+    <div class="nav-bar-inner">
+      <div class="nav-tabs">
+        <button class="nav-tab active" type="button" data-target="tab1">📋 核心框架总览</button>
+<button class="nav-tab" type="button" data-target="tab2">🌐 宏观经济与周期轮动</button>
+<button class="nav-tab" type="button" data-target="tab3">🏭 行业分析与杠杆结构</button>
+<button class="nav-tab" type="button" data-target="tab4">📊 财务报表分析、杜邦与红旗</button>
+<button class="nav-tab" type="button" data-target="tab5">✏️ 实战自测与开放思考</button>
+<button class="nav-tab" type="button" data-target="raw-materials">📄 原始课件</button>
+      </div>
+      <div class="star-filter" aria-label="按重要程度筛选考点">
+        <span class="star-filter-label">星级筛选：</span>
+        <button class="filter-btn active" type="button" data-min="0">全部考点</button>
+        <button class="filter-btn" type="button" data-min="4">★★★★+</button>
+        <button class="filter-btn" type="button" data-min="5">★★★★★</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="page-wrap">
+    <section class="section active" id="section-tab1">
+<article class="card">
+  <div class="card-header">
+    <h2>全章知识框架导图</h2>
+  </div>
+  <div class="mermaid-wrap"><div class="mermaid">flowchart LR
+  R[&quot;自上而下证券分析闭环&quot;]:::root
+  R --&gt; M[&quot;第一层：宏观经济 ★★★★&quot;]:::s4
+  R --&gt; I[&quot;第二层：行业分析 ★★★★&quot;]:::s4
+  R --&gt; F[&quot;第三层：财务报表 ★★★★★&quot;]:::s5
+  R --&gt; V[&quot;第四层：估值与安全边际 ★★★★&quot;]:::s4
+  M --&gt; M1[&quot;全球经济与汇率回报&quot;]:::s3
+  M --&gt; M2[&quot;六大变量：分子盈利 vs 分母贴现&quot;]:::s4
+  M --&gt; M3[&quot;需求/供给冲击与财政/货币政策&quot;]:::s4
+  M --&gt; M4[&quot;经济周期、三类指标与美林时钟&quot;]:::s4
+  I --&gt; I1[&quot;三道周期放大闸：需求/DOL/DFL&quot;]:::s5
+  I --&gt; I2[&quot;波特五力（航空业案例）&quot;]:::s3
+  I --&gt; I3[&quot;行业生命周期（光伏案例）&quot;]:::s4
+  F --&gt; F1[&quot;三大报表勾稽与盈余质量&quot;]:::s4
+  F --&gt; F2[&quot;ROA/ROE 与三/五因素杜邦分解&quot;]:::s5
+  F --&gt; F3[&quot;EVA 价值创造与四大财务红旗&quot;]:::s5
+  classDef root fill:#0f3d3e,stroke:#092627,color:#f8f6f1,font-weight:bold
+  classDef s5 fill:#fef2f2,stroke:#b91c1c,stroke-width:2px,color:#7f1d1d,font-weight:bold
+  classDef s4 fill:#fef3c7,stroke:#d97706,stroke-width:1.5px,color:#78350f,font-weight:bold
+  classDef s3 fill:#e6f0ef,stroke:#0f3d3e,stroke-width:1.2px,color:#092627</div></div>
+<div class="callout exam"><p><strong>考情提示</strong>：张昱老师在课堂划重点录音中两次明确说明：<strong>基本面分析（本章宏观/行业/财报）不在期末笔试试卷考查范围内</strong>（已在实验课和个股分析作业中体现）。本单元作为<strong>高价值实战拓展</strong>保留，帮助你打通「宏观定环境 → 行业定赛道 → 报表定真假 → 第12章估值定买卖」的完整投资闭环！</p></div>
+</article>
+<article class="card">
+  <div class="card-header">
+    <h2>核心公式与判断速查表</h2>
+  </div>
+  <div class="table-wrap"><table><thead><tr><th>模块</th><th>核心公式 / 判断法则</th><th>实战意义</th></tr></thead><tbody><tr><td><strong>跨境投资回报</strong></td><td><span class="math-inline" data-latex="R_{\text{USD}} = (1 + r_{\text{本币}})(1 + r_{\text{汇率}}) - 1">R<sub>USD</sub> = (1 + r<sub>本币</sub>)(1 + r<sub>汇率</sub>) - 1</span></td><td>本币贬值可能吞噬全部股票涨幅（赚了股价、亏了汇率）</td></tr><tr><td><strong>利率估值杠杆</strong></td><td><span class="math-inline" data-latex="P = \frac{D}{r}">P = (D) ÷ (r)</span></td><td>利率从 <span class="math-inline" data-latex="8\%">8\%</span> 升至 <span class="math-inline" data-latex="10\%">10\%</span>，永续股合理价从 <span class="math-inline" data-latex="62.5">62.5</span> 元跌至 <span class="math-inline" data-latex="50.0">50.0</span> 元（<span class="math-inline" data-latex="-20\%">-20\%</span>），长久期成长股最敏感</td></tr><tr><td><strong>经营杠杆系数</strong></td><td><span class="math-inline" data-latex="DOL = \frac{\Delta EBIT / EBIT}{\Delta Q / Q} = \frac{\text{边际贡献}}{EBIT} = 1 + \frac{FC}{EBIT}">DOL = (Δ EBIT / EBIT) ÷ (Δ Q / Q) = (边际贡献) ÷ (EBIT) = 1 + (FC) ÷ (EBIT)</span></td><td>固定成本占比越高、越接近盈亏平衡点，<span class="math-inline" data-latex="DOL">DOL</span> 越大，衰退期利润雪崩越惨</td></tr><tr><td><strong>总杠杆系数</strong></td><td><span class="math-inline" data-latex="DTL = DOL \times DFL = \frac{\text{边际贡献}}{EBIT - I}">DTL = DOL × DFL = (边际贡献) ÷ (EBIT - I)</span></td><td>重资产（高 <span class="math-inline" data-latex="DOL">DOL</span>）+ 高负债（高 <span class="math-inline" data-latex="DFL">DFL</span>）在危机中最脆弱（如航空、重化工）</td></tr><tr><td><strong>杜邦三因素</strong></td><td><span class="math-inline" data-latex="ROE = \text{净利率} \times \text{资产周转率} \times \text{权益乘数}">ROE = 净利率 × 资产周转率 × 权益乘数</span></td><td>区分靠定价权（茅台）、靠周转效率（沃尔玛）还是靠高杠杆（银行）</td></tr><tr><td><strong>经济增加值</strong></td><td><span class="math-inline" data-latex="EVA = (ROIC - WACC) \times \text{投入资本} = NOPAT - WACC \times \text{投入资本}">EVA = (ROIC - WACC) × 投入资本 = NOPAT - WACC × 投入资本</span></td><td>账面利润为正但 <span class="math-inline" data-latex="ROIC &lt; WACC">ROIC &lt; WACC</span> 时仍在毁灭股东价值</td></tr></tbody></table></div>
+</article>
+</section>
+<section class="section" id="section-tab2">
+<article class="card kp-card" data-stars="4">
+  <div class="card-header">
+    <h2>考点1：自上而下分析框架与全球经济汇率风险</h2>
+    <span class="star-badge s4">★★★★ 高频重点</span>
+  </div>
+  <h4>1. 为什么一家优秀公司的股票仍可能让你亏钱？</h4>
+<ul>
+<li><strong>核心命题</strong>：<strong>好公司 <span class="math-inline" data-latex="\neq">≠</span> 好股票</strong>；<strong>股价 <span class="math-inline" data-latex="=">=</span> 盈利（分子）<span class="math-inline" data-latex="\times">×</span> 估值倍数（分母）<span class="math-inline" data-latex="=">=</span> 宏观定环境 <span class="math-inline" data-latex="\times">×</span> 行业定赛道 <span class="math-inline" data-latex="\times">×</span> 报表定真假</strong>。</li>
+<li><strong>自上而下（Top-Down）三层递进</strong>：</li>
+<ol>
+<li><strong>第一层 · 宏观经济</strong>：判断经济周期阶段与利率/通胀走向 → 决定<strong>股票 vs 债券</strong>的大盘资产配置。</li>
+<li><strong>第二层 · 行业分析</strong>：判断哪些行业顺风、处于生命周期哪一阶段 → 决定<strong>超配 / 低配</strong>哪些板块。</li>
+<li><strong>第三层 · 公司选择</strong>：甄别行业内龙头与财务报表利润真假 → 决定<strong>买入哪只个股</strong>。</li>
+</ol>
+<li><strong>实证依据</strong>：资产配置（大类资产与行业配置）对组合收益方差的解释力远大于个股挑选；在错误行业里选对公司，仍可能跑输大盘。</li>
+</ul>
+<h4>2. 全球经济与跨国投资三大风险</h4>
+<ol>
+<li><strong>政治与政策风险</strong>：税收、监管管制、地缘冲突与国有化风险。</li>
+<li><strong>汇率风险</strong>：<strong>本币收益 <span class="math-inline" data-latex="\neq">≠</span> 外币收益</strong>，汇率变动是跨国投资的第二层回报：<br><span class="math-inline" data-latex="R_{\text{USD}} = (1 + r_{\text{本币}})(1 + r_{\text{汇率}}) - 1">R<sub>USD</sub> = (1 + r<sub>本币</sub>)(1 + r<sub>汇率</sub>) - 1</span><br><em>例</em>：日本股票本币（日元）涨 <span class="math-inline" data-latex="+10\%">+10\%</span>，同期日元兑美元贬值 <span class="math-inline" data-latex="-8\%">-8\%</span>，则美国投资者美元口径实际收益仅为 <span class="math-inline" data-latex="1.10 \times 0.92 - 1 = +1.2\%">1.10 × 0.92 - 1 = +1.2\%</span>，近 <span class="math-inline" data-latex="9">9</span> 个百分点收益被汇率贬值吞噬。</li>
+<li><strong>经济增长差异</strong>：不同经济体实际 GDP 增速与通胀水平直接决定企业盈利的天花板（如美国作为基准估值锚、中国增速快但政策敏感、新兴市场高回报伴随高货币波动、欧日低增长低利率）。</li>
+</ol>
+</article>
+<article class="card kp-card" data-stars="4">
+  <div class="card-header">
+    <h2>考点2：六大宏观变量、需求与供给冲击</h2>
+    <span class="star-badge s4">★★★★ 高频重点</span>
+  </div>
+<figure class="vec-fig" data-fig-id="fig-7-1">
+<svg viewBox="0 0 680 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="美国CPI通胀率与短期利率年代均值图">
+  <defs>
+    <marker id="arr-7-1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-red-7-1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+    </marker>
+    <marker id="arr-green-7-1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="680" height="280" fill="#fffdf9" rx="6"/>
+  <text x="340" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="#0f3d3e">美国 CPI 通胀率与短期名义利率年代均值（1950s–2020s：通胀与利率决定估值分母）</text>
+  <line x1="65" y1="236" x2="65" y2="38" stroke="#334155" stroke-width="1.4" marker-end="url(#arr-7-1)"/>
+  <line x1="60" y1="230" x2="635" y2="230" stroke="#334155" stroke-width="1.4" marker-end="url(#arr-7-1)"/>
+  <line x1="65" y1="230.0" x2="625" y2="230.0" stroke="#e2e8f0" stroke-width="0.9"/>
+  <text x="58" y="234.0" text-anchor="end" font-size="10.5" fill="#475569">0%</text>
+  <line x1="65" y1="197.0" x2="625" y2="197.0" stroke="#e2e8f0" stroke-width="0.9"/>
+  <text x="58" y="201.0" text-anchor="end" font-size="10.5" fill="#475569">2%</text>
+  <line x1="65" y1="164.0" x2="625" y2="164.0" stroke="#e2e8f0" stroke-width="0.9"/>
+  <text x="58" y="168.0" text-anchor="end" font-size="10.5" fill="#475569">4%</text>
+  <line x1="65" y1="131.0" x2="625" y2="131.0" stroke="#e2e8f0" stroke-width="0.9"/>
+  <text x="58" y="135.0" text-anchor="end" font-size="10.5" fill="#475569">6%</text>
+  <line x1="65" y1="98.0" x2="625" y2="98.0" stroke="#e2e8f0" stroke-width="0.9"/>
+  <text x="58" y="102.0" text-anchor="end" font-size="10.5" fill="#475569">8%</text>
+  <line x1="65" y1="65.0" x2="625" y2="65.0" stroke="#e2e8f0" stroke-width="0.9"/>
+  <text x="58" y="69.0" text-anchor="end" font-size="10.5" fill="#475569">10%</text>
+  <polyline points="75.0,197.0 150.0,188.8 225.0,112.9 300.0,137.6 375.0,180.5 450.0,187.1 525.0,200.3 600.0,162.4" fill="none" stroke="#d97706" stroke-width="2.8"/>
+  <polyline points="75.0,197.0 150.0,164.0 225.0,117.8 300.0,68.3 375.0,147.5 450.0,178.8 525.0,220.1 600.0,172.2" fill="none" stroke="#0f3d3e" stroke-width="2.8"/>
+  <circle cx="75" cy="197.0" r="4" fill="#d97706"/>
+  <circle cx="75" cy="197.0" r="4" fill="#0f3d3e"/>
+  <text x="75" y="248" text-anchor="middle" font-size="10.5" fill="#334155">1950s</text>
+  <text x="75" y="189.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b45309">2.0</text>
+  <text x="75" y="187.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f3d3e">2.0</text>
+  <circle cx="150" cy="188.8" r="4" fill="#d97706"/>
+  <circle cx="150" cy="164.0" r="4" fill="#0f3d3e"/>
+  <text x="150" y="248" text-anchor="middle" font-size="10.5" fill="#334155">1960s</text>
+  <text x="150" y="180.8" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b45309">2.5</text>
+  <text x="150" y="154.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f3d3e">4.0</text>
+  <circle cx="225" cy="112.9" r="4" fill="#d97706"/>
+  <circle cx="225" cy="117.8" r="4" fill="#0f3d3e"/>
+  <text x="225" y="248" text-anchor="middle" font-size="10.5" fill="#334155">1970s</text>
+  <text x="225" y="104.9" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b45309">7.1</text>
+  <text x="225" y="131.8" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f3d3e">6.8</text>
+  <circle cx="300" cy="137.6" r="4" fill="#d97706"/>
+  <circle cx="300" cy="68.3" r="4" fill="#0f3d3e"/>
+  <text x="300" y="248" text-anchor="middle" font-size="10.5" fill="#334155">1980s</text>
+  <text x="300" y="129.6" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b45309">5.6</text>
+  <text x="300" y="58.3" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f3d3e">9.8</text>
+  <circle cx="375" cy="180.5" r="4" fill="#d97706"/>
+  <circle cx="375" cy="147.5" r="4" fill="#0f3d3e"/>
+  <text x="375" y="248" text-anchor="middle" font-size="10.5" fill="#334155">1990s</text>
+  <text x="375" y="172.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b45309">3.0</text>
+  <text x="375" y="137.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f3d3e">5.0</text>
+  <circle cx="450" cy="187.1" r="4" fill="#d97706"/>
+  <circle cx="450" cy="178.8" r="4" fill="#0f3d3e"/>
+  <text x="450" y="248" text-anchor="middle" font-size="10.5" fill="#334155">2000s</text>
+  <text x="450" y="179.1" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b45309">2.6</text>
+  <text x="450" y="168.8" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f3d3e">3.1</text>
+  <circle cx="525" cy="200.3" r="4" fill="#d97706"/>
+  <circle cx="525" cy="220.1" r="4" fill="#0f3d3e"/>
+  <text x="525" y="248" text-anchor="middle" font-size="10.5" fill="#334155">2010s</text>
+  <text x="525" y="192.3" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b45309">1.8</text>
+  <text x="525" y="234.1" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f3d3e">0.6</text>
+  <circle cx="600" cy="162.4" r="4" fill="#d97706"/>
+  <circle cx="600" cy="172.2" r="4" fill="#0f3d3e"/>
+  <text x="600" y="248" text-anchor="middle" font-size="10.5" fill="#334155">2020s</text>
+  <text x="600" y="154.4" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b45309">4.1</text>
+  <text x="600" y="186.2" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f3d3e">3.5</text>
+  <rect x="445" y="46" width="180" height="44" rx="5" fill="#fffdf9" stroke="#cbd5e1"/>
+  <line x1="455" y1="60" x2="480" y2="60" stroke="#d97706" stroke-width="2.6"/><text x="488" y="64" font-size="10.5" fill="#92400e">CPI 通胀率（%）</text>
+  <line x1="455" y1="78" x2="480" y2="78" stroke="#0f3d3e" stroke-width="2.6"/><text x="488" y="82" font-size="10.5" fill="#0f3d3e">短期名义利率（%）</text>
+  <text x="225" y="96" text-anchor="middle" font-size="10" font-weight="700" fill="#b91c1c">1970s 滞胀失落十年</text>
+  <text x="525" y="268" text-anchor="middle" font-size="10" font-weight="700" fill="#059669">2010s 低通胀低利率估值黄金窗口</text>
+</svg>
+<figcaption><strong>图 7.1 美国 CPI 通胀率与短期名义利率年代均值对比</strong>（对应原课件第 8 页：1970s 滞胀压制股市，2010s 低通胀低利率是估值扩张黄金窗口）</figcaption>
+</figure>
+
+  <h4>1. 给所有股票同时定价的六大宏观变量</h4>
+<ul>
+<li><strong>盈利“分子端”</strong>：① <strong>国内生产总值（GDP）</strong>（高增长推动企业整体盈利上行）；② <strong>失业率</strong>（下降反映消费与收入预期改善）；⑥ <strong>消费者信心</strong>（领先指标，驱动需求端）。</li>
+<li><strong>估值“分母端”</strong>：③ <strong>通货膨胀</strong>（温和利好，失控侵蚀估值并迫使加息）；④ <strong>利率水平</strong>（贴现率分母，利率上升直接压低未来现金流现值）；⑤ <strong>政府预算赤字</strong>（赤字扩大发债增多，挤出私人部门投资并推高利率）。</li>
+</ul>
+<div class="callout tip"><p><strong>实战提示（分母端杠杆效应）</strong>：以每年固定派息 <span class="math-inline" data-latex="5">5</span> 元的永续股为例，贴现率 <span class="math-inline" data-latex="r">r</span> 从 <span class="math-inline" data-latex="8\%">8\%</span>（宽松期）升至 <span class="math-inline" data-latex="10\%">10\%</span>（紧缩期），合理价格从 <span class="math-inline" data-latex="62.5">62.5</span> 元骤降至 <span class="math-inline" data-latex="50.0">50.0</span> 元（下跌 <span class="math-inline" data-latex="20\%">20\%</span>）。<strong>久期越长的成长股</strong>现金流在遥远未来，对加息杀估值最敏感；高股息价值股更抗压。</p></div>
+<h4>2. 需求冲击 vs 供给冲击：为什么政策药方完全相反？</h4>
+<div class="table-wrap"><table><thead><tr><th>对比维度</th><th>需求冲击（Demand Shock）</th><th>供给冲击（Supply Shock）</th></tr></thead><tbody><tr><td><strong>典型诱因</strong></td><td>减税、降息、股市暴涨、战争支出</td><td>油价暴涨、疫情封控、干旱、芯片短缺</td></tr><tr><td><strong>GDP 与通胀方向</strong></td><td><strong>同向变动</strong>：需求<span class="math-inline" data-latex="\uparrow \Rightarrow">\uparrow ⇒</span> 产出<span class="math-inline" data-latex="\uparrow">\uparrow</span>、物价<span class="math-inline" data-latex="\uparrow">\uparrow</span></td><td><strong>反向变动</strong>：成本<span class="math-inline" data-latex="\uparrow \Rightarrow">\uparrow ⇒</span> 产出<span class="math-inline" data-latex="\downarrow">\downarrow</span>、物价<span class="math-inline" data-latex="\uparrow">\uparrow</span>（<strong>滞胀</strong>）</td></tr><tr><td><strong>政策应对</strong></td><td>逆周期收紧（加息/减支），药方清晰</td><td><strong>左右为难</strong>：收紧则加重衰退，放松则加剧通胀</td></tr><tr><td><strong>历史案例</strong></td><td>经济过热期常规紧缩</td><td>1970 年代石油危机、2022 年通胀冲击（股票最难做的环境）</td></tr></tbody></table></div>
+<div class="callout warn"><p><strong>易错避坑</strong>：看到通胀抬头就无脑认为“加息就能解决”在供给冲击下是危险的；滞胀期分子盈利下滑、分母利率抬升，形成股债双杀压力。</p></div>
+</article>
+<article class="card kp-card" data-stars="4">
+  <div class="card-header">
+    <h2>考点3：财政政策、货币政策传导与中美工具箱对比</h2>
+    <span class="star-badge s4">★★★★ 高频重点</span>
+  </div>
+  <h4>1. 财政政策（直接踩油门/刹车）</h4>
+<ul>
+<li><strong>三大工具</strong>：政府支出（基建/国防直接计入总需求）、税收（减税提高可支配收入）、转移支付（补贴/社保托底需求）。</li>
+<li><strong>两大代价</strong>：<strong>挤出效应</strong>（赤字发债推高市场利率，挤出私人投资）与<strong>立法执行时滞</strong>（见效时周期可能已反转）。</li>
+</ul>
+<h4>2. 货币政策五步传导链与三条渠道</h4>
+<ul>
+<li><strong>传导链</strong>：政策利率（公开市场操作/再贴现/准备金率）<span class="math-inline" data-latex="\to">→</span> 市场利率（存贷款与债市收益率）<span class="math-inline" data-latex="\to">→</span> 企业融资成本与居民消费投资 <span class="math-inline" data-latex="\to">→</span> 总需求（GDP 与通胀）<span class="math-inline" data-latex="\to">→</span> <strong>估值（贴现率<span class="math-inline" data-latex="\uparrow \Rightarrow">\uparrow ⇒</span> 股价<span class="math-inline" data-latex="\downarrow">\downarrow</span>）</strong>。</li>
+<li><strong>三条渠道</strong>：<strong>利率渠道</strong>（压制成长股贴现估值）、<strong>信贷渠道</strong>（银行惜贷冲击中小企业与地产链）、<strong>汇率渠道</strong>（加息引发本币升值，压制出口型企业盈利）。</li>
+</ul>
+<div class="table-wrap"><table><thead><tr><th>对比维度</th><th>美联储（价格型为主）</th><th>中国央行（数量 + 价格并用）</th></tr></thead><tbody><tr><td><strong>核心政策利率</strong></td><td>联邦基金利率（短端锚定全收益率曲线）</td><td>逆回购 / MLF 利率 <span class="math-inline" data-latex="\to">→</span> 传导至 LPR 报价</td></tr><tr><td><strong>数量型工具</strong></td><td>QE / QT（买卖长债直接调节长端利率）</td><td><strong>降准（RRR）</strong>、MLF、PSL 直接投放流动性</td></tr><tr><td><strong>分析要点</strong></td><td>紧盯点阵图与美债收益率</td><td>不能只看加息降息，更要盯<strong>社融增速、M2、MLF 净投放</strong></td></tr></tbody></table></div>
+<h4>3. 衰退案例对比：2008 金融危机 vs 2020 新冠衰退</h4>
+<ul>
+<li><strong>2008 年（内生冲击）</strong>：次贷违约导致金融机构杠杆崩塌，救市资金先进金融体系，标普最大跌约 <span class="math-inline" data-latex="55\%">55\%</span>、历时数年恢复，金融/地产/周期受损最深。</li>
+<li><strong>2020 年（外生冲击）</strong>：疫情停摆但政策“直接发钱给居民企业 + 无限量 QE”，标普最大跌约 <span class="math-inline" data-latex="34\%">34\%</span> 后约 <span class="math-inline" data-latex="6">6</span> 个月 V 型收复，科技/远程办公/在线消费逆势走强。</li>
+</ul>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点4：经济周期指标、美林时钟与每周宏观检查清单</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+<figure class="vec-fig" data-fig-id="fig-7-2">
+<svg viewBox="0 0 680 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="美林投资时钟四象限轮动图">
+  <defs>
+    <marker id="arr-7-2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-red-7-2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+    </marker>
+    <marker id="arr-green-7-2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="680" height="290" fill="#fffdf9" rx="6"/>
+  
+    <text x="340" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="#0f3d3e">美林投资时钟（Merrill Lynch Clock）：经济周期四象限与大类资产/行业轮动</text>
+    <!-- 4 Quadrant Cards around center clock -->
+    <!-- Top-Left: Recovery -->
+    <rect x="40" y="42" width="270" height="106" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+    <text x="175" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="#065f46">Ⅰ. 复苏期（增长↑ · 通胀↓）</text>
+    <text x="175" y="86" text-anchor="middle" font-size="11.5" font-weight="700" fill="#059669">占优资产：股票尤佳</text>
+    <text x="175" y="106" text-anchor="middle" font-size="10.5" fill="#047857">超配行业：券商、可选消费、科技成长</text>
+    <text x="175" y="126" text-anchor="middle" font-size="10" fill="#475569">逻辑：盈利分子改善 + 货币宽松分母双击</text>
+
+    <!-- Top-Right: Overheat -->
+    <rect x="370" y="42" width="270" height="106" rx="8" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.8"/>
+    <text x="505" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="#991b1b">Ⅱ. 过热期（增长高 · 通胀↑）</text>
+    <text x="505" y="86" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b91c1c">占优资产：大宗商品最佳</text>
+    <text x="505" y="106" text-anchor="middle" font-size="10.5" fill="#991b1b">超配行业：能源、原材料、工业周期</text>
+    <text x="505" y="126" text-anchor="middle" font-size="10" fill="#475569">逻辑：涨价直接利好上游，央行开始加息</text>
+
+    <!-- Bottom-Right: Stagflation -->
+    <rect x="370" y="168" width="270" height="106" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+    <text x="505" y="190" text-anchor="middle" font-size="13" font-weight="700" fill="#92400e">Ⅲ. 滞胀期（增长↓ · 通胀高）</text>
+    <text x="505" y="212" text-anchor="middle" font-size="11.5" font-weight="700" fill="#d97706">占优资产：现金为王</text>
+    <text x="505" y="232" text-anchor="middle" font-size="10.5" fill="#b45309">超配行业：必选消费、医药、公用事业</text>
+    <text x="505" y="252" text-anchor="middle" font-size="10" fill="#475569">逻辑：供给冲击最难做，防御刚性抗跌</text>
+
+    <!-- Bottom-Left: Reflation/Recession -->
+    <rect x="40" y="168" width="270" height="106" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
+    <text x="175" y="190" text-anchor="middle" font-size="13" font-weight="700" fill="#1e40af">Ⅳ. 衰退期（增长↓ · 通胀↓）</text>
+    <text x="175" y="212" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d4ed8">占优资产：债券最佳</text>
+    <text x="175" y="232" text-anchor="middle" font-size="10.5" fill="#1d4ed8">超配行业：高股息、公用事业、防御股</text>
+    <text x="175" y="252" text-anchor="middle" font-size="10" fill="#475569">逻辑：降息推升债价，等待社融见底</text>
+
+    <!-- Clockwise Cycle Arrows -->
+    <line x1="316" y1="95" x2="362" y2="95" stroke="#334155" stroke-width="2" marker-end="url(#arr-7-2)"/>
+    <line x1="505" y1="150" x2="505" y2="164" stroke="#334155" stroke-width="2" marker-end="url(#arr-7-2)"/>
+    <line x1="364" y1="221" x2="318" y2="221" stroke="#334155" stroke-width="2" marker-end="url(#arr-7-2)"/>
+    <line x1="175" y1="166" x2="175" y2="152" stroke="#334155" stroke-width="2" marker-end="url(#arr-7-2)"/>
+    
+</svg>
+<figcaption><strong>图 7.2 美林投资时钟四象限与大类资产/行业轮动图</strong>（对应原课件第 18 页：复苏买股票、过热买商品、滞胀持现金、衰退买债券）</figcaption>
+</figure>
+
+  <h4>1. 三类经济周期指标（谁领先、谁同步、谁滞后？）</h4>
+<div class="table-wrap"><table><thead><tr><th>指标类别</th><th>典型代表指标</th><th>实战投资含义</th></tr></thead><tbody><tr><td><strong>领先指标</strong></td><td><strong>股票指数</strong>、货币供给（M2）、利率期限利差、每周工时、新订单、库存变动</td><td>先于经济转向 <span class="math-inline" data-latex="6">6</span>–<span class="math-inline" data-latex="9">9</span> 个月，用于预判拐点——<strong>股市本身就是领先指标</strong></td></tr><tr><td><strong>同步指标</strong></td><td>实际 GDP、工业生产指数、个人收入、非农就业</td><td>与经济同向波动，用于确认当前阶段</td></tr><tr><td><strong>滞后指标</strong></td><td><strong>失业率</strong>、通胀率、银行优惠贷款利率、企业坏账、单位劳动成本</td><td>落后于经济，等它们“好看”时股市往往已涨了一大段</td></tr></tbody></table></div>
+<h4>2. 美林时钟与每周宏观体检清单</h4>
+<ul>
+<li><strong>复苏期</strong>（增长<span class="math-inline" data-latex="\uparrow">\uparrow</span>、通胀<span class="math-inline" data-latex="\downarrow">\downarrow</span>、货币宽）：<strong>股票尤佳</strong>（券商、可选消费、成长股）——分子改善 + 分母宽松双击。</li>
+<li><strong>过热期</strong>（增长高、通胀<span class="math-inline" data-latex="\uparrow">\uparrow</span>、货币紧）：<strong>大宗商品最佳</strong>（能源、原材料、工业）——涨价直接利好上游。</li>
+<li><strong>滞胀期</strong>（增长<span class="math-inline" data-latex="\downarrow">\downarrow</span>、通胀高）：<strong>现金为王</strong>（必选消费、公用事业、医药）——需求刚性抗跌。</li>
+<li><strong>衰退期</strong>（增长<span class="math-inline" data-latex="\downarrow">\downarrow</span>、通胀<span class="math-inline" data-latex="\downarrow">\downarrow</span>、货币松）：<strong>债券最佳</strong>（高股息、公用事业）——降息推升债价。</li>
+<li><strong>每周检查清单四维度</strong>：① 增长动能（官方/财新 PMI 50 荣枯线、工业增加值）；② 信用与流动性（社融增速通常领先基本面 <span class="math-inline" data-latex="1">1</span>–<span class="math-inline" data-latex="2">2</span> 季度、M2、10 年国债收益率）；③ 价格通胀（CPI、PPI）；④ 外部环境（美联储利率、人民币汇率、美债收益率）。</li>
+</ul>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-tab3">
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点5：周期敏感性“三道放大闸”与经营/总杠杆</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <h4>1. 为什么有的行业随经济大起大落？</h4>
+<p>经济景气波动经过<strong>三道放大闸</strong>层层传导至净利润：</p>
+<ol>
+<li><strong>销售额敏感性</strong>：产品需求是否随收入剧烈波动（<strong>周期性高 <span class="math-inline" data-latex="\beta">β</span> 行业</strong>：汽车、地产、半导体、奢侈品 vs <strong>防御性低 <span class="math-inline" data-latex="\beta">β</span> 行业</strong>：食品、医药、公用事业）。</li>
+<li><strong>经营杠杆（DOL）</strong>：由<strong>固定成本占比</strong>决定（厂房折旧、租金、刚性工资），把销售额波动放大为 EBIT 波动：<br><span class="math-inline" data-latex="DOL = \frac{\Delta EBIT / EBIT}{\Delta Q / Q} = \frac{\text{边际贡献}}{EBIT} = \frac{Q(P - V)}{Q(P - V) - F} = 1 + \frac{\text{固定成本 } F}{EBIT}">DOL = (Δ EBIT / EBIT) ÷ (Δ Q / Q) = (边际贡献) ÷ (EBIT) = (Q(P - V)) ÷ (Q(P - V) - F) = 1 + (固定成本  F) ÷ (EBIT)</span></li>
+<ul>
+<li><em>重资产 vs 轻资产算例</em>：初始营收均为 <span class="math-inline" data-latex="100">100</span>，A 钢铁厂（<span class="math-inline" data-latex="F=40, EBIT=20">F=40, EBIT=20</span>）的 <span class="math-inline" data-latex="DOL = 1 + 40/20 = 3.0">DOL = 1 + 40/20 = 3.0</span>，营收下滑 <span class="math-inline" data-latex="10\%">10\%</span> 时 EBIT 暴跌 <span class="math-inline" data-latex="-30\%">-30\%</span>；B 软件公司（<span class="math-inline" data-latex="F=10, EBIT=30">F=10, EBIT=30</span>）的 <span class="math-inline" data-latex="DOL = 1.33">DOL = 1.33</span>，营收下滑 <span class="math-inline" data-latex="10\%">10\%</span> 时 EBIT 仅跌 <span class="math-inline" data-latex="-13\%">-13\%</span>。</li>
+<li><strong>盈亏平衡点陷阱</strong>：<span class="math-inline" data-latex="DOL">DOL</span> 不是常数！当 <span class="math-inline" data-latex="EBIT">EBIT</span> 接近 <span class="math-inline" data-latex="0">0</span>（衰退濒临盈亏平衡点），分母趋近 <span class="math-inline" data-latex="0">0</span> 导致 <span class="math-inline" data-latex="DOL \to \infty">DOL → \infty</span>（如钢铁厂 <span class="math-inline" data-latex="EBIT">EBIT</span> 跌至 <span class="math-inline" data-latex="5">5</span> 时 <span class="math-inline" data-latex="DOL=9.0">DOL=9.0</span>，销量跌 <span class="math-inline" data-latex="10\%">10\%</span> 利润崩跌 <span class="math-inline" data-latex="-90\%">-90\%</span>）。</li>
+</ul>
+<li><strong>财务杠杆（DFL）与总杠杆（DTL）</strong>：由<strong>固定利息支出</strong>决定，把 EBIT 波动进一步放大为净利润波动：<br><span class="math-inline" data-latex="DTL = DOL \times DFL = \frac{\text{边际贡献}}{EBIT - \text{利息 } I}">DTL = DOL × DFL = (边际贡献) ÷ (EBIT - 利息  I)</span></li>
+<ul>
+<li><strong>最危险组合</strong>：重资产（高 <span class="math-inline" data-latex="DOL">DOL</span>）+ 高负债（高 <span class="math-inline" data-latex="DFL">DFL</span>），如航空与重化工，景气时弹性惊人，下行期固定成本与利息双重挤压极易陷入债务危机。</li>
+</ul>
+</ol>
+</article>
+<article class="card kp-card" data-stars="4">
+  <div class="card-header">
+    <h2>考点6：波特五力结构分析与行业生命周期</h2>
+    <span class="star-badge s4">★★★★ 高频重点</span>
+  </div>
+  <h4>1. 波特五力案例：为什么航空业百年难出持续高利润公司？</h4>
+<ul>
+<li><strong>现有竞争（很强）</strong>：座位同质化、价格透明，运力过剩即引发全行业价格战。</li>
+<li><strong>供应商议价（很强）</strong>：航油受制国际油价，飞机为波音/空客双寡头，机场与飞行员议价力强。</li>
+<li><strong>购买者议价（强）</strong>：旅客经 OTA 一键比价，转换成本几乎为零。</li>
+<li><strong>潜在进入者（弱）与替代品（中）</strong>：重资产牌照壁垒高但也导致<strong>退出极难</strong>；高铁分流 <span class="math-inline" data-latex="800">800</span> 公里内短途、视频会议分流商旅。</li>
+</ul>
+<h4>2. 行业生命周期四阶段与光伏产业中国样本</h4>
+<div class="table-wrap"><table><thead><tr><th>阶段</th><th>销售增速与竞争格局</th><th>利润率与投资含义</th><th>光伏产业样本（中国）</th></tr></thead><tbody><tr><td><strong>导入期</strong></td><td>缓慢起步、厂商少、技术路线未定</td><td>低 / 亏损；高风险看技术路线</td><td>2000s 依赖欧洲补贴、成本高</td></tr><tr><td><strong>成长期</strong></td><td>高速扩张远超 GDP、大量资本涌入</td><td>高且上升；戴维斯双击，但失败率高</td><td>2010–2020 装机暴增、降本与龙头崛起</td></tr><tr><td><strong>震荡出清 / 成熟期</strong></td><td>洗牌去产能后寡头格局稳定、增速近 GDP</td><td>高且稳、现金流充沛，<strong>往往是价值投资沃土</strong></td><td>2021–2024 产能过剩杀估值杀盈利 <span class="math-inline" data-latex="\to">→</span> 2025 后向最低成本龙头集中</td></tr><tr><td><strong>衰退期</strong></td><td>萎缩负增长、产能过剩退出</td><td>低且持续压缩</td><td>传统报业、功能机</td></tr></tbody></table></div>
+<div class="callout tip"><p><strong>实战教训</strong>：成长期看远期空间，成熟期看当期现金流与分红。<strong>用成长期估值逻辑去买步入产能过剩出清期的周期成长股</strong>，是新能源等赛道亏损的主因。分析任一行业（如汽车）均应按「宏观顺周期 <span class="math-inline" data-latex="\to">→</span> 五力结构 <span class="math-inline" data-latex="\to">→</span> 关键经营变量（销量/均价/单车利润/库存）<span class="math-inline" data-latex="\to">→</span> 产业链强议价环节」标准动作展开。</p></div>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-tab4">
+<article class="card kp-card" data-stars="4">
+  <div class="card-header">
+    <h2>考点7：三大报表勾稽关系与会计盈余 vs 经济盈余</h2>
+    <span class="star-badge s4">★★★★ 高频重点</span>
+  </div>
+  <h4>1. 三大财务报表的互相印证</h4>
+<ol>
+<li><strong>资产负债表（时点数）</strong>：资产 <span class="math-inline" data-latex="=">=</span> 负债 <span class="math-inline" data-latex="+">+</span> 股东权益，看家底、看杠杆与流动性。</li>
+<li><strong>利润表（时期数，权责发生制）</strong>：收入 <span class="math-inline" data-latex="-">-</span> 成本费用 <span class="math-inline" data-latex="=">=</span> 净利润，看赚钱能力，但易受会计估计调节。</li>
+<li><strong>现金流量表（时期数，收付实现制）</strong>：经营 / 投资 / 筹资现金流，反映真金白银进出，<strong>最难造假</strong>。</li>
+<li><strong>勾稽关系</strong>：利润表净利润扣除分红后滚入资产负债表“<strong>留存收益</strong>”；现金流量表解释期初到期末“<strong>货币资金</strong>”的变动。<strong>黄金法则：长期净利润必须与经营现金流匹配，否则利润有水分！</strong></li>
+</ol>
+<h4>2. 会计盈余 vs 经济盈余（研发费用化案例）</h4>
+<ul>
+<li><strong>会计盈余（Accounting Earnings）</strong>：按会计准则计算，含一次性损益（卖资产/补贴/减值），且研发、广告、品牌建设等“未来长期受益”的支出在会计上常<strong>当期一次性费用化</strong>，导致硬科技成长股账面“亏损”。</li>
+<li><strong>经济盈余（Economic Earnings）</strong>：剔除一次性项目、将研发还原资本化摊销、考虑通胀真实影响后的<strong>可持续、可重复盈利能力（趋势盈余/正常化盈余）</strong>。</li>
+</ul>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点8：ROA、ROE 与杜邦分解（三因素 &amp; 五因素）</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+<figure class="vec-fig" data-fig-id="fig-7-3">
+<svg viewBox="0 0 680 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="杜邦三因素分解框架图">
+  <defs>
+    <marker id="arr-7-3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-red-7-3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+    </marker>
+    <marker id="arr-green-7-3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="680" height="250" fill="#fffdf9" rx="6"/>
+  
+    <text x="340" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="#0f3d3e">杜邦分解框架：把同样的 ROE 拆成“定价权 × 周转效率 × 财务杠杆”三个开关</text>
+    <!-- Top ROE Box -->
+    <rect x="230" y="38" width="220" height="40" rx="8" fill="#0f3d3e"/>
+    <text x="340" y="63" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">ROE = 净利润 / 股东权益</text>
+    <!-- Connectors -->
+    <line x1="340" y1="78" x2="340" y2="98" stroke="#334155" stroke-width="1.6"/>
+    <line x1="120" y1="98" x2="560" y2="98" stroke="#334155" stroke-width="1.6"/>
+    <line x1="120" y1="98" x2="120" y2="114" stroke="#334155" stroke-width="1.6" marker-end="url(#arr-7-3)"/>
+    <line x1="340" y1="98" x2="340" y2="114" stroke="#334155" stroke-width="1.6" marker-end="url(#arr-7-3)"/>
+    <line x1="560" y1="98" x2="560" y2="114" stroke="#334155" stroke-width="1.6" marker-end="url(#arr-7-3)"/>
+    <!-- Multiply signs -->
+    <text x="230" y="155" text-anchor="middle" font-size="18" font-weight="700" fill="#0f3d3e">×</text>
+    <text x="450" y="155" text-anchor="middle" font-size="18" font-weight="700" fill="#0f3d3e">×</text>
+    <!-- 3 Factor Boxes -->
+    <rect x="25" y="118" width="190" height="114" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+    <text x="120" y="140" text-anchor="middle" font-size="12.5" font-weight="700" fill="#065f46">① 销售净利率</text>
+    <text x="120" y="160" text-anchor="middle" font-size="11" fill="#047857">净利润 / 销售收入</text>
+    <text x="120" y="184" text-anchor="middle" font-size="10.5" font-weight="700" fill="#065f46">茅台模式（约 50%）</text>
+    <text x="120" y="204" text-anchor="middle" font-size="10" fill="#334155">品牌护城河与定价权</text>
+    <text x="120" y="220" text-anchor="middle" font-size="10" fill="#059669">★ 最高质量盈利来源</text>
+
+    <rect x="245" y="118" width="190" height="114" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+    <text x="340" y="140" text-anchor="middle" font-size="12.5" font-weight="700" fill="#92400e">② 总资产周转率</text>
+    <text x="340" y="160" text-anchor="middle" font-size="11" fill="#b45309">销售收入 / 总资产</text>
+    <text x="340" y="184" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e">沃尔玛模式（约 2.0）</text>
+    <text x="340" y="204" text-anchor="middle" font-size="10" fill="#334155">供应链效率与薄利多销</text>
+    <text x="340" y="220" text-anchor="middle" font-size="10" fill="#d97706">★ 优质运营效率驱动</text>
+
+    <rect x="465" y="118" width="190" height="114" rx="8" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.8"/>
+    <text x="560" y="140" text-anchor="middle" font-size="12.5" font-weight="700" fill="#991b1b">③ 权益乘数（杠杆）</text>
+    <text x="560" y="160" text-anchor="middle" font-size="11" fill="#b91c1c">总资产 / 股东权益</text>
+    <text x="560" y="184" text-anchor="middle" font-size="10.5" font-weight="700" fill="#991b1b">银行/地产（12–15 倍）</text>
+    <text x="560" y="204" text-anchor="middle" font-size="10" fill="#334155">高负债放大收益与风险</text>
+    <text x="560" y="220" text-anchor="middle" font-size="10" fill="#b91c1c">⚠ 衰退期极易反向爆雷</text>
+    
+</svg>
+<figcaption><strong>图 7.3 杜邦三因素分解框架与商业模式透视图</strong>（对应原课件第 36–39 页：同样高 ROE，靠定价权和周转率质量高，靠高杠杆衰退期风险极大）</figcaption>
+</figure>
+
+  <h4>1. 剥开 ROE 背后的商业模式</h4>
+<div class="formula-box" data-latex="ROA = \frac{\text{净利润}}{\text{总资产}}, \qquad ROE = \frac{\text{净利润}}{\text{股东权益}} = ROA \times \text{权益乘数}">ROA = (净利润) ÷ (总资产), \qquad ROE = (净利润) ÷ (股东权益) = ROA × 权益乘数</div>
+<p><strong>标准三因素杜邦分解</strong>： <span class="math-inline" data-latex="ROE = \underbrace{\frac{\text{净利润}}{\text{销售收入}}}_{\text{净利率（定价权）}} \times \underbrace{\frac{\text{销售收入}}{\text{总资产}}}_{\text{资产周转率（运营效率）}} \times \underbrace{\frac{\text{总资产}}{\text{股东权益}}}_{\text{权益乘数（财务杠杆）}}">ROE = \underbrace{(净利润) ÷ (销售收入)}<sub>净利率（定价权）</sub> × \underbrace{(销售收入) ÷ (总资产)}<sub>资产周转率（运营效率）</sub> × \underbrace{(总资产) ÷ (股东权益)}<sub>权益乘数（财务杠杆）</sub></span></p>
+<p><strong>扩展五因素杜邦分解</strong>（进一步剥离税务与利息对经营利润的侵蚀）： <span class="math-inline" data-latex="ROE = \underbrace{\frac{\text{净利润}}{\text{税前利润}}}_{\text{税负负担}} \times \underbrace{\frac{\text{税前利润}}{EBIT}}_{\text{利息负担}} \times \underbrace{\frac{EBIT}{\text{销售收入}}}_{\text{营业利润率}} \times \underbrace{\frac{\text{销售收入}}{\text{总资产}}}_{\text{资产周转率}} \times \underbrace{\frac{\text{总资产}}{\text{股东权益}}}_{\text{权益乘数}}">ROE = \underbrace{(净利润) ÷ (税前利润)}<sub>税负负担</sub> × \underbrace{(税前利润) ÷ (EBIT)}<sub>利息负担</sub> × \underbrace{(EBIT) ÷ (销售收入)}<sub>营业利润率</sub> × \underbrace{(销售收入) ÷ (总资产)}<sub>资产周转率</sub> × \underbrace{(总资产) ÷ (股东权益)}<sub>权益乘数</sub></span></p>
+<div class="table-wrap"><table><thead><tr><th>典型公司 / 模式</th><th>净利率</th><th>资产周转率</th><th>权益乘数</th><th>同为高 ROE 背后的质量评价</th></tr></thead><tbody><tr><td><strong>A 高端品牌型（如贵州茅台）</strong></td><td>极高（~50%）</td><td>中等</td><td>极低（~1.5）</td><td><strong>最优</strong>：靠品牌护城河与定价权，几乎不借钱，抗风险极强</td></tr><tr><td><strong>B 零售效率型（如沃尔玛）</strong></td><td>较低（~3%）</td><td>很高（~2.0）</td><td>适中（~2.5）</td><td><strong>良好</strong>：靠供应链周转与薄利多销</td></tr><tr><td><strong>C 高杠杆金融型（如股份制银行）</strong></td><td>较薄</td><td>低</td><td>极高（12–15）</td><td><strong>警惕</strong>：靠高杠杆撑起 ROE，一旦资产质量恶化将反向放大亏损</td></tr></tbody></table></div>
+<h4>2. 财务比率五维度体检体系</h4>
+<ol>
+<li><strong>盈利能力</strong>：毛利率、净利率、ROA、ROE（公司赚不赚钱）。</li>
+<li><strong>营运效率</strong>：存货周转率、应收账款周转率、总资产周转率（资产转得快不快）。</li>
+<li><strong>短期流动性</strong>：流动比率、速动比率（能否熬过眼前偿债压力）。</li>
+<li><strong>长期偿债 / 杠杆</strong>：资产负债率、利息保障倍数（债务是否可持续）。</li>
+<li><strong>市场估值</strong>：市盈率 <span class="math-inline" data-latex="P/E">P/E</span>、市净率 <span class="math-inline" data-latex="P/B">P/B</span>、市销率 <span class="math-inline" data-latex="P/S">P/S</span>（市场给多少倍定价）。</li>
+</ol>
+<ul>
+<li><strong>核心用法</strong>：单年单指标无意义，必须做<strong>时间序列（与自身历史比）</strong>和<strong>横截面（与同业竞争对手比）</strong>双重对比。</li>
+</ul>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点9：经济增加值 EVA、四大财务红旗与价值投资落脚点</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <h4>1. 经济增加值（EVA）：正利润为什么可能在毁灭价值？</h4>
+<div class="formula-box" data-latex="EVA = (ROIC - WACC) \times \text{投入资本} = NOPAT - WACC \times \text{投入资本}">EVA = (ROIC - WACC) × 投入资本 = NOPAT - WACC × 投入资本</div>
+<ul>
+<li><strong>反直觉结论</strong>：会计利润只扣除了债务利息，<strong>没有扣除股东权益的机会成本</strong>。若公司投入资本 <span class="math-inline" data-latex="1000">1000</span> 亿、<span class="math-inline" data-latex="WACC = 8\%">WACC = 8\%</span>（年资本费用 <span class="math-inline" data-latex="80">80</span> 亿），账面 <span class="math-inline" data-latex="NOPAT = 60">NOPAT = 60</span> 亿看似赚了钱，但 <span class="math-inline" data-latex="EVA = 60 - 80 = -20">EVA = 60 - 80 = -20</span> 亿，实际在<strong>毁灭股东价值</strong>！只有 <span class="math-inline" data-latex="ROIC &gt; WACC">ROIC &gt; WACC</span>（<span class="math-inline" data-latex="EVA &gt; 0">EVA &gt; 0</span>）的扩张才真正创造价值。</li>
+<li><strong>配套指标</strong>：市场增加值 <span class="math-inline" data-latex="MVA = \text{市值} - \text{投入资本}">MVA = 市值 - 投入资本</span>，反映市场对公司未来所有 <span class="math-inline" data-latex="EVA">EVA</span> 现值的定价。</li>
+</ul>
+<h4>2. 识别“被修饰过”的利润：四大财务红旗（康美药业样本）</h4>
+<ol>
+<li><strong>红旗① 利润与现金流长期背离</strong>：净利润持续高增，但经营现金流长期为负或远低于净利润（可能虚增收入）。</li>
+<li><strong>红旗② 应收账款 / 存货异常膨胀</strong>：应收或存货增速远超营收增速（向渠道压货，或利用难以盘点的中药材/农林牧渔存货藏匿利润黑洞）。</li>
+<li><strong>红旗③ 存贷双高</strong>：账上躺着数百亿货币资金，却同时高息举借大量短期借款（康美药业最终查实虚增货币资金近 <span class="math-inline" data-latex="300">300</span> 亿元）。</li>
+<li><strong>红旗④ 频繁变更会计估计 / 非经常性损益占比过高</strong>：随意拉长折旧年限、少提减值，或利润靠卖资产、政府补贴支撑而主营实际亏损。</li>
+</ol>
+<h4>3. 从格雷厄姆到巴菲特：财务分析的终极落脚点</h4>
+<ul>
+<li><strong>格雷厄姆（捡烟蒂）</strong>：重视资产负债表安全、低 <span class="math-inline" data-latex="P/B">P/B</span>、低 <span class="math-inline" data-latex="P/E">P/E</span> 与<strong>安全边际</strong>，把“市场先生”当作服务者。</li>
+<li><strong>巴菲特 / 芒格（合理价格买好公司）</strong>：看重高 <span class="math-inline" data-latex="ROIC">ROIC</span>、宽广护城河、优秀管理层与利润可持续性。</li>
+<li><strong>终极闭环</strong>：<strong>报表分析回答“公司好不好”，但不回答“现在便不便宜”</strong>——必须结合宏观环境、行业周期与第 12 章估值模型综合决策。</li>
+</ul>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-tab5">
+<div class="quiz-toolbar">
+  <span>点击每题下方按钮显示或收起答案</span>
+  <button class="btn-outline" id="toggleAllAnswers" type="button">全部展开答案</button>
+</div>
+<div class="qa-section-title">一、实战选择题</div>
+<article class="qa-item mcq">
+  <div class="qa-meta"><span class="qa-type">实战单选 1</span></div>
+  <div class="qa-question"><p>某美国投资者购买日本股票，当年该股票以日元计价上涨 <span class="math-inline" data-latex="10\%">10\%</span>，但同期日元兑美元贬值 <span class="math-inline" data-latex="8\%">8\%</span>。该投资者以美元计价的实际收益率为（ ）</p>
+<ul>
+<li>A. <span class="math-inline" data-latex="2.00\%">2.00\%</span></li>
+<li>B. <span class="math-inline" data-latex="1.20\%">1.20\%</span></li>
+<li>C. <span class="math-inline" data-latex="18.00\%">18.00\%</span></li>
+<li>D. <span class="math-inline" data-latex="-1.20\%">-1.20\%</span></li>
+</ul></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案：B</strong>。根据跨境投资复合收益率公式 <span class="math-inline" data-latex="R_{\text{USD}} = (1 + r_{\text{本币}})(1 + r_{\text{汇率}}) - 1 = 1.10 \times (1 - 0.08) - 1 = 1.10 \times 0.92 - 1 = 1.012 - 1 = 1.20\%">R<sub>USD</sub> = (1 + r<sub>本币</sub>)(1 + r<sub>汇率</sub>) - 1 = 1.10 × (1 - 0.08) - 1 = 1.10 × 0.92 - 1 = 1.012 - 1 = 1.20\%</span>。注意不能简单用 <span class="math-inline" data-latex="10\% - 8\% = 2\%">10\% - 8\% = 2\%</span> 相减。</p></div>
+</article>
+<article class="qa-item mcq">
+  <div class="qa-meta"><span class="qa-type">实战单选 2</span></div>
+  <div class="qa-question"><p>某重资产钢铁公司固定成本为 <span class="math-inline" data-latex="40">40</span> 亿元，当前息税前利润 <span class="math-inline" data-latex="EBIT">EBIT</span> 为 <span class="math-inline" data-latex="20">20</span> 亿元。若次年经济下行导致公司销量下滑 <span class="math-inline" data-latex="10\%">10\%</span>，其 <span class="math-inline" data-latex="EBIT">EBIT</span> 预计将变动（ ）</p>
+<ul>
+<li>A. 下降 <span class="math-inline" data-latex="10\%">10\%</span></li>
+<li>B. 下降 <span class="math-inline" data-latex="20\%">20\%</span></li>
+<li>C. 下降 <span class="math-inline" data-latex="30\%">30\%</span></li>
+<li>D. 下降 <span class="math-inline" data-latex="50\%">50\%</span></li>
+</ul></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案：C</strong>。经营杠杆系数 <span class="math-inline" data-latex="DOL = 1 + \frac{FC}{EBIT} = 1 + \frac{40}{20} = 3.0">DOL = 1 + (FC) ÷ (EBIT) = 1 + (40) ÷ (20) = 3.0</span>。因此销量变动 <span class="math-inline" data-latex="-10\%">-10\%</span> 时，<span class="math-inline" data-latex="EBIT">EBIT</span> 变动幅度 <span class="math-inline" data-latex="= DOL \times (-10\%) = -30\%">= DOL × (-10\%) = -30\%</span>（从 <span class="math-inline" data-latex="20">20</span> 亿元降至 <span class="math-inline" data-latex="14">14</span> 亿元）。</p></div>
+</article>
+<article class="qa-item mcq">
+  <div class="qa-meta"><span class="qa-type">实战单选 3</span></div>
+  <div class="qa-question"><p>A、B 两家公司投入资本均为 <span class="math-inline" data-latex="1000">1000</span> 亿元，加权平均资本成本 <span class="math-inline" data-latex="WACC = 8\%">WACC = 8\%</span>。若当年 B 公司实现税后净营业利润 <span class="math-inline" data-latex="NOPAT = 60">NOPAT = 60</span> 亿元，则关于 B 公司的说法正确的是（ ）</p>
+<ul>
+<li>A. 账面盈利 <span class="math-inline" data-latex="60">60</span> 亿元，正在为股东创造正的经济增加值</li>
+<li>B. <span class="math-inline" data-latex="EVA = -20">EVA = -20</span> 亿元，虽然账面盈利但实际在毁灭股东价值</li>
+<li>C. <span class="math-inline" data-latex="ROIC = 8\%">ROIC = 8\%</span>，恰好达到资本成本盈亏平衡点</li>
+<li>D. 只要加大负债扩张收入，就能自动提升 <span class="math-inline" data-latex="EVA">EVA</span></li>
+</ul></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案：B</strong>。<span class="math-inline" data-latex="ROIC = 60 / 1000 = 6\% &lt; WACC = 8\%">ROIC = 60 / 1000 = 6\% &lt; WACC = 8\%</span>，<span class="math-inline" data-latex="EVA = NOPAT - WACC \times \text{投入资本} = 60 - 80 = -20">EVA = NOPAT - WACC × 投入资本 = 60 - 80 = -20</span> 亿元。账面利润未扣除股东权益机会成本，低于资本成本的盲目扩张反而越做越亏。</p></div>
+</article>
+<div class="qa-section-title">二、课件开放思考题精解</div>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">开放思考 1 · 杜邦分解实战</span></div>
+  <div class="qa-question"><p><strong>选取一家典型股份制银行和一家高端白酒龙头（如贵州茅台），拆解它们的杜邦三因素。为什么它们 ROE 相近，但市场给的估值倍数（P/E、P/B）差很多？</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><ol>
+<li><strong>杜邦结构天差地别</strong>：</li>
+<ul>
+<li><strong>高端白酒龙头</strong>：<span class="math-inline" data-latex="ROE \approx 25\%">ROE ≈ 25\%</span>–<span class="math-inline" data-latex="30\%">30\%</span> 主要来自<strong>极高的净利率（~50%）</strong>，资产周转率中等，<strong>权益乘数极低（~1.5 倍）</strong>，几乎不依赖有息负债，靠品牌护城河与强定价权赚取高质量现金流。</li>
+<li><strong>股份制银行</strong>：净利率与资产收益率（ROA ~0.8%–1.0%）很薄，高 ROE 主要靠<strong>极高的权益乘数（12–15 倍高杠杆）</strong>撑起。</li>
+</ul>
+<li><strong>估值倍数差异根源</strong>：高杠杆模式在宏观下行期不良资产率哪怕小幅上升也会经杠杆成倍吞噬净资产，盈利波动风险与再融资摊薄风险高，因此市场要求更高的风险折现率 <span class="math-inline" data-latex="k">k</span> 并给予更低的 P/E 与 P/B（甚至破净）；而低杠杆、高净利率、强自由现金流的商业模式确定性高、可持续创造正 EVA，市场愿意给予显著更高的估值倍数。</li>
+</ol></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">开放思考 2 · 财务红旗尽调</span></div>
+  <div class="qa-question"><p><strong>一家公司净利润连续三年高速增长，但经营活动现金流净额却连续为负，你会买它的股票吗？请列出你的核心尽调清单。</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>结论</strong>：高度警惕，在查明原因前<strong>绝不轻易买入</strong>（遵循“警惕会计利润、相信真实现金流”原则）。</p>
+<p><strong>四项核心尽调清单</strong>：</p>
+<ol>
+<li><strong>核查应收账款与存货增速</strong>：对比应收账款、存货增速与营收增速；若远高于营收增速，极可能存在向渠道压货、放宽信用赊销甚至虚构收入。</li>
+<li><strong>核查是否“存贷双高”</strong>：若资产负债表显示巨额货币资金却同时高息举借短债，需警惕账面现金受限或造假（如康美药业样本）。</li>
+<li><strong>拆解非经常性损益与会计政策变更</strong>：检查利润是否依赖资产处置、政府补贴或随意拉长折旧年限、减少坏账计提。</li>
+<li><strong>区分“高速扩张期真投入”与“造假”</strong>：若为处于成长期的硬科技/供应链扩张企业，需核实负现金流是否源于真实的大额研发/上游备货，且上下游订单与纳税记录能否交叉印证。</li>
+</ol></div>
+</article>
+</section>
+<section class="section" id="section-raw-materials">
+<div class="pdf-block">
+  <div class="pdf-head">
+    <div class="pdf-name">📄 第7章 宏观经济分析、行业分析与财务报表分析（原始课件）</div>
+    <div class="pdf-actions">
+      <a class="pdf-btn" href="../%E8%AF%BE%E4%BB%B6%E5%8E%9F%E4%BB%B6/7.%E5%AE%8F%E8%A7%82%E7%BB%8F%E6%B5%8E%E5%88%86%E6%9E%90%E3%80%81%E8%A1%8C%E4%B8%9A%E5%88%86%E6%9E%90%C2%B7%E8%B4%A2%E5%8A%A1%E6%8A%A5%E8%A1%A8%E5%88%86%E6%9E%90.pdf" target="_blank" rel="noopener">↗ 新窗口打开</a>
+      <a class="pdf-btn primary" href="../%E8%AF%BE%E4%BB%B6%E5%8E%9F%E4%BB%B6/7.%E5%AE%8F%E8%A7%82%E7%BB%8F%E6%B5%8E%E5%88%86%E6%9E%90%E3%80%81%E8%A1%8C%E4%B8%9A%E5%88%86%E6%9E%90%C2%B7%E8%B4%A2%E5%8A%A1%E6%8A%A5%E8%A1%A8%E5%88%86%E6%9E%90.pdf" download="7.宏观经济分析、行业分析·财务报表分析.pdf">↓ 下载 PDF</a>
+    </div>
+  </div>
+  <iframe class="pdf-viewer" data-src="../%E8%AF%BE%E4%BB%B6%E5%8E%9F%E4%BB%B6/7.%E5%AE%8F%E8%A7%82%E7%BB%8F%E6%B5%8E%E5%88%86%E6%9E%90%E3%80%81%E8%A1%8C%E4%B8%9A%E5%88%86%E6%9E%90%C2%B7%E8%B4%A2%E5%8A%A1%E6%8A%A5%E8%A1%A8%E5%88%86%E6%9E%90.pdf" title="第7章 宏观经济分析、行业分析与财务报表分析（原始课件）"></iframe>
+</div>
+</section>
+  </main>
+
+  <footer class="chapter-footer">
+    <div class="review-bar">
+      <button class="review-btn" id="markReviewedBtn" type="button">☐ 标记本章已复习完成</button>
+    </div>
+  </footer>
+
+  <script src="../vendor/katex/katex.min.js"></script>
+  <script src="../vendor/mermaid.min.js"></script>
+  <script src="../unit.js"></script>
+</body>
+</html>

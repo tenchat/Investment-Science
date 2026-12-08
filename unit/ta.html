@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>专题：技术分析实战精要（量价 · K线 · 道氏波浪 · 形态）</title>
+  <link rel="stylesheet" href="../vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="../unit.css">
+</head>
+<body data-unit-id="ta">
+  <header class="chapter-hero">
+    <div class="chapter-hero-inner">
+      <div class="hero-top-row">
+        <span class="chapter-kicker">拓展专题 · 选学（期末不考 · 交易实战工具箱）</span>
+        <span class="hero-star-pill s2">★★ 拓展选学（实战工具）</span>
+      </div>
+      <h1>专题：技术分析实战精要（量价 · K线 · 道氏波浪 · 形态）</h1>
+      <div class="hero-tags"><span class="hero-tag">🚫 期末不考（拓展选学）</span>
+        <span class="hero-tag">🕯️ K线形态与组合</span>
+        <span class="hero-tag">📊 量价理论与趋势通道</span>
+        <span class="hero-tag">🌊 道氏理论、波浪理论与经典形态</span></div>
+    </div>
+  </header>
+
+  <div class="nav-bar-wrap">
+    <div class="nav-bar-inner">
+      <div class="nav-tabs">
+        <button class="nav-tab active" type="button" data-target="tab1">📋 核心框架总览</button>
+<button class="nav-tab" type="button" data-target="tab2">🧭 概述、三大假设与量价理论</button>
+<button class="nav-tab" type="button" data-target="tab3">🕯️ K线理论与经典组合</button>
+<button class="nav-tab" type="button" data-target="tab4">🌊 道氏理论、波浪理论与趋势</button>
+<button class="nav-tab" type="button" data-target="tab5">📐 六大经典价格形态</button>
+<button class="nav-tab" type="button" data-target="tab6">✏️ 实战自测题</button>
+<button class="nav-tab" type="button" data-target="raw-materials">📄 原始课件</button>
+      </div>
+      <div class="star-filter" aria-label="按重要程度筛选考点">
+        <span class="star-filter-label">星级筛选：</span>
+        <button class="filter-btn active" type="button" data-min="0">全部考点</button>
+        <button class="filter-btn" type="button" data-min="4">★★★★+</button>
+        <button class="filter-btn" type="button" data-min="5">★★★★★</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="page-wrap">
+    <section class="section active" id="section-tab1">
+<article class="card">
+  <div class="card-header">
+    <h2>全章知识框架导图</h2>
+  </div>
+  <div class="mermaid-wrap"><div class="mermaid">flowchart LR
+  R[&quot;技术分析实战体系&quot;]:::root
+  R --&gt; A[&quot;一、概述、三大假设与四维空间 ★★★★&quot;]:::s4
+  R --&gt; B[&quot;二、量价理论五大经典法则 ★★★★★&quot;]:::s5
+  R --&gt; C[&quot;三、K线解剖与经典组合 ★★★★★&quot;]:::s5
+  R --&gt; D[&quot;四、道氏理论与艾略特波浪 ★★★★&quot;]:::s4
+  R --&gt; E[&quot;五、趋势线、轨道线与六大形态 ★★★★★&quot;]:::s5
+  A --&gt; A1[&quot;市场行为涵盖一切/趋势运动/历史重现&quot;]:::s3
+  B --&gt; B1[&quot;量比价先行 · 顶背离/底缩量&quot;]:::s4
+  C --&gt; C1[&quot;实体与影线 · 早晨/黄昏之星/红三兵&quot;]:::s4
+  D --&gt; D1[&quot;三趋势（潮汐/波浪/波纹）· 5升3调8浪&quot;]:::s4
+  E --&gt; E1[&quot;支撑阻力互换 · W底/M头/头肩/三角/矩形&quot;]:::s4
+  classDef root fill:#0f3d3e,stroke:#092627,color:#f8f6f1,font-weight:bold
+  classDef s5 fill:#fef2f2,stroke:#b91c1c,stroke-width:2px,color:#7f1d1d,font-weight:bold
+  classDef s4 fill:#fef3c7,stroke:#d97706,stroke-width:1.5px,color:#78350f,font-weight:bold
+  classDef s3 fill:#e6f0ef,stroke:#0f3d3e,stroke-width:1.2px,color:#092627</div></div>
+<div class="callout exam"><p><strong>考情提示</strong>：张昱老师在课堂划重点录音中明确说明：<strong>《技术分析》专题不在期末考试考查范围内</strong>（且在第 11 章有效市场假说中，弱式有效市场认为技术分析无法持续获得超额收益）。但技术分析作为二级市场观察供求力量、择时与风险控制的实战工具极具参考价值，特整理为本补充专题供实战学习！</p></div>
+</article>
+</section>
+<section class="section" id="section-tab2">
+<article class="card kp-card" data-stars="4">
+  <div class="card-header">
+    <h2>考点1：技术分析的定义、三大假设与局限性</h2>
+    <span class="star-badge s4">★★★★ 高频重点</span>
+  </div>
+  <h4>1. 定义与研究对象</h4>
+<ul>
+<li><strong>定义</strong>：通过分析证券市场过去和现在的<strong>市场行为</strong>，对市场未来价格变化趋势进行预测的研究活动。</li>
+<li><strong>与基本分析的分工</strong>：基本分析侧重证券的<strong>内在价值与未来成长性</strong>（公司股利）；技术分析侧重证券在交易市场中的<strong>“现场表演”</strong>（多头 <span class="math-inline" data-latex="D">D</span> 与空头 <span class="math-inline" data-latex="S">S</span> 力量博弈产生的趋势与资本利得）。</li>
+<li><strong>市场行为四维空间（价、量、时、空）</strong>：</li>
+<ol>
+<li><strong>价（成交价格）</strong>：技术分析的起点和终点，<strong>最核心要素</strong>。</li>
+<li><strong>量（成交量）</strong>：<strong>量是因，价是果；量比价先行</strong>（“汽车上坡需加大马力，股价上升须成交放大”）。</li>
+<li><strong>时（时间）</strong>：过去、现在、未来；“潜伏”横盘时间越长的股票，一旦突破上涨空间越可观。</li>
+<li><strong>空（空间）</strong>：价格上涨与下跌的幅度。<em>格言：价和量是市场行为最基本的表现，时间和空间是市场潜在能量的表现。</em></li>
+</ol>
+</ul>
+<h4>2. 技术分析的三大核心假设（及其辩证局限）</h4>
+<div class="table-wrap"><table><thead><tr><th>三大假设</th><th>核心思想与合理性</th><th>局限性与批判反思</th></tr></thead><tbody><tr><td><strong>1. 市场行为涵盖一切信息</strong>（基础）</td><td>影响股价的一切内外因素最终都必然体现在价格变动上</td><td>价格仅反映结果，同原始基本面信息存在差异与信息损失 <span class="math-inline" data-latex="\Rightarrow">⇒</span> <strong>须与基本分析结合</strong></td></tr><tr><td><strong>2. 价格沿着趋势运动</strong>（最根本核心）</td><td>惯性定理：外部因素不变时，股价倾向于保持原有运动方向</td><td>价格波动受突发因素冲击，且单向运动过久会积累反方向力量</td></tr><tr><td><strong>3. 历史经常重现</strong>（心理反映）</td><td>基于群体心理学暗示（“一朝被蛇咬”）与统计供求周期性</td><td>市场变化无常，不可能完全机械重复，细节差异会改变结果</td></tr></tbody></table></div>
+<h4>3. 技术分析的五大局限与五条实战纪律</h4>
+<ul>
+<li><strong>五大局限</strong>：<strong>模糊</strong>（只给概率方向，无法精确预测最高/最低点）、<strong>滞后</strong>（买卖信号存在时滞）、<strong>失误</strong>（存在死角与假信号）、<strong>多变</strong>（同一图形不同人解读相反）、<strong>极端行情失效</strong>。</li>
+<li><strong>五条使用原则</strong>：① 必须与基本分析结合；② 多指标/多方法交叉印证而非单一指标；③ 结论须经自身实践验证；④ 切忌神化期望过高；⑤ <strong>工具靠人使用，决定成败的是交易纪律与心态</strong>。</li>
+</ul>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点2：量价理论五大经典法则</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+<figure class="vec-fig" data-fig-id="fig-ta-3">
+<svg viewBox="0 0 700 265" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="量价顶背离与支撑阻力互换图">
+  <defs>
+    <marker id="arr-ta-3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-red-ta-3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+    </marker>
+    <marker id="arr-green-ta-3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="700" height="265" fill="#fffdf9" rx="6"/>
+  
+    <text x="350" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="#0f3d3e">量价顶背离信号 与 支撑/阻力位角色互换机理</text>
+    <!-- Left: Volume-Price Divergence -->
+    <g transform="translate(15, 36)">
+      <rect x="0" y="0" width="325" height="218" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+      <text x="162" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">1. 量价顶背离（价创新高，量递减 → 见顶预警）</text>
+      <line x1="40" y1="208" x2="40" y2="34" stroke="#334155" stroke-width="1.3" marker-end="url(#arr-ta-3)"/>
+      <line x1="36" y1="205" x2="310" y2="205" stroke="#334155" stroke-width="1.3" marker-end="url(#arr-ta-3)"/>
+      <!-- Price wave making higher highs -->
+      <path d="M 55 122 Q 95 55 125 96 T 195 66 T 275 48 L 298 84" fill="none" stroke="#0f3d3e" stroke-width="2.5"/>
+      <line x1="88" y1="68" x2="282" y2="42" stroke="#b91c1c" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <text x="200" y="42" font-size="10" font-weight="700" fill="#b91c1c">股价高点逐步抬高 ↑</text>
+      <!-- Volume bars making lower highs -->
+      <rect x="55" y="181" width="8" height="24" fill="#94a3b8"/><rect x="70" y="167" width="8" height="38" fill="#94a3b8"/><rect x="85" y="151" width="8" height="54" fill="#94a3b8"/><rect x="100" y="137" width="8" height="68" fill="#94a3b8"/><rect x="115" y="155" width="8" height="50" fill="#94a3b8"/><rect x="130" y="173" width="8" height="32" fill="#94a3b8"/><rect x="145" y="185" width="8" height="20" fill="#94a3b8"/><rect x="160" y="177" width="8" height="28" fill="#94a3b8"/><rect x="175" y="161" width="8" height="44" fill="#94a3b8"/><rect x="190" y="153" width="8" height="52" fill="#94a3b8"/><rect x="205" y="169" width="8" height="36" fill="#94a3b8"/><rect x="220" y="181" width="8" height="24" fill="#94a3b8"/><rect x="235" y="187" width="8" height="18" fill="#94a3b8"/><rect x="250" y="175" width="8" height="30" fill="#94a3b8"/><rect x="265" y="169" width="8" height="36" fill="#94a3b8"/><rect x="280" y="183" width="8" height="22" fill="#94a3b8"/><rect x="295" y="191" width="8" height="14" fill="#94a3b8"/>
+      <line x1="100" y1="132" x2="280" y2="170" stroke="#d97706" stroke-width="1.6" stroke-dasharray="4,3"/>
+      <text x="225" y="152" font-size="10" font-weight="700" fill="#d97706">成交量高峰递减 ↓</text>
+    </g>
+    <!-- Right: Support/Resistance Role Flip -->
+    <g transform="translate(360, 36)">
+      <rect x="0" y="0" width="325" height="218" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+      <text x="162" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#0f3d3e">2. 阻力位突破转化为支撑位（互换铁律）</text>
+      <line x1="40" y1="208" x2="40" y2="34" stroke="#334155" stroke-width="1.3" marker-end="url(#arr-ta-3)"/>
+      <line x1="36" y1="205" x2="310" y2="205" stroke="#334155" stroke-width="1.3" marker-end="url(#arr-ta-3)"/>
+      <!-- Horizontal S/R line -->
+      <line x1="55" y1="115" x2="295" y2="115" stroke="#b91c1c" stroke-width="2" stroke-dasharray="6,4"/>
+      <!-- Price path breaking above resistance then retesting as support -->
+      <polyline points="55,185 105,115 140,162 200,68 238,115 288,48" fill="none" stroke="#059669" stroke-width="2.6"/>
+      <circle cx="105" cy="115" r="4.5" fill="#b91c1c"/>
+      <circle cx="238" cy="115" r="4.5" fill="#059669"/>
+      <text x="105" y="102" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b91c1c">原阻力位 A</text>
+      <text x="238" y="135" text-anchor="middle" font-size="10.5" font-weight="700" fill="#059669">回踩变支撑位</text>
+      <text x="195" y="58" text-anchor="middle" font-size="10" fill="#059669">放量突破</text>
+      <text x="172" y="196" text-anchor="middle" font-size="10" fill="#475569">停留时间越长 + 成交量越大 → 支撑/阻力越强</text>
+    </g>
+    
+</svg>
+<figcaption><strong>图 TA.3 量价顶背离信号与支撑/阻力位角色互换图</strong>（对应原课件第 19、115、122 页：价创新高量递减预警反转；突破后阻力转支撑）</figcaption>
+</figure>
+
+
+  <ol>
+<li><strong>价创新高但量未创新高（量价顶背离）</strong>：一段涨势中股价突破前高创出新高，但成交量未突破前一段成交量高峰 <span class="math-inline" data-latex="\Rightarrow">⇒</span> <strong>涨势可疑，潜在反转下跌信号</strong>。</li>
+<li><strong>股价回升但成交量持续递减</strong>：成交量是上涨原动力，缩量反弹动力不足 <span class="math-inline" data-latex="\Rightarrow">⇒</span> 随时可能放缓甚至回跌。</li>
+<li><strong>温和放量 <span class="math-inline" data-latex="\to">→</span> 垂直井喷暴量 <span class="math-inline" data-latex="\to">→</span> 急速缩量暴跌</strong>：股价经缓慢放量上升后突然巨量垂直飙升（情绪高潮），紧接着成交量骤缩、股价急跌 <span class="math-inline" data-latex="\Rightarrow">⇒</span> <strong>涨势末期确立，趋势反转</strong>。</li>
+<li><strong>高位放巨量滞涨 vs 低位放巨量止跌</strong>：</li>
+<ul>
+<li><strong>高位天量滞涨</strong>：高档卖压沉重、主力派发，是<strong>下跌先兆</strong>。</li>
+<li><strong>低位放量不跌</strong>：低档承接盘涌入、筹码换手充分，是<strong>反转买进机会</strong>。</li>
+</ul>
+<li><strong>双谷底缩量企稳</strong>：长期下跌形成第一谷底后反弹无力，再次回落至前低附近（或略高于前低），若<strong>第二谷底成交量明显低于第一谷底</strong>（抛压枯竭） <span class="math-inline" data-latex="\Rightarrow">⇒</span> 预示股价即将止跌上涨。</li>
+</ol>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-tab3">
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点3：K线解剖与单根K线多空信号</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+<figure class="vec-fig" data-fig-id="fig-ta-1">
+<svg viewBox="0 0 700 275" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="K线结构解剖与早晨之星黄昏之星组合图">
+  <defs>
+    <marker id="arr-ta-1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-red-ta-1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+    </marker>
+    <marker id="arr-green-ta-1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="700" height="275" fill="#fffdf9" rx="6"/>
+  
+    <text x="350" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="#0f3d3e">K 线（阴阳线）结构解剖与经典反转组合（早晨之星 / 黄昏之星）</text>
+    <!-- Left: Bullish & Bearish Anatomy -->
+    <g transform="translate(20, 40)">
+      <rect x="0" y="0" width="320" height="220" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+      <text x="160" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#0f3d3e">单根 K 线四要素（红涨绿跌 A 股口径）</text>
+      <!-- Bullish (Red) -->
+      <line x1="85" y1="44" x2="85" y2="188" stroke="#dc2626" stroke-width="2.5"/>
+      <rect x="65" y="76" width="40" height="74" fill="#dc2626" rx="2"/>
+      <text x="85" y="208" text-anchor="middle" font-size="11.5" font-weight="700" fill="#dc2626">阳线（收 &gt; 开）</text>
+      <text x="112" y="48" font-size="10" fill="#334155">← 最高价（上影线）</text>
+      <text x="112" y="80" font-size="10" font-weight="700" fill="#dc2626">← 收盘价</text>
+      <text x="112" y="152" font-size="10" font-weight="700" fill="#dc2626">← 开盘价</text>
+      <text x="112" y="190" font-size="10" fill="#334155">← 最低价（下影线）</text>
+      <!-- Bearish (Teal/Green) -->
+      <line x1="245" y1="44" x2="245" y2="188" stroke="#059669" stroke-width="2.5"/>
+      <rect x="225" y="76" width="40" height="74" fill="#059669" rx="2"/>
+      <text x="245" y="208" text-anchor="middle" font-size="11.5" font-weight="700" fill="#059669">阴线（收 &lt; 开）</text>
+      <text x="220" y="80" text-anchor="end" font-size="10" font-weight="700" fill="#059669">开盘价 →</text>
+      <text x="220" y="152" text-anchor="end" font-size="10" font-weight="700" fill="#059669">收盘价 →</text>
+    </g>
+    <!-- Right: Morning Star & Evening Star -->
+    <g transform="translate(360, 40)">
+      <rect x="0" y="0" width="320" height="220" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+      <text x="160" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#0f3d3e">经典三根 K 线反转组合</text>
+      <!-- Morning Star (Bottom Reversal) -->
+      <text x="82" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">早晨之星（底部看涨）</text>
+      <line x1="42" y1="58" x2="42" y2="145" stroke="#059669" stroke-width="2"/>
+      <rect x="33" y="68" width="18" height="62" fill="#059669"/>
+      <!-- Star doji -->
+      <line x1="82" y1="138" x2="82" y2="178" stroke="#d97706" stroke-width="2"/>
+      <line x1="72" y1="158" x2="92" y2="158" stroke="#d97706" stroke-width="3"/>
+      <!-- Big bullish -->
+      <line x1="122" y1="62" x2="122" y2="148" stroke="#dc2626" stroke-width="2"/>
+      <rect x="113" y="72" width="18" height="64" fill="#dc2626"/>
+      <text x="82" y="204" text-anchor="middle" font-size="10" fill="#475569">长阴 + 跳空星 + 穿入长阳</text>
+
+      <!-- Divider -->
+      <line x1="160" y1="36" x2="160" y2="206" stroke="#e2e8f0" stroke-width="1.2" stroke-dasharray="4,3"/>
+
+      <!-- Evening Star (Top Reversal) -->
+      <text x="240" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#059669">黄昏之星（顶部看跌）</text>
+      <line x1="200" y1="78" x2="200" y2="165" stroke="#dc2626" stroke-width="2"/>
+      <rect x="191" y="88" width="18" height="62" fill="#dc2626"/>
+      <!-- Top star -->
+      <line x1="240" y1="50" x2="240" y2="88" stroke="#d97706" stroke-width="2"/>
+      <line x1="230" y1="68" x2="250" y2="68" stroke="#d97706" stroke-width="3"/>
+      <!-- Big bearish -->
+      <line x1="280" y1="78" x2="280" y2="168" stroke="#059669" stroke-width="2"/>
+      <rect x="271" y="88" width="18" height="66" fill="#059669"/>
+      <text x="240" y="204" text-anchor="middle" font-size="10" fill="#475569">长阳 + 跳空星 + 吞噬长阴</text>
+    </g>
+    
+</svg>
+<figcaption><strong>图 TA.1 K 线结构解剖与经典反转组合（早晨之星 / 黄昏之星）</strong>（对应原课件第 36、77 页：红阳绿阴四要素及底部/顶部三根 K 线反转形态）</figcaption>
+</figure>
+
+
+  <h4>1. K线（Candlesticks）基本构成</h4>
+<ul>
+<li><strong>起源</strong>：200 多年前日本德川幕府时代大阪米市（酒田战法），记录每一交易周期（5/15/30/60 分钟、日、周、月、年）的四个关键价格：<strong>开盘价、最高价、最低价、收盘价</strong>。</li>
+<li><strong>构成要素</strong>：</li>
+<ul>
+<li><strong>实体</strong>：开盘价与收盘价之间的矩形。<strong>阳线（红色/空心）</strong>表示收盘价 <span class="math-inline" data-latex="&gt;">&gt;</span> 开盘价（多方占优）；<strong>阴线（绿色/青色/实心）</strong>表示收盘价 <span class="math-inline" data-latex="&lt;">&lt;</span> 开盘价（空方占优）。</li>
+<li><strong>影线</strong>：实体上方细线为<strong>上影线</strong>（顶端为最高价，反映上方抛压），下方细线为<strong>下影线</strong>（底端为最低价，反映下方支撑）。</li>
+</ul>
+</ul>
+<h4>2. 经典单根 K 线多空含义速查表</h4>
+<div class="table-wrap"><table><thead><tr><th>K线类型</th><th>形态特征</th><th>市场多空含义与实战位置判断</th></tr></thead><tbody><tr><td><strong>光头光脚大阳线</strong></td><td>无上下影线，开盘即最低、收盘即最高</td><td>买方全程占据绝对优势，涨势极为强烈，供不应求</td></tr><tr><td><strong>光头光脚大阴线</strong></td><td>无上下影线，开盘即最高、收盘即最低</td><td>卖方全程恐慌抛压，市场一面倒，后市看淡</td></tr><tr><td><strong>光头阳线 / 下影阳线</strong></td><td>有下影线、无（或短）上影线</td><td>先跌后涨、低位承接有力，若出现在低价区且放量则预示升势开启</td></tr><tr><td><strong>上吊阳线（低位锤头）</strong></td><td>实体较小偏上、下影线较长</td><td>低价区出现且探底缩量、拉升放量 <span class="math-inline" data-latex="\Rightarrow">⇒</span> 看涨；若在高价区则警惕见顶</td></tr><tr><td><strong>长上影阳线 / 倒T形线</strong></td><td>上影线显著长于实体</td><td>多方上攻遭遇沉重抛压（主力试盘或获利回吐）；<strong>高价区出现强烈看跌</strong></td></tr><tr><td><strong>下影十字星 / T形线</strong></td><td>开收盘极近且带长下影线</td><td><strong>低价区出现</strong>说明下档承接极强，有反弹反转可能</td></tr><tr><td><strong>变盘十字星</strong></td><td>开盘价 <span class="math-inline" data-latex="\approx">≈</span> 收盘价，上下影线均明显</td><td>多空力量暂时平衡、方向不明；<strong>高价区或低价区常为顶部/底部变盘信号</strong></td></tr><tr><td><strong>小阳星 / 小阴星</strong></td><td>实体极小、波动极窄</td><td>行情混沌不明，须结合前期 K 线组合与所处位置综合判断</td></tr></tbody></table></div>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点4：经典多根 K 线组合实战信号</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <ol>
+<li><strong>早晨之星（Morning Star，底部看涨反转）</strong>：下跌末期先出现大阴线，次日跳空低开形成小实体/十字星，第三日拉出实体深入第一日阴线内部的大阳线 <span class="math-inline" data-latex="\Rightarrow">⇒</span> <strong>强烈见底看涨信号</strong>。</li>
+<li><strong>黄昏之星（Evening Star，顶部看跌反转）</strong>：上涨高位先出大阳线，次日跳空高开收十字星/小实体，第三日放量长阴向下吞噬 <span class="math-inline" data-latex="\Rightarrow">⇒</span> <strong>强烈见顶派发信号</strong>（课件案例：2000 年 3 月民丰农化“利空反拉出黄昏之星后派发”）。</li>
+<li><strong>红三兵（Three White Soldiers，看涨）</strong>：低位或整理末期连续三根逐步抬高的中/小阳线 <span class="math-inline" data-latex="\Rightarrow">⇒</span> 多头稳步推进，后市看涨。</li>
+<li><strong>三只乌鸦（Three Black Crows，看跌）</strong>：高位连续三根逐步走低的中/大阴线 <span class="math-inline" data-latex="\Rightarrow">⇒</span> 空头全面反攻，后市看跌。</li>
+<li><strong>喷薄而出（低位横盘突破长阳）</strong>：低档长期横盘缩量整理后，突然出现放量突破箱体上沿的大阳线 <span class="math-inline" data-latex="\Rightarrow">⇒</span> 主升浪启动信号。</li>
+</ol>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-tab4">
+<article class="card kp-card" data-stars="4">
+  <div class="card-header">
+    <h2>考点5：道氏理论（Dow Theory）三大趋势</h2>
+    <span class="star-badge s4">★★★★ 高频重点</span>
+  </div>
+  <ul>
+<li><strong>创始人</strong>：查尔斯·H·道（Charles Dow），通过观察一系列依次抬升/递降的波峰与波谷划分市场趋势。</li>
+<li><strong>三个时间维度的趋势（海洋比喻）</strong>：</li>
+<ol>
+<li><strong>主要趋势（Primary Trends，好似潮汐）</strong>：持续 <strong>1 年以上</strong>的长期总方向（牛市 / 熊市 / 横向整理鹿市），是长线战略投资者关注的核心。</li>
+<ul>
+<li><em>牛市四阶段</em>：蛰伏期 <span class="math-inline" data-latex="\to">→</span> 回升期 <span class="math-inline" data-latex="\to">→</span> 回档期 <span class="math-inline" data-latex="\to">→</span> 高涨期。</li>
+<li><em>熊市四阶段</em>：出货期 <span class="math-inline" data-latex="\to">→</span> 回抽期 <span class="math-inline" data-latex="\to">→</span> 恐慌期 <span class="math-inline" data-latex="\to">→</span> 缓跌期。</li>
+</ul>
+<li><strong>次要趋势（Secondary Movements，如同波浪）</strong>：与主要趋势反向的<strong>中期回撤或反弹</strong>，持续数周至数月，幅度通常为前一波主趋势的 <strong><span class="math-inline" data-latex="1/3">1/3</span>、<span class="math-inline" data-latex="1/2">1/2</span> 到 <span class="math-inline" data-latex="2/3">2/3</span></strong>。</li>
+<li><strong>短暂趋势（Daily Fluctuation，像波纹）</strong>：持续几天至数周的短期波动，极易受人为干扰，几乎不可准确预测。</li>
+</ol>
+<li><strong>局限性</strong>：信号明显滞后于市场拐点、操作性较差，对中小波动无能为力，仅适用于大格局研判。</li>
+</ul>
+</article>
+<article class="card kp-card" data-stars="4">
+  <div class="card-header">
+    <h2>考点6：艾略特波浪理论（Elliott Wave Theory）</h2>
+    <span class="star-badge s4">★★★★ 高频重点</span>
+  </div>
+<figure class="vec-fig" data-fig-id="fig-ta-2">
+<svg viewBox="0 0 680 265" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="艾略特波浪理论完整8浪循环图">
+  <defs>
+    <marker id="arr-ta-2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-red-ta-2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+    </marker>
+    <marker id="arr-green-ta-2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="680" height="265" fill="#fffdf9" rx="6"/>
+  
+    <text x="340" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="#0f3d3e">艾略特波浪理论：完整 8 浪循环（上升推动 5 浪 + 下跌调整 3 浪）</text>
+    <rect x="55" y="42" width="350" height="196" rx="6" fill="#ecfdf5" fill-opacity="0.45"/>
+    <rect x="405" y="42" width="225" height="196" rx="6" fill="#fef2f2" fill-opacity="0.45"/>
+    <line x1="405" y1="42" x2="405" y2="238" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="5,4"/>
+    <text x="230" y="58" text-anchor="middle" font-size="11.5" font-weight="700" fill="#065f46">推动阶段（Impulsive Phase：1-2-3-4-5）</text>
+    <text x="517" y="58" text-anchor="middle" font-size="11.5" font-weight="700" fill="#991b1b">调整阶段（Corrective：a-b-c）</text>
+    <!-- 5 Impulse waves -->
+    <polyline points="75,222 145,162 195,196 290,94 335,134 405,68" fill="none" stroke="#059669" stroke-width="3"/>
+    <!-- 3 Corrective waves -->
+    <polyline points="405,68 485,152 535,112 610,202" fill="none" stroke="#b91c1c" stroke-width="3"/>
+    <!-- Nodes & Labels -->
+    <circle cx="145" cy="162" r="4" fill="#059669"/><text x="145" y="152" text-anchor="middle" font-size="11.5" font-weight="700" fill="#065f46">1浪</text>
+    <circle cx="195" cy="196" r="4" fill="#059669"/><text x="195" y="214" text-anchor="middle" font-size="11.5" font-weight="700" fill="#065f46">2浪(不破底)</text>
+    <circle cx="290" cy="94" r="4.5" fill="#059669"/><text x="290" y="84" text-anchor="middle" font-size="12" font-weight="700" fill="#059669">3浪（主升浪最强）</text>
+    <circle cx="335" cy="134" r="4" fill="#059669"/><text x="342" y="152" text-anchor="middle" font-size="11" font-weight="700" fill="#065f46">4浪(不破1浪顶)</text>
+    <circle cx="405" cy="68" r="5" fill="#d97706"/><text x="405" y="84" text-anchor="middle" font-size="11.5" font-weight="700" fill="#d97706">5浪顶</text>
+    <circle cx="485" cy="152" r="4" fill="#b91c1c"/><text x="485" y="170" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b91c1c">a浪</text>
+    <circle cx="535" cy="112" r="4" fill="#b91c1c"/><text x="538" y="102" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b91c1c">b浪(逃命浪)</text>
+    <circle cx="610" cy="202" r="4.5" fill="#b91c1c"/><text x="604" y="220" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b91c1c">c浪(杀跌出局)</text>
+    <text x="340" y="255" text-anchor="middle" font-size="10.5" fill="#475569">斐波那契级数嵌套：1 大浪 = 2 浪 → 8 浪 → 34 浪 → 144 浪（但实战数浪主观性强，须严控风控）</text>
+    
+</svg>
+<figcaption><strong>图 TA.2 艾略特波浪理论完整 8 浪循环图</strong>（对应原课件第 98 页：1-3-5 主升推动浪 + 2-4 调整浪 + a-b-c 下跌三浪）</figcaption>
+</figure>
+
+
+  <ul>
+<li><strong>核心三要素</strong>：<strong>形态</strong>（波浪构造）、<strong>比例</strong>（测算回撤与目标位，如黄金分割）、<strong>时间</strong>（波浪间时间关联）。</li>
+<li><strong>完整 8 浪循环结构（5 升 3 调，且“浪中有浪”分九个等级）</strong>：</li>
+<ul>
+<li><strong>上升推动 5 浪（1、3、5 主浪 + 2、4 调整浪）</strong>：</li>
+<ul>
+<li><strong>1 浪</strong>：筑底回升，通常最短、幅度温和。</li>
+<li><strong>2 浪</strong>：深度回撤但不创新低（常形成双底/头肩底）。</li>
+<li><strong>3 浪（最具价值主升浪）</strong>：上涨空间最大、势头最猛、成交量放大、跳空频现——<strong>顺势而为最佳波段</strong>。</li>
+<li><strong>4 浪</strong>：调整低点通常不跌破 1 浪高点（若跌破 2 浪底部则牛市宣告终结），是上升趋势最后买入时机。</li>
+<li><strong>5 浪</strong>：末期上涨，温和且伴随抛压，多头能量逐步退却。</li>
+</ul>
+<li><strong>下跌调整 3 浪（a、b、c）</strong>：</li>
+<ul>
+<li><strong>a 浪</strong>：下跌开启（常被误认为普通回调）。</li>
+<li><strong>b 浪（逃命浪）</strong>：缩量反弹，常冲击 5 浪高点构成双顶/M 头。</li>
+<li><strong>c 浪</strong>：跌破 a 浪低点，杀跌惨烈、缺乏反弹，应果断出局观望。</li>
+</ul>
+</ul>
+<li><strong>不足</strong>：数浪高度主观（“千人千浪”）、浪中延伸易混淆，不适合个股精准选股。</li>
+</ul>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点7：趋势线、轨道线与支撑阻力互换</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <ol>
+<li><strong>趋势线（Trend Lines）</strong>：</li>
+<ul>
+<li><strong>上升趋势线</strong>：连接上升途中两个及以上依次抬高的<strong>低点</strong>；每次回踩趋势线为买入时机，有效跌破则出局观望。</li>
+<li><strong>下降趋势线</strong>：连接下降途中两个及以上依次降低的<strong>高点</strong>；每次反弹触及为卖出时机，有效突破则转强。</li>
+</ul>
+<li><strong>轨道线 / 通道线（Channel Lines）</strong>：在趋势线对侧画平行线构成上升通道或下降通道，常规操作法则为<strong>下轨附近买入、上轨附近卖出</strong>。</li>
+<li><strong>支撑与阻力（Support &amp; Resistance）及相互转化</strong>：</li>
+<ul>
+<li><strong>两大决定因素</strong>：价格在该区域停留的<strong>交易时间越长</strong>、伴随的<strong>成交量越大</strong>，支撑/阻力越强。</li>
+<li><strong>角色互换铁律</strong>：有效阻力位一旦被向上突破，便转化为新的<strong>支撑位</strong>；有效支撑位一旦被向下跌破，便转化为新的<strong>阻力位</strong>。</li>
+</ul>
+</ol>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-tab5">
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点8：反转形态与中继整理形态全图谱</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+<figure class="vec-fig" data-fig-id="fig-ta-4">
+<svg viewBox="0 0 700 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="六大经典价格形态速查图谱">
+  <defs>
+    <marker id="arr-ta-4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-red-ta-4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+    </marker>
+    <marker id="arr-green-ta-4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="700" height="320" fill="#fffdf9" rx="6"/>
+  
+    <text x="350" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="#0f3d3e">六大经典价格形态速查图谱（反转形态 + 中继整理形态）</text>
+    <!-- 1. W Bottom -->
+    <g transform="translate(15, 36)">
+      <rect x="0" y="0" width="212" height="128" rx="7" fill="#ffffff" stroke="#cbd5e1"/>
+      <text x="106" y="18" text-anchor="middle" font-size="11.5" font-weight="700" fill="#059669">① 双底（W底 · 反转看涨）</text>
+      <line x1="25" y1="64" x2="188" y2="64" stroke="#b91c1c" stroke-width="1.4" stroke-dasharray="4,3"/>
+      <polyline points="28,42 64,104 102,64 140,100 182,34" fill="none" stroke="#0f3d3e" stroke-width="2.4"/>
+      <text x="184" y="76" text-anchor="end" font-size="9.5" fill="#b91c1c">颈线突破确认</text>
+    </g>
+    <!-- 2. Head & Shoulders Top -->
+    <g transform="translate(244, 36)">
+      <rect x="0" y="0" width="212" height="128" rx="7" fill="#ffffff" stroke="#cbd5e1"/>
+      <text x="106" y="18" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b91c1c">② 头肩顶（反转看跌）</text>
+      <line x1="25" y1="84" x2="188" y2="84" stroke="#b91c1c" stroke-width="1.4" stroke-dasharray="4,3"/>
+      <polyline points="24,110 56,56 76,84 106,34 136,84 156,58 188,114" fill="none" stroke="#0f3d3e" stroke-width="2.4"/>
+      <text x="54" y="50" text-anchor="middle" font-size="9.5" fill="#475569">左肩</text>
+      <text x="106" y="31" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b91c1c">头部</text>
+      <text x="158" y="52" text-anchor="middle" font-size="9.5" fill="#475569">右肩</text>
+      <text x="184" y="96" text-anchor="end" font-size="9.5" fill="#b91c1c">跌破颈线</text>
+    </g>
+    <!-- 3. V-Bottom & Rounding Bottom -->
+    <g transform="translate(473, 36)">
+      <rect x="0" y="0" width="212" height="128" rx="7" fill="#ffffff" stroke="#cbd5e1"/>
+      <text x="106" y="18" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f3d3e">③ V字底 vs ④ 圆弧底</text>
+      <polyline points="22,42 60,104 98,38" fill="none" stroke="#d97706" stroke-width="2.4"/>
+      <text x="60" y="118" text-anchor="middle" font-size="9.5" fill="#b45309">V字急转</text>
+      <path d="M 118 44 Q 156 128 194 40" fill="none" stroke="#059669" stroke-width="2.4"/>
+      <text x="156" y="118" text-anchor="middle" font-size="9.5" fill="#059669">圆弧缓慢蓄势</text>
+    </g>
+    <!-- 4. Symmetrical Triangle -->
+    <g transform="translate(15, 178)">
+      <rect x="0" y="0" width="212" height="128" rx="7" fill="#ffffff" stroke="#cbd5e1"/>
+      <text x="106" y="18" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d4ed8">⑤ 对称三角形（收敛选向）</text>
+      <line x1="30" y1="42" x2="175" y2="76" stroke="#1d4ed8" stroke-width="1.5"/>
+      <line x1="30" y1="110" x2="175" y2="76" stroke="#1d4ed8" stroke-width="1.5"/>
+      <polyline points="35,104 62,50 86,96 112,62 135,84 166,54 192,38" fill="none" stroke="#0f3d3e" stroke-width="2.2"/>
+    </g>
+    <!-- 5. Ascending Triangle -->
+    <g transform="translate(244, 178)">
+      <rect x="0" y="0" width="212" height="128" rx="7" fill="#ffffff" stroke="#cbd5e1"/>
+      <text x="106" y="18" text-anchor="middle" font-size="11.5" font-weight="700" fill="#059669">⑤ 上升三角形（平顶看涨）</text>
+      <line x1="28" y1="54" x2="180" y2="54" stroke="#059669" stroke-width="1.6"/>
+      <line x1="28" y1="112" x2="180" y2="54" stroke="#059669" stroke-width="1.6"/>
+      <polyline points="32,108 62,54 88,88 114,54 136,70 165,36" fill="none" stroke="#0f3d3e" stroke-width="2.2"/>
+    </g>
+    <!-- 6. Rectangle Breakout -->
+    <g transform="translate(473, 178)">
+      <rect x="0" y="0" width="212" height="128" rx="7" fill="#ffffff" stroke="#cbd5e1"/>
+      <text x="106" y="18" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f3d3e">⑥ 矩形箱体整理（突破跟随）</text>
+      <line x1="28" y1="52" x2="180" y2="52" stroke="#b91c1c" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <line x1="28" y1="100" x2="180" y2="100" stroke="#059669" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <polyline points="26,116 54,52 80,100 108,52 134,100 160,52 186,32" fill="none" stroke="#0f3d3e" stroke-width="2.2"/>
+    </g>
+    
+</svg>
+<figcaption><strong>图 TA.4 六大经典价格形态速查图谱</strong>（对应原课件第 125–140 页：W底/M头、头肩顶底、V字/圆弧、对称/上升/下降三角形与矩形箱体）</figcaption>
+</figure>
+
+
+  <div class="table-wrap"><table><thead><tr><th>形态类别</th><th>经典形态名称</th><th>确认标志与核心特征</th><th>市场含义</th></tr></thead><tbody><tr><td><strong>反转形态</strong></td><td><strong>双底（W底） / 双顶（M头）</strong></td><td>W底第二底不低于第一底、上涨放量下跌缩量，以<strong>放量突破颈线</strong>为确认标志；M头相反（可扩展为三重顶/底）</td><td>经典底部/顶部反转信号</td></tr><tr><td><strong>反转形态</strong></td><td><strong>V字底 / 倒V字顶</strong></td><td>仅单一尖锐底/顶部，跌至极值后放量急速逆转，几乎无中途整理</td><td>剧烈情绪驱动的急转行情</td></tr><tr><td><strong>反转形态</strong></td><td><strong>头肩底 / 头肩顶</strong></td><td>左肩 + 创极值的头部 + 未破头部极值的右肩；以<strong>有效突破/跌破颈线</strong>为确立信号</td><td>最具威力的中大型反转形态</td></tr><tr><td><strong>反转形态</strong></td><td><strong>圆弧底 / 圆弧顶</strong></td><td>下跌末期抛盘枯竭缩量走平再温和放量上行（圆弧底）；顶部买盘衰竭缓跌转急跌（圆弧顶）</td><td>缓慢蓄势、大级别反转</td></tr><tr><td><strong>中继整理</strong></td><td><strong>三角形（对称 / 上升 / 下降）</strong></td><td><strong>对称三角</strong>波动收敛等待方向选择；<strong>上升三角</strong>（平顶+抬高底）向上突破确立升势；<strong>下降三角</strong>（平底+降低顶）向下跌破确立跌势</td><td>整理末期方向突破（多顺原趋势）</td></tr><tr><td><strong>中继整理</strong></td><td><strong>矩形（箱体整理）</strong></td><td>价格在水平压力位与水平支撑位之间反复震荡，向上突破演变为升势，向下跌破演变为跌势</td><td>多空拉锯后的突破信号</td></tr></tbody></table></div>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-tab6">
+<div class="quiz-toolbar">
+  <span>点击每题下方按钮显示或收起答案</span>
+  <button class="btn-outline" id="toggleAllAnswers" type="button">全部展开答案</button>
+</div>
+<article class="qa-item mcq">
+  <div class="qa-meta"><span class="qa-type">实战单选 1</span></div>
+  <div class="qa-question"><p>在量价理论中，某股票在持续上涨创出阶段新高后，成交量却明显低于前一轮上涨高峰的成交量水平，这通常预示着（ ）</p>
+<ul>
+<li>A. 筹码高度锁定，必然加速暴涨</li>
+<li>B. 量价顶背离，上涨动力不足，存在潜在反转下跌信号</li>
+<li>C. 属于健康的中继洗盘，可满仓追高</li>
+<li>D. 成交量与股价走势完全无关</li>
+</ul></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案：B</strong>。量价理论核心法则之一：“量是因，价是果；量比价先行”。股价创新高但成交量未能同步创新高（量价背离），说明买盘动能衰减，存在潜在的见顶反转风险。</p></div>
+</article>
+<article class="qa-item mcq">
+  <div class="qa-meta"><span class="qa-type">实战单选 2</span></div>
+  <div class="qa-question"><p>关于艾略特波浪理论中完整 8 浪循环的特征，下列表述<strong>错误</strong>的是（ ）</p>
+<ul>
+<li>A. 1、3、5 浪为主升推动浪，其中第 3 浪通常上涨空间最大、势头最猛</li>
+<li>B. 第 4 浪调整低点通常不低于第 1 浪高点，若跌破第 2 浪底部则牛市宣告结束</li>
+<li>C. b 浪往往伴随创纪录的巨大成交量，是最安全的重仓买入波段</li>
+<li>D. c 浪跌破 a 浪低点，跌幅剧烈且难有强力反弹，应果断出局观望</li>
+</ul></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案：C</strong>。b 浪是下跌周期中的缩量反弹浪，常被称为“<strong>逃命浪</strong>”，反弹时可能冲击 5 浪高点构成双顶/M 头陷阱，绝非重仓追高时机。</p></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">实战简答 1</span></div>
+  <div class="qa-question"><p><strong>从现代金融理论（第 11 章有效市场假说）与实战交易的双重视角，辩证评价技术分析的价值与局限。</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><ol>
+<li><strong>有效市场视角（局限）</strong>：在弱式有效市场中，所有历史价格与成交量信息已充分反映在当前股价中，因此单纯依靠历史 K 线与图形预测未来超额收益在理论上无效；且实务中技术分析存在<strong>模糊、滞后、假信号与主观性（如数浪千人千浪）</strong>等缺陷。</li>
+<li><strong>交易实战视角（价值）</strong>：现实市场因投资者情绪（行为金融中的过度自信、处置效应、羊群效应）与套利限制并非时刻完美有效。技术分析在<strong>刻画市场供求博弈、识别趋势惯性、设定支撑/阻力止损位与辅助择时</strong>上具有直观、简明、跨品种通用的实用价值。</li>
+<li><strong>最佳应用原则</strong>：<strong>“基本面选股（决定买什么），技术面择时与风控（辅助决定何时买、何时止损）”</strong>，多指标交叉验证，严守纪律。</li>
+</ol></div>
+</article>
+</section>
+<section class="section" id="section-raw-materials">
+<div class="pdf-block">
+  <div class="pdf-head">
+    <div class="pdf-name">📄 专题：技术分析（原始课件 141 页）</div>
+    <div class="pdf-actions">
+      <a class="pdf-btn" href="../%E8%AF%BE%E4%BB%B6%E5%8E%9F%E4%BB%B6/%E6%8A%80%E6%9C%AF%E5%88%86%E6%9E%90.pdf" target="_blank" rel="noopener">↗ 新窗口打开</a>
+      <a class="pdf-btn primary" href="../%E8%AF%BE%E4%BB%B6%E5%8E%9F%E4%BB%B6/%E6%8A%80%E6%9C%AF%E5%88%86%E6%9E%90.pdf" download="技术分析.pdf">↓ 下载 PDF</a>
+    </div>
+  </div>
+  <iframe class="pdf-viewer" data-src="../%E8%AF%BE%E4%BB%B6%E5%8E%9F%E4%BB%B6/%E6%8A%80%E6%9C%AF%E5%88%86%E6%9E%90.pdf" title="专题：技术分析（原始课件 141 页）"></iframe>
+</div>
+</section>
+  </main>
+
+  <footer class="chapter-footer">
+    <div class="review-bar">
+      <button class="review-btn" id="markReviewedBtn" type="button">☐ 标记本章已复习完成</button>
+    </div>
+  </footer>
+
+  <script src="../vendor/katex/katex.min.js"></script>
+  <script src="../vendor/mermaid.min.js"></script>
+  <script src="../unit.js"></script>
+</body>
+</html>
