@@ -1,0 +1,476 @@
+\documentclass[a4paper,11pt,fontset=fandol]{ctexart}
+\input{preamble.tex}
+\newcommand{\cnum}[1]{\raisebox{0.5pt}{\textcircled{\tiny #1}}}
+
+\fancyhead[L]{\small\color{inkGray} 重庆大学《投资学》计算专题复习卷 · 专题 08}
+\fancyhead[R]{\small\color{inkGray} 第九章：CAPM、SML 定价、Alpha 选股与四线综合}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries\color{inkDark} 专题 08：CAPM、SML 定价、Alpha 选股与四线综合计算}\\[4pt]
+  {\small\color{inkGray} 重庆大学《投资学》（博迪《投资学》· 张昱老师期末考纲）\quad|\quad 共 12 道计算题（基础 $\to$ 进阶 $\to$ 压轴）}
+\end{center}
+
+\begin{mybox}{【本专题核心公式与易错避坑速查】}
+\small
+\begin{enumerate}[leftmargin=1.5em, itemsep=2pt]
+  \item \textbf{贝塔系数与组合贝塔}：$\beta_i = \frac{\mathrm{Cov}(r_i,r_M)}{\sigma_M^2} = \rho_{iM}\frac{\sigma_i}{\sigma_M}$；组合 $\beta_P = \sum_{i=1}^n w_i\beta_i$。按 $\beta$ 分类：$\beta<1$ 防御性、$\beta=1$ 中性、$\beta>1$ 攻击性。
+  \item \textbf{证券市场线（SML / CAPM）}：$E(r_i) = r_f + \beta_i\bigl[E(r_M) - r_f\bigr]$，其中 $E(r_M)-r_f$ 为市场风险溢价（SML 斜率）。
+  \item \textbf{$\alpha$ 值选股与理论合理价格}：$\alpha_i = E(r_i)_{\text{实}} - \bigl\{r_f + \beta_i[E(r_M)-r_f]\bigr\}$。$\alpha>0$（SML 上方，被低估，买入）；$\alpha<0$（SML 下方，被高估，卖出/做空）。结合单期股利与期末价：$E(r)_{\text{实}}=\frac{D_1+P_1-P_0}{P_0}$，均衡合理价 $P_0^* = \frac{D_1+P_1}{1+E(r)_{\text{正}}}$；永续增长模型 $P_0 = \frac{D_0(1+g)}{k-g}$。
+  \item \textbf{资本预算决策}：以项目自身 $\beta_{\text{项目}}$ 求门槛收益率 $k = r_f + \beta_{\text{项目}}[E(r_M)-r_f]$。若 $\mathrm{IRR} > k$（等价于 $\mathrm{NPV}>0$）则接受，否则拒绝；切忌盲目用公司整体 WACC 替代项目折现率。
+  \item \textbf{四线核心辨析}：
+    \textbf{CML}：$E(r_C)=r_f+\frac{E(r_M)-r_f}{\sigma_M}\sigma_C$（仅限有效组合，斜率为 $S_M$）；
+    \textbf{SML}：$E(r_i)=r_f+[E(r_M)-r_f]\beta_i$（任意资产/组合，斜率为市场风险溢价）；
+    均衡下任意资产满足 $S_i \le S_M$ 且 $\sigma_i \ge |\beta_i|\sigma_M$，有效组合取等号且 $\rho_{iM}=1$。
+  \item \textbf{CAPM 扩展模型}：
+    \cnum{1} \textbf{零贝塔 CAPM（Black, 1972）}：$E(r_i) = E(r_m) + \beta_i\bigl[E(r_M)-E(r_m)\bigr]$；
+    \cnum{2} \textbf{流动性调整 CAPM}：非流动性越强，要求收益率越高（含非流动性溢价），价格越低（非流动性折价）；流动性贝塔 $\beta_L = \frac{\mathrm{Cov}(R_i,-C_M)}{\mathrm{Var}(R_M-C_M)}$。
+  \item \textbf{高频避坑}：\cnum{1} 单个公平定价证券位于 \textbf{SML 上}、\textbf{CML 下方}；\cnum{2} 题干给出“市场风险溢价 $8\%$”时直接代入 $[E(r_M)-r_f]=8\%$，切勿再减 $r_f$！
+\end{enumerate}
+\end{mybox}
+
+\section*{一、组合 $\beta$、SML 均衡收益与市场参数反推（第 1--3 题）}
+
+\textbf{第 1 题（基础 · $\beta$ 的两种求法、证券分类与组合 CAPM）}
+假设资本市场满足 CAPM，当前无风险利率 $r_f = 4\%$，市场组合期望收益率 $E(r_M) = 12\%$，标准差 $\sigma_M = 16\%$。现有三只股票：
+\begin{itemize}[leftmargin=1.5em]
+  \item 股票 $A$：与市场组合的相关系数 $\rho_{AM} = 0.80$，自身标准差 $\sigma_A = 25\%$；
+  \item 股票 $B$：与市场组合的协方差 $\mathrm{Cov}(r_B,r_M) = 0.01536$；
+  \item 股票 $C$：$\beta_C = 1.00$。
+\end{itemize}
+求：（1）三只股票的 $\beta$ 值，并分别判断其属于防御性、中性还是攻击性证券；（2）写出 SML 方程并求三只股票的均衡期望收益率；（3）若按 $40\%$、$35\%$、$25\%$ 的权重投资于 $A,B,C$ 构成组合 $P$，求 $\beta_P$ 与 $E(r_P)$。
+
+\begin{notebox}{参考答案与详细讲解思路}
+\textbf{\cnum{1}【参考答案】}
+（1）$\beta_A = 1.25$（攻击性），$\beta_B = 0.60$（防御性），$\beta_C = 1.00$（中性）。\\
+（2）SML：$E(r_i) = 4\% + 8\%\beta_i$；$E(r_A) = 14.00\%$，$E(r_B) = 8.80\%$，$E(r_C) = 12.00\%$。\\
+（3）$\beta_P = 0.96$，$E(r_P) = 11.68\%$。
+
+\textbf{\cnum{2}【解题思路与完整步骤】}
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{（1）计算贝塔值与分类}（$\sigma_M^2 = 0.16^2 = 0.0256$）：
+  \[
+    \beta_A = \rho_{AM}\frac{\sigma_A}{\sigma_M} = 0.80\times\frac{0.25}{0.16} = 1.25 > 1\ (\text{攻击性}),\qquad \beta_B = \frac{\mathrm{Cov}(r_B,r_M)}{\sigma_M^2} = \frac{0.01536}{0.0256} = 0.60 < 1\ (\text{防御性}),
+  \]
+  股票 $C$ 的 $\beta_C = 1.00$，属于中性证券。
+  \item \textbf{（2）SML 方程与个股均衡收益}：市场风险溢价 $E(r_M)-r_f = 12\%-4\% = 8\%$，SML 方程为 $E(r_i) = 4\% + 8\%\beta_i$：
+  \begin{align*}
+    E(r_A) &= 4\% + 8\%\times 1.25 = 14.00\%,\\
+    E(r_B) &= 4\% + 8\%\times 0.60 = 8.80\%,\\
+    E(r_C) &= 4\% + 8\%\times 1.00 = 12.00\%.
+  \end{align*}
+  \item \textbf{（3）组合 $\beta_P$ 与 $E(r_P)$}：
+  \[
+    \beta_P = 0.40\times 1.25 + 0.35\times 0.60 + 0.25\times 1.00 = 0.50 + 0.21 + 0.25 = 0.96,
+  \]
+  \[
+    E(r_P) = 4\% + 8\%\times 0.96 = 11.68\% \quad (\text{亦可用 } 0.40\times 14\%+0.35\times 8.8\%+0.25\times 12\% = 11.68\% \text{ 验算}).
+  \]
+\end{itemize}
+
+\textbf{\cnum{3}【易错避坑】}
+用协方差求 $\beta_B$ 时分母是\textbf{方差} $\sigma_M^2 = 0.0256$，用相关系数求 $\beta_A$ 时分母是\textbf{标准差} $\sigma_M = 0.16$，切勿混用！
+\end{notebox}
+
+\textbf{第 2 题（基础 · 由两只均衡资产反推 $r_f$、市场风险溢价与 $E(r_M)$）}
+假设 CAPM 成立，证券 $X$（$\beta_X = 0.80,\ E(r_X) = 10.4\%$）与证券 $Y$（$\beta_Y = 1.50,\ E(r_Y) = 16.0\%$）均处于市场均衡定价状态。
+\begin{enumerate}[label=（\arabic*）, leftmargin=2em]
+  \item 反推市场风险溢价 $E(r_M) - r_f$、无风险利率 $r_f$ 以及市场组合期望收益率 $E(r_M)$；
+  \item 写出 SML 方程，并计算 $\beta_Z = 1.25$ 的证券 $Z$ 的均衡期望收益率；
+  \item 若投资者用证券 $X$ 和 $Y$ 构建一个 $\beta_P = 1.00$ 的组合，求权重 $w_X, w_Y$ 并验证该组合期望收益率等于 $E(r_M)$。
+\end{enumerate}
+
+\begin{notebox}{参考答案与详细讲解思路}
+\textbf{\cnum{1}【参考答案】}
+（1）市场风险溢价 $8.00\%$，$r_f = 4.00\%$，$E(r_M) = 12.00\%$。\\
+（2）SML：$E(r_i) = 4\% + 8\%\beta_i$；$E(r_Z) = 14.00\%$。\\
+（3）$w_X = \frac{5}{7} \approx 71.43\%$，$w_Y = \frac{2}{7} \approx 28.57\%$，$E(r_P) = 12.00\% = E(r_M)$。
+
+\textbf{\cnum{2}【解题思路与完整步骤】}
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{（1）联立两点求直线方程}：设市场风险溢价为 $MRP = E(r_M)-r_f$，则 $X,Y$ 均满足 SML：
+  \[
+    \begin{cases}
+      r_f + 0.80\cdot MRP = 10.4\%,\\
+      r_f + 1.50\cdot MRP = 16.0\%.
+    \end{cases}
+  \]
+  两式相减得 $0.70\cdot MRP = 5.6\% \implies MRP = 8.00\%$；回代得 $r_f = 10.4\% - 0.80\times 8\% = 4.00\%$；进而 $E(r_M) = r_f + MRP = 4\% + 8\% = 12.00\%$。
+  \item \textbf{（2）SML 与证券 $Z$}：$E(r_i) = 4\% + 8\%\beta_i$，故 $E(r_Z) = 4\% + 8\%\times 1.25 = 14.00\%$。
+  \item \textbf{（3）构建 $\beta_P=1$ 的组合}：令 $w_X\cdot 0.80 + (1-w_X)\cdot 1.50 = 1.00 \implies 0.70w_X = 0.50 \implies w_X = \frac{5}{7} \approx 71.43\%$，$w_Y = \frac{2}{7} \approx 28.57\%$。验证：
+  \[
+    E(r_P) = \frac{5}{7}\times 10.4\% + \frac{2}{7}\times 16.0\% = \frac{52\% + 32\%}{7} = \frac{84\%}{7} = 12.00\% = E(r_M).
+  \]
+\end{itemize}
+
+\textbf{\cnum{3}【易错避坑】}
+注意两式相减求出的是\textbf{市场风险溢价} $E(r_M)-r_f = 8\%$，而不是市场期望收益率 $E(r_M)$！务必加上 $r_f$ 才得 $E(r_M) = 12\%$。
+\end{notebox}
+
+\textbf{第 3 题（进阶 · 投资组合调仓与追加资金的 $\beta$ 计算）}
+某基金经理管理一个总市值为 $1000$ 万元的股票投资组合，当前组合贝塔 $\beta_1 = 1.20$。已知无风险利率 $r_f = 3.5\%$，市场组合期望收益率 $E(r_M) = 11.5\%$。
+\begin{enumerate}[label=（\arabic*）, leftmargin=2em]
+  \item 计算当前投资组合的均衡期望收益率 $E(r_1)$；
+  \item 若基金经理卖出一只市值 $200$ 万元、$\beta = 1.80$ 的高风险股票，并将全部所得资金买入一只 $\beta = 0.80$ 的防御性股票，求调仓后新组合的 $\beta_2$ 及新均衡期望收益率 $E(r_2)$；
+  \item 若基金经理放弃第（2）问操作，改为在保留原 $1000$ 万元组合的基础上，\textbf{追加投入 $250$ 万元新资金}买入一只新股，目标使新组合整体要求收益率达到 $12.3\%$，求所购新股的贝塔系数 $\beta_{\text{new}}$ 应为多少？
+\end{enumerate}
+
+\begin{notebox}{参考答案与详细讲解思路}
+\textbf{\cnum{1}【参考答案】}
+（1）$E(r_1) = 13.10\%$。\\
+（2）$\beta_2 = 1.00$，$E(r_2) = 11.50\%$。\\
+（3）$\beta_{\text{new}} = 0.70$。
+
+\textbf{\cnum{2}【解题思路与完整步骤】}
+已知市场风险溢价 $E(r_M) - r_f = 11.5\% - 3.5\% = 8.0\%$。
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{（1）原组合均衡收益}：$E(r_1) = 3.5\% + 1.20\times 8.0\% = 13.10\%$。
+  \item \textbf{（2）等额置换调仓}：组合总市值仍为 $1000$ 万元，原剩余 $800$ 万元部分总贝塔贡献 $= 1000\times 1.20 - 200\times 1.80 = 840$，加回新买入 $200\times 0.80 = 160$：
+  \[
+    \beta_2 = \frac{1000\times 1.20 - 200\times 1.80 + 200\times 0.80}{1000} = \frac{1000}{1000} = 1.00,
+  \]
+  \[
+    E(r_2) = 3.5\% + 1.00\times 8.0\% = 11.50\%.
+  \]
+  \item \textbf{（3）追加资金求 $\beta_{\text{new}}$}：追加后组合总市值变为 $1000 + 250 = 1250$ 万元。先由目标要求收益率反推目标组合贝塔 $\beta_{\text{target}}$：
+  \[
+    3.5\% + 8.0\%\,\beta_{\text{target}} = 12.3\% \implies \beta_{\text{target}} = \frac{8.8\%}{8.0\%} = 1.10.
+  \]
+  再由资金加权贝塔方程求解 $\beta_{\text{new}}$：
+  \[
+    \frac{1000}{1250}\times 1.20 + \frac{250}{1250}\times \beta_{\text{new}} = 1.10 \implies 0.96 + 0.20\,\beta_{\text{new}} = 1.10 \implies \beta_{\text{new}} = \frac{0.14}{0.20} = 0.70.
+  \]
+\end{itemize}
+
+\textbf{\cnum{3}【易错避坑】}
+第（3）问是“追加新资金”，分母总资金已变为 $1250$ 万元（原组合占比 $80\%$、新股占比 $20\%$），切勿沿用 $1000$ 万元作为分母！
+\end{notebox}
+
+\section*{二、SML 求 $\alpha$、定价判断与合理价格 $P_0$ 反推（第 4--6 题）}
+
+\textbf{第 4 题（基础 · 多股 $\alpha$ 值计算、SML 位置与均衡收敛机制）}
+已知无风险利率 $r_f = 5\%$，市场组合期望收益率 $E(r_M) = 13\%$。某研究员给出三只股票未来一年的预期收益率：
+\begin{itemize}[leftmargin=1.5em]
+  \item 甲股：$\beta_{\text{甲}} = 1.25$，预期收益率 $16.5\%$；
+  \item 乙股：$\beta_{\text{乙}} = 0.75$，预期收益率 $11.0\%$；
+  \item 丙股：$\beta_{\text{丙}} = 1.60$，预期收益率 $16.2\%$。
+\end{itemize}
+求：（1）三只股票的 CAPM 正常期望收益率与 $\alpha$ 值；（2）判断三股在 SML 图上的位置、当前价格高估/低估状态及投资操作建议；（3）简述甲、丙两股如何通过市场交易机制回归 SML 均衡。
+
+\begin{notebox}{参考答案与详细讲解思路}
+\textbf{\cnum{1}【参考答案】}
+（1）甲股：要求收益 $15.00\%, \alpha=+1.50\%$；乙股：要求收益 $11.00\%, \alpha=0.00\%$；丙股：要求收益 $17.80\%, \alpha=-1.60\%$。\\
+（2）甲股在 SML 上方，被低估，应买入；乙股恰好在 SML 上，公平定价，持有；丙股在 SML 下方，被高估，应卖出或做空。\\
+（3）甲股买盘推高现价使其预期收益下降；丙股卖盘压低现价使其预期收益上升，最终均落回 SML（$\alpha=0$）。
+
+\textbf{\cnum{2}【解题思路与完整步骤】}
+市场风险溢价 $E(r_M)-r_f = 13\%-5\% = 8\%$，SML：$E(r_i)_{\text{正}} = 5\% + 8\%\beta_i$。
+\begin{align*}
+  \text{甲股}:\quad & E(r_{\text{甲}})_{\text{正}} = 5\% + 8\%\times 1.25 = 15.00\%,\quad \alpha_{\text{甲}} = 16.5\% - 15.00\% = +1.50\% > 0,\\
+  \text{乙股}:\quad & E(r_{\text{乙}})_{\text{正}} = 5\% + 8\%\times 0.75 = 11.00\%,\quad \alpha_{\text{乙}} = 11.0\% - 11.00\% = 0.00\%,\\
+  \text{丙股}:\quad & E(r_{\text{丙}})_{\text{正}} = 5\% + 8\%\times 1.60 = 17.80\%,\quad \alpha_{\text{丙}} = 16.2\% - 17.80\% = -1.60\% < 0.
+\end{align*}
+均衡收敛逻辑：甲股 $\alpha>0$（回报高于风险匹配水平）$\to$ 投资者争相买入 $\to$ 现价 $P_0$ 上涨 $\to$ 未来预期收益率下降直至回归 $15.00\%$；丙股 $\alpha<0$ $\to$ 投资者抛售 $\to$ 现价 $P_0$ 下跌 $\to$ 未来预期收益率上升直至回归 $17.80\%$。
+
+\textbf{\cnum{3}【易错避坑】}
+切记公式方向为 $\alpha = E(r)_{\text{实}} - E(r)_{\text{正}}$（实际预测减 CAPM 要求），一旦减反会导致高估/低估结论完全颠倒！
+\end{notebox}
+
+\textbf{第 5 题（进阶 · 结合预期股利与期末价求 $\alpha$ 及理论合理价格 $P_0^*$）}
+已知无风险利率 $r_f = 4\%$，市场风险溢价 $E(r_M) - r_f = 8\%$。股票 $M$ 当前市场价格 $P_0 = 50$ 元，$\beta_M = 1.25$，分析师预计一年后每股派发现金股利 $D_1 = 2.0$ 元，期末股价将达到 $P_1 = 56.0$ 元。
+\begin{enumerate}[label=（\arabic*）, leftmargin=2em]
+  \item 计算股票 $M$ 的实际预期收益率 $E(r_M)_{\text{实}}$、CAPM 要求收益率 $E(r_M)_{\text{正}}$ 及 $\alpha_M$；
+  \item 判断股票 $M$ 当前价格是被低估还是高估；
+  \item 若市场迅速恢复 CAPM 均衡（$\alpha_M = 0$），股票 $M$ 当前的理论合理价格 $P_0^*$ 应为多少元？
+\end{enumerate}
+
+\begin{notebox}{参考答案与详细讲解思路}
+\textbf{\cnum{1}【参考答案】}
+（1）$E(r)_{\text{实}} = 16.00\%$，$E(r)_{\text{正}} = 14.00\%$，$\alpha_M = +2.00\%$。\\
+（2）当前股价被低估（位于 SML 上方），建议买入。\\
+（3）理论合理价格 $P_0^* = 50.88$ 元。
+
+\textbf{\cnum{2}【解题思路与完整步骤】}
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{（1）实际预期收益与 $\alpha$}：
+  \begin{align*}
+    E(r)_{\text{实}} &= \frac{D_1 + P_1 - P_0}{P_0} = \frac{2.0 + 56.0 - 50.0}{50.0} = \frac{8.0}{50.0} = 16.00\%,\\
+    E(r)_{\text{正}} &= r_f + \beta_M\bigl[E(r_M) - r_f\bigr] = 4\% + 1.25\times 8\% = 14.00\%,\\
+    \alpha_M &= 16.00\% - 14.00\% = +2.00\% > 0.
+  \end{align*}
+  \item \textbf{（2）定价判断}：因 $\alpha_M = +2.00\% > 0$，股票 $M$ 落在 SML 上方，当前市价 $50$ 元\textbf{被低估}。
+  \item \textbf{（3）反推理论合理价格 $P_0^*$}：均衡时要求预期收益率恰好等于 $14.00\%$，即未来现金流按 $14\%$ 折现：
+  \[
+    P_0^* = \frac{D_1 + P_1}{1 + E(r)_{\text{正}}} = \frac{2.0 + 56.0}{1 + 0.14} = \frac{58.0}{1.14} \approx 50.88\text{ 元}.
+  \]
+  （当前市价 $50.00$ 元低于合理价 $50.88$ 元，与“低估”结论相互印证！）
+\end{itemize}
+
+\textbf{\cnum{3}【易错避坑】}
+题干给出的是“\textbf{市场风险溢价} $E(r_M)-r_f = 8\%$”，切勿再次减去 $r_f = 4\%$ 误算成 $4\%$；反推合理价时分子是 $D_1 + P_1$（含股利），切勿漏加 $D_1$。
+\end{notebox}
+
+\textbf{第 6 题（进阶 · DDM 永续增长模型与 CAPM 联合估值）}
+某上市公司刚刚派发每股现金股利 $D_0 = 2.00$ 元，预计未来股利将以 $g = 5\%$ 的速率永续稳定增长。当前无风险利率 $r_f = 3\%$，市场组合期望收益率 $E(r_M) = 11\%$，该公司当前贝塔系数 $\beta_1 = 1.00$。
+\begin{enumerate}[label=（\arabic*）, leftmargin=2em]
+  \item 按 CAPM 计算该公司股权要求收益率 $k_1$ 及理论股价 $P_1$；
+  \item 若公司进入高波动业务领域导致贝塔升至 $\beta_2 = 1.25$，而股利增长率 $g$ 保持 $5\%$ 不变，求新的理论股价 $P_2$ 及股价涨跌幅；
+  \item 在第（1）问（$\beta_1 = 1.00$）条件下，若该股票当前二级市场实际成交价为 $30.00$ 元，求投资者此时买入的预期隐含收益率与 $\alpha$ 值。
+\end{enumerate}
+
+\begin{notebox}{参考答案与详细讲解思路}
+\textbf{\cnum{1}【参考答案】}
+（1）$k_1 = 11.00\%$，$P_1 = 35.00$ 元。\\
+（2）$k_2 = 13.00\%$，$P_2 = 26.25$ 元，股价下跌 $25.00\%$。\\
+（3）预期隐含收益率 $12.00\%$，$\alpha = +1.00\%$（被低估）。
+
+\textbf{\cnum{2}【解题思路与完整步骤】}
+下一期预期股利 $D_1 = D_0(1+g) = 2.00\times 1.05 = 2.10$ 元；市场风险溢价 $11\%-3\%=8\%$。
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{（1）原理论股价 $P_1$}：
+  \[
+    k_1 = 3\% + 1.00\times 8\% = 11.00\%,\qquad P_1 = \frac{D_1}{k_1 - g} = \frac{2.10}{0.11 - 0.05} = \frac{2.10}{0.06} = 35.00\text{ 元}.
+  \]
+  \item \textbf{（2）$\beta$ 上升后的新股价 $P_2$}：
+  \[
+    k_2 = 3\% + 1.25\times 8\% = 13.00\%,\qquad P_2 = \frac{2.10}{0.13 - 0.05} = \frac{2.10}{0.08} = 26.25\text{ 元},
+  \]
+  \[
+    \text{股价涨跌幅} = \frac{26.25 - 35.00}{35.00} = -25.00\%.
+  \]
+  \item \textbf{（3）隐含预期收益率与 $\alpha$}：由 $P_{\text{市}} = \frac{D_1}{E(r)_{\text{实}} - g}$ 反解：
+  \[
+    E(r)_{\text{实}} = \frac{D_1}{P_{\text{市}}} + g = \frac{2.10}{30.00} + 5\% = 7.00\% + 5.00\% = 12.00\%,\qquad \alpha = 12.00\% - 11.00\% = +1.00\%.
+  \]
+\end{itemize}
+
+\textbf{\cnum{3}【易错避坑】}
+题干给的是“刚刚派发的股利 $D_0 = 2.00$ 元”，套用戈登增长模型前务必先乘以 $(1+g)$ 得 $D_1 = 2.10$ 元！
+\end{notebox}
+
+\section*{三、资本预算项目 IRR、CAPM 折现率与 NPV 决策（第 7--8 题）}
+
+\textbf{第 7 题（进阶 · 多项目 IRR 与 CAPM 门槛收益率对比及 WACC 陷阱）}
+某全权益融资公司的股票贝塔系数 $\beta_{\text{公司}} = 1.00$，已知 $r_f = 4\%$，$E(r_M) = 12\%$。公司正在评估三个相互独立的备选投资项目：
+\begin{center}
+\small
+\begin{tabular}{cccc}
+\toprule
+项目名称 & 项目 $A$ & 项目 $B$ & 项目 $C$ \\
+\midrule
+项目自身贝塔 $\beta_{\text{项目}}$ & $0.60$ & $1.50$ & $1.20$ \\
+项目预期内部收益率 $\mathrm{IRR}$ & $10.0\%$ & $15.0\%$ & $14.5\%$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{enumerate}[label=（\arabic*）, leftmargin=2em]
+  \item 分别计算三个项目按 CAPM 确定的要求收益率（门槛收益率）；
+  \item 根据 CAPM 资本预算准则，判断公司应当接受哪些项目、拒绝哪些项目；
+  \item 若公司管理层错误地统一使用公司整体资本成本 $k_{\text{公司}} = 12\%$ 作为所有项目的折现率，会对哪些项目做出错误决策？为什么？
+\end{enumerate}
+
+\begin{notebox}{参考答案与详细讲解思路}
+\textbf{\cnum{1}【参考答案】}
+（1）项目 $A$：$8.80\%$；项目 $B$：$16.00\%$；项目 $C$：$13.60\%$。\\
+（2）按 CAPM 应\textbf{接受项目 $A, C$}，\textbf{拒绝项目 $B$}。\\
+（3）若统一用 $12\%$：会\textbf{错误拒绝项目 $A$}（低风险正价值项目），并\textbf{错误接受项目 $B$}（高风险毁损价值项目）；仅项目 $C$ 决策正确。
+
+\textbf{\cnum{2}【解题思路与完整步骤】}
+市场风险溢价 $E(r_M)-r_f = 12\%-4\% = 8\%$。
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{（1）--（2）各项目 CAPM 门槛收益率与决策}：
+  \begin{align*}
+    \text{项目 }A:\quad & k_A = 4\% + 0.60\times 8\% = 8.80\%,\quad \mathrm{IRR}_A = 10.0\% > 8.80\%\ (\alpha_A=+1.20\%) \implies \textbf{接受};\\
+    \text{项目 }B:\quad & k_B = 4\% + 1.50\times 8\% = 16.00\%,\quad \mathrm{IRR}_B = 15.0\% < 16.00\%\ (\alpha_B=-1.00\%) \implies \textbf{拒绝};\\
+    \text{项目 }C:\quad & k_C = 4\% + 1.20\times 8\% = 13.60\%,\quad \mathrm{IRR}_C = 14.5\% > 13.60\%\ (\alpha_C=+0.90\%) \implies \textbf{接受}.
+  \end{align*}
+  \item \textbf{（3）统一使用 $12\%$ 折现率的错误分析}：
+  \begin{itemize}[leftmargin=1.2em]
+    \item 项目 $A$ 的 $\mathrm{IRR}_A=10.0\% < 12\%$，会被误拒；但项目 $A$ 系统风险远低于公司平均水平，实际可创造超额价值；
+    \item 项目 $B$ 的 $\mathrm{IRR}_B=15.0\% > 12\%$，会被误收；但项目 $B$ 系统风险远高于公司平均水平，收益不足以弥补其高系统风险。
+  \end{itemize}
+\end{itemize}
+
+\textbf{\cnum{3}【易错避坑】}
+资本预算的核心原则是“\textbf{项目折现率取决于资金的去向（项目自身 $\beta$），而非资金的来源（公司整体 $\beta$）}”。
+\end{notebox}
+
+\textbf{第 8 题（进阶 · CAPM 确定折现率计算项目 NPV 与永续项目 $\beta$ 上限）}
+已知 $r_f = 4\%$，$E(r_M) = 12\%$。
+\begin{enumerate}[label=（\arabic*）, leftmargin=2em]
+  \item 某新能源项目期初需投资 $I_0 = 500$ 万元，预计第 1 年至第 3 年末分别产生净现金流 $200$ 万元、$250$ 万元、$220$ 万元，项目系统风险 $\beta = 1.25$。求该项目的 CAPM 折现率 $k$ 及净现值 $\mathrm{NPV}$，并给出投资决策；
+  \item 另有一项基础设施永续项目，期初投入 $400$ 万元，预计今后每年末永续产生净现金流 $50$ 万元。问当该项目的 $\beta$ 值满足什么范围时，项目才具有财务可行性（$\mathrm{NPV} > 0$）？
+\end{enumerate}
+
+\begin{notebox}{参考答案与详细讲解思路}
+\textbf{\cnum{1}【参考答案】}
+（1）折现率 $k = 14.00\%$，$\mathrm{NPV} = +16.30$ 万元 $> 0$，应当接受并投资该项目。\\
+（2）当 $\beta < 1.0625$ 时项目可行。
+
+\textbf{\cnum{2}【解题思路与完整步骤】}
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{（1）折现率与 NPV 计算}：
+  \[
+    k = r_f + \beta\bigl[E(r_M) - r_f\bigr] = 4\% + 1.25\times(12\% - 4\%) = 14.00\%.
+  \]
+  逐年折现求现值：
+  \begin{align*}
+    PV &= \frac{200}{1.14} + \frac{250}{1.14^2} + \frac{220}{1.14^3} = 175.4386 + 192.3669 + 148.4937 = 516.2992\text{ 万元},\\
+    \mathrm{NPV} &= 516.2992 - 500 = +16.2992 \approx +16.30\text{ 万元} > 0 \implies \textbf{接受项目}.
+  \end{align*}
+  \item \textbf{（2）永续项目 $\beta$ 上限}：永续年金现值 $PV = \frac{50}{k}$，要求 $\mathrm{NPV} = \frac{50}{k} - 400 > 0$，即：
+  \[
+    k < \frac{50}{400} = 12.50\%.
+  \]
+  代入 CAPM 方程 $4\% + 8\%\,\beta < 12.50\%$：
+  \[
+    \beta < \frac{12.50\% - 4\%}{8\%} = \frac{8.5\%}{8\%} = 1.0625.
+  \]
+\end{itemize}
+
+\textbf{\cnum{3}【易错避坑】}
+求 $\mathrm{NPV}$ 时中间各期现值建议保留 4 位小数再求和，避免舍入误差；永续项目可行条件是 $\beta$ \textbf{小于}临界值（风险越低，折现率越低，现值越高），不等号方向切勿写反！
+\end{notebox}
+
+\section*{四、CML 有效组合 vs SML 任意资产综合辨析计算（第 9--10 题）}
+
+\textbf{第 9 题（核心 · CAPM 均衡可行性检验：CML 与 SML 双重把关）}
+假设资本市场严格满足 CAPM 均衡，已知无风险利率 $r_f = 5\%$，市场组合期望收益率 $E(r_M) = 13\%$，标准差 $\sigma_M = 20\%$。请逐一检验下列三种独立情景在 CAPM 均衡下是否可能存在，并给出严格的数值证明：
+\begin{enumerate}[label=（\arabic*）, leftmargin=2em]
+  \item \textbf{情景一}：存在某投资组合 $P$，其期望收益率 $E(r_P) = 15\%$，标准差 $\sigma_P = 20\%$；
+  \item \textbf{情景二}：存在某股票 $Q$，其期望收益率 $E(r_Q) = 11\%$，$\beta_Q = 0.75$，标准差 $\sigma_Q = 18\%$；
+  \item \textbf{情景三}：存在某投资组合 $R$，其期望收益率 $E(r_R) = 17\%$，$\beta_R = 1.50$，标准差 $\sigma_R = 25\%$。
+\end{enumerate}
+
+\begin{notebox}{参考答案与详细讲解思路}
+\textbf{\cnum{1}【参考答案】}
+（1）情景一：\textbf{不可能}（夏普比率 $0.50 > S_M = 0.40$，突破 CML 上界）。\\
+（2）情景二：\textbf{可能}（严格满足 SML，且 $\sigma_Q = 18\% \ge \beta_Q\sigma_M = 15\%$，夏普比率 $0.3333 < 0.40$）。\\
+（3）情景三：\textbf{不可能}（虽满足 SML，但系统标准差 $\beta_R\sigma_M = 30\% > \sigma_R = 25\%$，逻辑矛盾且 $S_R=0.48>0.40$）。
+
+\textbf{\cnum{2}【解题思路与完整步骤】}
+CAPM 均衡下必须同时满足三大铁律：\cnum{1} 任何资产/组合落在 SML 上：$E(r_i)=5\%+8\%\beta_i$；\cnum{2} 任何资产/组合的夏普比率不超过市场夏普比率 $S_M = \frac{13\%-5\%}{20\%} = 0.40$（即位于 CML 上或下方）；\cnum{3} 总标准差不小于系统标准差：$\sigma_i = \sqrt{\beta_i^2\sigma_M^2 + \sigma^2(e_i)} \ge |\beta_i|\sigma_M$。
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{（1）情景一检验}：组合 $P$ 的夏普比率 $S_P = \frac{15\%-5\%}{20\%} = 0.50 > S_M = 0.40$（落在 CML 上方），在 CAPM 均衡下 CML 已是全市场最优有效前沿，故\textbf{不可能存在}。
+  \item \textbf{（2）情景二检验}：
+    先查 SML：$5\% + 0.75\times 8\% = 11\% = E(r_Q)$（满足）；
+    再查风险下界：系统标准差 $|\beta_Q|\sigma_M = 0.75\times 20\% = 15\% \le \sigma_Q = 18\%$（剩余非系统方差 $0.18^2-0.15^2=0.0099>0$，合法）；
+    查夏普比率：$S_Q = \frac{11\%-5\%}{18\%} = 0.3333 < S_M = 0.40$（位于 CML 下方）。各项均合规，故\textbf{可能存在}。
+  \item \textbf{（3）情景三检验}：
+    虽然 $5\% + 1.50\times 8\% = 17\% = E(r_R)$ 表面上符合 SML，但系统标准差 $|\beta_R|\sigma_M = 1.50\times 20\% = 30\% > \sigma_R = 25\%$（隐含非系统方差 $0.25^2-0.30^2 = -0.0275 < 0$，荒谬！），且 $S_R = \frac{17\%-5\%}{25\%} = 0.48 > S_M = 0.40$ 突破 CML。故\textbf{不可能存在}。
+\end{itemize}
+
+\textbf{\cnum{3}【易错避坑】}
+情景三是期末高频“杀手锏”——只验 SML 会误判“可能”，必须联动检验 $\sigma_i \ge |\beta_i|\sigma_M$ 与 $S_i \le S_M$！
+\end{notebox}
+
+\textbf{第 10 题（压轴 · CML、SML 与 SCL 四线联立综合计算）}
+假设资本市场处于 CAPM 均衡状态，$r_f = 4\%$，$E(r_M) = 12\%$，$\sigma_M = 20\%$。
+\begin{enumerate}[label=（\arabic*）, leftmargin=2em]
+  \item 写出该市场的资本市场线（CML）方程与证券市场线（SML）方程，并说明二者斜率的经济学含义；
+  \item 已知有效投资组合 $E$ 位于 CML 上，其期望收益率 $E(r_E) = 14\%$。求该有效组合的标准差 $\sigma_E$、贝塔系数 $\beta_E$、与市场组合的相关系数 $\rho_{EM}$，以及在市场组合 $M$ 与无风险资产中的配置权重；
+  \item 另有一只单个股票 $S$，其贝塔系数 $\beta_S = 1.25$，非系统标准差 $\sigma(e_S) = 15\%$。若该股定价公平，求其期望收益率 $E(r_S)$、总标准差 $\sigma_S$、与市场的相关系数 $\rho_{SM}$，并验证点 $(\sigma_S, E(r_S))$ 位于 CML 下方且满足 SCL 截距 $\alpha_S = 0$。
+\end{enumerate}
+
+\begin{notebox}{参考答案与详细讲解思路}
+\textbf{\cnum{1}【参考答案】}
+（1）CML：$E(r_C)=4\%+0.40\,\sigma_C$（斜率为市场夏普比率 $0.40$）；SML：$E(r_i)=4\%+8\%\,\beta_i$（斜率为市场风险溢价 $8\%$）。\\
+（2）$\sigma_E = 25.00\%$，$\beta_E = 1.25$，$\rho_{EM} = 1$；配置权重为 $w_M = 125\%$、$w_f = -25\%$（即以 $4\%$ 无风险利率借入 $25\%$ 资金加杠杆投资市场组合 $M$）。\\
+（3）$E(r_S) = 14.00\%$，$\sigma_S = 29.15\%$，$\rho_{SM} = 0.8575$；因 $S_S = 0.3430 < 0.40$（或同等收益 $14\%$ 下 $\sigma_S = 29.15\% > \sigma_E = 25.00\%$），点 $S$ 位于 CML 下方，且 $\alpha_S = 0$。
+
+\textbf{\cnum{2}【解题思路与完整步骤】}
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{（1）CML 与 SML 方程}：市场风险溢价 $8\%$，市场夏普比率 $S_M = \frac{12\%-4\%}{20\%} = 0.40$。
+  \[
+    \text{CML}:\ E(r_C) = 4\% + 0.40\,\sigma_C,\qquad \text{SML}:\ E(r_i) = 4\% + 8\%\,\beta_i.
+  \]
+  CML 斜率代表有效组合每承担 $1$ 单位\textbf{总风险}所获超额收益；SML 斜率代表任意资产每承担 $1$ 单位\textbf{系统风险 $\beta$}所获超额收益。
+  \item \textbf{（2）有效组合 $E$ 的全套参数}：有效组合同时满足 CML 与 SML：
+  \begin{align*}
+    \text{由 CML}:\quad & 14\% = 4\% + 0.40\,\sigma_E \implies \sigma_E = \frac{10\%}{0.40} = 25.00\%,\\
+    \text{由 SML}:\quad & 14\% = 4\% + 8\%\,\beta_E \implies \beta_E = \frac{10\%}{8\%} = 1.25.
+  \end{align*}
+  有效组合由无风险资产与 $M$ 线性构成，无非系统风险，故 $\rho_{EM} = 1$，且 $w_M = \frac{\sigma_E}{\sigma_M} = \beta_E = 125\%$，$w_f = 1 - 125\% = -25\%$。
+  \item \textbf{（3）单股 $S$ 与有效组合 $E$ 对比}：
+  \begin{align*}
+    E(r_S) &= 4\% + 1.25\times 8\% = 14.00\%,\\
+    \sigma_S &= \sqrt{\beta_S^2\sigma_M^2 + \sigma^2(e_S)} = \sqrt{1.25^2\times 0.20^2 + 0.15^2} = \sqrt{0.0625 + 0.0225} = \sqrt{0.0850} \approx 29.15\%,\\
+    \rho_{SM} &= \frac{\beta_S\sigma_M}{\sigma_S} = \frac{0.25}{0.291548} \approx 0.8575 < 1,\\
+    S_S &= \frac{14\% - 4\%}{29.1548\%} \approx 0.3430 < S_M = 0.40.
+  \end{align*}
+  对比可见：单股 $S$ 与有效组合 $E$ 拥有完全相同的 $\beta=1.25$ 与期望收益 $14\%$（在 SML 上重合为同一点），但因 $S$ 含有非系统风险，其总风险 $\sigma_S=29.15\% > \sigma_E=25.00\%$，故落在 CML 下方；其 SCL 为 $R_S = 0 + 1.25 R_M + e_S$，截距 $\alpha_S = 0$。
+\end{itemize}
+
+\textbf{\cnum{3}【易错避坑】}
+此题完美打通四线逻辑：位于 CML 上的有效组合，其 $\beta_E$ 恰好等于投入市场组合的权重 $w_M$（因无风险资产 $\beta_f = 0$），且与市场完全正相关（$\rho_{EM}=1$）！
+\end{notebox}
+
+\section*{五、零贝塔 CAPM 与流动性溢价扩展计算（第 11--12 题）}
+
+\textbf{第 11 题（进阶 · Black 零贝塔 CAPM 与实证异象解释）}
+假设资本市场不存在无风险资产，满足 Black（1972）零贝塔 CAPM：市场组合期望收益率 $E(r_M) = 14\%$，市场组合的伴随最小方差零贝塔组合 $m$ 的期望收益率 $E(r_m) = 6\%$。
+\begin{enumerate}[label=（\arabic*）, leftmargin=2em]
+  \item 写出零贝塔 CAPM 定价方程，并计算股票 $A$（$\beta_A = 1.50$）和股票 $B$（$\beta_B = 0.50$）的均衡期望收益率；
+  \item 若组合 $P$ 由 $60\%$ 股票 $A$ 和 $40\%$ 股票 $B$ 构成，计算 $\beta_P$ 与 $E(r_P)$；
+  \item 若现实市场存在无风险贷出利率 $r_L = 4\%$ 与更高的借入利率 $r_B = 8\%$（满足 $r_L < E(r_m) = 6\% < r_B$），请对比在标准 CAPM（取 $r_f = r_L = 4\%$）与零贝塔 CAPM 下，高贝塔股票 $A$ 与低贝塔股票 $B$ 均衡收益率的差值，并据此解释为何实证检验常观测到“低 $\beta$ 股票有正 $\alpha$、高 $\beta$ 股票有负 $\alpha$”。
+\end{enumerate}
+
+\begin{notebox}{参考答案与详细讲解思路}
+\textbf{\cnum{1}【参考答案】}
+（1）零贝塔 CAPM：$E(r_i) = 6\% + 8\%\beta_i$；$E(r_A) = 18.00\%$，$E(r_B) = 10.00\%$。\\
+（2）$\beta_P = 1.10$，$E(r_P) = 14.80\%$。\\
+（3）标准 CAPM（$r_f=4\%$）下：$E(r_A)_{\text{标}}=19.00\%$，$E(r_B)_{\text{标}}=9.00\%$；零贝塔 CAPM 相对标准 CAPM 的偏差为：低贝塔股 $B$ 高出 $+1.00\%$（呈现正 $\alpha$），高贝塔股 $A$ 低于标准值 $-1.00\%$（呈现负 $\alpha$）。
+
+\textbf{\cnum{2}【解题思路与完整步骤】}
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{（1）零贝塔 CAPM 计算}：用 $E(r_m)=6\%$ 替代 $r_f$，斜率为 $E(r_M)-E(r_m)=14\%-6\%=8\%$：
+  \[
+    E(r_i) = 6\% + 8\%\,\beta_i \implies E(r_A) = 6\% + 8\%\times 1.50 = 18.00\%,\qquad E(r_B) = 6\% + 8\%\times 0.50 = 10.00\%.
+  \]
+  \item \textbf{（2）组合 $P$}：$\beta_P = 0.6\times 1.50 + 0.4\times 0.50 = 1.10$，$E(r_P) = 6\% + 8\%\times 1.10 = 14.80\%$。
+  \item \textbf{（3）与标准 CAPM（$r_f=4\%$）对比及实证异象解释}：标准 CAPM 方程为 $E(r_i)_{\text{标}} = 4\% + (14\%-4\%)\beta_i = 4\% + 10\%\beta_i$：
+  \begin{align*}
+    \text{高 }\beta\text{ 股 }A\ (\beta=1.50):\quad & E(r_A)_{\text{标}} = 4\% + 10\%\times 1.50 = 19.00\%,\quad \text{差值} = 18.00\% - 19.00\% = -1.00\%,\\
+    \text{低 }\beta\text{ 股 }B\ (\beta=0.50):\quad & E(r_B)_{\text{标}} = 4\% + 10\%\times 0.50 = 9.00\%,\quad \text{差值} = 10.00\% - 9.00\% = +1.00\%.
+  \end{align*}
+  \textbf{经济学解释}：因现实借入利率高于贷出利率，真实的零贝塔 SML 截距 $E(r_m)=6\%$ 高于国库券利率 $r_L=4\%$，但斜率 $8\%$ 比标准 SML（$10\%$）更\textbf{平坦}。若研究者仍用标准 CAPM 作为基准去检验真实市场数据，就会系统性地观测到“低 $\beta$ 股票获得正 $\alpha$、高 $\beta$ 股票获得负 $\alpha$”。
+\end{itemize}
+
+\textbf{\cnum{3}【易错避坑】}
+零贝塔组合 $m$ 位于最小方差前沿的\textbf{下半部（无效部分）}且满足 $\mathrm{Cov}(r_m,r_M)=0$；其斜率必须同步改为 $E(r_M)-E(r_m)$，不可只改截距不改斜率！
+\end{notebox}
+
+\textbf{第 12 题（进阶 · 流动性调整 CAPM、非流动性折价与流动性贝塔）}
+已知无风险利率 $r_f = 4\%$，市场组合期望收益率 $E(r_M) = 12\%$。
+\begin{enumerate}[label=（\arabic*）, leftmargin=2em]
+  \item 某上市公司同时存在两类现金流和系统风险完全相同的股票（均满足 $\beta = 1.00$，预计今后每年末永续派发现金股利 $D = 3.00$ 元）：其中\textbf{流通股}流动性极佳，非流动性溢价为 $0\%$；\textbf{非流通股}变现困难，投资者要求额外 $3.0\%$ 的非流动性溢价。请分别计算两类股票的要求收益率与理论价格，并求非流通股相对流通股的\textbf{非流动性折价率}；
+  \item 在 Acharya \& Pedersen 流动性风险模型中，测得某资产超额收益与市场非流动性成本负值 $(-C_M)$ 的协方差 $\mathrm{Cov}(R_i, -C_M) = 0.0045$，市场净超额收益方差 $\mathrm{Var}(R_M - C_M) = 0.0300$。请计算该资产的\textbf{流动性贝塔} $\beta_L$，并解释 $\beta_L > 0$ 的经济学含义。
+\end{enumerate}
+
+\begin{notebox}{参考答案与详细讲解思路}
+\textbf{\cnum{1}【参考答案】}
+（1）流通股：要求收益 $12.00\%$，理论价 $25.00$ 元；非流通股：要求收益 $15.00\%$，理论价 $20.00$ 元；非流动性折价率为 $20.00\%$。\\
+（2）流动性贝塔 $\beta_L = 0.15$。
+
+\textbf{\cnum{2}【解题思路与完整步骤】}
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{（1）非流动性溢价与折价率计算}：
+  \begin{align*}
+    k_{\text{流通}} &= 4\% + 1.00\times(12\% - 4\%) = 12.00\% \implies P_{\text{流通}} = \frac{D}{k_{\text{流通}}} = \frac{3.00}{0.12} = 25.00\text{ 元},\\
+    k_{\text{非流通}} &= 12.00\% + 3.0\% = 15.00\% \implies P_{\text{非流通}} = \frac{D}{k_{\text{非流通}}} = \frac{3.00}{0.15} = 20.00\text{ 元},\\
+    \text{非流动性折价率} &= \frac{P_{\text{流通}} - P_{\text{非流通}}}{P_{\text{流通}}} = \frac{25.00 - 20.00}{25.00} = 20.00\%.
+  \end{align*}
+  这与现实中中国股市历史上非流通股价格显著低于流通股、以及 Amihud \& Mendelson 实证发现的“低流动性 $\to$ 高要求收益 $\to$ 低定价”完全一致。
+  \item \textbf{（2）流动性贝塔计算与含义}：
+  \[
+    \beta_L = \frac{\mathrm{Cov}(R_i, -C_M)}{\mathrm{Var}(R_M - C_M)} = \frac{0.0045}{0.0300} = 0.15.
+  \]
+  \textbf{经济学含义}：$\beta_L > 0$ 表明当市场整体流动性恶化（非流动性成本 $C_M$ 飙升，$-C_M$ 骤降）时，该资产的收益率也会同步下跌（雪上加霜），无法在流动性危机中提供对冲保护，因此投资者会对其要求更高的流动性风险溢价。
+\end{itemize}
+
+\textbf{\cnum{3}【易错避坑】}
+计算非流动性折价率时分母应为\textbf{流通股价格} $P_{\text{流通}}$（而非非流通股价格）；流动性贝塔公式分子是 $\mathrm{Cov}(R_i, -C_M)$（注意负号：非流动性成本上升对投资者是负面冲击）。
+\end{notebox}
+
+\end{document}

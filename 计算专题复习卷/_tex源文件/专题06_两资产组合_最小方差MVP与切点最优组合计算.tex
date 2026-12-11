@@ -1,0 +1,605 @@
+\documentclass[a4paper,11pt,fontset=fandol]{ctexart}
+\input{preamble.tex}
+
+\fancyhead[L]{\small 重庆大学《投资学》计算专题复习卷}
+\fancyhead[R]{\small 专题 06：两资产组合、最小方差 MVP 与切点最优组合}
+
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries 专题 06：两资产组合、最小方差 MVP 与切点最优组合计算}\\[4pt]
+  {\small 博迪《投资学》第 6 章（张昱老师期末考纲）\quad|\quad 共 12 道计算题（含详尽解析与易错避坑）}
+\end{center}
+
+\begin{mybox}{本专题核心公式与易错避坑速查}
+\begin{enumerate}[leftmargin=1.5em, itemsep=2pt]
+  \item \textbf{两风险资产组合（$D$ 与 $E$，$w_D + w_E = 1$）}：
+    \begin{itemize}[leftmargin=1.2em]
+      \item 期望收益：$E(r_p) = w_D E(r_D) + w_E E(r_E)$（与相关系数 $\rho_{DE}$ 无关）。
+      \item 协方差与组合方差：$\text{Cov}(r_D,r_E) = \rho_{DE}\sigma_D\sigma_E$，$\sigma_p^2 = w_D^2\sigma_D^2 + w_E^2\sigma_E^2 + 2w_D w_E \text{Cov}(r_D,r_E)$。
+      \item 三种极端相关性：$\rho=+1 \Rightarrow \sigma_p = w_D\sigma_D + w_E\sigma_E$（无分散效果）；$\rho=0 \Rightarrow \sigma_p = \sqrt{w_D^2\sigma_D^2 + w_E^2\sigma_E^2}$；$\rho=-1 \Rightarrow \sigma_p = |w_D\sigma_D - w_E\sigma_E|$，令 $w_D = \dfrac{\sigma_E}{\sigma_D + \sigma_E}$ 可构造\textbf{零方差完全对冲组合}。
+    \end{itemize}
+  \item \textbf{最小方差组合（MVP）权重公式}：
+    \[
+      w_D(\min) = \frac{\sigma_E^2 - \text{Cov}(r_D,r_E)}{\sigma_D^2 + \sigma_E^2 - 2\text{Cov}(r_D,r_E)}, \qquad w_E(\min) = 1 - w_D(\min)
+    \]
+  \item \textbf{切点最优风险资产组合 $P^*$ 闭合公式（分步分子法，极难算错！）}：
+    令\textbf{超额收益率} $E(R_D) = E(r_D) - r_f$，$E(R_E) = E(r_E) - r_f$，先算两项分子：
+    \[
+      N_D = E(R_D)\sigma_E^2 - E(R_E)\text{Cov}(r_D,r_E), \qquad N_E = E(R_E)\sigma_D^2 - E(R_D)\text{Cov}(r_D,r_E)
+    \]
+    则 $w_D^* = \dfrac{N_D}{N_D + N_E}$，$w_E^* = \dfrac{N_E}{N_D + N_E} = 1 - w_D^*$。\textbf{【最高频扣分点】必须代入超额收益 $E(R_i)$，切勿直接代 $E(r_i)$；负相关时 $-\text{Cov}$ 变正号！}
+  \item \textbf{完整两步解题流（$P^* \to y^* \to$ 最终三类资产占比）}：
+    \begin{itemize}[leftmargin=1.2em]
+      \item 第一步（技术任务）：求 $P^*$ 权重 $w_D^*, w_E^*$ $\to$ 求 $E(r_{P^*})$、\textbf{未开方精确方差} $\sigma_{P^*}^2$、$\sigma_{P^*}$ 与夏普比率 $S_{P^*}$。
+      \item 第二步（个人偏好）：$y^* = \dfrac{E(r_{P^*}) - r_f}{A\sigma_{P^*}^2}$ $\to$ 最终三类资产占比：无风险 $1 - y^*$、资产 $D$ 为 $y^* w_D^*$、资产 $E$ 为 $y^* w_E^*$（三者之和恒为 $100\%$）。
+    \end{itemize}
+  \item \textbf{马科维茨模型参数估计量}：$n$ 个期望收益 $+$ $n$ 个方差 $+$ $\dfrac{n(n-1)}{2}$ 个协方差 $= \dfrac{n(n+3)}{2}$。
+\end{enumerate}
+\end{mybox}
+
+%======================================================================
+\section*{一、两资产组合收益、协方差与极端相关性对冲（第 1--3 题）}
+%======================================================================
+
+\noindent\textbf{第 1 题（基础 $\cdot$ 两资产期望收益、协方差与分散化降险幅度）}\quad
+已知两种风险资产 A 和 B 的特征如下：资产 A 的期望收益率 $E(r_A) = 10\%$，标准差 $\sigma_A = 15\%$；资产 B 的期望收益率 $E(r_B) = 18\%$，标准差 $\sigma_B = 25\%$；两者收益率的相关系数 $\rho_{AB} = 0.4$。请计算：
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+  \item 资产 A 与资产 B 收益率的协方差 $\text{Cov}(r_A, r_B)$；
+  \item 若按 $w_A = 60\%$、$w_B = 40\%$ 构造两资产组合，求该组合的期望收益率 $E(r_p)$、方差 $\sigma_p^2$ 与标准差 $\sigma_p$；
+  \item 计算单资产标准差的加权平均值 $w_A\sigma_A + w_B\sigma_B$，并与 $\sigma_p$ 对比，量化分散化带来的风险降低幅度。
+\end{enumerate}
+
+\begin{notebox}{参考答案与详细讲解思路}
+\textbf{1.【参考答案】}
+(1) $\text{Cov}(r_A, r_B) = 0.0150$；
+(2) $E(r_p) = 13.20\%$，$\sigma_p^2 = 0.0253$，$\sigma_p \approx 15.91\%$；
+(3) 标准差加权平均为 $19.00\%$，分散化使组合标准差降低了 $3.09$ 个百分点。
+
+\textbf{2.【解题思路与完整步骤】}
+\begin{enumerate}[label=(\arabic*), leftmargin=1.8em]
+  \item \textbf{协方差}：
+    \[
+      \text{Cov}(r_A, r_B) = \rho_{AB}\sigma_A\sigma_B = 0.4 \times 0.15 \times 0.25 = 0.0150
+    \]
+  \item \textbf{组合期望收益、方差与标准差}（$\sigma_A^2 = 0.0225$，$\sigma_B^2 = 0.0625$）：
+    \begin{align*}
+      E(r_p) &= 0.6 \times 10\% + 0.4 \times 18\% = 6.0\% + 7.2\% = 13.20\% \\
+      \sigma_p^2 &= w_A^2\sigma_A^2 + w_B^2\sigma_B^2 + 2w_A w_B \text{Cov}(r_A, r_B) \\
+                 &= 0.6^2 \times 0.0225 + 0.4^2 \times 0.0625 + 2 \times 0.6 \times 0.4 \times 0.0150 \\
+                 &= 0.0081 + 0.0100 + 0.0072 = 0.0253 \\
+      \sigma_p &= \sqrt{0.0253} \approx 0.159060 = 15.91\%
+    \end{align*}
+  \item \textbf{分散化降险幅度}：
+    标准差加权平均 $= 0.6 \times 15\% + 0.4 \times 25\% = 19.00\%$，故分散化降低风险 $19.00\% - 15.91\% = 3.09\%$（约 $3.09$ 个百分点）。
+\end{enumerate}
+
+\textbf{3.【易错避坑】}
+只要 $\rho_{AB} < +1$，组合标准差必然严格小于单资产标准差的加权平均；计算方差时切记交叉项系数有\textbf{因子 $2$}。
+\end{notebox}
+
+\medskip
+\noindent\textbf{第 2 题（进阶 $\cdot$ 情景分布求两资产协方差、相关系数与等权组合）}\quad
+在三种宏观经济情景下，周期股 X 与避险黄金资产 Y 的收益率分布如下表所示：
+\begin{center}
+\small
+\begin{tabular}{cccc}
+\toprule
+经济情景 & 繁荣（$P=0.3$） & 正常（$P=0.4$） & 衰退（$P=0.3$） \\
+\midrule
+周期股 X 收益率 $r_X(s)$ & $30\%$ & $10\%$ & $-10\%$ \\
+黄金资产 Y 收益率 $r_Y(s)$ & $-6\%$ & $12\%$ & $22\%$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+请计算：
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+  \item 周期股 X 与黄金资产 Y 各自的期望收益率与标准差；
+  \item 两资产收益率的协方差 $\text{Cov}(r_X, r_Y)$ 与相关系数 $\rho_{XY}$；
+  \item 由 $50\%$ 周期股 X 与 $50\%$ 黄金资产 Y 构成的等权重组合的期望收益率与标准差。
+\end{enumerate}
+
+\begin{notebox}{参考答案与详细讲解思路}
+\textbf{1.【参考答案】}
+(1) $E(r_X) = 10.00\%, \sigma_X \approx 15.49\%$；$E(r_Y) = 9.60\%, \sigma_Y \approx 11.02\%$；
+(2) $\text{Cov}(r_X, r_Y) = -0.0168$，$\rho_{XY} \approx -0.9841$；
+(3) 等权组合 $E(r_p) = 9.80\%$，$\sigma_p \approx 2.52\%$。
+
+\textbf{2.【解题思路与完整步骤】}
+\begin{enumerate}[label=(\arabic*), leftmargin=1.8em]
+  \item \textbf{单资产期望收益与方差}：
+    \begin{align*}
+      E(r_X) &= 0.3(30\%) + 0.4(10\%) + 0.3(-10\%) = 10.00\% \\
+      \sigma_X^2 &= 0.3(0.20)^2 + 0.4(0)^2 + 0.3(-0.20)^2 = 0.024000 \implies \sigma_X \approx 15.49\% \\
+      E(r_Y) &= 0.3(-6\%) + 0.4(12\%) + 0.3(22\%) = -1.8\% + 4.8\% + 6.6\% = 9.60\% \\
+      \sigma_Y^2 &= 0.3(-0.156)^2 + 0.4(0.024)^2 + 0.3(0.124)^2 \\
+                 &= 0.0073008 + 0.0002304 + 0.0046128 = 0.012144 \implies \sigma_Y \approx 11.02\%
+    \end{align*}
+  \item \textbf{协方差与相关系数}：
+    \begin{align*}
+      \text{Cov}(r_X, r_Y) &= \sum_s P(s)[r_X(s) - E(r_X)][r_Y(s) - E(r_Y)] \\
+                           &= 0.3(0.20)(-0.156) + 0.4(0)(0.024) + 0.3(-0.20)(0.124) \\
+                           &= -0.00936 + 0 - 0.00744 = -0.016800 \\
+      \rho_{XY} &= \frac{-0.016800}{0.154919 \times 0.110200} \approx -0.9841
+    \end{align*}
+  \item \textbf{等权组合（$w_X = w_Y = 0.5$）}：
+    \begin{align*}
+      E(r_p) &= 0.5 \times 10.00\% + 0.5 \times 9.60\% = 9.80\% \\
+      \sigma_p^2 &= 0.5^2(0.024000) + 0.5^2(0.012144) + 2(0.5)(0.5)(-0.016800) \\
+                 &= 0.006000 + 0.003036 - 0.008400 = 0.000636 \\
+      \sigma_p &= \sqrt{0.000636} \approx 0.025219 = 2.52\%
+    \end{align*}
+\end{enumerate}
+
+\textbf{3.【易错避坑】}
+情景协方差务必保留每个偏差项的正负号再相乘！本题因两资产高度负相关（$\rho = -0.9841$），组合标准差由两单资产的 $15.49\%$ 和 $11.02\%$ 骤降至仅 $2.52\%$，直观展现了负相关资产的极强分散化威力。
+\end{notebox}
+
+\medskip
+\noindent\textbf{第 3 题（进阶 $\cdot$ $\rho = +1, 0, -1$ 三种极端情形与零方差完全对冲组合）}\quad
+已知资产 A 的 $E(r_A) = 9\%$、$\sigma_A = 15\%$；资产 B 的 $E(r_B) = 15\%$、$\sigma_B = 30\%$。请计算：
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+  \item 当投资权重固定为 $w_A = 40\%$、$w_B = 60\%$ 时，分别计算 $\rho_{AB} = +1$、$\rho_{AB} = 0$、$\rho_{AB} = -1$ 三种情形下的组合标准差 $\sigma_p$；
+  \item 当 $\rho_{AB} = -1$ 时，求使组合方差为零（$\sigma_p = 0$）的完全对冲权重 $w_A, w_B$，并求该无风险对冲组合的期望收益率；
+  \item 接第 (2) 问，若此时市场无风险国库券利率为 $r_f = 10\%$，判断市场是否存在无风险套利机会？若存在，应如何操作？
+\end{enumerate}
+
+\begin{notebox}{参考答案与详细讲解思路}
+\textbf{1.【参考答案】}
+(1) $\rho=+1$ 时 $\sigma_p = 24.00\%$；$\rho=0$ 时 $\sigma_p \approx 18.97\%$；$\rho=-1$ 时 $\sigma_p = 12.00\%$；
+(2) 零方差对冲权重 $w_A = \frac{2}{3} \approx 66.67\%$，$w_B = \frac{1}{3} \approx 33.33\%$，期望收益率 $E(r_p) = 11.00\%$；
+(3) 存在无风险套利机会：以 $10\%$ 无风险利率借入资金，按 $2:1$ 买入 A 和 B，稳赚 $1\%$ 无风险套利收益。
+
+\textbf{2.【解题思路与完整步骤】}
+\begin{enumerate}[label=(\arabic*), leftmargin=1.8em]
+  \item \textbf{三种极端相关性下的组合标准差}（$w_A = 0.4, w_B = 0.6$）：
+    \begin{itemize}[leftmargin=1.2em]
+      \item $\rho = +1$：$\sigma_p = w_A\sigma_A + w_B\sigma_B = 0.4 \times 15\% + 0.6 \times 30\% = 6\% + 18\% = 24.00\%$；
+      \item $\rho = 0$：$\sigma_p = \sqrt{(0.4 \times 0.15)^2 + (0.6 \times 0.30)^2} = \sqrt{0.0036 + 0.0324} = \sqrt{0.036} \approx 18.97\%$；
+      \item $\rho = -1$：$\sigma_p = |w_A\sigma_A - w_B\sigma_B| = |6\% - 18\%| = 12.00\%$。
+    \end{itemize}
+  \item \textbf{$\rho = -1$ 时的零方差完全对冲权重}：
+    令 $|w_A\sigma_A - (1 - w_A)\sigma_B| = 0$，即：
+    \[
+      w_A = \frac{\sigma_B}{\sigma_A + \sigma_B} = \frac{30\%}{15\% + 30\%} = \frac{2}{3} \approx 66.67\%, \qquad w_B = 1 - w_A = \frac{1}{3} \approx 33.33\%
+    \]
+    该无风险组合的确定收益率为：
+    \[
+      E(r_p) = \frac{2}{3} \times 9\% + \frac{1}{3} \times 15\% = 6\% + 5\% = 11.00\%
+    \]
+  \item \textbf{无风险套利判断}：
+    该零风险组合锁定收益率 $11\%$，严格高于市场无风险利率 $r_f = 10\%$，存在无风险套利机会：投资者可按 $10\%$ 利率借入资金（卖空国库券），全部按 $w_A = 2/3, w_B = 1/3$ 买入 A 和 B，零成本、零风险即可锁定 $11\% - 10\% = 1\%$ 的净套利收益。
+\end{enumerate}
+
+\textbf{3.【易错避坑】}
+$\rho = -1$ 时组合标准差是\textbf{绝对值} $|w_A\sigma_A - w_B\sigma_B|$，不可写出负标准差；零方差公式 $w_A = \frac{\sigma_B}{\sigma_A + \sigma_B}$ 的分子是\textbf{对方标准差 $\sigma_B$}（标准差越小的资产配权越大）。
+\end{notebox}
+
+%======================================================================
+\section*{二、最小方差组合（MVP）权重、期望收益与最小标准差（第 4--6 题）}
+%======================================================================
+
+\noindent\textbf{第 4 题（基础 $\cdot$ 正相关两资产最小方差组合 MVP 精算）}\quad
+已知债券基金 D 的期望收益率 $E(r_D) = 7\%$、标准差 $\sigma_D = 10\%$；股票基金 E 的期望收益率 $E(r_E) = 14\%$、标准差 $\sigma_E = 25\%$；两者相关系数 $\rho_{DE} = 0.2$。请计算：
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+  \item 债券基金 D 与股票基金 E 的协方差 $\text{Cov}(r_D, r_E)$；
+  \item 由 D 和 E 构成的最小方差组合（MVP）的权重 $w_D(\min)$ 与 $w_E(\min)$；
+  \item MVP 的期望收益率 $E(r_{\min})$、最小方差 $\sigma_{\min}^2$ 与最小标准差 $\sigma_{\min}$。
+\end{enumerate}
+
+\begin{notebox}{参考答案与详细讲解思路}
+\textbf{1.【参考答案】}
+(1) $\text{Cov}(r_D, r_E) = 0.0050$；
+(2) $w_D(\min) = 92.00\%$，$w_E(\min) = 8.00\%$；
+(3) $E(r_{\min}) = 7.56\%$，$\sigma_{\min}^2 = 0.0096$，$\sigma_{\min} \approx 9.80\%$。
+
+\textbf{2.【解题思路与完整步骤】}
+\begin{enumerate}[label=(\arabic*), leftmargin=1.8em]
+  \item \textbf{协方差与单资产方差}：
+    $\sigma_D^2 = 0.0100$，$\sigma_E^2 = 0.0625$，$\text{Cov}(r_D, r_E) = 0.2 \times 0.10 \times 0.25 = 0.0050$。
+  \item \textbf{MVP 权重公式}：
+    \begin{align*}
+      w_D(\min) &= \frac{\sigma_E^2 - \text{Cov}(r_D, r_E)}{\sigma_D^2 + \sigma_E^2 - 2\text{Cov}(r_D, r_E)} = \frac{0.0625 - 0.0050}{0.0100 + 0.0625 - 2 \times 0.0050} = \frac{0.0575}{0.0625} = 0.9200 = 92.00\% \\
+      w_E(\min) &= 1 - 0.9200 = 0.0800 = 8.00\%
+    \end{align*}
+  \item \textbf{MVP 期望收益与最小标准差}：
+    \begin{align*}
+      E(r_{\min}) &= 0.92 \times 7\% + 0.08 \times 14\% = 6.44\% + 1.12\% = 7.56\% \\
+      \sigma_{\min}^2 &= 0.92^2(0.0100) + 0.08^2(0.0625) + 2(0.92)(0.08)(0.0050) \\
+                      &= 0.008464 + 0.000400 + 0.000736 = 0.009600 \\
+      \sigma_{\min} &= \sqrt{0.009600} \approx 0.097980 = 9.80\%
+    \end{align*}
+\end{enumerate}
+
+\textbf{3.【易错避坑】}
+重要直观校验：在纯债券（$\sigma_D = 10\%$）中加入 $8\%$ 的高波动股票（$\sigma_E = 25\%$），不仅期望收益由 $7\%$ 升至 $7.56\%$，总标准差反而降至 $9.80\% < 10\%$！若你算出的 $\sigma_{\min}$ 大于 $\min(\sigma_D, \sigma_E)$，则必然算错。
+\end{notebox}
+
+\medskip
+\noindent\textbf{第 5 题（进阶 $\cdot$ 负相关两资产 MVP 与符号陷阱对比）}\quad
+已知股票 A 的 $E(r_A) = 10\%$、$\sigma_A = 18\%$；股票 B 的 $E(r_B) = 15\%$、$\sigma_B = 24\%$；两股票收益率的相关系数 $\rho_{AB} = -0.25$。请计算：
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+  \item 两股票收益率的协方差 $\text{Cov}(r_A, r_B)$；
+  \item 由 A 和 B 构成的最小方差组合（MVP）的权重 $w_A(\min), w_B(\min)$；
+  \item 该 MVP 的期望收益率与最小标准差；
+  \item 假定两股票相关系数变为 $\rho_{AB} = 0$（不相关），重算 MVP 权重与最小标准差，说明负相关如何强化分散化。
+\end{enumerate}
+
+\begin{notebox}{参考答案与详细讲解思路}
+\textbf{1.【参考答案】}
+(1) $\text{Cov}(r_A, r_B) = -0.0108$；
+(2) $w_A(\min) \approx 61.29\%$，$w_B(\min) \approx 38.71\%$；
+(3) $E(r_{\min}) \approx 11.94\%$，$\sigma_{\min} \approx 12.52\%$；
+(4) $\rho = 0$ 时 $w_A(\min) = 64.00\%, w_B(\min) = 36.00\%$，$\sigma_{\min} = 14.40\%$（负相关使最小标准差再降 $1.88$ 个百分点）。
+
+\textbf{2.【解题思路与完整步骤】}
+前期参数：$\sigma_A^2 = 0.0324$，$\sigma_B^2 = 0.0576$。
+\begin{enumerate}[label=(\arabic*), leftmargin=1.8em]
+  \item \textbf{负协方差}：$\text{Cov}(r_A, r_B) = (-0.25) \times 0.18 \times 0.24 = -0.0108$。
+  \item \textbf{MVP 权重（切记减去负数等于加正数！）}：
+    \begin{align*}
+      w_A(\min) &= \frac{0.0576 - (-0.0108)}{0.0324 + 0.0576 - 2 \times (-0.0108)} = \frac{0.0684}{0.1116} = \frac{19}{31} \approx 0.6129 = 61.29\% \\
+      w_B(\min) &= 1 - \frac{19}{31} = \frac{12}{31} \approx 0.3871 = 38.71\%
+    \end{align*}
+  \item \textbf{MVP 期望收益与最小标准差}：
+    \begin{align*}
+      E(r_{\min}) &= 0.612903 \times 10\% + 0.387097 \times 15\% \approx 11.94\% \\
+      \sigma_{\min}^2 &= (0.612903)^2(0.0324) + (0.387097)^2(0.0576) + 2(0.612903)(0.387097)(-0.0108) \\
+                      &\approx 0.012171 + 0.008631 - 0.005125 = 0.015677 \\
+      \sigma_{\min} &= \sqrt{0.015677} \approx 0.125210 = 12.52\%
+    \end{align*}
+  \item \textbf{对比 $\rho = 0$ 情形}：
+    当 $\rho = 0$ 时，$\text{Cov} = 0$：
+    \[
+      w_A(\min) = \frac{0.0576}{0.0324 + 0.0576} = 64.00\%, \qquad w_B(\min) = 36.00\%
+    \]
+    \[
+      \sigma_{\min}^2 = 0.64^2(0.0324) + 0.36^2(0.0576) = 0.020736 \implies \sigma_{\min} = 14.40\%
+    \]
+    可见 $\rho$ 由 $0$ 降至 $-0.25$ 后，组合最小标准差由 $14.40\%$ 进一步降至 $12.52\%$，且对较高风险资产 B 的容忍权重从 $36\%$ 提升至 $38.71\%$。
+\end{enumerate}
+
+\textbf{3.【易错避坑】}
+负相关题的头号扣分点就是\textbf{符号丢失}：MVP 分子 $\sigma_B^2 - \text{Cov}$ 变为 $\sigma_B^2 + |\text{Cov}|$，分母 $\sigma_A^2 + \sigma_B^2 - 2\text{Cov}$ 变为 $\sigma_A^2 + \sigma_B^2 + 2|\text{Cov}|$，而在计算 $\sigma_{\min}^2$ 时第三项 $+2w_A w_B \text{Cov}$ 为负值！
+\end{notebox}
+
+\medskip
+\noindent\textbf{第 6 题（进阶 $\cdot$ 高正相关触发 MVP 卖空权重与禁空约束）}\quad
+已知资产 1 的 $E(r_1) = 8\%$、$\sigma_1 = 12\%$；资产 2 的 $E(r_2) = 14\%$、$\sigma_2 = 20\%$；两资产呈高度正相关，$\rho_{12} = 0.8$。请计算：
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+  \item 若允许卖空，计算最小方差组合（MVP）的权重 $w_1(\min), w_2(\min)$，并解释出现负权重的条件与含义；
+  \item 计算允许卖空时 MVP 的期望收益率与最小标准差；
+  \item 若市场禁止卖空（要求 $w_1 \ge 0, w_2 \ge 0$），最小方差组合应如何配置？此时标准差为多少？
+\end{enumerate}
+
+\begin{notebox}{参考答案与详细讲解思路}
+\textbf{1.【参考答案】}
+(1) $w_1(\min) = 130.00\%$，$w_2(\min) = -30.00\%$（因 $\rho_{12} = 0.8 > \sigma_1/\sigma_2 = 0.6$，需卖空资产 2 对冲资产 1 的共同波动）；
+(2) $E(r_{\min}) = 6.20\%$，$\sigma_{\min} \approx 11.38\%$；
+(3) 禁止卖空时，MVP 退化为 $100\%$ 持有低风险资产 1（$w_1 = 100\%, w_2 = 0\%$），最小标准差为 $\sigma_1 = 12.00\%$。
+
+\textbf{2.【解题思路与完整步骤】}
+\begin{enumerate}[label=(\arabic*), leftmargin=1.8em]
+  \item \textbf{允许卖空时的 MVP 权重}：
+    $\sigma_1^2 = 0.0144$，$\sigma_2^2 = 0.0400$，$\text{Cov}(r_1, r_2) = 0.8 \times 0.12 \times 0.20 = 0.0192$。
+    \begin{align*}
+      w_1(\min) &= \frac{0.0400 - 0.0192}{0.0144 + 0.0400 - 2 \times 0.0192} = \frac{0.0208}{0.0160} = 1.30 = 130.00\% \\
+      w_2(\min) &= 1 - 1.30 = -0.30 = -30.00\%
+    \end{align*}
+    \textbf{触发条件}：当 $\text{Cov} > \sigma_1^2$，即 $\rho_{12} > \dfrac{\sigma_1}{\sigma_2} = \dfrac{12\%}{20\%} = 0.6$ 时，分子 $\sigma_1^2 - \text{Cov} < 0$，必须\textbf{卖空}高波动资产 2（$-30\%$）并加仓做多资产 1（$130\%$），利用二者的高度同向变动实现反向对冲降险。
+  \item \textbf{MVP 期望收益与最小标准差}：
+    \begin{align*}
+      E(r_{\min}) &= 1.30 \times 8\% + (-0.30) \times 14\% = 10.4\% - 4.2\% = 6.20\% \\
+      \sigma_{\min}^2 &= 1.30^2(0.0144) + (-0.30)^2(0.0400) + 2(1.30)(-0.30)(0.0192) \\
+                      &= 0.024336 + 0.003600 - 0.014976 = 0.012960 \\
+      \sigma_{\min} &= \sqrt{0.012960} \approx 0.113842 = 11.38\% < 12\%
+    \end{align*}
+  \item \textbf{禁止卖空约束（$w_1, w_2 \ge 0$）}：
+    组合方差 $\sigma_p^2(w_1)$ 是关于 $w_1$ 的开口向上二次函数，极小值点在 $w_1 = 1.30$；受限于 $w_1 \in [0, 1]$，方差在区间右端点 $w_1 = 100\%, w_2 = 0\%$ 取到最小值，此时 $\sigma_{\min} = \sigma_1 = 12.00\%$。
+\end{enumerate}
+
+\textbf{3.【易错避坑】}
+看到算出 $w_1 > 1, w_2 < 0$ 不要慌张，这并非算错，而是当 $\rho > \sigma_{\text{小}}/\sigma_{\text{大}}$ 时允许卖空的必然数学结果；检验方法同样是确认 $\sigma_{\min} = 11.38\% < \sigma_1 = 12\%$。
+\end{notebox}
+
+%======================================================================
+\section*{三、切点最优风险组合 $P^*$ 与完整两步解题流大题（第 7--11 题）}
+%======================================================================
+
+\noindent\textbf{第 7 题（必考标准题 $\cdot$ 正相关股债组合，$0 < y^* < 1$ 完整两步流）}\quad
+市场上有一只债券基金 D（$E(r_D) = 8\%$，$\sigma_D = 12\%$）和一只股票基金 E（$E(r_E) = 14\%$，$\sigma_E = 20\%$），两基金的相关系数 $\rho_{DE} = 0.25$，无风险国库券利率 $r_f = 5\%$。某投资者的风险厌恶系数 $A = 4$，总投资资金为 $100$ 万元。请计算：
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+  \item 两基金的协方差 $\text{Cov}(r_D, r_E)$ 及各自的超额收益率 $E(R_D), E(R_E)$；
+  \item 切点最优风险资产组合 $P^*$ 的权重 $w_D^*, w_E^*$、期望收益率 $E(r_{P^*})$、精确方差 $\sigma_{P^*}^2$、标准差 $\sigma_{P^*}$ 与最大夏普比率 $S_{P^*}$；
+  \item 该投资者的最优风险资产总占比 $y^*$，以及最优完整组合 $C^*$ 的期望收益率、标准差与最大效用 $U^*$；
+  \item 国库券、债券基金 D 与股票基金 E 在总资金中的最终配置比例及具体投资金额。
+\end{enumerate}
+
+\begin{notebox}{参考答案与详细讲解思路}
+\textbf{1.【参考答案】}
+(1) $\text{Cov} = 0.0060$，$E(R_D) = 3\%$，$E(R_E) = 9\%$；
+(2) $w_D^* \approx 37.16\%, w_E^* \approx 62.84\%$，$E(r_{P^*}) \approx 11.77\%$，$\sigma_{P^*}^2 \approx 0.020585$，$\sigma_{P^*} \approx 14.35\%$，$S_{P^*} \approx 0.4719$；
+(3) $y^* \approx 82.22\%$，$E(r_{C^*}) \approx 10.57\%$，$\sigma_{C^*} \approx 11.80\%$，$U^* \approx 7.78\%$；
+(4) 国库券 $17.78\%$（$17.78$ 万）、债券 D $30.56\%$（$30.56$ 万）、股票 E $51.67\%$（$51.67$ 万）。
+
+\textbf{2.【解题思路与完整步骤】}
+\begin{enumerate}[label=(\arabic*), leftmargin=1.8em]
+  \item \textbf{协方差与超额收益}：
+    $\sigma_D^2 = 0.0144$，$\sigma_E^2 = 0.0400$，$\text{Cov}(r_D, r_E) = 0.25 \times 0.12 \times 0.20 = 0.0060$。
+    超额收益率：$E(R_D) = 8\% - 5\% = 0.03$，$E(R_E) = 14\% - 5\% = 0.09$。
+  \item \textbf{切点组合 $P^*$（分步分子法）}：
+    \begin{align*}
+      N_D &= E(R_D)\sigma_E^2 - E(R_E)\text{Cov} = 0.03 \times 0.0400 - 0.09 \times 0.0060 = 0.001200 - 0.000540 = 0.000660 \\
+      N_E &= E(R_E)\sigma_D^2 - E(R_D)\text{Cov} = 0.09 \times 0.0144 - 0.03 \times 0.0060 = 0.001296 - 0.000180 = 0.001116 \\
+      N_D + N_E &= 0.000660 + 0.001116 = 0.001776
+    \end{align*}
+    \begin{align*}
+      w_D^* &= \frac{0.000660}{0.001776} = \frac{55}{148} \approx 0.371622 = 37.16\%, \qquad w_E^* = 1 - w_D^* = \frac{93}{148} \approx 0.628378 = 62.84\% \\
+      E(r_{P^*}) &= 0.371622 \times 8\% + 0.628378 \times 14\% \approx 11.7703\% \approx 11.77\% \\
+      \sigma_{P^*}^2 &= (0.371622)^2(0.0144) + (0.628378)^2(0.0400) + 2(0.371622)(0.628378)(0.0060) \approx 0.020585 \\
+      \sigma_{P^*} &= \sqrt{0.020585} \approx 14.3476\% \approx 14.35\%, \qquad S_{P^*} = \frac{0.117703 - 0.05}{0.143476} \approx 0.4719
+    \end{align*}
+  \item \textbf{最优风险占比 $y^*$ 与完整组合 $C^*$}（直接代入未开方方差 $\sigma_{P^*}^2 = 0.020585$）：
+    \begin{align*}
+      y^* &= \frac{E(r_{P^*}) - r_f}{A\sigma_{P^*}^2} = \frac{0.117703 - 0.05}{4 \times 0.020585} = \frac{0.067703}{0.082341} \approx 0.822222 = 82.22\% \\
+      E(r_{C^*}) &= 5\% + 0.822222 \times (11.7703\% - 5\%) \approx 10.57\% \\
+      \sigma_{C^*} &= 0.822222 \times 14.3476\% \approx 11.80\% \\
+      U^* &= 0.105667 - 0.5 \times 4 \times (0.117969)^2 \approx 7.78\%
+    \end{align*}
+  \item \textbf{最终三类资产配置比例与金额}：
+    \begin{itemize}[leftmargin=1.2em]
+      \item 国库券：$1 - y^* = 17.7778\% \approx 17.78\%$（$17.78$ 万元）；
+      \item 债券基金 D：$y^* w_D^* = 82.2222\% \times 37.1622\% = 30.5556\% \approx 30.56\%$（$30.56$ 万元）；
+      \item 股票基金 E：$y^* w_E^* = 82.2222\% \times 62.8378\% = 51.6667\% \approx 51.67\%$（$51.67$ 万元）。
+      \item 精确值校验：$17.7778\% + 30.5556\% + 51.6667\% = 100.0001\% \approx 100\%$（末位因四舍五入差 $0.01\%$）。
+    \end{itemize}
+\end{enumerate}
+
+\textbf{3.【易错避坑】}
+求 $w_D^*$ 时若误用总收益率 $8\%$ 和 $14\%$ 代替超额收益 $3\%$ 和 $9\%$，整道大题将从第一步起全盘错位；另建议中间步骤保留至少 4 位有效小数，并用未开方方差 $\sigma_{P^*}^2$ 计算 $y^*$。
+\end{notebox}
+
+\medskip
+\noindent\textbf{第 8 题（高频考法 $\cdot$ 负相关两资产 + 激进型杠杆配置 $y^* > 1$）}\quad
+设有两只负相关的风险股票 A 和 B：股票 A 的 $E(r_A) = 11\%$、$\sigma_A = 20\%$；股票 B 的 $E(r_B) = 17\%$、$\sigma_B = 30\%$；相关系数 $\rho_{AB} = -0.3$。无风险利率 $r_f = 5\%$（允许以 $r_f$ 自由借贷）。某激进型投资者的风险厌恶系数 $A = 2.5$。请计算：
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+  \item 由 A 和 B 构成的最小方差组合（MVP）的权重与最小标准差；
+  \item 最优风险资产组合（切点组合 $P^*$）的权重 $w_A^*, w_B^*$、期望收益率、精确方差、标准差与夏普比率；
+  \item 该投资者的最优风险资产比例 $y^*$、三类资产最终配置比例及完整组合 $C^*$ 的期望收益率与标准差，并解释 $1 - y^* < 0$ 的经济含义。
+\end{enumerate}
+
+\begin{notebox}{参考答案与详细讲解思路}
+\textbf{1.【参考答案】}
+(1) MVP：$w_A(\min) \approx 65.06\%, w_B(\min) \approx 34.94\%$，$\sigma_{\min} \approx 14.05\%$；
+(2) $P^*$：$w_A^* = 56.25\%, w_B^* = 43.75\%$，$E(r_{P^*}) = 13.625\%$，$\sigma_{P^*}^2 \approx 0.021023$，$\sigma_{P^*} \approx 14.50\%$，$S_{P^*} \approx 0.5948$；
+(3) $y^* \approx 164.10\%$，最终占比：无风险 $-64.10\%$、股票 A $92.31\%$、股票 B $71.79\%$（之和为 $100\%$）；$E(r_{C^*}) \approx 19.15\%$，$\sigma_{C^*} \approx 23.79\%$。
+
+\textbf{2.【解题思路与完整步骤】}
+前期参数：$\sigma_A^2 = 0.0400$，$\sigma_B^2 = 0.0900$，$\text{Cov}(r_A, r_B) = (-0.3)(0.20)(0.30) = -0.0180$；超额收益 $E(R_A) = 0.06$，$E(R_B) = 0.12$。
+\begin{enumerate}[label=(\arabic*), leftmargin=1.8em]
+  \item \textbf{最小方差组合 MVP}：
+    \[
+      w_A(\min) = \frac{0.0900 - (-0.0180)}{0.0400 + 0.0900 - 2(-0.0180)} = \frac{0.1080}{0.1660} \approx 65.06\%, \qquad w_B(\min) \approx 34.94\%
+    \]
+    \[
+      \sigma_{\min}^2 = (0.650602)^2(0.04) + (0.349398)^2(0.09) + 2(0.650602)(0.349398)(-0.0180) \approx 0.019735 \implies \sigma_{\min} \approx 14.05\%
+    \]
+  \item \textbf{切点组合 $P^*$}（特别留意减去负协方差变加号！）：
+    \begin{align*}
+      N_A &= 0.06 \times 0.0900 - 0.12 \times (-0.0180) = 0.00540 + 0.00216 = 0.007560 \\
+      N_B &= 0.12 \times 0.0400 - 0.06 \times (-0.0180) = 0.00480 + 0.00108 = 0.005880 \\
+      N_A + N_B &= 0.007560 + 0.005880 = 0.013440
+    \end{align*}
+    \begin{align*}
+      w_A^* &= \frac{0.007560}{0.013440} = 0.5625 = 56.25\%, \qquad w_B^* = 1 - 0.5625 = 43.75\% \\
+      E(r_{P^*}) &= 0.5625 \times 11\% + 0.4375 \times 17\% = 6.1875\% + 7.4375\% = 13.625\% \\
+      \sigma_{P^*}^2 &= 0.5625^2(0.04) + 0.4375^2(0.09) + 2(0.5625)(0.4375)(-0.0180) \\
+                     &= 0.01265625 + 0.01722656 - 0.00885938 \approx 0.021023 \\
+      \sigma_{P^*} &= \sqrt{0.021023} \approx 14.50\%, \qquad S_{P^*} = \frac{0.13625 - 0.05}{0.144995} \approx 0.5948
+    \end{align*}
+  \item \textbf{激进型投资者（$A = 2.5$）配置与经济含义}：
+    \[
+      y^* = \frac{0.13625 - 0.05}{2.5 \times 0.0210234} = \frac{0.08625}{0.0525586} \approx 1.641026 = 164.10\%
+    \]
+    最终三类资产配置比例：
+    \begin{itemize}[leftmargin=1.2em]
+      \item 无风险资产：$1 - y^* = -64.10\%$；
+      \item 股票 A：$y^* w_A^* = 164.1026\% \times 56.25\% \approx 92.31\%$；
+      \item 股票 B：$y^* w_B^* = 164.1026\% \times 43.75\% \approx 71.79\%$；
+      \item 校验：$-64.10\% + 92.31\% + 71.79\% = 100.00\%$。
+    \end{itemize}
+    完整组合绩效：$E(r_{C^*}) = 5\% + 1.641026 \times 8.625\% \approx 19.15\%$，$\sigma_{C^*} = 1.641026 \times 14.4995\% \approx 23.79\%$（$U^* \approx 12.08\%$）。
+    \textbf{经济含义}：$1 - y^* = -64.10\% < 0$ 表示投资者投入 $100\%$ 自有资金后，还以 $5\%$ 无风险利率借入相当于自有资金 $64.10\%$ 的资金，将总计 $164.10\%$ 的资金按 $P^*$ 的权重分别配置于股票 A（$92.31\%$）与股票 B（$71.79\%$）。
+\end{enumerate}
+
+\textbf{3.【易错避坑】}
+当 $y^* > 1$ 时，三类资产权重之和依然严格等于 $100\%$（负的无风险权重与大于 $100\%$ 的风险资产权重相抵），这是检验最终结果最可靠的闭环核对手段。
+\end{notebox}
+
+\medskip
+\noindent\textbf{第 9 题（特殊简化 $\cdot$ $\rho = 0$ 互不相关两资产切点与分离定理验证）}\quad
+已知公用事业债券基金 U（$E(r_U) = 8\%$，$\sigma_U = 12\%$）与科技股基金 T（$E(r_T) = 16\%$，$\sigma_T = 25\%$）的收益率互不相关（$\rho_{UT} = 0$），无风险利率 $r_f = 5\%$（允许自由借贷）。请计算：
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+  \item 在 $\rho_{UT} = 0$ 条件下化简切点公式，求最优风险资产组合 $P^*$ 的权重 $w_U^*, w_T^*$、期望收益率、精确方差、标准差与夏普比率；
+  \item 现有保守型投资者甲（$A_1 = 5$）与激进型投资者乙（$A_2 = 2$），分别求两人的最优风险资产占比 $y_1^*, y_2^*$ 及三类资产（无风险、基金 U、基金 T）的最终配置比例；
+  \item 分别计算甲、乙两人在最终组合中持有的“基金 T 与基金 U 的资金比例之比”，并据此验证\textbf{分离定理}。
+\end{enumerate}
+
+\begin{notebox}{参考答案与详细讲解思路}
+\textbf{1.【参考答案】}
+(1) $w_U^* \approx 54.21\%, w_T^* \approx 45.79\%$，$E(r_{P^*}) \approx 11.66\%$，$\sigma_{P^*}^2 \approx 0.017338$，$\sigma_{P^*} \approx 13.17\%$，$S_{P^*} \approx 0.5061$；
+(2) 甲（$A_1=5$）：$y_1^* \approx 76.87\%$（无风险 $23.13\%$，U $41.67\%$，T $35.20\%$）；
+乙（$A_2=2$）：$y_2^* \approx 192.17\%$（无风险 $-92.17\%$，U $104.17\%$，T $88.00\%$）；
+(3) 两人持有的 $T/U$ 比例之比均为 $0.8448$（即 $w_T^*/w_U^*$），严格验证分离定理。
+
+\textbf{2.【解题思路与完整步骤】}
+\begin{enumerate}[label=(\arabic*), leftmargin=1.8em]
+  \item \textbf{$\rho = 0$ 时的简化切点公式}：
+    因 $\text{Cov} = 0$，切点公式简化为 $N_U = E(R_U)\sigma_T^2$，$N_T = E(R_T)\sigma_U^2$（等价于各资产权重与 $E(R_i)/\sigma_i^2$ 成正比！）。
+    代入 $E(R_U) = 0.03, E(R_T) = 0.11, \sigma_U^2 = 0.0144, \sigma_T^2 = 0.0625$：
+    \begin{align*}
+      N_U &= 0.03 \times 0.0625 = 0.001875, \qquad N_T = 0.11 \times 0.0144 = 0.001584 \\
+      N_U + N_T &= 0.003459 \\
+      w_U^* &= \frac{0.001875}{0.003459} \approx 54.21\%, \qquad w_T^* = \frac{0.001584}{0.003459} \approx 45.79\% \\
+      E(r_{P^*}) &= 0.542064 \times 8\% + 0.457936 \times 16\% \approx 11.6635\% \approx 11.66\% \\
+      \sigma_{P^*}^2 &= (0.542064)^2(0.0144) + (0.457936)^2(0.0625) \approx 0.004231 + 0.013107 = 0.017338 \\
+      \sigma_{P^*} &= \sqrt{0.017338} \approx 13.17\%, \qquad S_{P^*} = \frac{0.116635 - 0.05}{0.131673} \approx 0.5061
+    \end{align*}
+  \item \textbf{甲、乙两人的最终三类资产配置}：
+    \begin{itemize}[leftmargin=1.2em]
+      \item \textbf{甲（$A_1 = 5$，借出者）}：
+        $y_1^* = \dfrac{0.116635 - 0.05}{5 \times 0.017338} \approx 76.87\%$；
+        无风险：$1 - y_1^* = 23.13\%$；基金 U：$76.8667\% \times 54.2064\% = 41.67\%$；基金 T：$76.8667\% \times 45.7936\% = 35.20\%$（校验：$23.13\% + 41.67\% + 35.20\% = 100.00\%$）。
+      \item \textbf{乙（$A_2 = 2$，借入者）}：
+        $y_2^* = \dfrac{0.116635 - 0.05}{2 \times 0.017338} \approx 192.17\%$；
+        无风险：$1 - y_2^* = -92.17\%$；基金 U：$192.1667\% \times 54.2064\% = 104.17\%$；基金 T：$192.1667\% \times 45.7936\% = 88.00\%$（校验：$-92.17\% + 104.17\% + 88.00\% = 100.00\%$）。
+    \end{itemize}
+  \item \textbf{分离定理验证}：
+    甲的 $T/U = \dfrac{35.20\%}{41.67\%} \approx 0.8448$；乙的 $T/U = \dfrac{88.00\%}{104.17\%} \approx 0.8448$，均精确等于 $\dfrac{w_T^*}{w_U^*} = \dfrac{0.001584}{0.001875} = 0.8448$。这证明风险资产组合内部的相对配比完全独立于个人风险厌恶系数 $A$，不同投资者仅通过调整 $y^*$ 来表达个人风险偏好。
+\end{enumerate}
+
+\textbf{3.【易错避坑】}
+$\rho = 0$ 时有一个极好用的快算检验：各资产的最终绝对权重恰好等于 $w_i^{\text{final}} = \dfrac{E(R_i)}{A\sigma_i^2}$（例如甲：$w_U = \frac{0.03}{5\times 0.0144} = 41.67\%$，$w_T = \frac{0.11}{5\times 0.0625} = 35.20\%$），考场上可用于 5 秒验算！
+\end{notebox}
+
+\medskip
+\noindent\textbf{第 10 题（压轴变式 $\cdot$ 目标收益反推配置、隐含 $A$ 与 MVP 效率对比）}\quad
+已知债券基金 D（$E(r_D) = 9\%$，$\sigma_D = 15\%$）与股票基金 E（$E(r_E) = 16\%$，$\sigma_E = 25\%$）的相关系数 $\rho_{DE} = 0.2$，无风险利率 $r_f = 5\%$。请计算：
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+  \item 切点组合 $P^*$ 的权重 $w_D^*, w_E^*$、期望收益率、标准差与最大夏普比率 $S_{P^*}$；
+  \item 计算纯风险资产最小方差组合（MVP）的夏普比率 $S_{\text{MVP}}$，并与 $S_{P^*}$ 对比，说明为何不选用 MVP 作为风险组合；
+  \item 若某养老金客户要求完整组合达到 $E(r_C) = 11\%$ 的目标期望收益率，求其在无风险资产、债券 D 与股票 E 上的最终最优配置比例，以及能够实现的最小标准差 $\sigma_C$；
+  \item 反推使该养老金客户恰好最优选择 $E(r_C) = 11\%$ 的隐含风险厌恶系数 $A$。
+\end{enumerate}
+
+\begin{notebox}{参考答案与详细讲解思路}
+\textbf{1.【参考答案】}
+(1) $w_D^* \approx 43.51\%, w_E^* \approx 56.49\%$，$E(r_{P^*}) \approx 12.95\%$，$\sigma_{P^*} \approx 16.70\%$，$S_{P^*} \approx 0.4763$；
+(2) $S_{\text{MVP}} \approx 0.3960 < S_{P^*} = 0.4763$，故 $P^*$ 构成的 CAL 严格占优于 MVP 构成的 CAL；
+(3) $y \approx 75.43\%$，最终占比：无风险 $24.57\%$、债券 D $32.82\%$、股票 E $42.61\%$（之和 $100\%$），最小标准差 $\sigma_C \approx 12.60\%$；
+(4) 隐含风险厌恶系数 $A \approx 3.78$。
+
+\textbf{2.【解题思路与完整步骤】}
+前期参数：$\sigma_D^2 = 0.0225$，$\sigma_E^2 = 0.0625$，$\text{Cov} = 0.2 \times 0.15 \times 0.25 = 0.0075$；$E(R_D) = 0.04$，$E(R_E) = 0.11$。
+\begin{enumerate}[label=(\arabic*), leftmargin=1.8em]
+  \item \textbf{切点组合 $P^*$}：
+    \begin{align*}
+      N_D &= 0.04(0.0625) - 0.11(0.0075) = 0.002500 - 0.000825 = 0.001675 \\
+      N_E &= 0.11(0.0225) - 0.04(0.0075) = 0.002475 - 0.000300 = 0.002175 \\
+      N_D + N_E &= 0.003850 \\
+      w_D^* &= \frac{0.001675}{0.003850} \approx 43.51\%, \qquad w_E^* = \frac{0.002175}{0.003850} \approx 56.49\% \\
+      E(r_{P^*}) &= 0.435065(9\%) + 0.564935(16\%) \approx 12.9545\% \approx 12.95\% \\
+      \sigma_{P^*}^2 &= (0.435065)^2(0.0225) + (0.564935)^2(0.0625) + 2(0.435065)(0.564935)(0.0075) \approx 0.027893 \\
+      \sigma_{P^*} &= \sqrt{0.027893} \approx 16.70\%, \qquad S_{P^*} = \frac{0.129545 - 0.05}{0.167011} \approx 0.4763
+    \end{align*}
+  \item \textbf{MVP 夏普比率对比}：
+    $w_D(\min) = \dfrac{0.0625 - 0.0075}{0.0225 + 0.0625 - 0.0150} = \dfrac{0.0550}{0.0700} \approx 78.57\%$，$w_E(\min) \approx 21.43\%$。
+    $E(r_{\min}) = 10.50\%$，$\sigma_{\min}^2 \approx 0.019286$，$\sigma_{\min} \approx 13.89\%$，$S_{\text{MVP}} = \dfrac{0.1050 - 0.05}{0.138873} \approx 0.3960$。
+    因为 $S_{P^*} = 0.4763 > S_{\text{MVP}} = 0.3960$，引入无风险资产后，任意目标收益下沿 $P^*$ 的 CAL 都能实现比 MVP 的 CAL 更低的风险。
+  \item \textbf{目标收益 $E(r_C) = 11\%$ 下的最优配置}：
+    \[
+      y = \frac{11\% - 5\%}{12.9545\% - 5\%} = \frac{6\%}{7.9545\%} \approx 75.43\%
+    \]
+    最终三类资产比例：无风险 $1 - y = 24.57\%$，债券 D $75.4286\% \times 43.5065\% \approx 32.82\%$，股票 E $75.4286\% \times 56.4935\% \approx 42.61\%$（校验：$24.57\% + 32.82\% + 42.61\% = 100.00\%$）。
+    最小标准差：$\sigma_C = y\sigma_{P^*} = 0.754286 \times 16.7011\% \approx 12.60\%$。
+  \item \textbf{隐含风险厌恶系数 $A$}：
+    由 $y^* = \dfrac{E(r_{P^*}) - r_f}{A\sigma_{P^*}^2}$ 反解：
+    \[
+      A = \frac{E(r_{P^*}) - r_f}{y^* \sigma_{P^*}^2} = \frac{0.079545}{0.754286 \times 0.027893} \approx 3.78
+    \]
+\end{enumerate}
+
+\textbf{3.【易错避坑】}
+给出目标收益率 $E(r_C) = 11\%$ 求最小风险配置时，必须在\textbf{切点组合 $P^*$ 与无风险资产构成的 CAL 上求解}，切勿直接在 D 和 E 两条纯风险资产之间凑 $11\%$（那样标准差会显著高于 $12.60\%$）！
+\end{notebox}
+
+\medskip
+\noindent\textbf{第 11 题（高阶综合 $\cdot$ 高相关触发切点组合卖空权重 + 两步完整配置）}\quad
+已知资产 D（$E(r_D) = 7\%$，$\sigma_D = 15\%$）与资产 E（$E(r_E) = 15\%$，$\sigma_E = 25\%$）的相关系数 $\rho_{DE} = 0.6$，无风险利率 $r_f = 5\%$（允许自由卖空风险资产与无风险借贷）。某投资者的风险厌恶系数 $A = 3$。请计算：
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+  \item 切点最优风险资产组合 $P^*$ 的权重 $w_D^*, w_E^*$（解释出现负权重的经济含义）、期望收益率、精确方差、标准差与夏普比率；
+  \item 结合 $A = 3$ 求出最优风险资产占比 $y^*$、三类资产（无风险资产、资产 D、资产 E）的最终配置比例，以及完整组合 $C^*$ 的期望收益率、标准差与最大效用 $U^*$。
+\end{enumerate}
+
+\begin{notebox}{参考答案与详细讲解思路}
+\textbf{1.【参考答案】}
+(1) $w_D^* = -125.00\%, w_E^* = 225.00\%$（卖空低夏普比率且高相关的资产 D 以放大资产 E 的风险调整收益）；$E(r_{P^*}) = 25.00\%$，$\sigma_{P^*}^2 = 0.2250$，$\sigma_{P^*} \approx 47.43\%$，$S_{P^*} \approx 0.4216$；
+(2) $y^* \approx 29.63\%$，最终占比：无风险 $70.37\%$、资产 D $-37.04\%$、资产 E $66.67\%$（之和为 $100\%$）；$E(r_{C^*}) \approx 10.93\%$，$\sigma_{C^*} \approx 14.05\%$，$U^* \approx 7.96\%$。
+
+\textbf{2.【解题思路与完整步骤】}
+前期参数：$\sigma_D^2 = 0.0225$，$\sigma_E^2 = 0.0625$，$\text{Cov} = 0.6 \times 0.15 \times 0.25 = 0.0225$；超额收益 $E(R_D) = 0.02$，$E(R_E) = 0.10$。
+\begin{enumerate}[label=(\arabic*), leftmargin=1.8em]
+  \item \textbf{切点组合 $P^*$（允许卖空）}：
+    \begin{align*}
+      N_D &= 0.02(0.0625) - 0.10(0.0225) = 0.00125 - 0.00225 = -0.00100 \\
+      N_E &= 0.10(0.0225) - 0.02(0.0225) = 0.00225 - 0.00045 = 0.00180 \\
+      N_D + N_E &= -0.00100 + 0.00180 = 0.00080
+    \end{align*}
+    \begin{align*}
+      w_D^* &= \frac{-0.00100}{0.00080} = -1.25 = -125.00\%, \qquad w_E^* = \frac{0.00180}{0.00080} = 2.25 = 225.00\% \\
+      E(r_{P^*}) &= (-1.25)(7\%) + (2.25)(15\%) = -8.75\% + 33.75\% = 25.00\% \\
+      \sigma_{P^*}^2 &= (-1.25)^2(0.0225) + (2.25)^2(0.0625) + 2(-1.25)(2.25)(0.0225) \\
+                     &= 0.03515625 + 0.31640625 - 0.12656250 = 0.225000 \\
+      \sigma_{P^*} &= \sqrt{0.2250} \approx 47.43\%, \qquad S_{P^*} = \frac{0.25 - 0.05}{0.474342} \approx 0.4216
+    \end{align*}
+    \textbf{经济含义}：资产 D 自身夏普比率极低（$S_D = 0.1333 \ll S_E = 0.4000$）且与 E 高度正相关（$\rho=0.6$），因此最优风险组合通过卖空 D（$-125\%$）并做多 E（$225\%$）对冲掉 E 的部分波动，将夏普比率提升至 $0.4216 > 0.4000$。
+  \item \textbf{两步完整配置（$A = 3$）}：
+    \[
+      y^* = \frac{0.25 - 0.05}{3 \times 0.2250} = \frac{0.20}{0.675} = \frac{8}{27} \approx 29.63\%
+    \]
+    最终三类资产占比：
+    \begin{itemize}[leftmargin=1.2em]
+      \item 无风险资产：$1 - y^* = \frac{19}{27} \approx 70.37\%$；
+      \item 资产 D：$y^* w_D^* = \frac{8}{27} \times (-1.25) = -\frac{10}{27} \approx -37.04\%$；
+      \item 资产 E：$y^* w_E^* = \frac{8}{27} \times 2.25 = \frac{18}{27} = \frac{2}{3} \approx 66.67\%$；
+      \item 校验：$70.37\% - 37.04\% + 66.67\% = 100.00\%$。
+    \end{itemize}
+    完整组合绩效：$E(r_{C^*}) = 5\% + \frac{8}{27}(20\%) \approx 10.93\%$，$\sigma_{C^*} = \frac{8}{27}(47.4342\%) \approx 14.05\%$，$U^* = 0.109259 - 0.5(3)(0.140546)^2 \approx 7.96\%$。
+\end{enumerate}
+
+\textbf{3.【易错避坑】}
+即使 $P^*$ 内部出现负权重（$w_D^* = -125\%$），计算 $\sigma_{P^*}^2$ 时平方项 $(-1.25)^2 > 0$ 为正，而交叉项 $2 w_D^* w_E^* \text{Cov} < 0$ 为负；只要 $N_D + N_E > 0$，标准公式完全适用且最终三资产权重之和仍严格为 $1$！
+\end{notebox}
+
+%======================================================================
+\section*{四、多资产方差-协方差矩阵参数估计量计算（第 12 题）}
+%======================================================================
+
+\noindent\textbf{第 12 题（综合 $\cdot$ 马科维茨模型参数估计量与单指数模型对比）}\quad
+某量化投研团队计划采用马科维茨均值-方差模型，从不同规模的股票池中构建最优风险资产组合有效前沿。请计算：
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+  \item 若股票池包含 $n = 80$ 只股票，分别计算构建马科维茨模型所需估计的期望收益率个数、方差个数、协方差个数以及总输入参数个数；
+  \item 若股票池扩容至 $n = 200$ 只股票，马科维茨模型所需的总输入参数个数变为多少？相比 $n = 80$ 时净增加了多少个参数（约扩大为原来的多少倍）？
+  \item 若改用夏普单指数模型（每只股票只需估计 $\alpha_i, \beta_i, \sigma^2(e_i)$ 共 $3$ 个参数，外加市场指数的期望收益 $E(r_M)$ 与方差 $\sigma_M^2$ 共 $2$ 个参数，合计 $3n + 2$ 个参数），在 $n = 200$ 时需要估计多少个参数？相比马科维茨模型减少了多少个参数（减少百分比是多少）？
+\end{enumerate}
+
+\begin{notebox}{参考答案与详细讲解思路}
+\textbf{1.【参考答案】}
+(1) $n=80$：期望收益 $80$ 个、方差 $80$ 个、协方差 $3160$ 个，总计 $3320$ 个；
+(2) $n=200$：总计 $20300$ 个，净增加 $16980$ 个（约扩大为原来的 $6.11$ 倍）；
+(3) 单指数模型仅需 $602$ 个，减少 $19698$ 个参数（降幅高达 $97.03\%$）。
+
+\textbf{2.【解题思路与完整步骤】}
+\begin{enumerate}[label=(\arabic*), leftmargin=1.8em]
+  \item \textbf{$n = 80$ 时的马科维茨参数个数}：
+    \begin{itemize}[leftmargin=1.2em]
+      \item 期望收益率个数：$n = 80$；
+      \item 方差个数（协方差矩阵对角线元素）：$n = 80$；
+      \item 协方差个数（协方差矩阵对称，取严格上三角元素）：$\dfrac{n(n-1)}{2} = \dfrac{80 \times 79}{2} = 3160$；
+      \item 总输入参数个数：$80 + 80 + 3160 = 3320$（验证公式 $\dfrac{n(n+3)}{2} = \dfrac{80 \times 83}{2} = 3320$）。
+    \end{itemize}
+  \item \textbf{$n = 200$ 时的参数个数与增幅}：
+    \begin{itemize}[leftmargin=1.2em]
+      \item 期望收益 $200$ 个 $+$ 方差 $200$ 个 $+$ 协方差 $\dfrac{200 \times 199}{2} = 19900$ 个，总计 $20300$ 个；
+      \item 净增加：$20300 - 3320 = 16980$ 个；倍数：$\dfrac{20300}{3320} \approx 6.11$ 倍（股票数仅增至 $2.5$ 倍，参数量却呈 $O(n^2)$ 平方级暴涨至 $6.11$ 倍）。
+    \end{itemize}
+  \item \textbf{与单指数模型（第 8 章衔接）对比}：
+    当 $n = 200$ 时，单指数模型总参数 $= 3 \times 200 + 2 = 602$ 个。
+    减少参数个数 $= 20300 - 602 = 19698$ 个，减少百分比 $= \dfrac{19698}{20300} \approx 97.03\%$。
+\end{enumerate}
+
+\textbf{3.【易错避坑】}
+选择题中最常见的两个陷阱：（1）漏算 $n$ 个方差，误答成 $n + \frac{n(n-1)}{2}$；（2）忘记协方差矩阵对称性（$\sigma_{ij} = \sigma_{ji}$）而未除以 $2$，误答成 $n + n^2$。牢记口诀：“$n$ 期望 $+ n$ 方差 $+ \binom{n}{2}$ 协方差 $= \frac{n(n+3)}{2}$”。
+\end{notebox}
+
+\end{document}

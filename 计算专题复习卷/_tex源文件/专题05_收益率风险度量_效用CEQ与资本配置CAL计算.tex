@@ -1,0 +1,619 @@
+\documentclass[a4paper,11pt,fontset=fandol]{ctexart}
+\input{preamble.tex}
+
+\fancyhead[L]{\small 重庆大学《投资学》计算专题复习卷}
+\fancyhead[R]{\small 专题 05：收益率风险度量、效用 CEQ 与资本配置 CAL}
+
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries 专题 05：收益率风险度量、效用 CEQ 与资本配置 CAL 计算}\\[4pt]
+  {\small 博迪《投资学》第 5 章（张昱老师期末考纲）\quad|\quad 共 12 道计算题（含详尽解析与易错避坑）}
+\end{center}
+
+\begin{mybox}{本专题核心公式与易错避坑速查}
+\begin{enumerate}[leftmargin=1.5em, itemsep=2pt]
+  \item \textbf{收益率与风险度量}：
+    \begin{itemize}[leftmargin=1.2em]
+      \item 持有期收益率：$\text{HPR} = \dfrac{P_1 - P_0 + D_1}{P_0} = \dfrac{P_1 - P_0}{P_0} + \dfrac{D_1}{P_0}$（资本利得收益率 $+$ 股利收益率）。
+      \item 情景分布（事前）：$E(r) = \sum_s P(s) r(s)$，$\sigma^2 = \sum_s P(s)[r(s)-E(r)]^2$，$\sigma = \sqrt{\sigma^2}$。
+      \item 历史序列（事后）：算术平均 $\bar{r}_A = \dfrac{1}{n}\sum_{t=1}^n r_t$；几何平均 $r_G = \left[\prod_{t=1}^n(1+r_t)\right]^{1/n}-1$（恒有 $r_G \le \bar{r}_A$，近似 $r_G \approx \bar{r}_A - \frac{1}{2}\sigma^2$）；\textbf{历史样本方差分母必为 $n-1$}：$\hat{\sigma}^2 = \dfrac{1}{n-1}\sum_{t=1}^n (r_t - \bar{r}_A)^2$。
+      \item 风险溢价与夏普比率：事前风险溢价 $\text{RP} = E(r) - r_f$，事后超额收益 $\text{ER}_t = r_t - r_f$，夏普比率 $S_P = \dfrac{E(r_P) - r_f}{\sigma_P}$。
+    \end{itemize}
+  \item \textbf{效用函数、CEQ 与无差异曲线}：
+    \begin{itemize}[leftmargin=1.2em]
+      \item 二次效用函数（确定等价收益率 CEQ）：$U = \text{CEQ} = E(r) - \dfrac{1}{2}A\sigma^2$。\textbf{【最高频扣分点】代入时 $E(r)$ 与 $\sigma$ 必须统一化为小数！}
+      \item 均值-方差占优：若 $E(r_A) \ge E(r_B)$ 且 $\sigma_A \le \sigma_B$（至少一个严格不等），则 $A$ 占优于 $B$。
+      \item 无差异曲线方程与斜率：$E(r) = U + \dfrac{1}{2}A\sigma^2$，斜率 $\dfrac{dE(r)}{d\sigma} = A\sigma$。
+    \end{itemize}
+  \item \textbf{资本配置线（CAL）与最优比例 $y^*$}：
+    \begin{itemize}[leftmargin=1.2em]
+      \item 完整组合：$E(r_C) = r_f + y[E(r_P)-r_f]$，$\sigma_C = y\sigma_P$（$y \ge 0$）；CAL 方程：$E(r_C) = r_f + S_P\sigma_C$。
+      \item 效用最大化切点（相切条件 $A\sigma_C = S_P$）：$y^* = \dfrac{E(r_P)-r_f}{A\sigma_P^2}$（注意分母是\textbf{方差} $\sigma_P^2$，不是标准差！）。
+    \end{itemize}
+  \item \textbf{借贷利率不等（Kinked CAL，$r_B > r_f$）分段检验铁律}：
+    \begin{itemize}[leftmargin=1.2em]
+      \item 先算 $y_{\text{lend}}^* = \dfrac{E(r_P)-r_f}{A\sigma_P^2}$ 与 $y_{\text{borrow}}^* = \dfrac{E(r_P)-r_B}{A\sigma_P^2}$；
+      \item 若 $y_{\text{lend}}^* \le 1$ $\Rightarrow$ 借出段 $y^* = y_{\text{lend}}^*$（用 $r_f$）；若 $y_{\text{borrow}}^* \ge 1$ $\Rightarrow$ 借入段 $y^* = y_{\text{borrow}}^*$（用 $r_B$）；若 $y_{\text{lend}}^* > 1$ 且 $y_{\text{borrow}}^* < 1$ $\Rightarrow$ 恰好停留在\textbf{弯折点 $P$（$y^* = 1$）}！
+    \end{itemize}
+\end{enumerate}
+\end{mybox}
+
+%======================================================================
+\section*{一、收益率与风险度量（第 1--3 题）}
+%======================================================================
+
+\noindent\textbf{第 1 题（基础 $\cdot$ HPR、情景分布期望收益与风险度量）}\quad
+某投资者年初以 $P_0 = 40$ 元的价格买入某上市公司的股票，年末该股票价格上涨至 $P_1 = 44$ 元，期间公司派发现金股利 $D_1 = 1.6$ 元。另已知某主动型权益基金未来一年的收益率服从如下经济情景分布：
+\begin{center}
+\small
+\begin{tabular}{cccc}
+\toprule
+经济情景 & 繁荣 & 正常 & 衰退 \\
+\midrule
+发生概率 $P(s)$ & $0.25$ & $0.50$ & $0.25$ \\
+基金收益率 $r(s)$ & $32\%$ & $12\%$ & $-16\%$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+已知同期无风险国库券利率 $r_f = 4\%$。请计算：
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+  \item 该股票的持有期收益率（HPR），并分解为资本利得收益率与股利收益率；
+  \item 该权益基金的期望收益率 $E(r)$、方差 $\sigma^2$ 与标准差 $\sigma$；
+  \item 该权益基金的事前风险溢价（RP）与夏普比率（$S$）。
+\end{enumerate}
+
+\begin{notebox}{参考答案与详细讲解思路}
+\textbf{1.【参考答案】}
+(1) $\text{HPR} = 14.00\%$（资本利得收益率 $10.00\%$，股利收益率 $4.00\%$）；
+(2) $E(r) = 10.00\%$，$\sigma^2 = 0.0292$，$\sigma \approx 17.09\%$；
+(3) 风险溢价 $\text{RP} = 6.00\%$，夏普比率 $S \approx 0.3511$。
+
+\textbf{2.【解题思路与完整步骤】}
+\begin{enumerate}[label=(\arabic*), leftmargin=1.8em]
+  \item \textbf{持有期收益率（HPR）}：
+    \[
+      \text{HPR} = \frac{P_1 - P_0 + D_1}{P_0} = \frac{44 - 40 + 1.6}{40} = \frac{5.6}{40} = 14.00\%
+    \]
+    其中资本利得收益率 $= \dfrac{44 - 40}{40} = 10.00\%$，股利收益率 $= \dfrac{1.6}{40} = 4.00\%$。
+  \item \textbf{情景期望收益率与方差}：
+    \begin{align*}
+      E(r) &= 0.25 \times 32\% + 0.50 \times 12\% + 0.25 \times (-16\%) = 8\% + 6\% - 4\% = 10.00\% \\
+      \sigma^2 &= 0.25 \times (0.32 - 0.10)^2 + 0.50 \times (0.12 - 0.10)^2 + 0.25 \times (-0.16 - 0.10)^2 \\
+               &= 0.25 \times 0.0484 + 0.50 \times 0.0004 + 0.25 \times 0.0676 \\
+               &= 0.0121 + 0.0002 + 0.0169 = 0.0292 \\
+      \sigma &= \sqrt{0.0292} \approx 0.170880 = 17.09\%
+    \end{align*}
+  \item \textbf{事前风险溢价与夏普比率}：
+    \[
+      \text{RP} = E(r) - r_f = 10\% - 4\% = 6.00\%, \qquad S = \frac{E(r) - r_f}{\sigma} = \frac{0.06}{0.170880} \approx 0.3511
+    \]
+\end{enumerate}
+
+\textbf{3.【易错避坑】}
+情景分布给出的是各状态发生概率 $P(s)$，求方差时直接按概率加权求和，\textbf{切勿除以 $n-1$}；计算方差时建议先化为小数，避免百分数平方产生 $100^2$ 量级混淆。
+\end{notebox}
+
+\medskip
+\noindent\textbf{第 2 题（进阶 $\cdot$ 算术平均 vs 几何平均收益率与多期终值）}\quad
+某偏股型基金过去 4 年的年度实际收益率依次为 $+25\%$、$-20\%$、$+30\%$、$-10\%$。假设投资者在期初一次性投入 $10$ 万元，且期间无申购赎回。请计算：
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+  \item 该基金过去 4 年的算术平均收益率 $\bar{r}_A$；
+  \item 该基金过去 4 年的几何平均收益率 $r_G$ 及第 4 年末的账户终值；
+  \item 比较 $\bar{r}_A$ 与 $r_G$ 的大小关系，说明二者在投资实务中的不同适用场景。
+\end{enumerate}
+
+\begin{notebox}{参考答案与详细讲解思路}
+\textbf{1.【参考答案】}
+(1) $\bar{r}_A = 6.25\%$；
+(2) $r_G \approx 4.00\%$（精确值 $4.0031\%$），4 年末账户终值为 $11.70$ 万元；
+(3) $\bar{r}_A > r_G$；算术平均用于预测未来单期期望收益，几何平均用于衡量历史多期真实复利业绩。
+
+\textbf{2.【解题思路与完整步骤】}
+\begin{enumerate}[label=(\arabic*), leftmargin=1.8em]
+  \item \textbf{算术平均收益率}：
+    \[
+      \bar{r}_A = \frac{25\% + (-20\%) + 30\% + (-10\%)}{4} = \frac{25\%}{4} = 6.25\%
+    \]
+  \item \textbf{几何平均收益率与 4 年末终值}：
+    先计算 4 年累计复利财富因子：
+    \[
+      \prod_{t=1}^{4}(1 + r_t) = (1 + 0.25)(1 - 0.20)(1 + 0.30)(1 - 0.10) = 1.25 \times 0.80 \times 1.30 \times 0.90 = 1.1700
+    \]
+    故 4 年末账户终值为 $W_4 = 10 \times 1.1700 = 11.70$ 万元；几何平均收益率为：
+    \[
+      r_G = (1.1700)^{1/4} - 1 \approx 1.040031 - 1 = 4.00\%
+    \]
+  \item \textbf{大小比较与适用场景}：
+    由于各年收益率存在显著波动（历史样本方差 $\hat{\sigma}^2 = 0.062292$，总体方差 $\sigma^2 = 0.046719$，由近似公式 $r_G \approx \bar{r}_A - \frac{1}{2}\sigma^2 = 6.25\% - 2.34\% = 3.91\%$ 可见波动率对复利增长的拖累），恒有 $\bar{r}_A > r_G$。
+    \textbf{适用场景}：$\bar{r}_A$ 是对\textbf{未来单期期望收益率}的无偏估计；$r_G$ 反映\textbf{历史多期真实复合年增长率}（时间加权收益率），适用于评价基金历史业绩。
+\end{enumerate}
+
+\textbf{3.【易错避坑】}
+几何平均计算中，负收益率对应的是 $1 + (-20\%) = 0.80$，切忌直接对收益率连乘；开 $n$ 次方后\textbf{不要忘记减 $1$}。
+\end{notebox}
+
+\medskip
+\noindent\textbf{第 3 题（进阶 $\cdot$ 历史样本方差 $n-1$、事后超额收益与夏普比率对比）}\quad
+已知股票基金 A 过去 5 年的历史实现收益率依次为 $18\%$、$-6\%$、$14\%$、$22\%$、$2\%$，同期各年无风险利率均为 $r_f = 4\%$。另已知同期股票基金 B 过去 5 年的算术平均收益率为 $13\%$，历史样本标准差为 $16\%$。请计算：
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+  \item 基金 A 过去 5 年的算术平均收益率 $\bar{r}_A$ 及各年的事后超额收益率 $\text{ER}_t$；
+  \item 基金 A 的历史样本方差 $\hat{\sigma}_A^2$ 与样本标准差 $\hat{\sigma}_A$；
+  \item 分别计算基金 A 与基金 B 的事后夏普比率，并判断哪只基金的风险调整后绩效更优。
+\end{enumerate}
+
+\begin{notebox}{参考答案与详细讲解思路}
+\textbf{1.【参考答案】}
+(1) $\bar{r}_A = 10.00\%$，各年超额收益率依次为 $+14\%, -10\%, +10\%, +18\%, -2\%$；
+(2) $\hat{\sigma}_A^2 = 0.0136$，$\hat{\sigma}_A \approx 11.66\%$；
+(3) $S_A \approx 0.5145$，$S_B = 0.5625$，基金 B 风险调整后绩效更优。
+
+\textbf{2.【解题思路与完整步骤】}
+\begin{enumerate}[label=(\arabic*), leftmargin=1.8em]
+  \item \textbf{算术平均与各年超额收益}：
+    \[
+      \bar{r}_A = \frac{18\% - 6\% + 14\% + 22\% + 2\%}{5} = \frac{50\%}{5} = 10.00\%
+    \]
+    各年事后超额收益 $\text{ER}_t = r_t - r_f$ 依次为：$18\%-4\%=14\%$，$-6\%-4\%=-10\%$，$14\%-4\%=10\%$，$22\%-4\%=18\%$，$2\%-4\%=-2\%$（平均超额收益 $= 6\%$）。
+  \item \textbf{历史样本方差（自由度 $n - 1 = 4$）}：
+    \begin{align*}
+      \hat{\sigma}_A^2 &= \frac{1}{5-1}\Big[(0.18-0.10)^2 + (-0.06-0.10)^2 + (0.14-0.10)^2 + (0.22-0.10)^2 + (0.02-0.10)^2\Big] \\
+                       &= \frac{1}{4}\big(0.0064 + 0.0256 + 0.0016 + 0.0144 + 0.0064\big) = \frac{0.0544}{4} = 0.0136 \\
+      \hat{\sigma}_A &= \sqrt{0.0136} \approx 0.116619 = 11.66\%
+    \end{align*}
+  \item \textbf{夏普比率对比}：
+    \[
+      S_A = \frac{10\% - 4\%}{11.6619\%} = \frac{0.06}{0.116619} \approx 0.5145, \qquad S_B = \frac{13\% - 4\%}{16\%} = \frac{0.09}{0.16} = 0.5625
+    \]
+    因 $S_B = 0.5625 > S_A = 0.5145$，基金 B 每承担 1 单位总风险获得的超额收益更高，风险调整后绩效更优。
+\end{enumerate}
+
+\textbf{3.【易错避坑】}
+历史时间序列样本方差\textbf{分母必须除以 $n - 1 = 4$}（无偏估计），若误除以 $n = 5$ 会算得 $\sigma = 10.43\%$、$S_A = 0.5752$，直接导致绩效排名结论反转！
+\end{notebox}
+
+%======================================================================
+\section*{二、效用函数、CEQ、均值-方差占优与 $A$ 反推（第 4--6 题）}
+%======================================================================
+
+\noindent\textbf{第 4 题（基础 $\cdot$ 二次效用函数、CEQ 与临界风险厌恶系数）}\quad
+某风险投资组合 $P$ 的期望收益率 $E(r_P) = 16\%$，标准差 $\sigma_P = 24\%$，同期无风险国库券利率 $r_f = 4.5\%$。假定投资者采用二次效用函数 $U = E(r) - \frac{1}{2}A\sigma^2$。请计算：
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+  \item 当投资者的风险厌恶系数分别为 $A = 2$、$A = 4$、$A = 6$ 时，组合 $P$ 的确定等价收益率（CEQ），并判断每位投资者是否愿意放弃纯国库券而全部持有组合 $P$；
+  \item 求出使投资者在“全仓持有组合 $P$”与“全仓持有国库券”之间恰好无差异的临界风险厌恶系数 $A_0$。
+\end{enumerate}
+
+\begin{notebox}{参考答案与详细讲解思路}
+\textbf{1.【参考答案】}
+(1) $A=2$ 时 $\text{CEQ} = 10.24\%$（愿意）；$A=4$ 时 $\text{CEQ} = 4.48\%$（拒绝）；$A=6$ 时 $\text{CEQ} = -1.28\%$（拒绝）；
+(2) 临界风险厌恶系数 $A_0 \approx 3.9931$。
+
+\textbf{2.【解题思路与完整步骤】}
+\begin{enumerate}[label=(\arabic*), leftmargin=1.8em]
+  \item 先将收益率与标准差化为小数：$E(r_P) = 0.16$，$\sigma_P = 0.24$，$\sigma_P^2 = 0.0576$。分别代入 $U = \text{CEQ} = 0.16 - \frac{1}{2}A(0.0576)$：
+    \begin{itemize}[leftmargin=1.2em]
+      \item $A = 2$：$\text{CEQ} = 0.16 - 0.5 \times 2 \times 0.0576 = 0.16 - 0.0576 = 0.1024 = 10.24\% > 4.5\%$ $\Rightarrow$ \textbf{愿意投资}；
+      \item $A = 4$：$\text{CEQ} = 0.16 - 0.5 \times 4 \times 0.0576 = 0.16 - 0.1152 = 0.0448 = 4.48\% < 4.5\%$ $\Rightarrow$ \textbf{拒绝，选择国库券}；
+      \item $A = 6$：$\text{CEQ} = 0.16 - 0.5 \times 6 \times 0.0576 = 0.16 - 0.1728 = -0.0128 = -1.28\% < 4.5\%$ $\Rightarrow$ \textbf{拒绝，选择国库券}。
+    \end{itemize}
+  \item 令 $\text{CEQ} = r_f$：
+    \[
+      0.16 - \frac{1}{2} A_0 (0.24)^2 = 0.045 \implies A_0 = \frac{2 \times (0.16 - 0.045)}{0.0576} = \frac{0.23}{0.0576} \approx 3.9931
+    \]
+    当 $A < 3.9931$ 时愿意全仓持有 $P$；当 $A > 3.9931$ 时宁愿持有国库券。
+\end{enumerate}
+
+\textbf{3.【易错避坑】}
+严禁将 $E(r)=16$、$\sigma=24$ 直接代入 $U = E(r) - \frac{1}{2}A\sigma^2$！若习惯用百分数，必须改写为 $U = E(r) - 0.005 A\sigma^2$。另注意决策基准是 $\text{CEQ}$ 与 $r_f = 4.5\%$ 比较，而非与 $0$ 比较（本题 $A=4$ 时 $\text{CEQ}=4.48\% > 0$ 但低于 $4.5\%$，仍应拒绝全仓 $P$）。
+\end{notebox}
+
+\medskip
+\noindent\textbf{第 5 题（进阶 $\cdot$ 均值-方差占优筛选与多组合效用决策）}\quad
+市场上存在四个备选风险投资组合 A、B、C、D，其期望收益率与标准差如下表所示（无风险利率 $r_f = 4\%$）：
+\begin{center}
+\small
+\begin{tabular}{ccccc}
+\toprule
+投资组合 & 组合 A & 组合 B & 组合 C & 组合 D \\
+\midrule
+期望收益率 $E(r)$ & $8\%$ & $12\%$ & $10\%$ & $16\%$ \\
+标准差 $\sigma$ & $10\%$ & $15\%$ & $20\%$ & $25\%$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+  \item 根据均值-方差占优原则，判断哪一个组合被严格占优，可直接剔除？说明理由；
+  \item 对剩余的三个有效备选组合，分别计算风险厌恶系数 $A_1 = 1.5$ 与 $A_2 = 4.0$ 两位投资者的效用值（CEQ），并指出各自的最优选择；
+  \item 求使投资者在组合 B 与组合 D 之间恰好无差异的风险厌恶系数 $A^*$。
+\end{enumerate}
+
+\begin{notebox}{参考答案与详细讲解思路}
+\textbf{1.【参考答案】}
+(1) 组合 C 被组合 B 严格占优，直接剔除；
+(2) $A_1 = 1.5$ 时选\textbf{组合 D}（$U_D = 11.3125\%$）；$A_2 = 4.0$ 时选\textbf{组合 B}（$U_B = 7.50\%$）；
+(3) 临界风险厌恶系数 $A^* = 2.00$。
+
+\textbf{2.【解题思路与完整步骤】}
+\begin{enumerate}[label=(\arabic*), leftmargin=1.8em]
+  \item \textbf{均值-方差占优筛选}：
+    对比组合 B（$E = 12\%, \sigma = 15\%$）与组合 C（$E = 10\%, \sigma = 20\%$），有 $E(r_B) > E(r_C)$ 且 $\sigma_B < \sigma_C$，即组合 B 收益更高且风险更低，位于组合 C 的西北象限，故组合 B \textbf{严格占优}于组合 C。任何风险厌恶型投资者（$A > 0$）都不会选择组合 C，可直接剔除。组合 A、B、D 之间均为“高风险对应高收益”，无法仅靠占优原则比较。
+  \item \textbf{效用计算（均化为小数）}：
+    \begin{itemize}[leftmargin=1.2em]
+      \item 当 $A_1 = 1.5$（低风险厌恶）时：
+        \begin{align*}
+          U_A &= 0.08 - 0.5 \times 1.5 \times 0.10^2 = 0.08 - 0.0075 = 7.25\% \\
+          U_B &= 0.12 - 0.5 \times 1.5 \times 0.15^2 = 0.12 - 0.016875 = 10.3125\% \\
+          U_D &= 0.16 - 0.5 \times 1.5 \times 0.25^2 = 0.16 - 0.046875 = \mathbf{11.3125\%}
+        \end{align*}
+        三者均高于 $r_f = 4\%$，且 $U_D$ 最大，故 $A_1 = 1.5$ 选择\textbf{组合 D}。
+      \item 当 $A_2 = 4.0$（较高风险厌恶）时：
+        \begin{align*}
+          U_A &= 0.08 - 0.5 \times 4.0 \times 0.10^2 = 0.08 - 0.0200 = 6.00\% \\
+          U_B &= 0.12 - 0.5 \times 4.0 \times 0.15^2 = 0.12 - 0.0450 = \mathbf{7.50\%} \\
+          U_D &= 0.16 - 0.5 \times 4.0 \times 0.25^2 = 0.16 - 0.1250 = 3.50\% \ (< r_f)
+        \end{align*}
+        最大效用为 $U_B = 7.50\% > 4\%$，故 $A_2 = 4.0$ 选择\textbf{组合 B}。
+    \end{itemize}
+  \item \textbf{无差异临界系数 $A^*$}：
+    令 $U_B = U_D$：
+    \[
+      0.12 - \frac{1}{2}A^*(0.15)^2 = 0.16 - \frac{1}{2}A^*(0.25)^2 \implies \frac{1}{2}A^*(0.0625 - 0.0225) = 0.04
+    \]
+    \[
+      0.02 A^* = 0.04 \implies A^* = 2.00
+    \]
+\end{enumerate}
+
+\textbf{3.【易错避坑】}
+注意在 $A_2 = 4.0$ 时，组合 D 的效用 $3.50\%$ 甚至低于无风险利率 $4\%$，但组合 B 的效用 $7.50\% > 4\%$，因此最优选择是组合 B 而非国库券；考试中务必将最高效用组合与 $r_f$ 做最后一次核对。
+\end{notebox}
+
+\medskip
+\noindent\textbf{第 6 题（综合 $\cdot$ 由无差异曲线与决策行为反推风险厌恶系数 $A$）}\quad
+假定投资者均采用二次效用函数 $U = E(r) - \frac{1}{2}A\sigma^2$。请解答以下三个独立小题：
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+  \item 投资者甲认为风险组合 X（$E(r_X) = 14\%$，$\sigma_X = 20\%$）与无风险收益率为 $6\%$ 的国库券具有相同的吸引力，求甲的风险厌恶系数 $A_{\text{甲}}$；
+  \item 投资者乙认为风险组合 Y（$E(r_Y) = 18\%$，$\sigma_Y = 25\%$）与风险组合 Z（$E(r_Z) = 10\%$，$\sigma_Z = 15\%$）位于其同一条无差异曲线上，求乙的风险厌恶系数 $A_{\text{乙}}$ 及该无差异曲线代表的效用水平 $U_{\text{乙}}$；
+  \item 接第 (2) 问，在投资者乙的同一条无差异曲线上，若存在另一组合 W 的标准差为 $\sigma_W = 30\%$，求组合 W 的期望收益率 $E(r_W)$，并计算该点处无差异曲线的斜率。
+\end{enumerate}
+
+\begin{notebox}{参考答案与详细讲解思路}
+\textbf{1.【参考答案】}
+(1) $A_{\text{甲}} = 4.00$；
+(2) $A_{\text{乙}} = 4.00$，$U_{\text{乙}} = 5.50\%$；
+(3) $E(r_W) = 23.50\%$，该点处无差异曲线斜率为 $1.20$。
+
+\textbf{2.【解题思路与完整步骤】}
+\begin{enumerate}[label=(\arabic*), leftmargin=1.8em]
+  \item 无风险国库券的 $\sigma = 0$，其效用值就是 $r_f = 6\%$。令 $U_X = 0.06$：
+    \[
+      0.14 - \frac{1}{2} A_{\text{甲}} (0.20)^2 = 0.06 \implies 0.02 A_{\text{甲}} = 0.08 \implies A_{\text{甲}} = 4.00
+    \]
+  \item 组合 Y 与 Z 在同一条无差异曲线上，意味着 $U_Y = U_Z$：
+    \[
+      0.18 - \frac{1}{2} A_{\text{乙}} (0.25)^2 = 0.10 - \frac{1}{2} A_{\text{乙}} (0.15)^2
+    \]
+    \[
+      \frac{1}{2} A_{\text{乙}} (0.0625 - 0.0225) = 0.08 \implies 0.02 A_{\text{乙}} = 0.08 \implies A_{\text{乙}} = 4.00
+    \]
+    代回求该无差异曲线的效用水平（即纵轴截距）：
+    \[
+      U_{\text{乙}} = 0.18 - \frac{1}{2} \times 4.00 \times (0.25)^2 = 0.18 - 0.125 = 0.0550 = 5.50\%
+    \]
+    （检验 Z：$0.10 - 0.5 \times 4 \times 0.0225 = 0.10 - 0.045 = 5.50\%$，完全一致。）
+  \item 由无差异曲线方程 $E(r) = U + \frac{1}{2}A\sigma^2$，代入 $\sigma_W = 0.30$：
+    \[
+      E(r_W) = 0.0550 + \frac{1}{2} \times 4.00 \times (0.30)^2 = 0.0550 + 0.1800 = 0.2350 = 23.50\%
+    \]
+    该点处无差异曲线的斜率为：
+    \[
+      \text{Slope}_{\text{IC}} = \frac{dE(r)}{d\sigma} = A_{\text{乙}} \sigma_W = 4.00 \times 0.30 = 1.20
+    \]
+\end{enumerate}
+
+\textbf{3.【易错避坑】}
+求无差异曲线斜率 $\text{Slope}_{\text{IC}} = A\sigma$ 时，同样必须代入小数形式的 $\sigma = 0.30$（而非 $30$），这样得到的斜率 $1.20$ 才能与 CAL 的斜率（夏普比率，无量纲小数）在同一坐标系下直接相等！
+\end{notebox}
+
+%======================================================================
+\section*{三、资本配置线 CAL、杠杆头寸与最优配置 $y^*$（第 7--9 题）}
+%======================================================================
+
+\noindent\textbf{第 7 题（基础 $\cdot$ CAL 方程、夏普比率与目标收益/风险反求配置）}\quad
+已知某风险资产组合 $P$ 的期望收益率 $E(r_P) = 15\%$，标准差 $\sigma_P = 20\%$，无风险利率 $r_f = 5\%$（假定投资者可以无风险利率自由借贷）。某投资者拥有自有资金 $200$ 万元，计划将资金在无风险国库券与风险组合 $P$ 之间进行配置。请计算：
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+  \item 计算风险组合 $P$ 的夏普比率 $S_P$，并写出资本配置线（CAL）方程；
+  \item 若投资者希望将完整组合的标准差控制在 $\sigma_C = 14\%$，求投资于风险组合 $P$ 的比例 $y$、投入 $P$ 与国库券的具体金额，以及此时完整组合的期望收益率 $E(r_C)$；
+  \item 若投资者希望获得 $E(r_C) = 18\%$ 的期望收益率，求对应的投资比例 $y$、需要借入的资金金额以及此时完整组合的标准差 $\sigma_C$。
+\end{enumerate}
+
+\begin{notebox}{参考答案与详细讲解思路}
+\textbf{1.【参考答案】}
+(1) $S_P = 0.50$，CAL 方程：$E(r_C) = 5\% + 0.50\sigma_C$；
+(2) $y = 70\%$，投入 $P$ 为 $140$ 万元、国库券 $60$ 万元，$E(r_C) = 12.00\%$；
+(3) $y = 130\%$，需按 $5\%$ 借入 $60$ 万元（投入 $P$ 共 $260$ 万元），$\sigma_C = 26.00\%$。
+
+\textbf{2.【解题思路与完整步骤】}
+\begin{enumerate}[label=(\arabic*), leftmargin=1.8em]
+  \item \textbf{夏普比率与 CAL 方程}：
+    \[
+      S_P = \frac{E(r_P) - r_f}{\sigma_P} = \frac{15\% - 5\%}{20\%} = \frac{0.10}{0.20} = 0.50
+    \]
+    \[
+      \text{CAL 方程：} \quad E(r_C) = r_f + S_P\sigma_C = 5\% + 0.50\sigma_C
+    \]
+  \item \textbf{目标标准差 $\sigma_C = 14\%$}：
+    由 $\sigma_C = y\sigma_P$ 得 $y = \dfrac{14\%}{20\%} = 0.70 = 70\%$，无风险资产比例 $1 - y = 30\%$。
+    \begin{itemize}[leftmargin=1.2em]
+      \item 投资金额：风险组合 $P$ 投入 $200 \times 70\% = 140$ 万元，国库券投入 $200 \times 30\% = 60$ 万元；
+      \item 期望收益率：$E(r_C) = 5\% + 0.70 \times (15\% - 5\%) = 12.00\%$（也可直接由 CAL 方程得 $5\% + 0.50 \times 14\% = 12.00\%$）。
+    \end{itemize}
+  \item \textbf{目标期望收益 $E(r_C) = 18\%$}：
+    由 $E(r_C) = r_f + y[E(r_P) - r_f]$ 得：
+    \[
+      18\% = 5\% + y(15\% - 5\%) \implies y = \frac{13\%}{10\%} = 1.30 = 130\%
+    \]
+    此时无风险资产权重 $1 - y = -30\%$，表示投资者以 $5\%$ 利率\textbf{借入资金} $200 \times 30\% = 60$ 万元，连同自有资金 $200$ 万元共 $260$ 万元全部投入风险组合 $P$。对应标准差为：
+    \[
+      \sigma_C = y\sigma_P = 1.30 \times 20\% = 26.00\%
+    \]
+\end{enumerate}
+
+\textbf{3.【易错避坑】}
+当目标收益高于 $E(r_P)$ 时必然出现 $y > 1$（杠杆借入），此时借入金额等于 $(y - 1) \times \text{自有资金}$，而投入风险组合的总金额等于 $y \times \text{自有资金}$。
+\end{notebox}
+
+\medskip
+\noindent\textbf{第 8 题（进阶 $\cdot$ 效用最大化 $y^*$、三资产穿透比例与相切验证）}\quad
+某风险资产组合 $P$ 由股票基金（占 $P$ 内部权重的 $60\%$）与公司债基金（占 $P$ 内部权重的 $40\%$）构成，已知 $E(r_P) = 14\%$，$\sigma_P = 20\%$，无风险国库券利率 $r_f = 4\%$。某投资者的风险厌恶系数 $A = 4$，总投资预算为 $100$ 万元。请计算：
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+  \item 该投资者效用最大化时的最优风险资产配置比例 $y^*$；
+  \item 最优完整组合 $C^*$ 的期望收益率 $E(r_{C^*})$、标准差 $\sigma_{C^*}$ 及最大效用值 $U^*$；
+  \item 国库券、股票基金与公司债基金在总资金中的最终配置比例及具体投资金额；
+  \item 验证在最优切点 $C^*$ 处，无差异曲线斜率严格等于 CAL 斜率。
+\end{enumerate}
+
+\begin{notebox}{参考答案与详细讲解思路}
+\textbf{1.【参考答案】}
+(1) $y^* = 62.50\%$；
+(2) $E(r_{C^*}) = 10.25\%$，$\sigma_{C^*} = 12.50\%$，$U^* = 7.125\%$；
+(3) 国库券 $37.50\%$（$37.5$ 万元）、股票基金 $37.50\%$（$37.5$ 万元）、公司债基金 $25.00\%$（$25.0$ 万元）；
+(4) $\text{Slope}_{\text{IC}} = A\sigma_{C^*} = 0.50 = S_P$，严格相等。
+
+\textbf{2.【解题思路与完整步骤】}
+\begin{enumerate}[label=(\arabic*), leftmargin=1.8em]
+  \item \textbf{最优风险资产比例 $y^*$}：
+    \[
+      y^* = \frac{E(r_P) - r_f}{A\sigma_P^2} = \frac{0.14 - 0.04}{4 \times 0.20^2} = \frac{0.10}{0.16} = 0.6250 = 62.50\%
+    \]
+  \item \textbf{最优完整组合 $C^*$ 绩效与最大效用}：
+    \begin{align*}
+      E(r_{C^*}) &= 4\% + 0.625 \times (14\% - 4\%) = 4\% + 6.25\% = 10.25\% \\
+      \sigma_{C^*} &= 0.625 \times 20\% = 12.50\% \\
+      U^* &= 0.1025 - \frac{1}{2} \times 4 \times (0.1250)^2 = 0.1025 - 0.03125 = 0.07125 = 7.125\%
+    \end{align*}
+    （快算验证：$U^* = r_f + \frac{1}{2} y^* [E(r_P) - r_f] = 4\% + 0.5 \times 0.625 \times 10\% = 7.125\%$。）
+  \item \textbf{三类资产最终配置比例与金额}：
+    \begin{itemize}[leftmargin=1.2em]
+      \item 国库券：$1 - y^* = 37.50\%$，投入 $37.5$ 万元；
+      \item 股票基金：$y^* \times 60\% = 62.50\% \times 60\% = 37.50\%$，投入 $37.5$ 万元；
+      \item 公司债基金：$y^* \times 40\% = 62.50\% \times 40\% = 25.00\%$，投入 $25.0$ 万元。
+      \item 校验：$37.50\% + 37.50\% + 25.00\% = 100.00\%$。
+    \end{itemize}
+  \item \textbf{相切条件验证}：
+    无差异曲线在 $C^*$ 处的斜率为 $A\sigma_{C^*} = 4 \times 0.125 = 0.50$；CAL 的斜率为 $S_P = \dfrac{0.14 - 0.04}{0.20} = 0.50$。二者严格相等，说明无差异曲线与 CAL 在 $C^*$ 点相切。
+\end{enumerate}
+
+\textbf{3.【易错避坑】}
+求 $y^*$ 时分母为 $A\sigma_P^2$（\textbf{方差}），常见错误是漏写平方直接代入 $A\sigma_P$；另注意穿透计算子基金最终占比时，必须用 $y^*$ 乘以内部权重。
+\end{notebox}
+
+\medskip
+\noindent\textbf{第 9 题（进阶 $\cdot$ 积极 CAL 与消极 CML 的择优、杠杆头寸与效用损失）}\quad
+市场上有一只积极管理基金 $P$（$E(r_P) = 16\%$，$\sigma_P = 25\%$）和一只消极市场指数基金 $M$（$E(r_M) = 12\%$，$\sigma_M = 16\%$），无风险利率 $r_f = 4\%$（投资者可以无风险利率自由借贷）。现有一名激进型投资者，其风险厌恶系数 $A = 2.5$，仅能从 $P$ 和 $M$ 中二选一与无风险资产构建完整组合。请计算：
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+  \item 分别写出由 $P$ 构成的积极 CAL 方程与由 $M$ 构成的消极 CML 方程，比较两者夏普比率，说明投资者应选择哪只基金；
+  \item 若投资者选择最优的那只基金构建完整组合，求其最优配置比例 $y^*$、完整组合期望收益、标准差与最大效用 $U^*$，并解释无风险资产权重 $1 - y^* < 0$ 的经济含义；
+  \item 若投资者受高期望收益率诱惑而误选了另一只基金，求其能达到的最大效用值以及由此造成的确定等价收益（效用）损失 $\Delta U$。
+\end{enumerate}
+
+\begin{notebox}{参考答案与详细讲解思路}
+\textbf{1.【参考答案】}
+(1) CAL：$E(r_C)=4\%+0.48\sigma_C$（$S_P=0.48$）；CML：$E(r_C)=4\%+0.50\sigma_C$（$S_M=0.50$）；因 $S_M > S_P$，应选择\textbf{消极指数基金 $M$}；
+(2) $y_M^* = 125.00\%$，$E(r_{C^*}) = 14.00\%$，$\sigma_{C^*} = 20.00\%$，$U_M^* = 9.00\%$；$1 - y_M^* = -25\%$ 表示借入自有资金 $25\%$ 的杠杆资金；
+(3) 误选 $P$ 时最大效用 $U_P^* = 8.608\%$，效用损失 $\Delta U = 0.392\%$（约 $39.2$ 个基点）。
+
+\textbf{2.【解题思路与完整步骤】}
+\begin{enumerate}[label=(\arabic*), leftmargin=1.8em]
+  \item \textbf{夏普比率与方程对比}：
+    \[
+      S_P = \frac{16\% - 4\%}{25\%} = 0.48, \qquad S_M = \frac{12\% - 4\%}{16\%} = 0.50
+    \]
+    积极 CAL：$E(r_C) = 4\% + 0.48\sigma_C$；消极 CML：$E(r_C) = 4\% + 0.50\sigma_C$。由于 CML 斜率更大（任意相同风险下期望收益均高于 CAL），故任何风险厌恶者都应选择\textbf{消极市场指数基金 $M$}。
+  \item \textbf{选择 $M$ 时的最优配置（$A = 2.5$）}：
+    \begin{align*}
+      y_M^* &= \frac{0.12 - 0.04}{2.5 \times 0.16^2} = \frac{0.08}{0.064} = 1.25 = 125.00\% \\
+      E(r_{C^*}) &= 4\% + 1.25 \times (12\% - 4\%) = 14.00\% \\
+      \sigma_{C^*} &= 1.25 \times 16\% = 20.00\% \\
+      U_M^* &= 0.14 - \frac{1}{2} \times 2.5 \times (0.20)^2 = 0.14 - 0.05 = 0.0900 = 9.00\%
+    \end{align*}
+    经济含义：$1 - y_M^* = -25\%$，代表投资者将全部自有资金投入市场指数基金 $M$ 后，还以 $4\%$ 无风险利率借入相当于自有资金 $25\%$ 的资金一并买入 $M$（$1.25$ 倍杠杆）。
+  \item \textbf{误选 $P$ 时的最大效用与损失}：
+    \begin{align*}
+      y_P^* &= \frac{0.16 - 0.04}{2.5 \times 0.25^2} = \frac{0.12}{0.15625} = 0.7680 = 76.80\% \\
+      E(r_{C,P}) &= 4\% + 0.768 \times 12\% = 13.216\%, \qquad \sigma_{C,P} = 0.768 \times 25\% = 19.20\% \\
+      U_P^* &= 0.13216 - \frac{1}{2} \times 2.5 \times (0.192)^2 = 0.13216 - 0.04608 = 0.08608 = 8.608\%
+    \end{align*}
+    效用损失：$\Delta U = U_M^* - U_P^* = 9.000\% - 8.608\% = 0.392\%$。
+\end{enumerate}
+
+\textbf{3.【易错避坑】}
+切忌仅凭单资产期望收益率（$16\% > 12\%$）就选择基金 $P$！在允许无风险借贷的框架下，\textbf{夏普比率（CAL 斜率）才是唯一决定风险组合优劣的标准}，低收益低波动但夏普比率更高的基金 $M$ 可以通过适度加杠杆同时实现更高的收益和更低的波动（或更高的效用）。
+\end{notebox}
+
+%======================================================================
+\section*{四、借贷利率不等（Kinked CAL）三类风险厌恶系数综合大题（第 10--12 题）}
+%======================================================================
+
+\noindent\textbf{第 10 题（综合 $\cdot$ 弯折 CAL 方程构建与三类投资者 $A$ 的分段决策）}\quad
+已知某风险资产组合 $P$ 的期望收益率 $E(r_P) = 16\%$，标准差 $\sigma_P = 20\%$。市场上的无风险存款（借出）利率为 $r_f = 4\%$，而个人投资者融资（借入）利率为 $r_B = 8\%$。请解答：
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+  \item 分别写出资本配置线（CAL）在借出段（$0 \le \sigma_C \le 20\%$）与借入段（$\sigma_C > 20\%$）的方程与斜率；
+  \item 求出划分“借出者”、“满仓不借贷者（弯折点 $P$）”与“杠杆借入者”的两个临界风险厌恶系数 $A_{\text{high}}$ 与 $A_{\text{low}}$；
+  \item 分别求出三位风险厌恶系数为 $A_1 = 5$（高）、$A_2 = 2.5$（中）、$A_3 = 1.5$（低）的投资者的最优配置比例 $y^*$、完整组合期望收益率 $E(r_{C^*})$、标准差 $\sigma_{C^*}$ 及最大效用 $U^*$。
+\end{enumerate}
+
+\begin{notebox}{参考答案与详细讲解思路}
+\textbf{1.【参考答案】}
+(1) 借出段：$E(r_C) = 4\% + 0.60\sigma_C$（$S_{\text{lend}} = 0.60$）；借入段：$E(r_C) = 8\% + 0.40\sigma_C$（$S_{\text{borrow}} = 0.40$）；
+(2) $A_{\text{high}} = 3.00$，$A_{\text{low}} = 2.00$；
+(3) $A_1=5$：$y^*=60\%, E=11.20\%, \sigma=12.00\%, U^*=7.60\%$；
+$A_2=2.5$：$y^*=100\%, E=16.00\%, \sigma=20.00\%, U^*=11.00\%$；
+$A_3=1.5$：$y^*=133.33\%, E=18.67\%, \sigma=26.67\%, U^*=13.33\%$。
+
+\textbf{2.【解题思路与完整步骤】}
+\begin{enumerate}[label=(\arabic*), leftmargin=1.8em]
+  \item \textbf{弯折 CAL 分段方程}（$\sigma_P^2 = 0.20^2 = 0.04$）：
+    \begin{itemize}[leftmargin=1.2em]
+      \item 借出段（$0 \le y \le 1$，即 $0 \le \sigma_C \le 20\%$）：$S_{\text{lend}} = \dfrac{16\%-4\%}{20\%} = 0.60$，$E(r_C) = 4\% + 0.60\sigma_C$。
+      \item 借入段（$y > 1$，即 $\sigma_C > 20\%$）：$S_{\text{borrow}} = \dfrac{16\%-8\%}{20\%} = 0.40$，$E(r_C) = 8\% + 0.40\sigma_C$。
+    \end{itemize}
+  \item \textbf{两个临界风险厌恶系数}：
+    \begin{itemize}[leftmargin=1.2em]
+      \item 令 $y_{\text{lend}}^* = 1 \implies A_{\text{high}} = \dfrac{E(r_P) - r_f}{\sigma_P^2} = \dfrac{0.12}{0.04} = 3.00$；
+      \item 令 $y_{\text{borrow}}^* = 1 \implies A_{\text{low}} = \dfrac{E(r_P) - r_B}{\sigma_P^2} = \dfrac{0.08}{0.04} = 2.00$。
+    \end{itemize}
+    决策分区：$A \ge 3$ 落入借出段；$2 < A < 3$ 停留在弯折点 $P$（$y^*=1$）；$0 < A \le 2$ 落入借入段。
+  \item \textbf{三位投资者分段决策}：
+    \begin{itemize}[leftmargin=1.2em]
+      \item \textbf{投资者 1（$A_1 = 5 \ge 3$，借出段）}：
+        $y_{\text{lend}}^* = \dfrac{0.12}{5 \times 0.04} = 0.60 \le 1 \implies y^* = 60\%$。
+        $E(r_{C^*}) = 4\% + 0.60 \times 12\% = 11.20\%$，$\sigma_{C^*} = 0.60 \times 20\% = 12.00\%$，
+        $U^* = 0.112 - 0.5 \times 5 \times 0.12^2 = 7.60\%$。
+      \item \textbf{投资者 2（$A_2 = 2.5 \in (2, 3)$，弯折点 $P$）}：
+        检验：$y_{\text{lend}}^* = \dfrac{0.12}{2.5 \times 0.04} = 1.20 > 1$，改用 $r_B$ 得 $y_{\text{borrow}}^* = \dfrac{0.08}{2.5 \times 0.04} = 0.80 < 1$！
+        说明其想按 $4\%$ 借钱但嫌 $8\%$ 太贵，最优解恰好停留在\textbf{弯折点 $P$（$y^* = 100\%$）}。
+        $E(r_{C^*}) = 16.00\%$，$\sigma_{C^*} = 20.00\%$，$U^* = 0.16 - 0.5 \times 2.5 \times 0.20^2 = 11.00\%$。
+      \item \textbf{投资者 3（$A_3 = 1.5 \le 2$，借入段）}：
+        检验：$y_{\text{lend}}^* = 2.00 > 1$，改用 $r_B$ 得 $y_{\text{borrow}}^* = \dfrac{0.08}{1.5 \times 0.04} = \dfrac{4}{3} \approx 1.3333 \ge 1 \implies y^* = 133.33\%$。
+        $E(r_{C^*}) = 8\% + \frac{4}{3} \times (16\% - 8\%) = 18.67\%$，$\sigma_{C^*} = \frac{4}{3} \times 20\% = 26.67\%$，
+        $U^* = 0.186667 - 0.5 \times 1.5 \times (0.266667)^2 = 13.33\%$。
+    \end{itemize}
+\end{enumerate}
+
+\textbf{3.【易错避坑】}
+最高频致命错误：对 $A_2 = 2.5$ 算出 $y_{\text{borrow}}^* = 0.80$ 后直接回答“投资 $80\%$ 于 $P$、$20\%$ 买国库券”！记住 $r_B = 8\%$ 仅在 $y > 1$ 时生效，一旦 $y_{\text{lend}}^* > 1$ 且 $y_{\text{borrow}}^* < 1$，答案必然是 $y^* = 1$（弯折点 $P$）！
+\end{notebox}
+
+\medskip
+\noindent\textbf{第 11 题（综合 $\cdot$ 弯折 CAL 下的融资金额与高借入利率效用损失量化）}\quad
+某风险组合 $P$ 的期望收益率 $E(r_P) = 18\%$，标准差 $\sigma_P = 25\%$。无风险存款利率 $r_f = 5\%$，融资借入利率 $r_B = 9\%$。现有三位自有资金均为 $100$ 万元的投资者，风险厌恶系数分别为 $A_1 = 4.0$、$A_2 = 1.8$、$A_3 = 1.2$。请计算：
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+  \item 在弯折 CAL 下，三位投资者各自的最优配置比例 $y^*$、借出或借入金额、完整组合的期望收益率、标准差与最大效用 $U_{\text{kink}}^*$；
+  \item 若市场无摩擦（允许以 $r_f = 5\%$ 自由借贷），计算三位投资者在无摩擦情形下的最大效用 $U_{\text{free}}^*$，并量化高借入利率 $r_B = 9\%$ 分别给三人带来的效用损失 $\Delta U = U_{\text{free}}^* - U_{\text{kink}}^*$。
+\end{enumerate}
+
+\begin{notebox}{参考答案与详细讲解思路}
+\textbf{1.【参考答案】}
+(1) $A_1=4.0$：$y^*=52\%$，买国库券 $48$ 万，$E=11.76\%,\sigma=13.00\%,U_{\text{kink}}^*=8.38\%$；
+$A_2=1.8$：$y^*=100\%$，不借不贷（全仓 $P$ $100$ 万），$E=18.00\%,\sigma=25.00\%,U_{\text{kink}}^*=12.375\%$；
+$A_3=1.2$：$y^*=120\%$，借入 $20$ 万，$E=19.80\%,\sigma=30.00\%,U_{\text{kink}}^*=14.40\%$；
+(2) 效用损失：$A_1$ 为 $0\%$（不受影响），$A_2$ 为 $0.1361\%$，$A_3$ 为 $1.8667\%$。
+
+\textbf{2.【解题思路与完整步骤】}
+前期参数：$\sigma_P^2 = 0.25^2 = 0.0625$，借出风险溢价 $= 13\%$，借入风险溢价 $= 9\%$。
+临界值：$A_{\text{high}} = \dfrac{0.13}{0.0625} = 2.08$，$A_{\text{low}} = \dfrac{0.09}{0.0625} = 1.44$。
+\begin{enumerate}[label=(\arabic*), leftmargin=1.8em]
+  \item \textbf{弯折 CAL 下各自最优配置}：
+    \begin{itemize}[leftmargin=1.2em]
+      \item \textbf{$A_1 = 4.0$（$> 2.08$，借出段）}：
+        $y^* = y_{\text{lend}}^* = \dfrac{0.13}{4.0 \times 0.0625} = 0.52 = 52\%$（投入 $P$ $52$ 万元，买国库券 $48$ 万元）。
+        $E = 5\% + 0.52 \times 13\% = 11.76\%$，$\sigma = 0.52 \times 25\% = 13.00\%$，
+        $U_{\text{kink}}^* = 0.1176 - 0.5 \times 4.0 \times 0.13^2 = 8.3800\%$。
+      \item \textbf{$A_2 = 1.8$（$\in (1.44, 2.08)$，弯折点 $P$）}：
+        $y_{\text{lend}}^* = \dfrac{0.13}{1.8 \times 0.0625} \approx 1.1556 > 1$，$y_{\text{borrow}}^* = \dfrac{0.09}{1.8 \times 0.0625} = 0.80 < 1$ $\implies$ 停留在弯折点 $y^* = 100\%$（自有资金 $100$ 万元全仓 $P$，借贷金额为 $0$）。
+        $E = 18.00\%$，$\sigma = 25.00\%$，$U_{\text{kink}}^* = 0.18 - 0.5 \times 1.8 \times 0.25^2 = 12.3750\%$。
+      \item \textbf{$A_3 = 1.2$（$< 1.44$，借入段）}：
+        $y_{\text{lend}}^* = 1.7333 > 1$，$y_{\text{borrow}}^* = \dfrac{0.09}{1.2 \times 0.0625} = 1.20 \ge 1 \implies y^* = 120\%$（按 $9\%$ 借入 $20$ 万元，共 $120$ 万元投入 $P$）。
+        $E = 9\% + 1.20 \times (18\% - 9\%) = 19.80\%$，$\sigma = 1.20 \times 25\% = 30.00\%$，
+        $U_{\text{kink}}^* = 0.198 - 0.5 \times 1.2 \times 0.30^2 = 14.4000\%$。
+    \end{itemize}
+  \item \textbf{与无摩擦情形（$r_B = r_f = 5\%$）的效用对比}：
+    利用无摩擦最大效用公式 $U_{\text{free}}^* = r_f + \frac{1}{2} y_{\text{lend}}^* [E(r_P) - r_f]$：
+    \begin{itemize}[leftmargin=1.2em]
+      \item $A_1 = 4.0$：仍在借出段，$U_{\text{free}}^* = 8.3800\%$，$\Delta U = 0\%$（\textbf{保守型借出者完全不受高借入利率影响}）；
+      \item $A_2 = 1.8$：$U_{\text{free}}^* = 5\% + 0.5 \times 1.155556 \times 13\% = 12.5111\%$，$\Delta U = 12.5111\% - 12.3750\% = 0.1361\%$；
+      \item $A_3 = 1.2$：$U_{\text{free}}^* = 5\% + 0.5 \times 1.733333 \times 13\% = 16.2667\%$，$\Delta U = 16.2667\% - 14.4000\% = 1.8667\%$。
+    \end{itemize}
+\end{enumerate}
+
+\textbf{3.【易错避坑】}
+在借入段（$A_3 = 1.2$）计算期望收益率时，截距和超额收益都必须使用\textbf{借入利率 $r_B = 9\%$}（即 $E = 9\% + 1.2 \times 9\% = 19.80\%$，等价于 $-0.2 \times 9\% + 1.2 \times 18\% = 19.80\%$），绝不能仍用 $r_f = 5\%$！
+\end{notebox}
+
+\medskip
+\noindent\textbf{第 12 题（压轴综合 $\cdot$ 情景分布 $\to$ 弯折 CAL $\to$ 三类投资者全流程）}\quad
+某风险资产组合 $P$ 未来一年的收益率服从如下经济情景分布：
+\begin{center}
+\small
+\begin{tabular}{cccc}
+\toprule
+经济情景 & 繁荣 & 正常 & 衰退 \\
+\midrule
+发生概率 $P(s)$ & $0.30$ & $0.50$ & $0.20$ \\
+组合 $P$ 收益率 $r_P(s)$ & $40\%$ & $12\%$ & $-20\%$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+已知市场无风险存款利率 $r_f = 4\%$，融资借入利率 $r_B = 8\%$。请完成以下全流程计算：
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+  \item 计算风险资产组合 $P$ 的期望收益率 $E(r_P)$、方差 $\sigma_P^2$ 与标准差 $\sigma_P$；
+  \item 写出弯折资本配置线（Kinked CAL）的两段方程与斜率；
+  \item 针对风险厌恶系数分别为 $A_1 = 4.0$、$A_2 = 1.8$、$A_3 = 1.0$ 的三位投资者，逐一完成分段检验并求出各自的最优配置比例 $y^*$、完整组合期望收益率 $E(r_{C^*})$、标准差 $\sigma_{C^*}$ 及最大效用值 $U^*$。
+\end{enumerate}
+
+\begin{notebox}{参考答案与详细讲解思路}
+\textbf{1.【参考答案】}
+(1) $E(r_P) = 14.00\%$，$\sigma_P^2 = 0.0436$，$\sigma_P \approx 20.88\%$；
+(2) 借出段：$E(r_C) = 4\% + 0.4789\sigma_C$；借入段：$E(r_C) = 8\% + 0.2873\sigma_C$；
+(3) $A_1=4.0$：$y^* \approx 57.34\%, E \approx 9.73\%, \sigma \approx 11.97\%, U^* \approx 6.87\%$；
+$A_2=1.8$：$y^* = 100.00\%, E = 14.00\%, \sigma \approx 20.88\%, U^* = 10.08\%$；
+$A_3=1.0$：$y^* \approx 137.61\%, E \approx 16.26\%, \sigma \approx 28.73\%, U^* \approx 12.13\%$。
+
+\textbf{2.【解题思路与完整步骤】}
+\begin{enumerate}[label=(\arabic*), leftmargin=1.8em]
+  \item \textbf{情景分布求 $P$ 参数}：
+    \begin{align*}
+      E(r_P) &= 0.30 \times 40\% + 0.50 \times 12\% + 0.20 \times (-20\%) = 12\% + 6\% - 4\% = 14.00\% \\
+      \sigma_P^2 &= 0.30 \times (0.40 - 0.14)^2 + 0.50 \times (0.12 - 0.14)^2 + 0.20 \times (-0.20 - 0.14)^2 \\
+                 &= 0.30 \times 0.0676 + 0.50 \times 0.0004 + 0.20 \times 0.1156 \\
+                 &= 0.02028 + 0.00020 + 0.02312 = 0.043600 \\
+      \sigma_P &= \sqrt{0.0436} \approx 0.208806 = 20.88\%
+    \end{align*}
+  \item \textbf{弯折 CAL 分段方程}：
+    \begin{itemize}[leftmargin=1.2em]
+      \item 借出段（$0 \le \sigma_C \le 20.88\%$）：$S_{\text{lend}} = \dfrac{0.14 - 0.04}{0.208806} \approx 0.4789$，$E(r_C) = 4\% + 0.4789\sigma_C$；
+      \item 借入段（$\sigma_C > 20.88\%$）：$S_{\text{borrow}} = \dfrac{0.14 - 0.08}{0.208806} \approx 0.2873$，$E(r_C) = 8\% + 0.2873\sigma_C$。
+    \end{itemize}
+    （临界值：$A_{\text{high}} = \dfrac{0.10}{0.0436} \approx 2.2936$，$A_{\text{low}} = \dfrac{0.06}{0.0436} \approx 1.3761$。）
+  \item \textbf{三位投资者分段决策（直接代入未开方精确方差 $\sigma_P^2 = 0.0436$）}：
+    \begin{itemize}[leftmargin=1.2em]
+      \item \textbf{$A_1 = 4.0$（借出段）}：
+        $y_{\text{lend}}^* = \dfrac{0.10}{4.0 \times 0.0436} = \dfrac{0.10}{0.1744} \approx 0.5734 \le 1 \implies y^* = 57.34\%$。
+        $E(r_{C^*}) = 4\% + 0.573394 \times 10\% \approx 9.73\%$，$\sigma_{C^*} = 0.573394 \times 20.8806\% \approx 11.97\%$，
+        $U^* = 0.097339 - 0.5 \times 4.0 \times 0.119728^2 \approx 6.87\%$。
+      \item \textbf{$A_2 = 1.8$（弯折点 $P$）}：
+        $y_{\text{lend}}^* = \dfrac{0.10}{1.8 \times 0.0436} \approx 1.2742 > 1$；$y_{\text{borrow}}^* = \dfrac{0.06}{1.8 \times 0.0436} \approx 0.7645 < 1$ $\implies$ 停留在弯折点 $y^* = 100.00\%$。
+        $E(r_{C^*}) = 14.00\%$，$\sigma_{C^*} \approx 20.88\%$，$U^* = 0.14 - 0.5 \times 1.8 \times 0.0436 = 0.10076 \approx 10.08\%$。
+      \item \textbf{$A_3 = 1.0$（借入段）}：
+        $y_{\text{lend}}^* \approx 2.2936 > 1$；$y_{\text{borrow}}^* = \dfrac{0.06}{1.0 \times 0.0436} \approx 1.3761 \ge 1 \implies y^* = 137.61\%$。
+        $E(r_{C^*}) = 8\% + 1.376147 \times (14\% - 8\%) \approx 16.26\%$，$\sigma_{C^*} = 1.376147 \times 20.8806\% \approx 28.73\%$，
+        $U^* = 0.162569 - 0.5 \times 1.0 \times 0.287348^2 \approx 12.13\%$。
+    \end{itemize}
+\end{enumerate}
+
+\textbf{3.【易错避坑】}
+当 $\sigma_P$ 开方不是有限小数时，计算 $y^*$、$U^*$ 务必直接代回\textbf{未开方的精确方差 $\sigma_P^2 = 0.0436$}，避免四舍五入平方造成二次截断误差；这是期末压轴大题拿满分的黄金习惯。
+\end{notebox}
+
+\end{document}

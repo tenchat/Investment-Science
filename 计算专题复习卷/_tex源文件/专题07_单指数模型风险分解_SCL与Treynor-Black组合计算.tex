@@ -1,0 +1,516 @@
+\documentclass[a4paper,11pt,fontset=fandol]{ctexart}
+\input{preamble.tex}
+\newcommand{\cnum}[1]{\raisebox{0.5pt}{\textcircled{\tiny #1}}}
+
+\fancyhead[L]{\small\color{inkGray} 重庆大学《投资学》计算专题复习卷 · 专题 07}
+\fancyhead[R]{\small\color{inkGray} 第八章：单指数模型、SCL 与 Treynor-Black 组合}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries\color{inkDark} 专题 07：单指数模型风险分解、SCL 与 Treynor-Black 组合计算}\\[4pt]
+  {\small\color{inkGray} 重庆大学《投资学》（博迪《投资学》· 张昱老师期末考纲）\quad|\quad 共 12 道计算题（基础 $\to$ 进阶 $\to$ 压轴）}
+\end{center}
+
+\begin{mybox}{【本专题核心公式与易错避坑速查】}
+\small
+\begin{enumerate}[leftmargin=1.5em, itemsep=2pt]
+  \item \textbf{参数估计量对比}：马科维茨全协方差模型需估计 $\frac{n(n+3)}{2}$ 个参数（$n$ 个期望收益 $+n$ 个方差 $+\frac{n(n-1)}{2}$ 个协方差）；单指数模型仅需估计 $3n+2$ 个参数（每股 $\alpha_i,\beta_i,\sigma^2(e_i)$ 共 $3n$ 个 $+$ 市场指数 $E(R_M),\sigma_M^2$ 共 $2$ 个）。
+  \item \textbf{单指数回归方程（SCL）}：$R_i = \alpha_i + \beta_i R_M + e_i$，其中 $R_i = r_i - r_f$、$R_M = r_M - r_f$ 均为\textbf{超额收益率}；三大核心假设：$E(e_i)=0$、$\mathrm{Cov}(R_M,e_i)=0$、$\mathrm{Cov}(e_i,e_j)=0\ (i\neq j)$。
+  \item \textbf{个股与组合风险分解}：
+    $\sigma_i^2 = \beta_i^2\sigma_M^2 + \sigma^2(e_i)$；$\mathrm{Cov}(R_i,R_M)=\beta_i\sigma_M^2$；$\mathrm{Cov}(R_i,R_j)=\beta_i\beta_j\sigma_M^2$；$R_i^2=\rho_{iM}^2=\frac{\beta_i^2\sigma_M^2}{\sigma_i^2}=\frac{ESS}{TSS}$；$\rho_{ij}=\rho_{iM}\rho_{jM}$。
+    组合 $P$：$\alpha_P=\sum w_i\alpha_i$，$\beta_P=\sum w_i\beta_i$，$\sigma_P^2=\beta_P^2\sigma_M^2+\sum w_i^2\sigma^2(e_i)$；等权 $w_i=1/n$ 时 $\sigma^2(e_P)=\frac{1}{n}\bar{\sigma}^2(e)\xrightarrow{n\to\infty}0$。
+  \item \textbf{$\alpha$ 值选股}：$\alpha_i = E(R_i) - \beta_i E(R_M)$。$\alpha_i>0$ 低估（做多）；$\alpha_i=0$ 合理（不进积极组合）；$\alpha_i<0$ 高估（允许卖空则做空，禁止卖空则剔除设 $w_i=0$）。
+  \item \textbf{Treynor-Black 最优组合（7 步法）}：
+    (1) $w_i^0=\frac{\alpha_i}{\sigma^2(e_i)}$；(2) $w_i=\frac{w_i^0}{\sum w_j^0}$；(3) $\alpha_A=\sum w_i\alpha_i,\ \beta_A=\sum w_i\beta_i,\ \sigma^2(e_A)=\sum w_i^2\sigma^2(e_i)$；(4) $w_A^0=\frac{\alpha_A/\sigma^2(e_A)}{E(R_M)/\sigma_M^2}$；(5) $w_A^*=\frac{w_A^0}{1+(1-\beta_A)w_A^0},\ w_M^*=1-w_A^*$；(6) 最终个股权重 $w_i^*=w_A^* w_i$；(7) $IR_A=\frac{\alpha_A}{\sigma(e_A)}$，$S_H^2=S_M^2+IR_A^2$，$IR_A^2=\sum\left(\frac{\alpha_i}{\sigma(e_i)}\right)^2$。
+  \item \textbf{实务 $\beta$ 向 $1$ 调整}：美林/彭博经验公式 $\beta_{\mathrm{adj}} = \frac{2}{3}\hat{\beta}_{\mathrm{hist}} + \frac{1}{3}\times 1$。
+  \item \textbf{高频避坑}：\cnum{1} 风险分解在\textbf{方差层面相加}，严禁把标准差直接相加；\cnum{2} $w_i^0, w_A^0$ 分母用\textbf{方差} $\sigma^2(e_i),\sigma^2(e_A),\sigma_M^2$，而信息比率 $IR_A$ 分母用\textbf{标准差} $\sigma(e_A)$；\cnum{3} $w_A^*$ 修正分母为 $1+(1-\beta_A)w_A^0$，勿漏括号与正负号。
+\end{enumerate}
+\end{mybox}
+
+\section*{一、参数估计量对比（第 1 题）}
+
+\textbf{第 1 题（基础 · 参数估计量与协方差矩阵相容性）}
+某资产管理公司分别针对包含 $n = 60$ 只和 $n = 200$ 只股票的备选股票池构建最优风险资产组合。
+\begin{enumerate}[label=（\arabic*）, leftmargin=2em]
+  \item 分别计算在马科维茨全协方差模型和单指数模型下需要估计的参数总数（需列明各项构成），并计算单指数模型相对马科维茨模型的参数缩减比例；
+  \item 某分析师自由估计了三只股票 $A,B,C$ 的参数：$\sigma_A=\sigma_B=\sigma_C=20\%$，相关系数 $\rho_{AB}=0.85$、$\rho_{AC}=0.85$、$\rho_{BC}=-0.20$。若构建组合 $r_p = -r_A + r_B + r_C$，请计算该组合的方差 $\sigma_p^2$，并据此说明马科维茨全协方差模型自由估计的隐患。
+\end{enumerate}
+
+\begin{notebox}{参考答案与详细讲解思路}
+\textbf{\cnum{1}【参考答案】}
+（1）$n=60$ 时：马科维茨模型需 $1890$ 个，单指数模型需 $182$ 个，缩减 $90.37\%$；$n=200$ 时：马科维茨模型需 $20300$ 个，单指数模型需 $602$ 个，缩减 $97.03\%$。\\
+（2）$\sigma_p^2 = -0.0320 < 0$，出现不可能存在的负方差，说明自由估计的协方差矩阵违背半正定性（逻辑自相矛盾）。
+
+\textbf{\cnum{2}【解题思路与完整步骤】}
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{（1）参数估计量明细}：马科维茨模型需估计 $n$ 个期望收益、$n$ 个方差和 $\frac{n(n-1)}{2}$ 个协方差，合计 $\frac{n(n+3)}{2}$；单指数模型需估计 $n$ 个 $\alpha_i$、$n$ 个 $\beta_i$、$n$ 个 $\sigma^2(e_i)$ 以及市场指数的 $E(R_M)$ 与 $\sigma_M^2$，合计 $3n+2$。
+  \begin{align*}
+    n=60:\quad & \text{马科维茨}=60+60+\frac{60\times 59}{2}=60+60+1770=1890,\\
+               & \text{单指数}=3\times 60+2=182,\quad \text{缩减比例}=\frac{1890-182}{1890}=90.37\%.\\
+    n=200:\quad & \text{马科维茨}=200+200+\frac{200\times 199}{2}=200+200+19900=20300,\\
+               & \text{单指数}=3\times 200+2=602,\quad \text{缩减比例}=\frac{20300-602}{20300}=97.03\%.
+  \end{align*}
+  \item \textbf{（2）组合方差检验}：令权重向量为 $(-1,1,1)$，因 $\sigma_A=\sigma_B=\sigma_C=0.20$，各股方差 $\sigma^2=0.04$：
+  \begin{align*}
+    \sigma_p^2 &= (-1)^2\sigma_A^2 + 1^2\sigma_B^2 + 1^2\sigma_C^2 + 2(-1)(1)\rho_{AB}\sigma_A\sigma_B + 2(-1)(1)\rho_{AC}\sigma_A\sigma_C + 2(1)(1)\rho_{BC}\sigma_B\sigma_C\\
+               &= 0.04\times\bigl[3 - 2(0.85) - 2(0.85) + 2(-0.20)\bigr] = 0.04\times(3 - 3.80) = -0.0320 < 0.
+  \end{align*}
+  方差不可能为负，表明独立主观估计大量两两相关系数极易产生内部逻辑矛盾（如 $A$ 与 $B$、$C$ 均高度正相关，而 $B$ 与 $C$ 却负相关），使矩阵非半正定；单指数模型通过共同市场因子自动保证协方差矩阵合法。
+\end{itemize}
+
+\textbf{\cnum{3}【易错避坑】}
+马科维茨总参数容易漏加 $n$ 个期望收益而误算成 $\frac{n(n+1)}{2}$；单指数模型容易漏掉市场指数的 $2$ 个参数（$E(R_M)$ 与 $\sigma_M^2$）而误写为 $3n$。
+\end{notebox}
+
+\section*{二、总风险分解、协方差、相关系数与分散化极限（第 2--5 题）}
+
+\textbf{第 2 题（基础 · 单股风险分解、决定系数与协方差）}
+假设证券市场满足单指数模型，市场指数标准差 $\sigma_M = 20\%$。已知：
+\begin{itemize}[leftmargin=1.5em]
+  \item 股票 $A$：$\beta_A = 1.25$，残差标准差 $\sigma(e_A) = 20\%$；
+  \item 股票 $B$：$\beta_B = 0.75$，总标准差 $\sigma_B = 25\%$。
+\end{itemize}
+求：（1）股票 $A$ 的系统性方差、非系统性方差、总标准差 $\sigma_A$ 及决定系数 $R_A^2$；（2）股票 $B$ 的系统性方差、非系统性方差 $\sigma^2(e_B)$、残差标准差 $\sigma(e_B)$ 及决定系数 $R_B^2$；（3）$\mathrm{Cov}(R_A,R_M)$、$\mathrm{Cov}(R_B,R_M)$ 以及两股间协方差 $\mathrm{Cov}(R_A,R_B)$。
+
+\begin{notebox}{参考答案与详细讲解思路}
+\textbf{\cnum{1}【参考答案】}
+（1）股票 $A$：系统方差 $0.0625$，非系统方差 $0.0400$，$\sigma_A = 32.02\%$，$R_A^2 = 60.98\%$。\\
+（2）股票 $B$：系统方差 $0.0225$，非系统方差 $0.0400$，$\sigma(e_B) = 20.00\%$，$R_B^2 = 36.00\%$。\\
+（3）$\mathrm{Cov}(R_A,R_M) = 0.0500$，$\mathrm{Cov}(R_B,R_M) = 0.0300$，$\mathrm{Cov}(R_A,R_B) = 0.0375$。
+
+\textbf{\cnum{2}【解题思路与完整步骤】}
+已知市场方差 $\sigma_M^2 = 0.20^2 = 0.0400$。
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{（1）股票 $A$}：
+  \begin{align*}
+    \beta_A^2\sigma_M^2 &= 1.25^2 \times 0.04 = 0.0625,\qquad \sigma^2(e_A) = 0.20^2 = 0.0400,\\
+    \sigma_A^2 &= 0.0625 + 0.0400 = 0.1025 \implies \sigma_A = \sqrt{0.1025} \approx 32.02\%,\\
+    R_A^2 &= \frac{\beta_A^2\sigma_M^2}{\sigma_A^2} = \frac{0.0625}{0.1025} \approx 60.98\%.
+  \end{align*}
+  \item \textbf{（2）股票 $B$}：总方差 $\sigma_B^2 = 0.25^2 = 0.0625$：
+  \begin{align*}
+    \beta_B^2\sigma_M^2 &= 0.75^2 \times 0.04 = 0.0225,\\
+    \sigma^2(e_B) &= \sigma_B^2 - \beta_B^2\sigma_M^2 = 0.0625 - 0.0225 = 0.0400 \implies \sigma(e_B) = \sqrt{0.0400} = 20.00\%,\\
+    R_B^2 &= \frac{0.0225}{0.0625} = 36.00\%.
+  \end{align*}
+  \item \textbf{（3）协方差计算}：
+  \begin{align*}
+    \mathrm{Cov}(R_A,R_M) &= \beta_A\sigma_M^2 = 1.25\times 0.04 = 0.0500,\\
+    \mathrm{Cov}(R_B,R_M) &= \beta_B\sigma_M^2 = 0.75\times 0.04 = 0.0300,\\
+    \mathrm{Cov}(R_A,R_B) &= \beta_A\beta_B\sigma_M^2 = 1.25\times 0.75\times 0.04 = 0.0375.
+  \end{align*}
+\end{itemize}
+
+\textbf{\cnum{3}【易错避坑】}
+求总标准差 $\sigma_A$ 时切忌写成 $\beta_A\sigma_M + \sigma(e_A) = 25\% + 20\% = 45\%$（严重错误）；必须在方差层面相加再开方！同样，求 $\sigma(e_B)$ 必须用 $\sqrt{\sigma_B^2 - \beta_B^2\sigma_M^2}$。
+\end{notebox}
+
+\textbf{第 3 题（进阶 · 相关系数分解验证与两股组合方差）}
+在单指数模型中，市场期望超额收益率 $E(R_M)=8\%$，标准差 $\sigma_M=20\%$。两只股票的回归方程为：
+\[
+  R_X = 1.5\% + 1.2 R_M + e_X,\qquad R_Y = -0.5\% + 0.8 R_M + e_Y,
+\]
+且残差标准差 $\sigma(e_X) = 32\%$，$\sigma(e_Y) = 12\%$。
+\begin{enumerate}[label=（\arabic*）, leftmargin=2em]
+  \item 计算 $\sigma_X,\ \sigma_Y,\ \rho_{XM},\ \rho_{YM}$ 及 $\mathrm{Cov}(R_X,R_Y),\ \rho_{XY}$，并验证 $\rho_{XY}=\rho_{XM}\rho_{YM}$；
+  \item 将 $60\%$ 资金投入股票 $X$、$40\%$ 资金投入股票 $Y$ 构成组合 $P$，求 $\alpha_P,\ \beta_P,\ E(R_P)$、组合系统性方差、非系统性方差及总标准差 $\sigma_P$。
+\end{enumerate}
+
+\begin{notebox}{参考答案与详细讲解思路}
+\textbf{\cnum{1}【参考答案】}
+（1）$\sigma_X=40.00\%$，$\sigma_Y=20.00\%$，$\rho_{XM}=0.6000$，$\rho_{YM}=0.8000$，$\mathrm{Cov}(R_X,R_Y)=0.0384$，$\rho_{XY}=0.4800=\rho_{XM}\rho_{YM}$。\\
+（2）$\alpha_P=0.70\%$，$\beta_P=1.04$，$E(R_P)=9.02\%$，系统方差 $0.043264$，非系统方差 $0.039168$，$\sigma_P=28.71\%$。
+
+\textbf{\cnum{2}【解题思路与完整步骤】}
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{（1）个股标准差与相关系数验证}（$\sigma_M^2=0.04$）：
+  \begin{align*}
+    \sigma_X^2 &= 1.2^2\times 0.04 + 0.32^2 = 0.0576 + 0.1024 = 0.1600 \implies \sigma_X = 40.00\%,\\
+    \sigma_Y^2 &= 0.8^2\times 0.04 + 0.12^2 = 0.0256 + 0.0144 = 0.0400 \implies \sigma_Y = 20.00\%,\\
+    \rho_{XM} &= \frac{\beta_X\sigma_M}{\sigma_X} = \frac{1.2\times 0.20}{0.40} = 0.6000,\qquad \rho_{YM} = \frac{\beta_Y\sigma_M}{\sigma_Y} = \frac{0.8\times 0.20}{0.20} = 0.8000,\\
+    \mathrm{Cov}(R_X,R_Y) &= \beta_X\beta_Y\sigma_M^2 = 1.2\times 0.8\times 0.04 = 0.0384,\\
+    \rho_{XY} &= \frac{0.0384}{0.40\times 0.20} = 0.4800,\qquad \rho_{XM}\cdot\rho_{YM} = 0.6000\times 0.8000 = 0.4800 \quad(\text{验证一致}).
+  \end{align*}
+  \item \textbf{（2）组合 $P$（$w_X=0.6,\ w_Y=0.4$）}：
+  \begin{align*}
+    \alpha_P &= 0.6\times 1.5\% + 0.4\times(-0.5\%) = 0.90\% - 0.20\% = 0.70\%,\\
+    \beta_P &= 0.6\times 1.2 + 0.4\times 0.8 = 0.72 + 0.32 = 1.04,\\
+    E(R_P) &= \alpha_P + \beta_P E(R_M) = 0.70\% + 1.04\times 8\% = 9.02\%,\\
+    \beta_P^2\sigma_M^2 &= 1.04^2\times 0.04 = 1.0816\times 0.04 = 0.043264,\\
+    \sigma^2(e_P) &= w_X^2\sigma^2(e_X) + w_Y^2\sigma^2(e_Y) = 0.6^2\times 0.1024 + 0.4^2\times 0.0144 = 0.036864 + 0.002304 = 0.039168,\\
+    \sigma_P^2 &= 0.043264 + 0.039168 = 0.082432 \implies \sigma_P = \sqrt{0.082432} \approx 28.71\%.
+  \end{align*}
+\end{itemize}
+
+\textbf{\cnum{3}【易错避坑】}
+计算组合非系统方差 $\sigma^2(e_P) = \sum w_i^2\sigma^2(e_i)$ 时，权重 $w_i$ 必须\textbf{平方}！不可误写成 $w_X\sigma^2(e_X)+w_Y\sigma^2(e_Y)$。
+\end{notebox}
+
+\textbf{第 4 题（进阶 · 市值加权市场指数与反推个股贝塔）}
+假设某资本市场仅由甲、乙、丙三只股票构成，满足单指数模型，市场组合标准差 $\sigma_M = 20\%$，相关资料如下：
+\begin{itemize}[leftmargin=1.5em]
+  \item 甲股：总市值 $4000$ 万元，期望超额收益率 $10\%$，$\beta_{\text{甲}} = 1.2$；
+  \item 乙股：总市值 $3500$ 万元，期望超额收益率 $6\%$，$\beta_{\text{乙}} = 0.8$，总标准差 $\sigma_{\text{乙}} = 20\%$；
+  \item 丙股：总市值 $2500$ 万元，期望超额收益率 $12\%$。
+\end{itemize}
+求：（1）三只股票的市值权重及市场指数期望超额收益率 $E(R_M)$；（2）利用市场组合贝塔恒等于 $1$ 的性质反推丙股的贝塔系数 $\beta_{\text{丙}}$；（3）乙股的系统方差、非系统方差及决定系数 $R_{\text{乙}}^2$，以及甲、丙两股的协方差 $\mathrm{Cov}(R_{\text{甲}},R_{\text{丙}})$。
+
+\begin{notebox}{参考答案与详细讲解思路}
+\textbf{\cnum{1}【参考答案】}
+（1）权重 $w_{\text{甲}}=40\%,\ w_{\text{乙}}=35\%,\ w_{\text{丙}}=25\%$；$E(R_M)=9.10\%$。\\
+（2）$\beta_{\text{丙}} = 0.96$。\\
+（3）乙股系统方差 $0.0256$、非系统方差 $0.0144$、$R_{\text{乙}}^2 = 64.00\%$；$\mathrm{Cov}(R_{\text{甲}},R_{\text{丙}}) = 0.0461$（精确值 $0.04608$）。
+
+\textbf{\cnum{2}【解题思路与完整步骤】}
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{（1）市值权重与 $E(R_M)$}：总市值 $= 4000 + 3500 + 2500 = 10000$ 万元，故 $w_{\text{甲}}=0.40,\ w_{\text{乙}}=0.35,\ w_{\text{丙}}=0.25$。
+  \[
+    E(R_M) = 0.40\times 10\% + 0.35\times 6\% + 0.25\times 12\% = 4.0\% + 2.1\% + 3.0\% = 9.10\%.
+  \]
+  \item \textbf{（2）反推 $\beta_{\text{丙}}$}：市场组合自身贝塔 $\beta_M = \sum w_i\beta_i = 1$：
+  \[
+    0.40\times 1.2 + 0.35\times 0.8 + 0.25\beta_{\text{丙}} = 1 \implies 0.48 + 0.28 + 0.25\beta_{\text{丙}} = 1 \implies \beta_{\text{丙}} = \frac{0.24}{0.25} = 0.96.
+  \]
+  \item \textbf{（3）乙股风险分解与甲丙协方差}（$\sigma_M^2 = 0.04$）：
+  \begin{align*}
+    \text{乙股系统方差} &= 0.8^2\times 0.04 = 0.0256,\qquad \text{乙股总方差} = 0.20^2 = 0.0400,\\
+    \text{乙股非系统方差} &= 0.0400 - 0.0256 = 0.0144,\qquad R_{\text{乙}}^2 = \frac{0.0256}{0.0400} = 64.00\%,\\
+    \mathrm{Cov}(R_{\text{甲}},R_{\text{丙}}) &= \beta_{\text{甲}}\beta_{\text{丙}}\sigma_M^2 = 1.2\times 0.96\times 0.04 = 0.04608 \approx 0.0461.
+  \end{align*}
+\end{itemize}
+
+\textbf{\cnum{3}【易错避坑】}
+题干未直接给出 $\beta_{\text{丙}}$ 时，切记运用隐含恒等式“全市场市值加权贝塔 $\sum w_i\beta_i = 1$”求解，不可误用等权重平均！
+\end{notebox}
+
+\textbf{第 5 题（进阶 · 等权重组合分散化极限与持股数量下限）}
+设某股票池中每只股票均满足单指数模型，且具有相同的参数：$\beta_i = 1.1$，残差标准差 $\sigma(e_i) = 30\%$；市场指数标准差 $\sigma_M = 20\%$。投资者从中选取 $n$ 只股票构建等权重组合 $P$（$w_i = 1/n$）。
+\begin{enumerate}[label=（\arabic*）, leftmargin=2em]
+  \item 分别计算当 $n = 1,\ 10,\ 25,\ 100$ 及 $n \to \infty$ 时，组合 $P$ 的系统方差、非系统方差、总标准差 $\sigma_P$ 及系统风险占比 $R_P^2$；
+  \item 若风控部门要求组合的非系统风险占总风险（方差）的比重不超过 $5\%$（即 $R_P^2 \ge 95\%$），则至少应等权持有多少只股票？
+\end{enumerate}
+
+\begin{notebox}{参考答案与详细讲解思路}
+\textbf{\cnum{1}【参考答案】}
+（1）系统方差恒为 $0.0484$；$n=1$ 时 $\sigma_P=37.20\%, R_P^2=34.97\%$；$n=10$ 时 $\sigma_P=23.96\%, R_P^2=84.32\%$；$n=25$ 时 $\sigma_P=22.80\%, R_P^2=93.08\%$；$n=100$ 时 $\sigma_P=22.20\%, R_P^2=98.17\%$；$n\to\infty$ 时非系统方差趋于 $0$，$\sigma_P \to 22.00\%$，$R_P^2 \to 100\%$。\\
+（2）至少应等权持有 $36$ 只股票。
+
+\textbf{\cnum{2}【解题思路与完整步骤】}
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{（1）分散化公式}：等权组合 $\beta_P = \frac{1}{n}\sum 1.1 = 1.1$，故系统方差恒为 $\beta_P^2\sigma_M^2 = 1.1^2\times 0.20^2 = 0.0484$；非系统方差 $\sigma^2(e_P) = \frac{\sigma^2(e)}{n} = \frac{0.0900}{n}$。
+  \begin{itemize}[leftmargin=1.2em]
+    \item $n=1$：$\sigma^2(e_P)=0.0900$，$\sigma_P^2=0.1384$，$\sigma_P=37.20\%$，$R_P^2=\frac{0.0484}{0.1384}=34.97\%$；
+    \item $n=10$：$\sigma^2(e_P)=0.0090$，$\sigma_P^2=0.0574$，$\sigma_P=23.96\%$，$R_P^2=\frac{0.0484}{0.0574}=84.32\%$；
+    \item $n=25$：$\sigma^2(e_P)=0.0036$，$\sigma_P^2=0.0520$，$\sigma_P=22.80\%$，$R_P^2=\frac{0.0484}{0.0520}=93.08\%$；
+    \item $n=100$：$\sigma^2(e_P)=0.0009$，$\sigma_P^2=0.0493$，$\sigma_P=22.20\%$，$R_P^2=\frac{0.0484}{0.0493}=98.17\%$；
+    \item $n\to\infty$：$\sigma^2(e_P)\to 0$，$\sigma_P \to \beta_P\sigma_M = 1.1\times 20\% = 22.00\%$，$R_P^2\to 100\%$。
+  \end{itemize}
+  \item \textbf{（2）求解最小持股数 $n$}：由 $\frac{\sigma^2(e_P)}{\beta_P^2\sigma_M^2 + \sigma^2(e_P)} \le 0.05$，等价于 $\frac{0.09/n}{0.0484} \le \frac{0.05}{0.95}$：
+  \[
+    n \ge \frac{0.09 \times 0.95}{0.0484 \times 0.05} = \frac{0.0855}{0.00242} \approx 35.33.
+  \]
+  因股票数量须取整数且需满足不等式，故向上取整得至少持有 $36$ 只股票。
+\end{itemize}
+
+\textbf{\cnum{3}【易错避坑】}
+求最小持股数时必须\textbf{向上取整}（$35.33 \to 36$，若四舍五入取 $35$ 则非系统风险占比为 $5.04\% > 5\%$，不合要求）；此外，分散化极限标准差为 $|\beta_P|\sigma_M = 22\%$，而非 $\sigma_M = 20\%$。
+\end{notebox}
+
+\section*{三、SCL 回归参数解读与 $\alpha$ 值选股判断（第 6--7 题）}
+
+\textbf{第 6 题（进阶 · SCL 回归方差分析 ANOVA 与显著性检验）}
+某研究员采集科技股 $T$ 与市场指数过去 $n = 60$ 个月的超额收益率数据，用 OLS 估计出证券特征线（SCL）：
+\[
+  \hat{R}_T(t) = 0.0060 + 1.50\, R_M(t)
+\]
+回归输出显示：总离差平方和 $TSS = 0.8000$，残差平方和 $RSS = 0.3500$；截距估计标准误 $S_{\hat{\alpha}} = 0.0080$，斜率估计标准误 $S_{\hat{\beta}} = 0.25$。
+\begin{enumerate}[label=（\arabic*）, leftmargin=2em]
+  \item 计算回归平方和 $ESS$、决定系数 $R^2$ 与调整决定系数 $\bar{R}^2$，并解释 $R^2$ 的金融学含义；
+  \item 计算残差标准差估计值 $s_e = \sqrt{RSS/(n-2)}$；
+  \item 计算 $\hat{\alpha}_T$ 与 $\hat{\beta}_T$ 的 $t$ 统计量，并在 $5\%$ 显著性水平（双侧临界值 $t_{0.025,58} \approx 2.00$）下判断该股是否显著获取正 $\alpha$ 以及系统风险是否显著。
+\end{enumerate}
+
+\begin{notebox}{参考答案与详细讲解思路}
+\textbf{\cnum{1}【参考答案】}
+（1）$ESS = 0.4500$，$R^2 = 56.25\%$，$\bar{R}^2 = 55.50\%$；含义为市场指数波动可解释该股总方差的 $56.25\%$（即系统风险占比）。\\
+（2）$s_e = 7.77\%$。\\
+（3）$t_{\hat{\alpha}} = 0.75 < 2.00$（不显著，无证据表明能稳定获取正 $\alpha$）；$t_{\hat{\beta}} = 6.00 > 2.00$（高度显著）。
+
+\textbf{\cnum{2}【解题思路与完整步骤】}
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{（1）方差分析与决定系数}（一元回归自变量个数 $k=1$）：
+  \begin{align*}
+    ESS &= TSS - RSS = 0.8000 - 0.3500 = 0.4500,\\
+    R^2 &= \frac{ESS}{TSS} = \frac{0.4500}{0.8000} = 56.25\%,\\
+    \bar{R}^2 &= 1 - (1 - R^2)\frac{n-1}{n-k-1} = 1 - (1 - 0.5625)\times\frac{59}{58} = 1 - 0.44504 = 55.50\%.
+  \end{align*}
+  \item \textbf{（2）残差标准差估计值}：自由度 $df = n - 2 = 58$：
+  \[
+    s_e = \sqrt{\frac{RSS}{n-2}} = \sqrt{\frac{0.3500}{58}} = \sqrt{0.0060345} \approx 7.77\% \quad (\text{月度非系统标准差}).
+  \]
+  \item \textbf{（3）$t$ 检验}（检验原假设 $H_0:\alpha_T=0$ 与 $H_0:\beta_T=0$）：
+  \[
+    t_{\hat{\alpha}} = \frac{\hat{\alpha}_T}{S_{\hat{\alpha}}} = \frac{0.0060}{0.0080} = 0.75 < 2.00,\qquad t_{\hat{\beta}} = \frac{\hat{\beta}_T}{S_{\hat{\beta}}} = \frac{1.50}{0.25} = 6.00 > 2.00.
+  \]
+  结论：虽然样本点估计 $\hat{\alpha}_T = 0.60\% > 0$，但在统计上不显著异于 $0$；而 $\hat{\beta}_T = 1.50$ 高度显著，说明该科技股具有显著的高系统风险（攻击性股票）。
+\end{itemize}
+
+\textbf{\cnum{3}【易错避坑】}
+调整决定系数公式分母为 $n-k-1 = n-2 = 58$，且残差标准误分母同样是 $n-2=58$（而非 $n$ 或 $n-1$）；切勿把样本 $\hat{\alpha}>0$ 直接当成统计显著超额收益，必须核对 $t$ 统计量！
+\end{notebox}
+
+\textbf{第 7 题（进阶 · 基于私有信息的 $\alpha$ 值计算与多股选股决策）}
+已知无风险利率 $r_f = 3\%$，市场指数期望总收益率 $E(r_M) = 11\%$。某证券分析师通过深度基本面调研，给出四只备选股票的未来期望总收益率预测：
+\begin{center}
+\small
+\begin{tabular}{ccccc}
+\toprule
+股票代码 & 股票 $A$ & 股票 $B$ & 股票 $C$ & 股票 $D$ \\
+\midrule
+贝塔系数 $\beta_i$ & $1.25$ & $0.75$ & $1.50$ & $0.50$ \\
+预测期望总收益率 $E(r_i)$ & $15.0\%$ & $9.0\%$ & $13.0\%$ & $8.2\%$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{enumerate}[label=（\arabic*）, leftmargin=2em]
+  \item 计算四只股票的期望超额收益率 $E(R_i)$、市场基准超额收益率 $\beta_i E(R_M)$ 与 $\alpha_i$；
+  \item 逐一判断四只股票当前是被低估、定价合理还是被高估；
+  \item 分别在\textbf{允许卖空}与\textbf{禁止卖空}两种市场制度下，指出积极组合 $A$ 应纳入哪些股票及多空头寸方向。
+\end{enumerate}
+
+\begin{notebox}{参考答案与详细讲解思路}
+\textbf{\cnum{1}【参考答案】}
+（1）$\alpha_A = +2.00\%$，$\alpha_B = 0.00\%$，$\alpha_C = -2.00\%$，$\alpha_D = +1.20\%$。\\
+（2）股票 $A,D$ 被低估；股票 $B$ 定价合理；股票 $C$ 被高估。\\
+（3）允许卖空：做多 $A,D$，做空 $C$，$B$ 不纳入；禁止卖空：仅做多 $A,D$，剔除 $B,C$（权重置 $0$）。
+
+\textbf{\cnum{2}【解题思路与完整步骤】}
+首先将总收益率转化为\textbf{超额收益率}：$E(R_M) = E(r_M) - r_f = 11\% - 3\% = 8\%$。利用 $\alpha_i = E(R_i) - \beta_i E(R_M)$：
+\begin{align*}
+  A:\quad & E(R_A)=15.0\%-3\%=12.0\%,\quad \beta_A E(R_M)=1.25\times 8\%=10.0\% \implies \alpha_A = +2.00\% > 0\ (\text{低估}),\\
+  B:\quad & E(R_B)=9.0\%-3\%=6.0\%,\quad \beta_B E(R_M)=0.75\times 8\%=6.0\% \implies \alpha_B = 0.00\%\ (\text{合理}),\\
+  C:\quad & E(R_C)=13.0\%-3\%=10.0\%,\quad \beta_C E(R_M)=1.50\times 8\%=12.0\% \implies \alpha_C = -2.00\% < 0\ (\text{高估}),\\
+  D:\quad & E(R_D)=8.2\%-3\%=5.2\%,\quad \beta_D E(R_M)=0.50\times 8\%=4.0\% \implies \alpha_D = +1.20\% > 0\ (\text{低估}).
+\end{align*}
+制度差异：$\alpha_B=0$ 无需在积极组合中配置，通过被动指数 $M$ 持有即可；$\alpha_C<0$ 允许卖空时建立空头以赚取负 $\alpha$ 的反方向超额收益，禁止卖空时直接剔除。
+
+\textbf{\cnum{3}【易错避坑】}
+题干给的是\textbf{总收益率} $E(r_i)$ 和 $E(r_M)$，必须先各自减去 $r_f = 3\%$ 化成超额收益率 $E(R_i)$ 和 $E(R_M)$，切忌直接用 $E(r_i) - \beta_i E(r_M)$ 计算 $\alpha_i$！
+\end{notebox}
+
+\section*{四、Treynor-Black 积极-消极最优组合构建（第 8--11 题）}
+
+\textbf{第 8 题（核心 · 单只积极股 Treynor-Black 构建与 $\beta$ 修正敏感性）}
+某机构采用 Treynor-Black 模型构建最优风险组合 $H$。已知被动市场指数 $E(R_M) = 8\%$，$\sigma_M = 20\%$。分析师发现一只被低估的股票 $K$，其 $\alpha_K = 4\%$，残差标准差 $\sigma(e_K) = 25\%$。
+\begin{enumerate}[label=（\arabic*）, leftmargin=2em]
+  \item 计算市场夏普比率 $S_M$、股票 $K$ 的信息比率 $IR_K$ 以及最优风险组合 $H$ 的最大夏普比率 $S_H$；
+  \item 计算股票 $K$ 在最优风险组合中的初始权重 $w_K^0$；
+  \item 分别在 $\beta_K = 1.0$、$\beta_K = 1.4$、$\beta_K = 0.6$ 三种情形下，计算经 $\beta$ 修正后的最优权重 $w_K^*$ 与市场指数权重 $w_M^*$，并总结 $\beta_K$ 偏离 $1$ 对积极头寸权重的影响方向。
+\end{enumerate}
+
+\begin{notebox}{参考答案与详细讲解思路}
+\textbf{\cnum{1}【参考答案】}
+（1）$S_M = 0.4000$，$IR_K = 0.1600$，$S_H = 0.4308$。\\
+（2）$w_K^0 = 0.3200$（$32.00\%$）。\\
+（3）$\beta_K=1.0$：$w_K^*=32.00\%, w_M^*=68.00\%$；$\beta_K=1.4$：$w_K^*=36.70\%, w_M^*=63.30\%$；$\beta_K=0.6$：$w_K^*=28.37\%, w_M^*=71.63\%$。当 $w_K^0>0$ 时，$\beta_K>1$ 使 $w_K^*>w_K^0$，$\beta_K<1$ 使 $w_K^*<w_K^0$。
+
+\textbf{\cnum{2}【解题思路与完整步骤】}
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{（1）夏普比率与信息比率}：
+  \[
+    S_M = \frac{E(R_M)}{\sigma_M} = \frac{0.08}{0.20} = 0.4000,\qquad IR_K = \frac{\alpha_K}{\sigma(e_K)} = \frac{0.04}{0.25} = 0.1600,
+  \]
+  \[
+    S_H = \sqrt{S_M^2 + IR_K^2} = \sqrt{0.40^2 + 0.16^2} = \sqrt{0.1600 + 0.0256} = \sqrt{0.1856} \approx 0.4308.
+  \]
+  \item \textbf{（2）初始权重 $w_K^0$}（$\sigma^2(e_K)=0.0625,\ \sigma_M^2=0.0400$）：
+  \[
+    w_K^0 = \frac{\alpha_K / \sigma^2(e_K)}{E(R_M) / \sigma_M^2} = \frac{0.04 / 0.0625}{0.08 / 0.04} = \frac{0.64}{2.00} = 0.3200.
+  \]
+  \item \textbf{（3）$\beta$ 修正权重}：利用 $w_K^* = \frac{w_K^0}{1 + (1 - \beta_K) w_K^0}$：
+  \begin{align*}
+    \beta_K = 1.0:\quad & w_K^* = \frac{0.32}{1 + 0} = 32.00\%,\quad w_M^* = 68.00\%;\\
+    \beta_K = 1.4:\quad & w_K^* = \frac{0.32}{1 + (1 - 1.4)\times 0.32} = \frac{0.32}{0.872} \approx 36.70\%,\quad w_M^* = 63.30\%;\\
+    \beta_K = 0.6:\quad & w_K^* = \frac{0.32}{1 + (1 - 0.6)\times 0.32} = \frac{0.32}{1.128} \approx 28.37\%,\quad w_M^* = 71.63\%.
+  \end{align*}
+  \textbf{直觉解释}：最优积极权重由信息比率决定，且 $S_H$ 与 $\beta_K$ 无关；当 $\beta_K > 1$ 时，股票 $K$ 自身携带更多市场风险，为了保持总系统风险最优，需缩减被动指数 $M$ 的头寸，从而提高了 $K$ 的相对占比 $w_K^*$。
+\end{itemize}
+
+\textbf{\cnum{3}【易错避坑】}
+注意 $S_H = \sqrt{S_M^2 + IR_K^2}$ 与 $\beta_K$ 无关——无论 $\beta_K$ 取 $1.0,1.4$ 还是 $0.6$，只要按 $w_K^*$ 正确修正权重，整体最大夏普比率均为 $0.4308$！
+\end{notebox}
+
+\textbf{第 9 题（核心 · 多只积极股完整 7 步法 Treynor-Black 构建）}
+某基金运用单指数模型与 Treynor-Black 方法构建最优风险资产组合 $H$。已知市场指数 $E(R_M) = 9\%$，$\sigma_M = 15\%$。分析师筛选出两只正 $\alpha$ 股票：
+\begin{itemize}[leftmargin=1.5em]
+  \item 股票 1：$\alpha_1 = 3.2\%$，$\beta_1 = 1.40$，$\sigma(e_1) = 20\%$；
+  \item 股票 2：$\alpha_2 = 1.8\%$，$\beta_2 = 0.80$，$\sigma(e_2) = 15\%$。
+\end{itemize}
+要求按标准 7 步法求解：
+\begin{enumerate}[label=（\arabic*）, leftmargin=2em]
+  \item 积极组合 $A$ 内部两只股票的权重 $w_1,w_2$，以及积极组合的 $\alpha_A,\ \beta_A,\ \sigma^2(e_A),\ \sigma(e_A)$ 与信息比率 $IR_A$；
+  \item 积极组合初始权重 $w_A^0$、经 $\beta_A$ 修正后的最优权重 $w_A^*$，以及最终组合 $H$ 中市场指数 $M$、股票 1、股票 2 的配置权重 $w_M^*, w_1^*, w_2^*$；
+  \item 计算最优风险组合 $H$ 的 $\beta_H$、期望超额收益 $E(R_H)$、总标准差 $\sigma_H$ 和夏普比率 $S_H$，并用 $S_H = \sqrt{S_M^2 + IR_A^2}$ 进行闭环验证。
+\end{enumerate}
+
+\begin{notebox}{参考答案与详细讲解思路}
+\textbf{\cnum{1}【参考答案】}
+（1）$w_1=50.00\%, w_2=50.00\%$；$\alpha_A=2.50\%$，$\beta_A=1.10$，$\sigma^2(e_A)=0.015625$，$\sigma(e_A)=12.50\%$，$IR_A=0.2000$。\\
+（2）$w_A^0=0.4000$，$w_A^*=41.67\%$，$w_M^*=58.33\%$，$w_1^*=20.83\%$，$w_2^*=20.83\%$。\\
+（3）$\beta_H=1.0417$，$E(R_H)=10.42\%$，$\sigma_H=16.47\%$，$S_H=0.6325=\sqrt{S_M^2+IR_A^2}$（闭环一致）。
+
+\textbf{\cnum{2}【解题思路与完整步骤】}
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{（1）第 1--3 步：构建最优积极组合 $A$}（$\sigma^2(e_1)=0.04,\ \sigma^2(e_2)=0.0225$）：
+  \begin{align*}
+    w_1^0 &= \frac{\alpha_1}{\sigma^2(e_1)} = \frac{0.032}{0.04} = 0.80,\qquad w_2^0 = \frac{\alpha_2}{\sigma^2(e_2)} = \frac{0.018}{0.0225} = 0.80,\\
+    w_1 &= \frac{0.80}{0.80+0.80} = 50.00\%,\qquad w_2 = \frac{0.80}{0.80+0.80} = 50.00\%,\\
+    \alpha_A &= 0.5\times 3.2\% + 0.5\times 1.8\% = 2.50\%,\qquad \beta_A = 0.5\times 1.40 + 0.5\times 0.80 = 1.10,\\
+    \sigma^2(e_A) &= 0.5^2\times 0.04 + 0.5^2\times 0.0225 = 0.0100 + 0.005625 = 0.015625,\\
+    \sigma(e_A) &= \sqrt{0.015625} = 12.50\%,\qquad IR_A = \frac{\alpha_A}{\sigma(e_A)} = \frac{0.025}{0.125} = 0.2000.
+  \end{align*}
+  \item \textbf{（2）第 4--6 步：积极与被动组合权重配置}（$\sigma_M^2=0.0225$，$E(R_M)/\sigma_M^2=0.09/0.0225=4.0$）：
+  \begin{align*}
+    w_A^0 &= \frac{\alpha_A/\sigma^2(e_A)}{E(R_M)/\sigma_M^2} = \frac{0.025/0.015625}{4.0} = \frac{1.60}{4.0} = 0.4000,\\
+    w_A^* &= \frac{w_A^0}{1 + (1 - \beta_A)w_A^0} = \frac{0.40}{1 + (1 - 1.10)\times 0.40} = \frac{0.40}{0.96} = \frac{5}{12} \approx 41.67\%,\\
+    w_M^* &= 1 - w_A^* = \frac{7}{12} \approx 58.33\%,\\
+    w_1^* &= w_A^*\cdot w_1 = \frac{5}{24} \approx 20.83\%,\qquad w_2^* = w_A^*\cdot w_2 = \frac{5}{24} \approx 20.83\%.
+  \end{align*}
+  \item \textbf{（3）第 7 步：最优组合 $H$ 绩效与闭环验证}（保留精确分数防舍入误差）：
+  \begin{align*}
+    \beta_H &= w_M^*\times 1 + w_A^*\beta_A = \frac{7}{12} + \frac{5}{12}\times 1.10 = \frac{12.5}{12} \approx 1.0417,\\
+    E(R_H) &= w_A^*\alpha_A + \beta_H E(R_M) = \frac{5}{12}\times 2.50\% + \frac{12.5}{12}\times 9\% = \frac{125\%}{12} \approx 10.42\%,\\
+    \sigma_H^2 &= \beta_H^2\sigma_M^2 + (w_A^*)^2\sigma^2(e_A) = \left(\frac{12.5}{12}\right)^2(0.0225) + \left(\frac{5}{12}\right)^2(0.015625) = 0.024414 + 0.002713 = 0.027127,\\
+    \sigma_H &= \sqrt{0.027127} \approx 16.47\%,\qquad S_H = \frac{0.104167}{0.164702} \approx 0.6325.
+  \end{align*}
+  市场夏普比率 $S_M = \frac{9\%}{15\%} = 0.6000$，由定理验证：$\sqrt{S_M^2 + IR_A^2} = \sqrt{0.60^2 + 0.20^2} = \sqrt{0.40} \approx 0.6325$，完全一致！
+\end{itemize}
+
+\textbf{\cnum{3}【易错避坑】}
+第 7 步计算 $\sigma_H^2$ 时，切勿漏掉 $(w_A^*)^2$ 乘以 $\sigma^2(e_A)$；此外中间步骤尽量多保留小数位或用分数，否则最后验证 $S_H$ 易出现小数点后第三位偏差。
+\end{notebox}
+
+\textbf{第 10 题（压轴 · 含负 $\alpha$ 股票的卖空限制对比分析）}
+已知市场指数 $E(R_M) = 8\%$，$\sigma_M = 20\%$（$S_M = 0.40$）。分析师对三只股票的参数估计如下：
+\begin{itemize}[leftmargin=1.5em]
+  \item 股票 $A$：$\alpha_A = 3.6\%$，$\beta_A = 1.2$，$\sigma(e_A) = 30\%$；
+  \item 股票 $B$：$\alpha_B = 1.6\%$，$\beta_B = 0.8$，$\sigma(e_B) = 20\%$；
+  \item 股票 $C$：$\alpha_C = -2.7\%$，$\beta_C = 1.1$，$\sigma(e_C) = 30\%$。
+\end{itemize}
+\begin{enumerate}[label=（\arabic*）, leftmargin=2em]
+  \item 在\textbf{禁止卖空}条件下，剔除负 $\alpha$ 股票后构建最优风险组合 $H_1$，求积极组合内部权重 $w_A, w_B$、积极组合配置权重 $w_{\text{Act}}^*$、市场权重 $w_M^*$ 及组合最大夏普比率 $S_{H1}$；
+  \item 在\textbf{允许卖空}条件下，保留股票 $C$ 建立空头，利用定理 $IR_{\text{Act}}^2 = \sum_{i=1}^3 \bigl(\alpha_i / \sigma(e_i)\bigr)^2$ 计算积极组合信息比率 $IR_{\text{Act},2}$ 与整体最大夏普比率 $S_{H2}$，并量化禁止卖空造成的夏普比率损失。
+\end{enumerate}
+
+\begin{notebox}{参考答案与详细讲解思路}
+\textbf{\cnum{1}【参考答案】}
+（1）禁止卖空：$w_A=50.00\%, w_B=50.00\%$，$w_{\text{Act}}^*=40.00\%, w_M^*=60.00\%$，$IR_{\text{Act},1}=0.1442$，$S_{H1}=0.4252$。\\
+（2）允许卖空：$IR_{\text{Act},2}=0.1700$，$S_{H2}=0.4346$；禁止卖空导致夏普比率下降 $0.0094$。
+
+\textbf{\cnum{2}【解题思路与完整步骤】}
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{（1）禁止卖空情形}：因 $\alpha_C = -2.7\% < 0$，禁止卖空时令 $w_C=0$，仅由 $A,B$ 构建积极组合：
+  \begin{align*}
+    w_A^0 &= \frac{0.036}{0.30^2} = \frac{0.036}{0.09} = 0.40,\qquad w_B^0 = \frac{0.016}{0.20^2} = \frac{0.016}{0.04} = 0.40,\\
+    w_A &= 50.00\%,\qquad w_B = 50.00\%,\\
+    \alpha_{\text{Act},1} &= 0.5\times 3.6\% + 0.5\times 1.6\% = 2.60\%,\qquad \beta_{\text{Act},1} = 0.5\times 1.2 + 0.5\times 0.8 = 1.00,\\
+    \sigma^2(e_{\text{Act},1}) &= 0.5^2\times 0.09 + 0.5^2\times 0.04 = 0.0225 + 0.0100 = 0.0325,\\
+    w_{\text{Act},1}^0 &= \frac{0.026 / 0.0325}{0.08 / 0.04} = \frac{0.80}{2.00} = 0.4000.
+  \end{align*}
+  因 $\beta_{\text{Act},1} = 1.00$，修正后 $w_{\text{Act}}^* = w_{\text{Act},1}^0 = 40.00\%$，$w_M^* = 60.00\%$。信息比率与夏普比率为：
+  \[
+    IR_{\text{Act},1} = \frac{0.026}{\sqrt{0.0325}} \approx 0.1442,\qquad S_{H1} = \sqrt{0.40^2 + \frac{0.026^2}{0.0325}} = \sqrt{0.16 + 0.0208} = \sqrt{0.1808} \approx 0.4252.
+  \]
+  \item \textbf{（2）允许卖空情形}：各股个体信息比率分别为 $IR_A = \frac{3.6\%}{30\%}=0.12$，$IR_B = \frac{1.6\%}{20\%}=0.08$，$IR_C = \frac{-2.7\%}{30\%}=-0.09$：
+  \begin{align*}
+    IR_{\text{Act},2}^2 &= IR_A^2 + IR_B^2 + IR_C^2 = 0.12^2 + 0.08^2 + (-0.09)^2 = 0.0144 + 0.0064 + 0.0081 = 0.0289,\\
+    IR_{\text{Act},2} &= \sqrt{0.0289} = 0.1700,\\
+    S_{H2} &= \sqrt{S_M^2 + IR_{\text{Act},2}^2} = \sqrt{0.40^2 + 0.0289} = \sqrt{0.1889} \approx 0.4346.
+  \end{align*}
+  卖空限制损失的夏普比率 $= S_{H2} - S_{H1} = 0.4346 - 0.4252 = 0.0094$。
+\end{itemize}
+
+\textbf{\cnum{3}【易错避坑】}
+允许卖空时，负 $\alpha$ 股票的 $IR_C^2 = (-0.09)^2 = +0.0081 > 0$，对总夏普比率依然是\textbf{正向贡献}（因为通过做空高估股票可以获利），切忌把负号带到平方项外！
+\end{notebox}
+
+\textbf{第 11 题（压轴 · Treynor-Black 与风险厌恶系数结合的完整资产配置）}
+已知无风险利率 $r_f = 4\%$，市场指数 $E(R_M) = 8\%$，$\sigma_M = 20\%$。某主动型基金团队已构建好积极组合 $A$，参数为 $\alpha_A = 3.0\%$，$\beta_A = 1.25$，$\sigma(e_A) = 20\%$。某投资者的均值-方差效用函数为 $U = E(r_C) - \frac{1}{2}A\sigma_C^2$，风险厌恶系数 $A = 4$。
+\begin{enumerate}[label=（\arabic*）, leftmargin=2em]
+  \item 计算积极组合最优权重 $w_A^*$、市场指数权重 $w_M^*$，以及最优风险组合 $H$ 的 $E(R_H)$、$\sigma_H^2$、$\sigma_H$ 与夏普比率 $S_H$；
+  \item 计算该投资者在最优风险组合 $H$ 中的最优配置比例 $y^* = \frac{E(R_H)}{A\sigma_H^2}$ 及无风险资产比例 $1 - y^*$；
+  \item 计算最终完整投资组合 $C$ 中无风险资产、市场指数 $M$、积极组合 $A$ 的真实资金权重，以及完整组合 $C$ 的期望总收益率 $E(r_C)$ 和标准差 $\sigma_C$。
+\end{enumerate}
+
+\begin{notebox}{参考答案与详细讲解思路}
+\textbf{\cnum{1}【参考答案】}
+（1）$w_A^* = 41.38\%$，$w_M^* = 58.62\%$，$E(R_H) = 10.07\%$，$\sigma_H^2 = 0.055553$，$\sigma_H = 23.57\%$，$S_H = 0.4272$。\\
+（2）$y^* = 45.31\%$，$1 - y^* = 54.69\%$。\\
+（3）无风险资产 $54.69\%$，市场指数 $M$ $26.56\%$，积极组合 $A$ $18.75\%$；$E(r_C) = 8.56\%$，$\sigma_C = 10.68\%$。
+
+\textbf{\cnum{2}【解题思路与完整步骤】}
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{（1）最优风险组合 $H$}（$\sigma^2(e_A)=0.04,\ \sigma_M^2=0.04$）：
+  \begin{align*}
+    w_A^0 &= \frac{0.03 / 0.04}{0.08 / 0.04} = \frac{0.75}{2.00} = 0.3750,\\
+    w_A^* &= \frac{0.3750}{1 + (1 - 1.25)\times 0.3750} = \frac{0.3750}{0.90625} = \frac{12}{29} \approx 41.38\%,\qquad w_M^* = \frac{17}{29} \approx 58.62\%,\\
+    \beta_H &= \frac{17}{29} + \frac{12}{29}\times 1.25 = \frac{32}{29} \approx 1.1034,\\
+    E(R_H) &= \frac{12}{29}\times 3.0\% + \frac{32}{29}\times 8.0\% = \frac{292\%}{29} \approx 10.07\%,\\
+    \sigma_H^2 &= \left(\frac{32}{29}\right)^2(0.04) + \left(\frac{12}{29}\right)^2(0.04) = \frac{1168\times 0.04}{841} \approx 0.055553 \implies \sigma_H \approx 23.57\%,\\
+    S_H &= \frac{0.100690}{0.235697} \approx 0.4272 = \sqrt{0.40^2 + 0.15^2}\ (\text{验证一致}).
+  \end{align*}
+  \item \textbf{（2）最优资本配置比例 $y^*$}：
+  \[
+    y^* = \frac{E(R_H)}{A\sigma_H^2} = \frac{0.100690}{4 \times 0.055553} = \frac{0.100690}{0.222212} \approx 45.31\%,\qquad 1 - y^* = 54.69\%.
+  \]
+  \item \textbf{（3）完整组合 $C$ 的真实权重与收益风险}：
+  \begin{align*}
+    w_{f,\text{总}} &= 1 - y^* = 54.69\%,\\
+    w_{M,\text{总}} &= y^*\cdot w_M^* = 45.31\%\times 58.62\% \approx 26.56\%,\\
+    w_{A,\text{总}} &= y^*\cdot w_A^* = 45.31\%\times 41.38\% \approx 18.75\%\quad (\text{检验：}54.69\%+26.56\%+18.75\%=100\%),\\
+    E(r_C) &= r_f + y^* E(R_H) = 4\% + 0.453125\times 10.0690\% \approx 8.56\%,\\
+    \sigma_C &= y^* \sigma_H = 0.453125\times 23.5697\% \approx 10.68\%.
+  \end{align*}
+\end{itemize}
+
+\textbf{\cnum{3}【易错避坑】}
+注意区分“最优风险组合 $H$ 内部权重（$w_A^*, w_M^*$）”与“完整组合 $C$ 真实总资金权重（$y^* w_A^*, y^* w_M^*, 1-y^*$）”；此外，计算 $E(r_C)$ 时必须加上无风险利率 $r_f = 4\%$，切勿漏加！
+\end{notebox}
+
+\section*{五、实务 $\beta$ 向 $1$ 均值回归调整（第 12 题）}
+
+\textbf{第 12 题（实务应用 · 历史 $\beta$ 的 Blume / 彭博调整公式）}
+金融信息服务机构（如美林、Bloomberg）利用过去 $60$ 个月历史数据回归得到两只股票的历史贝塔：高成长科技股 $G$ 的 $\hat{\beta}_G = 1.90$，传统公用事业股 $U$ 的 $\hat{\beta}_U = 0.40$。
+\begin{enumerate}[label=（\arabic*）, leftmargin=2em]
+  \item 分别使用美林/彭博经验调整公式 $\beta_{\mathrm{adj}} = \frac{2}{3}\hat{\beta}_{\mathrm{hist}} + \frac{1}{3}\times 1$ 与一般经验回归公式 $\beta_{t+1} = 0.35 + 0.65\hat{\beta}_t$，预测两只股票下一期的调整后贝塔系数；
+  \item 若某组合由 $60\%$ 股票 $G$ 和 $40\%$ 股票 $U$ 构成，计算按美林公式调整前后的组合贝塔系数 $\beta_P$，并简述实务中历史 $\beta$ 向 $1$ 均值回归的两大原因。
+\end{enumerate}
+
+\begin{notebox}{参考答案与详细讲解思路}
+\textbf{\cnum{1}【参考答案】}
+（1）美林公式：$\beta_{G,\mathrm{adj}} = 1.6000$，$\beta_{U,\mathrm{adj}} = 0.6000$；回归公式：$\beta_{G,t+1} = 1.5850$，$\beta_{U,t+1} = 0.6100$。\\
+（2）调整前组合 $\beta_P = 1.3000$，按美林公式调整后组合 $\beta_{P,\mathrm{adj}} = 1.2000$。两大原因：\cnum{1} 统计抽样误差的均值回归特性；\cnum{2} 企业生命周期成熟与多元化演化。
+
+\textbf{\cnum{2}【解题思路与完整步骤】}
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{（1）两套调整公式计算}：
+  \begin{align*}
+    \text{美林公式}:\quad & \beta_{G,\mathrm{adj}} = \frac{2}{3}\times 1.90 + \frac{1}{3}\times 1 = 1.2667 + 0.3333 = 1.6000,\\
+                          & \beta_{U,\mathrm{adj}} = \frac{2}{3}\times 0.40 + \frac{1}{3}\times 1 = 0.2667 + 0.3333 = 0.6000.\\
+    \text{回归公式}:\quad & \beta_{G,t+1} = 0.35 + 0.65\times 1.90 = 0.35 + 1.235 = 1.5850,\\
+                          & \beta_{U,t+1} = 0.35 + 0.65\times 0.40 = 0.35 + 0.260 = 0.6100.
+  \end{align*}
+  \item \textbf{（2）组合贝塔与经济学原因}：
+  \begin{align*}
+    \beta_{P,\mathrm{hist}} &= 0.6\times 1.90 + 0.4\times 0.40 = 1.14 + 0.16 = 1.3000,\\
+    \beta_{P,\mathrm{adj}} &= 0.6\times 1.60 + 0.4\times 0.60 = 0.96 + 0.24 = 1.2000\quad\left(\text{亦等于}\frac{2}{3}\times 1.30 + \frac{1}{3} = 1.20\right).
+  \end{align*}
+  向 $1$ 收缩的两大原因：\cnum{1} 全市场平均 $\beta=1$，历史回归存在抽样误差，极端大于 $1$ 或小于 $1$ 的估计值包含正/负误差，向 $1$ 收缩可降低预测均方误差；\cnum{2} 随着企业不断成长与多元化经营，其业务结构逐渐趋近于整体宏观经济（变得更“典型”），真实 $\beta$ 本身也会随时间向 $1$ 靠拢。
+\end{itemize}
+
+\textbf{\cnum{3}【易错避坑】}
+美林调整公式是线性变换，因此“先调整个股再加权”与“先算历史组合贝塔再调整”结果完全等价；注意高 $\beta$ 向下收缩、低 $\beta$ 向上拉升，方向均指向 $1$。
+\end{notebox}
+
+\end{document}

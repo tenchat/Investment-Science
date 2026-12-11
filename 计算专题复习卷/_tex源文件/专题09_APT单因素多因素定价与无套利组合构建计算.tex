@@ -1,0 +1,491 @@
+\documentclass[a4paper,11pt,fontset=fandol]{ctexart}
+\input{preamble.tex}
+
+\fancyhead[L]{\small\color{inkGray}重庆大学《投资学》计算专题复习卷（博迪教材 · 张昱老师考纲）}
+\fancyhead[R]{\small\color{inkGray}专题09 · APT 与无套利组合构建}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries\color{inkDark} 专题 09：APT 单因素/多因素定价与无套利组合构建计算}\\[4pt]
+  {\small\color{inkGray} 对应教材：博迪《投资学》第 10 章 \quad|\quad 题量：10 道（由浅入深） \quad|\quad 含全步骤解析与易错避坑}
+\end{center}
+
+\vspace{2pt}
+
+\begin{mybox}{【本专题核心公式与易错避坑速查】}
+\small
+\textbf{一、核心定价与模型公式}
+\begin{enumerate}[leftmargin=1.5em, itemsep=2pt]
+  \item \textbf{单因素与多因素收益模型}：
+  \[
+    r_i = E(r_i) + \beta_i F + e_i, \qquad r_i = E(r_i) + \beta_{i1} F_1 + \beta_{i2} F_2 + \cdots + \beta_{ik} F_k + e_i
+  \]
+  其中 $F_k = \text{实际公布值} - \text{市场预期值}$ 为宏观因子的\textbf{非预期变动（Surprise）}，满足 $E(F_k)=0$。
+  \item \textbf{充分分散化组合方差}（等权 $w_i = 1/n$ 且残差独立）：
+  \[
+    \sigma_P^2 = \beta_P^2 \sigma_F^2 + \sigma^2(e_P), \qquad \sigma^2(e_P) = \sum_{i=1}^n w_i^2 \sigma^2(e_i) = \frac{\bar{\sigma}^2(e_i)}{n} \xrightarrow{n \to \infty} 0
+  \]
+  \item \textbf{套利组合三条件}（零投资、无风险、确定正收益）：
+  \[
+    \sum_{i=1}^n w_i = 0, \qquad \sum_{i=1}^n w_i \beta_{ik} = 0\ (\forall k), \qquad \sum_{i=1}^n w_i E(r_i) > 0
+  \]
+  \item \textbf{单因素与多因素 APT 均衡定价方程（SML）}：
+  \[
+    E(r_P) = r_f + \beta_P RP_M = r_f + \beta_P [E(r_M) - r_f], \qquad E(r_P) = r_f + \sum_{j=1}^k \beta_{Pj} RP_j
+  \]
+  \item \textbf{纯因子组合（Factor Portfolio）}：对目标因子 $k$ 的敏感度 $\beta_k = 1$，对所有其他因子的敏感度均为 $0$，其超额期望收益即为该因子风险溢价：$RP_k = E(r_{Fk}) - r_f$。
+  \item \textbf{Fama-French 三因素模型（FF3）}：
+  \[
+    E(r_i) = r_f + \beta_{iM}[E(R_M) - r_f] + \beta_{i,\mathrm{SMB}} E(\mathrm{SMB}) + \beta_{i,\mathrm{HML}} E(\mathrm{HML})
+  \]
+\end{enumerate}
+
+\textbf{二、期末高频易错避坑提示}
+\begin{itemize}[leftmargin=1.5em, itemsep=1pt]
+  \item \textbf{避坑 1（非预期冲击 $F$）}：绝不可将宏观变量的“实际绝对值”直接代入 $F$！必须先减预期值：$F = \text{实际值} - \text{预期值}$（例如预期 $-0.5\%$、实际 $+0.5\%$，则 $F = +1.0\%$）。
+  \item \textbf{避坑 2（套利方向与 $\alpha$ 符号）}：$\alpha = E(r^{\text{市场}}) - E(r^{\text{APT}})$。若 $\alpha > 0$，说明该资产\textbf{提供收益偏高、价格被低估}，应\textbf{买入该资产、卖空复制组合}；若 $\alpha < 0$，说明价格被高估，应\textbf{卖空该资产、买入复制组合}。
+  \item \textbf{避坑 3（负权重含义）}：复制组合中若无风险资产权重 $w_f < 0$，表示\textbf{借入无风险资金}（加杠杆）；而在套利操作中，若需\textbf{卖空}复制组合，则原本复制组合中的“借入”会反转为“贷出无风险资产”。务必逐项验算 $\sum \text{头寸} = 0$ 与 $\sum \text{头寸}\cdot\beta = 0$。
+  \item \textbf{避坑 4（适用范围）}：APT 对\textbf{充分分散化组合严格成立}（$\alpha_P = 0$），对单个证券仅近似成立（允许少数个股偏离 SML）。
+\end{itemize}
+\end{mybox}
+
+\section*{一、单因素与多因素收益模型：预期收益与非预期冲击（第 1--2 题）}
+
+\subsection*{第 1 题（基础 · 单因素收益模型、非预期冲击与充分分散化组合方差）}
+假设股票收益服从单因素模型 $r_i = E(r_i) + \beta_i F + e_i$，其中宏观因子 $F$ 为国内生产总值（GDP）增长率的非预期变动。已知某股票 $A$ 的预期收益率 $E(r_A) = 12\%$，因子敏感度 $\beta_A = 1.5$。年初市场普遍预期当年 GDP 增长率为 $5.0\%$，但年末实际公布的 GDP 增长率为 $6.2\%$；同时该股票年内发生了意外的产品召回事件，产生公司特有冲击 $e_A = -1.5\%$。此外，已知宏观因子标准差 $\sigma_F = 4\%$，单只股票的非系统风险标准差 $\sigma(e_i) = 20\%$。
+\begin{enumerate}[label=（\arabic*）, leftmargin=2.2em]
+  \item 计算当年宏观因子的非预期变动 $F$；
+  \item 计算股票 $A$ 当年的实际实现收益率 $r_A$；
+  \item 若投资者用 $100$ 只与股票 $A$ 具有相同因子敏感度（$\beta_i = 1.5$）且公司特有风险相互独立（$\sigma(e_i) = 20\%$）的股票构建等权重投资组合 $P$，求组合 $P$ 的非系统风险方差 $\sigma^2(e_P)$、总方差 $\sigma_P^2$ 及总标准差 $\sigma_P$。
+\end{enumerate}
+
+\begin{notebox}{参考答案与详细讲解思路}
+\textbf{\textcircled{\scriptsize 1}【参考答案】}
+（1）$F = 1.2\%$；（2）$r_A = 12.3\%$；（3）$\sigma^2(e_P) = 0.0004$，$\sigma_P^2 = 0.0040$，$\sigma_P \approx 6.32\%$。
+
+\textbf{\textcircled{\scriptsize 2}【解题思路与完整步骤】}
+\begin{enumerate}[label=（\arabic*）, leftmargin=2.2em]
+  \item \textbf{求非预期宏观因子 $F$}：
+  \[
+    F = \text{实际 GDP 增长率} - \text{预期 GDP 增长率} = 6.2\% - 5.0\% = 1.2\%
+  \]
+  \item \textbf{求实际实现收益率 $r_A$}：将 $E(r_A)=12\%$、$\beta_A=1.5$、$F=1.2\%$、$e_A=-1.5\%$ 代入单因素收益模型：
+  \[
+    r_A = E(r_A) + \beta_A F + e_A = 12\% + 1.5 \times 1.2\% + (-1.5\%) = 12\% + 1.8\% - 1.5\% = 12.3\%
+  \]
+  \item \textbf{求等权组合的方差与标准差}：因 $n = 100$ 只股票等权（$w_i = 1/100$），组合敏感度 $\beta_P = \sum w_i \beta_i = 1.5$。
+  \begin{align*}
+    \sigma^2(e_P) &= \frac{\sigma^2(e_i)}{n} = \frac{0.20^2}{100} = \frac{0.04}{100} = 0.0004 \\
+    \sigma_P^2 &= \beta_P^2 \sigma_F^2 + \sigma^2(e_P) = 1.5^2 \times 0.04^2 + 0.0004 = 2.25 \times 0.0016 + 0.0004 = 0.0036 + 0.0004 = 0.0040 \\
+    \sigma_P &= \sqrt{0.0040} \approx 0.063246 = 6.32\%
+  \end{align*}
+\end{enumerate}
+
+\textbf{\textcircled{\scriptsize 3}【易错避坑】}
+切勿直接把实际 GDP 增长率 $6.2\%$ 当成 $F$ 代入！预期内的 $5.0\%$ 已经反映在年初股价与 $E(r_A)=12\%$ 中，只有超出预期的 $1.2\%$ 才会推动实际收益偏离预期。此外，计算组合方差时，系统风险方差 $\beta_P^2\sigma_F^2$ 不会随 $n$ 增大而消失，只有非系统风险方差按 $1/n$ 衰减。
+\end{notebox}
+
+\subsection*{第 2 题（基础进阶 · 双因素模型期望收益与双冲击实际收益）}
+假设股票收益由双因素模型驱动，两个系统性风险因子分别为非预期 GDP 增长率（$F_{\mathrm{GDP}}$）和非预期利率变动（$F_{\mathrm{IR}}$）。某航运公司“远洋航运”对两因子的敏感度分别为 $\beta_{\mathrm{GDP}} = 1.4$、$\beta_{\mathrm{IR}} = -0.5$。已知市场无风险利率 $r_f = 3.5\%$，GDP 因子的风险溢价 $RP_{\mathrm{GDP}} = 5.0\%$，利率因子的风险溢价 $RP_{\mathrm{IR}} = -4.0\%$。
+\begin{enumerate}[label=（\arabic*）, leftmargin=2.2em]
+  \item 根据多因素证券市场线（Multifactor SML），计算远洋航运的均衡预期收益率 $E(r)$；
+  \item 若当年市场预期 GDP 增长 $5.0\%$，实际增长 $6.5\%$；市场预期利率下降 $0.5\%$（即 $-0.5\%$），但受通胀影响实际利率上升 $0.5\%$（即 $+0.5\%$）。假设当年该公司没有发生公司特有意外事件（$e = 0$），求远洋航运当年的实际收益率 $r$。
+\end{enumerate}
+
+\begin{notebox}{参考答案与详细讲解思路}
+\textbf{\textcircled{\scriptsize 1}【参考答案】}
+（1）$E(r) = 12.5\%$；（2）$F_{\mathrm{GDP}} = 1.5\%$，$F_{\mathrm{IR}} = 1.0\%$，实际收益率 $r = 14.1\%$。
+
+\textbf{\textcircled{\scriptsize 2}【解题思路与完整步骤】}
+\begin{enumerate}[label=（\arabic*）, leftmargin=2.2em]
+  \item \textbf{计算均衡预期收益率}：代入双因素 SML 公式：
+  \begin{align*}
+    E(r) &= r_f + \beta_{\mathrm{GDP}} RP_{\mathrm{GDP}} + \beta_{\mathrm{IR}} RP_{\mathrm{IR}} \\
+         &= 3.5\% + 1.4 \times 5.0\% + (-0.5) \times (-4.0\%) = 3.5\% + 7.0\% + 2.0\% = 12.5\%
+  \end{align*}
+  \item \textbf{计算两个宏观因子的非预期变动及实际收益率}：
+  \begin{align*}
+    F_{\mathrm{GDP}} &= 6.5\% - 5.0\% = +1.5\% \\
+    F_{\mathrm{IR}}  &= (+0.5\%) - (-0.5\%) = +1.0\% \\
+    r &= E(r) + \beta_{\mathrm{GDP}} F_{\mathrm{GDP}} + \beta_{\mathrm{IR}} F_{\mathrm{IR}} + e \\
+      &= 12.5\% + 1.4 \times 1.5\% + (-0.5) \times 1.0\% + 0 = 12.5\% + 2.1\% - 0.5\% = 14.1\%
+  \end{align*}
+\end{enumerate}
+
+\textbf{\textcircled{\scriptsize 3}【易错避坑】}
+有两个高频符号陷阱：第一，在求 $E(r)$ 时，$\beta_{\mathrm{IR}} = -0.5$ 与 $RP_{\mathrm{IR}} = -4.0\%$ \textbf{负负得正}（贡献 $+2.0\%$ 的风险溢价，因为利率上升对股市整体不利，对利率负敏感的股票承担了顺周期风险）；第二，求 $F_{\mathrm{IR}}$ 时，预期下降 $0.5\%$ 是 $-0.5\%$，实际上升 $0.5\%$ 是 $+0.5\%$，非预期冲击为 $+0.5\% - (-0.5\%) = +1.0\%$，切勿误算为 $0\%$！
+\end{notebox}
+
+\section*{二、单因素 APT 联立定价与第三组合估值（第 3--4 题）}
+
+\subsection*{第 3 题（中档 · 已知两充分分散化组合联立求 $r_f$ 与 $RP_M$ 并给第三组合定价）}
+假设资本市场满足单因素 APT 均衡，市场中存在两个定价合理的充分分散化投资组合 $A$ 和 $B$：
+\begin{itemize}[leftmargin=2em]
+  \item 组合 $A$：$\beta_A = 0.8$，$E(r_A) = 10.4\%$；
+  \item 组合 $B$：$\beta_B = 1.4$，$E(r_B) = 15.2\%$。
+\end{itemize}
+\begin{enumerate}[label=（\arabic*）, leftmargin=2.2em]
+  \item 联立方程求解市场无风险利率 $r_f$ 与单因素风险溢价 $RP_M$；
+  \item 写出该市场的单因素证券市场线（SML）方程；
+  \item 现发现第三个充分分散化组合 $C$，其 $\beta_C = 1.1$，当前市场提供的预期收益率为 $12.0\%$。求组合 $C$ 的均衡预期收益率及超额收益 $\alpha_C$，并判断其价格被高估还是低估。
+\end{enumerate}
+
+\begin{notebox}{参考答案与详细讲解思路}
+\textbf{\textcircled{\scriptsize 1}【参考答案】}
+（1）$r_f = 4.0\%$，$RP_M = 8.0\%$；（2）$E(r_P) = 4.0\% + 8.0\%\beta_P$；（3）$E(r_C^{\text{均衡}}) = 12.8\%$，$\alpha_C = -0.8\%$，价格被\textbf{高估}。
+
+\textbf{\textcircled{\scriptsize 2}【解题思路与完整步骤】}
+\begin{enumerate}[label=（\arabic*）, leftmargin=2.2em]
+  \item \textbf{联立单因素 APT 方程}：由于 $A, B$ 均为定价合理的充分分散化组合，满足 $E(r_P) = r_f + \beta_P RP_M$：
+  \[
+    \begin{cases}
+      10.4\% = r_f + 0.8\, RP_M \\
+      15.2\% = r_f + 1.4\, RP_M
+    \end{cases}
+  \]
+  两式相减消去 $r_f$：
+  \[
+    (15.2\% - 10.4\%) = (1.4 - 0.8)\, RP_M \implies 4.8\% = 0.6\, RP_M \implies RP_M = 8.0\%
+  \]
+  将 $RP_M = 8.0\%$ 代入第一式：
+  \[
+    r_f = 10.4\% - 0.8 \times 8.0\% = 10.4\% - 6.4\% = 4.0\%
+  \]
+  \item \textbf{写出 SML 方程}：$E(r_P) = 4.0\% + 8.0\%\,\beta_P$。
+  \item \textbf{对组合 $C$ 定价并求 $\alpha_C$}：
+  \begin{align*}
+    E(r_C^{\text{均衡}}) &= 4.0\% + 1.1 \times 8.0\% = 12.8\% \\
+    \alpha_C &= E(r_C^{\text{市场}}) - E(r_C^{\text{均衡}}) = 12.0\% - 12.8\% = -0.8\% < 0
+  \end{align*}
+  由于组合 $C$ 实际提供的预期收益率（$12.0\%$）低于均衡要求（$12.8\%$），故组合 $C$ 价格被\textbf{高估}（位于 SML 下方），套利者应卖空组合 $C$。
+\end{enumerate}
+
+\textbf{\textcircled{\scriptsize 3}【易错避坑】}
+注意区分“收益率高低”与“价格高低”的反向关系：市场实际预期收益率\textbf{偏低}（$\alpha < 0$），意味着买价太贵、\textbf{价格被高估}；反之 $\alpha > 0$ 才是价格被低估。
+\end{notebox}
+
+\subsection*{第 4 题（中档进阶 · 含负 $\beta$ 组合构造零贝塔组合求 $r_f$ 与 $RP_M$）}
+设单因素 APT 均衡成立，市场上有两个充分分散化组合 $P$ 和 $Q$（其中 $Q$ 为逆周期对冲组合）：
+\begin{itemize}[leftmargin=2em]
+  \item 组合 $P$：$\beta_P = 1.5$，$E(r_P) = 16.0\%$；
+  \item 组合 $Q$：$\beta_Q = -0.5$，$E(r_Q) = 0.0\%$。
+\end{itemize}
+\begin{enumerate}[label=（\arabic*）, leftmargin=2.2em]
+  \item 利用组合 $P$ 和组合 $Q$ 构造一个\textbf{零贝塔（$\beta_Z = 0$）的充分分散化组合 $Z$}，求权重 $w_P$ 与 $w_Q$，并由此直接推导出无风险利率 $r_f$；
+  \item 计算该市场的因子风险溢价 $RP_M$；
+  \item 计算另一充分分散化组合 $R$（$\beta_R = 0.6$）的均衡预期收益率 $E(r_R)$。
+\end{enumerate}
+
+\begin{notebox}{参考答案与详细讲解思路}
+\textbf{\textcircled{\scriptsize 1}【参考答案】}
+（1）$w_P = 25\%$，$w_Q = 75\%$，$r_f = 4.0\%$；（2）$RP_M = 8.0\%$；（3）$E(r_R) = 8.8\%$。
+
+\textbf{\textcircled{\scriptsize 2}【解题思路与完整步骤】}
+\begin{enumerate}[label=（\arabic*）, leftmargin=2.2em]
+  \item \textbf{构造零贝塔组合 $Z$ 求 $r_f$}：设组合 $Z$ 投资于 $P$ 的权重为 $w_P$，投资于 $Q$ 的权重为 $w_Q = 1 - w_P$。令 $\beta_Z = 0$：
+  \[
+    w_P \times 1.5 + (1 - w_P) \times (-0.5) = 0 \implies 2.0\, w_P - 0.5 = 0 \implies w_P = 0.25\ (25\%), \quad w_Q = 0.75\ (75\%)
+  \]
+  因 $P, Q$ 均为充分分散化组合，组合 $Z$ 既无系统风险（$\beta_Z = 0$）也无非系统风险，根据一价定律，其预期收益率必等于无风险利率 $r_f$：
+  \[
+    r_f = E(r_Z) = 0.25 \times 16.0\% + 0.75 \times 0.0\% = 4.0\%
+  \]
+  \item \textbf{求因子风险溢价 $RP_M$}：由 $E(r_P) = r_f + \beta_P RP_M$ 得：
+  \[
+    RP_M = \frac{E(r_P) - r_f}{\beta_P} = \frac{16.0\% - 4.0\%}{1.5} = 8.0\%
+  \]
+  （验算组合 $Q$：$4.0\% + (-0.5) \times 8.0\% = 0.0\%$，完全一致！）
+  \item \textbf{给组合 $R$ 定价}：
+  \[
+    E(r_R) = r_f + \beta_R RP_M = 4.0\% + 0.6 \times 8.0\% = 8.8\%
+  \]
+\end{enumerate}
+
+\textbf{\textcircled{\scriptsize 3}【易错避坑】}
+负 $\beta$ 组合（如黄金或逆向对冲组合）的预期收益率完全可以低于 $r_f$ 甚至为 $0\%$ 或负数，因为它能对冲市场下行风险、具有“保险”价值。解权重方程时切忌漏掉 $\beta_Q = -0.5$ 的负号！
+\end{notebox}
+
+\section*{三、单因素 APT 无套利复制组合构建（第 5--7 题）}
+
+\subsection*{第 5 题（中档 · 无风险资产 + 基准组合复制目标 $\beta$，卖空高估组合套利）}
+在单因素 APT 市场中，无风险利率 $r_f = 4.0\%$，存在两个充分分散化组合 $A$ 和 $B$：
+\begin{itemize}[leftmargin=2em]
+  \item 组合 $A$：$\beta_A = 1.0$，$E(r_A) = 12.0\%$；
+  \item 组合 $B$：$\beta_B = 0.75$，$E(r_B) = 9.0\%$。
+\end{itemize}
+\begin{enumerate}[label=（\arabic*）, leftmargin=2.2em]
+  \item 分别计算组合 $A$ 和组合 $B$ 的单位 $\beta$ 风险溢价（SML 斜率），判断是否存在套利机会；
+  \item 利用组合 $A$ 和无风险资产构造一个与组合 $B$ 具有相同 $\beta$ 值的复制组合 $D$，求权重配置及 $E(r_D)$；
+  \item 若投资者\textbf{卖空 $200$ 万元}被高估的组合，请写出完整的零投资无风险套利操作方案，验证零投资与零 $\beta$ 条件，并计算无风险套利收益率与确定套利金额（万元）。
+\end{enumerate}
+
+\begin{notebox}{参考答案与详细讲解思路}
+\textbf{\textcircled{\scriptsize 1}【参考答案】}
+（1）$\text{斜率}_A = 8.0\%$，$\text{斜率}_B \approx 6.67\%$，存在套利机会；（2）$w_A = 75\%$，$w_f = 25\%$，$E(r_D) = 10.0\%$；（3）卖空 $200$ 万元组合 $B$，买入 $150$ 万元组合 $A$ 并贷出 $50$ 万元无风险资产；无风险套利收益率 $1.0\%$，套利金额 $2.0$ 万元。
+
+\textbf{\textcircled{\scriptsize 2}【解题思路与完整步骤】}
+\begin{enumerate}[label=（\arabic*）, leftmargin=2.2em]
+  \item \textbf{检验 SML 斜率}：
+  \[
+    \text{斜率}_A = \frac{12.0\% - 4.0\%}{1.0} = 8.0\%, \qquad \text{斜率}_B = \frac{9.0\% - 4.0\%}{0.75} = \frac{5.0\%}{0.75} \approx 6.67\%
+  \]
+  因 $\text{斜率}_A \neq \text{斜率}_B$（$8.0\% > 6.67\%$），违背一价定律，存在无风险套利机会（组合 $B$ 相对高估）。
+  \item \textbf{构造与 $B$ 同 $\beta$ 的复制组合 $D$}：令 $\beta_D = w_A \beta_A + (1 - w_A) \cdot 0 = \beta_B = 0.75$：
+  \[
+    w_A = \frac{0.75}{1.0} = 0.75\ (75\%), \qquad w_f = 1 - 0.75 = 0.25\ (25\%)
+  \]
+  \[
+    E(r_D) = 0.75 \times 12.0\% + 0.25 \times 4.0\% = 9.0\% + 1.0\% = 10.0\%
+  \]
+  \item \textbf{实施套利操作与三条件验证}：对比同 $\beta$ 组合 $D$ 与 $B$，有 $E(r_D) = 10.0\% > E(r_B) = 9.0\%$，故应\textbf{卖空 $B$、买入 $D$}：
+  \begin{itemize}[leftmargin=1.5em]
+    \item \textbf{具体头寸}：卖空 $200$ 万元组合 $B$（收入 $+200$ 万元），将其全部投入复制组合 $D$——即\textbf{买入 $200 \times 75\% = 150$ 万元}组合 $A$，并将剩余\textbf{$200 \times 25\% = 50$ 万元}投资于（贷出）无风险资产。
+    \item \textbf{零投资验证}：净资金投入 $= +150 + 50 - 200 = 0$（万元）。
+    \item \textbf{无风险验证}：净贝塔敞口 $= 150 \times 1.0 + 50 \times 0 - 200 \times 0.75 = 150 - 150 = 0$（且 $A, B$ 均充分分散化，残差风险为 $0$）。
+    \item \textbf{确定套利收益}：
+    \[
+      r_{\text{套利}} = E(r_D) - E(r_B) = 10.0\% - 9.0\% = 1.0\%, \qquad \text{套利金额} = 200 \times 1.0\% = 2.0\text{（万元）}
+    \]
+    （逐项金额验算：$150 \times 12\% + 50 \times 4\% - 200 \times 9\% = 18 + 2 - 18 = 2.0$ 万元，完全吻合！）
+  \end{itemize}
+\end{enumerate}
+
+\textbf{\textcircled{\scriptsize 3}【易错避坑】}
+卖空所得的 $200$ 万元必须按复制组合 $D$ 的权重 $75\% / 25\%$ 拆分配置到组合 $A$ 和无风险资产上，不能全部买组合 $A$（那样会导致净 $\beta = 200\times 1.0 - 200\times 0.75 = +50 \neq 0$，暴露在系统风险中，不再是无风险套利）。
+\end{notebox}
+
+\subsection*{第 6 题（中高档 · 杠杆复制组合与买入低估资产套利）}
+在单因素 APT 市场中，无风险利率 $r_f = 3.0\%$，基准充分分散化组合 $M$ 的 $\beta_M = 1.0$、$E(r_M) = 10.0\%$。某充分分散化组合 $H$ 的 $\beta_H = 1.5$，当前市场实际预期收益率为 $E(r_H) = 15.0\%$。
+\begin{enumerate}[label=（\arabic*）, leftmargin=2.2em]
+  \item 计算组合 $H$ 在 SML 上的均衡预期收益率及超额收益 $\alpha_H$，判断其高估或低估；
+  \item 用组合 $M$ 和无风险资产构造与组合 $H$ 具有相同 $\beta$ 的复制组合 $H^*$，求权重配置及 $E(r_{H^*})$；
+  \item 若投资者\textbf{买入 $100$ 万元}组合 $H$，请写出完整的零投资无风险套利操作（明确说明对组合 $M$ 和无风险资产是买入/卖空还是借入/贷出，以及具体金额），验证零投资与零 $\beta$，并计算无风险套利收益率与确定套利金额。
+\end{enumerate}
+
+\begin{notebox}{参考答案与详细讲解思路}
+\textbf{\textcircled{\scriptsize 1}【参考答案】}
+（1）$E(r_H^{\text{均衡}}) = 13.5\%$，$\alpha_H = +1.5\%$，被\textbf{低估}；（2）$w_M = 150\%$，$w_f = -50\%$，$E(r_{H^*}) = 13.5\%$；（3）买入 $100$ 万元组合 $H$，卖空 $150$ 万元组合 $M$，将剩余 $50$ 万元\textbf{贷出（投资于无风险资产）}；套利收益率 $1.5\%$，套利金额 $1.5$ 万元。
+
+\textbf{\textcircled{\scriptsize 2}【解题思路与完整步骤】}
+\begin{enumerate}[label=（\arabic*）, leftmargin=2.2em]
+  \item \textbf{求均衡收益与 $\alpha_H$}：
+  \begin{align*}
+    E(r_H^{\text{均衡}}) &= r_f + \beta_H [E(r_M) - r_f] = 3.0\% + 1.5 \times (10.0\% - 3.0\%) = 13.5\% \\
+    \alpha_H &= 15.0\% - 13.5\% = +1.5\% > 0
+  \end{align*}
+  $\alpha_H > 0$ 说明组合 $H$ 预期收益高于均衡要求，价格被\textbf{低估}，应\textbf{买入组合 $H$、卖空复制组合 $H^*$}。
+  \item \textbf{构造杠杆复制组合 $H^*$}：令 $\beta_{H^*} = w_M \times 1.0 + (1 - w_M) \times 0 = 1.5$：
+  \[
+    w_M = 1.5\ (150\%), \qquad w_f = 1 - 1.5 = -0.5\ (-50\%\text{，即借入无风险资金})
+  \]
+  \[
+    E(r_{H^*}) = 1.5 \times 10.0\% + (-0.5) \times 3.0\% = 15.0\% - 1.5\% = 13.5\%
+  \]
+  \item \textbf{实施套利操作与金额验算}：套利策略为“\textbf{买入 $100$ 万元 $H$，同时卖空 $100$ 万元 $H^*$}”。
+  注意卖空 $H^*$ 意味着对 $H^*$ 中各成分权重\textbf{全部取反}：
+  \begin{itemize}[leftmargin=1.5em]
+    \item 组合 $H$：\textbf{买入 $+100$ 万元}；
+    \item 组合 $M$：原权重 $+150\%$ 取反为 $-150\%$ $\implies$ \textbf{卖空 $150$ 万元}组合 $M$；
+    \item 无风险资产：原权重 $-50\%$ 取反为 $+50\%$ $\implies$ \textbf{贷出（投资无风险资产）$50$ 万元}。
+  \end{itemize}
+  \textbf{三条件验证}：
+  \begin{itemize}[leftmargin=1.5em]
+    \item 零投资：买入 $H$ 花费 $100$ 万、贷出无风险资产花费 $50$ 万，正好等于卖空 $M$ 获得的 $150$ 万，净投资 $= 100 + 50 - 150 = 0$；
+    \item 无风险：净贝塔敞口 $= 100 \times 1.5 - 150 \times 1.0 + 50 \times 0 = 0$；
+    \item 确定正收益：套利收益率 $= 15.0\% - 13.5\% = 1.5\%$，套利金额 $= 100 \times 1.5\% = 1.5$ 万元。
+    （逐项收益验算：$100 \times 15\% - 150 \times 10\% + 50 \times 3\% = 15 - 15 + 1.5 = 1.5$ 万元！）
+  \end{itemize}
+\end{enumerate}
+
+\textbf{\textcircled{\scriptsize 3}【易错避坑】}
+本题是期末最容易写反方向的题型！复制组合 $H^*$ 本身需要“借入 $50\%$ 无风险资金”，但因为 $H$ 被低估，我们要\textbf{卖空 $H^*$}，所以卖空 $M$ 拿到的 $150$ 万元在付完买入 $H$ 的 $100$ 万元后，还多出 $50$ 万元现金，必须\textbf{贷出}吃无风险利息！千万别写成“再借入 $50$ 万元”。
+\end{notebox}
+
+\subsection*{第 7 题（高档 · 不借助无风险资产，用三只充分分散化组合构建无风险套利）}
+假设单因素模型成立，市场上有三个充分分散化投资组合 $A, B, C$（均无非系统风险），且投资者\textbf{不交易无风险资产}，仅利用这三个组合构建套利头寸：
+\begin{itemize}[leftmargin=2em]
+  \item 组合 $A$：$\beta_A = 0.5$，$E(r_A) = 7.5\%$；
+  \item 组合 $B$：$\beta_B = 1.0$，$E(r_B) = 11.5\%$；
+  \item 组合 $C$：$\beta_C = 1.5$，$E(r_C) = 14.0\%$。
+\end{itemize}
+\begin{enumerate}[label=（\arabic*）, leftmargin=2.2em]
+  \item 利用组合 $A$ 和组合 $C$ 构造一个与组合 $B$ 具有相同 $\beta$ 值的复制组合 $D$，求权重 $w_A, w_C$ 及 $E(r_D)$；
+  \item 比较组合 $B$ 与复制组合 $D$ 的预期收益率，判断套利方向；
+  \item 若以\textbf{总多头规模 $100$ 万元}构建零投资、零 $\beta$ 套利组合，写出 $A, B, C$ 各自的买卖金额，验证 $\sum w_i = 0$ 与 $\sum w_i \beta_i = 0$，并求无风险套利收益率与套利金额。
+\end{enumerate}
+
+\begin{notebox}{参考答案与详细讲解思路}
+\textbf{\textcircled{\scriptsize 1}【参考答案】}
+（1）$w_A = 50\%$，$w_C = 50\%$，$E(r_D) = 10.75\%$；（2）买入 $B$，卖空复制组合 $D$（即同时卖空 $A$ 和 $C$）；（3）买入 $100$ 万元组合 $B$，卖空 $50$ 万元组合 $A$、卖空 $50$ 万元组合 $C$；套利收益率 $0.75\%$，套利金额 $0.75$ 万元（$7500$ 元）。
+
+\textbf{\textcircled{\scriptsize 2}【解题思路与完整步骤】}
+\begin{enumerate}[label=（\arabic*）, leftmargin=2.2em]
+  \item \textbf{用 $A, C$ 复制 $B$ 的 $\beta$}：设 $w_C = 1 - w_A$，令 $\beta_D = \beta_B = 1.0$：
+  \[
+    w_A \times 0.5 + (1 - w_A) \times 1.5 = 1.0 \implies 1.5 - w_A = 1.0 \implies w_A = 0.5\ (50\%), \quad w_C = 0.5\ (50\%)
+  \]
+  \[
+    E(r_D) = 0.5 \times 7.5\% + 0.5 \times 14.0\% = 3.75\% + 7.00\% = 10.75\%
+  \]
+  \item \textbf{判断套利方向}：组合 $B$ 与 $D$ 的 $\beta$ 均为 $1.0$，但 $E(r_B) = 11.5\% > E(r_D) = 10.75\%$，故组合 $B$ 相对低估，应\textbf{买入组合 $B$、卖空复制组合 $D$}。
+  \item \textbf{构建 $100$ 万元多头套利组合并验证}：
+  \begin{itemize}[leftmargin=1.5em]
+    \item \textbf{具体操作}：\textbf{买入 $100$ 万元}组合 $B$（$w_B = +1.0$）；同时\textbf{卖空 $50$ 万元}组合 $A$（$w_A = -0.5$）和\textbf{卖空 $50$ 万元}组合 $C$（$w_C = -0.5$）。
+    \item \textbf{零投资验证}：$\sum w_i = -0.5 + 1.0 - 0.5 = 0$（买入 $100$ 万元资金全部来自卖空 $A$ 和 $C$ 所得的 $50+50=100$ 万元）。
+    \item \textbf{无风险验证}：$\sum w_i \beta_i = (-0.5)\times 0.5 + 1.0\times 1.0 + (-0.5)\times 1.5 = -0.25 + 1.00 - 0.75 = 0$。
+    \item \textbf{确定套利收益}：
+    \[
+      r_{\text{套利}} = E(r_B) - E(r_D) = 11.5\% - 10.75\% = 0.75\%, \qquad \text{套利金额} = 100 \times 0.75\% = 0.75\text{（万元）}
+    \]
+  \end{itemize}
+\end{enumerate}
+
+\textbf{\textcircled{\scriptsize 3}【易错避坑】}
+即使题目不给无风险利率 $r_f$，只要有三个处于非共线状态的充分分散化组合，依然能用其中两个线性组合出第三个的 $\beta$ 来构造无风险套利！记住：任意三个共线组合满足 $\frac{E(r_B)-E(r_A)}{\beta_B-\beta_A} = \frac{E(r_C)-E(r_B)}{\beta_C-\beta_B}$，本题左斜率为 $8\%$、右斜率为 $5\%$，一眼即可判断存在套利。
+\end{notebox}
+
+\section*{四、双因素 APT 联立定价与纯因子组合（第 8--9 题）}
+
+\subsection*{第 8 题（高档 · 双因素 APT 联立求 $RP_1, RP_2$、纯因子组合收益与新组合定价）}
+假设市场满足双因素 APT 均衡，无风险利率 $r_f = 4.0\%$。市场上存在两个定价合理的充分分散化组合 $A$ 和 $B$：
+\begin{itemize}[leftmargin=2em]
+  \item 组合 $A$：$\beta_{A1} = 1.0$，$\beta_{A2} = 0.5$，$E(r_A) = 12.0\%$；
+  \item 组合 $B$：$\beta_{B1} = 0.5$，$\beta_{B2} = 1.5$，$E(r_B) = 13.0\%$。
+\end{itemize}
+\begin{enumerate}[label=（\arabic*）, leftmargin=2.2em]
+  \item 联立方程求解因子 1 和因子 2 的风险溢价 $RP_1$ 和 $RP_2$；
+  \item 求针对因子 1 的纯因子组合 $F_1$（$\beta_1 = 1, \beta_2 = 0$）和针对因子 2 的纯因子组合 $F_2$（$\beta_1 = 0, \beta_2 = 1$）的均衡预期收益率 $E(r_{F1})$ 与 $E(r_{F2})$；
+  \item 现有另一充分分散化组合 $C$，其 $\beta_{C1} = 1.2$，$\beta_{C2} = -0.4$，求组合 $C$ 的均衡预期收益率 $E(r_C)$。
+\end{enumerate}
+
+\begin{notebox}{参考答案与详细讲解思路}
+\textbf{\textcircled{\scriptsize 1}【参考答案】}
+（1）$RP_1 = 6.0\%$，$RP_2 = 4.0\%$；（2）$E(r_{F1}) = 10.0\%$，$E(r_{F2}) = 8.0\%$；（3）$E(r_C) = 9.6\%$。
+
+\textbf{\textcircled{\scriptsize 2}【解题思路与完整步骤】}
+\begin{enumerate}[label=（\arabic*）, leftmargin=2.2em]
+  \item \textbf{联立双因素 APT 方程求 $RP_1, RP_2$}：代入 $E(r_P) = r_f + \beta_{P1} RP_1 + \beta_{P2} RP_2$：
+  \[
+    \begin{cases}
+      12.0\% = 4.0\% + 1.0\, RP_1 + 0.5\, RP_2 \implies 1.0\, RP_1 + 0.5\, RP_2 = 8.0\% & \text{(1)}\\
+      13.0\% = 4.0\% + 0.5\, RP_1 + 1.5\, RP_2 \implies 0.5\, RP_1 + 1.5\, RP_2 = 9.0\% & \text{(2)}
+    \end{cases}
+  \]
+  将式 (2) 两边乘 $2$ 得 $1.0\, RP_1 + 3.0\, RP_2 = 18.0\%$，减去式 (1)：
+  \[
+    2.5\, RP_2 = 10.0\% \implies RP_2 = 4.0\%
+  \]
+  代回式 (1)：$RP_1 = 8.0\% - 0.5 \times 4.0\% = 6.0\%$。
+  \item \textbf{求纯因子组合的均衡预期收益率}：
+  \begin{align*}
+    E(r_{F1}) &= r_f + 1 \times RP_1 + 0 \times RP_2 = 4.0\% + 6.0\% = 10.0\% \\
+    E(r_{F2}) &= r_f + 0 \times RP_1 + 1 \times RP_2 = 4.0\% + 4.0\% = 8.0\%
+  \end{align*}
+  \item \textbf{给组合 $C$ 定价}：
+  \[
+    E(r_C) = 4.0\% + 1.2 \times 6.0\% + (-0.4) \times 4.0\% = 4.0\% + 7.2\% - 1.6\% = 9.6\%
+  \]
+\end{enumerate}
+
+\textbf{\textcircled{\scriptsize 3}【易错避坑】}
+联立方程时务必先把无风险利率 $r_f$ 移到等号左侧（算超额收益 $E(r) - r_f$），切忌漏减 $r_f$！同时要牢记纯因子组合的预期收益率是 $r_f + RP_k$，而不是 $RP_k$ 本身（$RP_k$ 是超额收益率）。
+\end{notebox}
+
+\subsection*{第 9 题（压轴 · 利用纯因子组合构造双因素复制组合与无风险套利）}
+设市场满足双因素 APT 模型，无风险利率 $r_f = 3.5\%$。市场上存在两个充分分散化的纯因子组合：
+\begin{itemize}[leftmargin=2em]
+  \item 纯因子组合 $F_1$（$\beta_1 = 1, \beta_2 = 0$）：均衡预期收益率 $E(r_{F1}) = 9.5\%$；
+  \item 纯因子组合 $F_2$（$\beta_1 = 0, \beta_2 = 1$）：均衡预期收益率 $E(r_{F2}) = 7.5\%$。
+\end{itemize}
+现市场出现一个充分分散化组合 $Q$，其因子敏感度为 $\beta_{Q1} = 0.8$、$\beta_{Q2} = 1.2$，市场实际预期收益率为 $E(r_Q^{\text{市场}}) = 11.6\%$。
+\begin{enumerate}[label=（\arabic*）, leftmargin=2.2em]
+  \item 求两个因子的风险溢价 $RP_1, RP_2$、组合 $Q$ 的 APT 理论均衡收益率及超额收益 $\alpha_Q$，判断 $Q$ 高估还是低估；
+  \item 用纯因子组合 $F_1, F_2$ 及无风险资产构造与组合 $Q$ 风险特征完全相同的复制组合 $Q^*$，求各资产权重配置并验证 $E(r_{Q^*})$；
+  \item 若投资者\textbf{卖空 $100$ 万元}组合 $Q$，请给出完整套利操作方案（精确到万元），验证零投资、$\beta_1 = 0$ 与 $\beta_2 = 0$，并计算无风险套利收益率与套利金额。
+\end{enumerate}
+
+\begin{notebox}{参考答案与详细讲解思路}
+\textbf{\textcircled{\scriptsize 1}【参考答案】}
+（1）$RP_1 = 6.0\%$，$RP_2 = 4.0\%$，$E(r_Q^{\text{APT}}) = 13.1\%$，$\alpha_Q = -1.5\%$，被\textbf{高估}；（2）$w_{F1} = 80\%$，$w_{F2} = 120\%$，$w_f = -100\%$，$E(r_{Q^*}) = 13.1\%$；（3）卖空 $100$ 万元组合 $Q$，按无风险利率借入 $100$ 万元，用合计 $200$ 万元买入 $80$ 万元 $F_1$ 和 $120$ 万元 $F_2$；套利收益率 $1.5\%$，套利金额 $1.5$ 万元。
+
+\textbf{\textcircled{\scriptsize 2}【解题思路与完整步骤】}
+\begin{enumerate}[label=（\arabic*）, leftmargin=2.2em]
+  \item \textbf{求风险溢价、理论均衡收益与 $\alpha_Q$}：
+  \begin{align*}
+    RP_1 &= E(r_{F1}) - r_f = 9.5\% - 3.5\% = 6.0\%, \qquad RP_2 = E(r_{F2}) - r_f = 7.5\% - 3.5\% = 4.0\% \\
+    E(r_Q^{\text{APT}}) &= 3.5\% + 0.8 \times 6.0\% + 1.2 \times 4.0\% = 3.5\% + 4.8\% + 4.8\% = 13.1\% \\
+    \alpha_Q &= 11.6\% - 13.1\% = -1.5\% < 0
+  \end{align*}
+  $\alpha_Q < 0$ 表明组合 $Q$ 价格被\textbf{高估}，应\textbf{卖空组合 $Q$、买入复制组合 $Q^*$}。
+  \item \textbf{构造复制组合 $Q^*$}：由于 $F_1, F_2$ 是纯因子组合，权重直接等于目标敏感度：
+  \[
+    w_{F1} = \beta_{Q1} = 0.8\ (80\%), \quad w_{F2} = \beta_{Q2} = 1.2\ (120\%), \quad w_f = 1 - 0.8 - 1.2 = -1.0\ (-100\%)
+  \]
+  验证复制组合预期收益率：
+  \[
+    E(r_{Q^*}) = 0.8 \times 9.5\% + 1.2 \times 7.5\% + (-1.0) \times 3.5\% = 7.6\% + 9.0\% - 3.5\% = 13.1\%
+  \]
+  \item \textbf{实施套利操作与三条件验证}：卖空 $100$ 万元 $Q$，同时买入 $100$ 万元复制组合 $Q^*$：
+  \begin{itemize}[leftmargin=1.5em]
+    \item \textbf{具体头寸}：\textbf{卖空 $100$ 万元}组合 $Q$（得资金 $100$ 万）；按无风险利率\textbf{借入 $100$ 万元}（对应 $w_f = -100\%$）；将合计 $200$ 万元资金用于\textbf{买入 $80$ 万元}纯因子组合 $F_1$ 和\textbf{买入 $120$ 万元}纯因子组合 $F_2$。
+    \item \textbf{零投资验证}：净投入 $= +80 + 120 - 100 - 100 = 0$（万元）。
+    \item \textbf{双因子无风险验证}：
+    \begin{align*}
+      \text{净 }\beta_1\text{ 敞口} &= 80 \times 1 + 120 \times 0 - 100 \times 0 - 100 \times 0.8 = 0 \\
+      \text{净 }\beta_2\text{ 敞口} &= 80 \times 0 + 120 \times 1 - 100 \times 0 - 100 \times 1.2 = 0
+    \end{align*}
+    \item \textbf{确定套利收益}：
+    \[
+      r_{\text{套利}} = E(r_{Q^*}) - E(r_Q^{\text{市场}}) = 13.1\% - 11.6\% = 1.5\%, \qquad \text{套利金额} = 100 \times 1.5\% = 1.5\text{（万元）}
+    \]
+    （逐项金额验算：$80 \times 9.5\% + 120 \times 7.5\% - 100 \times 3.5\% - 100 \times 11.6\% = 7.6 + 9.0 - 3.5 - 11.6 = 1.5$ 万元！）
+  \end{itemize}
+\end{enumerate}
+
+\textbf{\textcircled{\scriptsize 3}【易错避坑】}
+在多因素复制组合中，各纯因子组合的权重之和 $w_{F1} + w_{F2}$ 经常大于 $1$（本题为 $0.8 + 1.2 = 2.0$），因此无风险资产权重 $w_f = 1 - \sum w_{Fk}$ 为负值（$-1.0$），绝对不能忘记补齐无风险借入项，否则组合权重之和不等于 $1$，会算错 $E(r_{Q^*})$。
+\end{notebox}
+
+\section*{五、Fama-French 三因素模型预期收益率计算（第 10 题）}
+
+\subsection*{第 10 题（综合应用 · Fama-French 三因素模型与 CAPM 定价对比）}
+假设无风险利率 $r_f = 3.0\%$，市场组合超额风险溢价 $E(R_M - r_f) = 7.0\%$，规模因子风险溢价 $E(\mathrm{SMB}) = 3.2\%$，价值因子风险溢价 $E(\mathrm{HML}) = 4.0\%$。现有两只市场贝塔完全相同但风格迥异的股票：
+\begin{itemize}[leftmargin=2em]
+  \item \textbf{山城重工}（小盘价值股）：$\beta_M = 1.1$，$\beta_{\mathrm{SMB}} = 0.8$，$\beta_{\mathrm{HML}} = 0.6$；
+  \item \textbf{云端智科}（大盘成长股）：$\beta_M = 1.1$，$\beta_{\mathrm{SMB}} = -0.4$，$\beta_{\mathrm{HML}} = -0.5$。
+\end{itemize}
+\begin{enumerate}[label=（\arabic*）, leftmargin=2.2em]
+  \item 分别使用单因素 CAPM 与 Fama-French 三因素模型（FF3）计算两只股票的预期收益率；
+  \item 计算在 FF3 模型下两只股票的预期收益率之差，并结合 $\mathrm{SMB}$ 与 $\mathrm{HML}$ 的经济学直觉解释为何市场 $\beta_M$ 相同的两只股票预期收益率差异如此显著。
+\end{enumerate}
+
+\begin{notebox}{参考答案与详细讲解思路}
+\textbf{\textcircled{\scriptsize 1}【参考答案】}
+（1）CAPM 下两只股票预期收益率均为 $10.70\%$；FF3 下山城重工为 $15.66\%$，云端智科为 $7.42\%$；（2）FF3 下两者相差 $8.24$ 个百分点。
+
+\textbf{\textcircled{\scriptsize 2}【解题思路与完整步骤】}
+\begin{enumerate}[label=（\arabic*）, leftmargin=2.2em]
+  \item \textbf{单因素 CAPM 计算}：因两只股票 $\beta_M$ 均为 $1.1$，故 CAPM 给出相同的预期收益率：
+  \[
+    E(r_{\text{山城}}^{\text{CAPM}}) = E(r_{\text{云端}}^{\text{CAPM}}) = 3.0\% + 1.1 \times 7.0\% = 10.70\%
+  \]
+  \textbf{Fama-French 三因素模型（FF3）计算}：
+  \begin{align*}
+    E(r_{\text{山城}}^{\text{FF3}}) &= 3.0\% + 1.1 \times 7.0\% + 0.8 \times 3.2\% + 0.6 \times 4.0\% \\
+    &= 3.0\% + 7.70\% + 2.56\% + 2.40\% = 15.66\% \\
+    E(r_{\text{云端}}^{\text{FF3}}) &= 3.0\% + 1.1 \times 7.0\% + (-0.4) \times 3.2\% + (-0.5) \times 4.0\% \\
+    &= 3.0\% + 7.70\% - 1.28\% - 2.00\% = 7.42\%
+  \end{align*}
+  \item \textbf{差异与经济学解释}：
+  \[
+    \Delta E(r) = 15.66\% - 7.42\% = 8.24\%
+  \]
+  \textbf{原因分析}：单因素 CAPM 仅捕捉整体大盘风险（$\beta_M$）；而 FF3 额外纳入了\textbf{规模因子 SMB（Small Minus Big，小盘减大盘）}与\textbf{价值因子 HML（High Minus Low，高账面市值比减低账面市值比）}。山城重工属于小盘价值股，对 SMB 和 HML 均有显著正向风险敞口（小公司与高 B/M 价值公司往往面临更高的经营与财务困境风险），因而要求额外的小盘溢价与价值溢价补偿；相反，云端智科作为大盘成长股，对两因子呈负敏感度，因而要求的均衡预期收益率显著更低。
+\end{enumerate}
+
+\textbf{\textcircled{\scriptsize 3}【易错避坑】}
+注意 Fama-French 模型中的 $E(\mathrm{SMB})$ 和 $E(\mathrm{HML})$ 本身就是零投资多空组合的\textbf{风险溢价}（无需再减 $r_f$！），而市场因子给出的是 $E(R_M - r_f)$ 也已是超额溢价，直接乘对应敏感度后加回 $r_f$ 即可。
+\end{notebox}
+
+\end{document}

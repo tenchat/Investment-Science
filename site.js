@@ -24,12 +24,12 @@ const units = [
   {
     id: 'papers',
     badge: '打印刷卷',
-    title: '模拟卷与打印资料库',
+    title: '模拟卷与计算专题库',
     file: 'unit/papers.html',
     icon: '📄',
-    stars: '★★★★★ 14份PDF+ZIP',
+    stars: '★★★★★ 24份PDF+ZIP',
     core: true,
-    desc: '汇集知识点汇总、章节练习、模拟卷 A–E 及独立评分答案册、考前速查卡、7天复习计划与全套 ZIP 打包下载。'
+    desc: '汇集知识点汇总、章节练习、模拟卷 A–E 及答案册、10 套计算题专题复习卷（120 题含详尽解析）、速查卡与全套 ZIP 打包下载。'
   },
   {
     id: '1',

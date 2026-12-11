@@ -1,0 +1,592 @@
+\documentclass[a4paper,11pt,fontset=fandol]{ctexart}
+\input{preamble.tex}
+
+\fancyhead[L]{\small\color{inkGray}重庆大学《投资学》计算专题复习卷（博迪教材 · 张昱老师考纲）}
+\fancyhead[R]{\small\color{inkGray}专题10 · 股权估值 DDM / PVGO / FCFF \& FCFE}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries\color{inkDark} 专题 10：股权估值 DDM、市盈率 PVGO 与 FCFF/FCFE 计算}\\[4pt]
+  {\small\color{inkGray} 对应教材：博迪《投资学》第 12 章（期末必考计算大题） \quad|\quad 题量：14 道 \quad|\quad 含全步骤解析与易错避坑}
+\end{center}
+
+\vspace{2pt}
+
+\begin{mybox}{【本专题核心公式与三大期末红线速查】}
+\small
+\textbf{一、核心估值公式体系}
+\begin{enumerate}[leftmargin=1.5em, itemsep=2pt]
+  \item \textbf{资产负债表基准与托宾 $q$}：$\text{Tobin's } q = \dfrac{\text{公司市场总价值（股权市值 + 债务市值）}}{\text{资产重置成本}}$；清算价值充当股价底线。
+  \item \textbf{零增长与不变增长（戈登）DDM}：
+  \[
+    V_0 = \frac{D}{k}\ (\text{优先股/零增长}), \qquad V_0 = \frac{D_1}{k - g} = \frac{D_0(1+g)}{k - g}\ (k > g), \qquad g = \mathrm{ROE} \times b,\quad b = 1 - \text{股利支付率}
+  \]
+  \item \textbf{两阶段/多阶段 DDM}（前 $T$ 年非固定增长，第 $T+1$ 年起按 $g_2$ 永续增长）：
+  \[
+    V_0 = \sum_{t=1}^{T} \frac{D_t}{(1+k)^t} + \frac{P_T}{(1+k)^T}, \qquad P_T = \frac{D_{T+1}}{k - g_2} = \frac{D_T(1+g_2)}{k - g_2}
+  \]
+  \item \textbf{增长机会现值（PVGO）与理论领先市盈率}：
+  \[
+    P_0 = \frac{E_1}{k} + \mathrm{PVGO}, \qquad \frac{P_0}{E_1} = \frac{1}{k}\left(1 + \frac{\mathrm{PVGO}}{E_1/k}\right) = \frac{1 - b}{k - \mathrm{ROE}\times b}, \qquad \mathrm{PEG} = \frac{P_0/E_1}{g(\%)}
+  \]
+  \item \textbf{公司自由现金流（FCFF）与股权自由现金流（FCFE）}：
+  \begin{align*}
+    \mathrm{FCFF} &= \mathrm{EBIT}(1 - t_c) + \text{折旧} - \mathrm{CapEx} - \Delta \mathrm{NWC}, \qquad \mathrm{EBIT} = \mathrm{EBITDA} - \text{折旧} \\
+    \mathrm{FCFE} &= \mathrm{FCFF} - \text{利息}(1 - t_c) + \text{净新增债务} = \text{净利润} + \text{折旧} - \mathrm{CapEx} - \Delta \mathrm{NWC} + \text{净新增债务}
+  \end{align*}
+  \item \textbf{自由现金流折现匹配原则}：$\mathrm{FCFF}$ 用 $\mathrm{WACC}$ 折现得\textbf{企业总价值 $V_{\text{firm}}$}，\textbf{减去债务市场价值 $D$} 得股权价值 $V_{\text{equity}}$；$\mathrm{FCFE}$ 用\textbf{股权资本成本 $k_E$} 直接折现即得 $V_{\text{equity}}$（不再减债务）。
+\end{enumerate}
+
+\textbf{二、张昱老师点名必避的三大红线}
+\begin{itemize}[leftmargin=1.5em, itemsep=1pt]
+  \item \textbf{红线 1（$D_1$ vs $D_0$）}：看到“刚刚支付/当期已发”是 $D_0$，代入分子前\textbf{必须乘 $(1+g)$} 得 $D_1$；看到“预计明年支付”已是 $D_1$，切勿重复乘！
+  \item \textbf{红线 2（$E_1$ vs $E_0$）}：理论领先市盈率 $\frac{P_0}{E_1} = \frac{1-b}{k-g}$ 分母必须是\textbf{下期预期每股收益 $E_1$}，不可误用历史 $E_0$。
+  \item \textbf{红线 3（折旧“先减后加”与终值折现期数）}：由 $\mathrm{EBITDA}$ 算 $\mathrm{FCFF}$ 时，必须\textbf{先减折旧得 $\mathrm{EBIT}$，乘 $(1-t_c)$ 后再加回折旧}；两阶段模型终值 $P_T$ 或 $V_T$ 位于第 $T$ 年末，折现因子必须是 $(1+k)^T$ 或 $(1+\mathrm{WACC})^T$，\textbf{绝非 $T+1$ 次方}！
+\end{itemize}
+\end{mybox}
+
+\section*{一、资产负债表基准、托宾 $q$ 与可比乘数估值（第 1 题）}
+
+\subsection*{第 1 题（基础 · 托宾 $q$、每股清算价值与可比乘数估值）}
+某制造业上市公司发行在外总股本 $2$ 亿股，当前二级市场股价 $P_0 = 18.00$ 元/股，债务市场价值 $14$ 亿元。资产负债表显示公司净资产账面价值为 $25$ 亿元，全部资产按当前市价计算的重置成本为 $40$ 亿元；若立即破产清算，全部资产可变现 $30$ 亿元（需优先清偿 $14$ 亿元债务）。另已知同行业可比公司平均领先市盈率 $P/E = 15$ 倍、平均市净率 $P/B = 1.6$ 倍，该公司下期预期每股收益 $E_1 = 1.35$ 元。
+\begin{enumerate}[label=（\arabic*）, leftmargin=2.2em]
+  \item 计算公司股权市值、企业总市场价值与托宾 $q$ 比率，并说明 $q$ 值的经济学含义；
+  \item 计算每股账面价值（BVPS）与每股清算价值，对比当前股价判断股价是否跌破清算底线；
+  \item 分别利用行业平均 $P/E$ 和 $P/B$ 乘数估算该公司的相对合理股价。
+\end{enumerate}
+
+\begin{notebox}{参考答案与详细讲解思路}
+\textbf{\textcircled{\scriptsize 1}【参考答案】}
+（1）股权市值 $36$ 亿元，企业总市值 $50$ 亿元，托宾 $q = 1.25$；（2）每股账面价值 $12.50$ 元，每股清算价值 $8.00$ 元，当前股价 $18.00$ 元远高于清算底线；（3）$P/E$ 估值 $20.25$ 元，$P/B$ 估值 $20.00$ 元。
+
+\textbf{\textcircled{\scriptsize 2}【解题思路与完整步骤】}
+\begin{enumerate}[label=（\arabic*）, leftmargin=2.2em]
+  \item \textbf{计算总市值与托宾 $q$}：
+  \begin{align*}
+    \text{股权市值} &= 2\text{ 亿股} \times 18.00\text{ 元/股} = 36\text{（亿元）} \\
+    \text{公司市场总价值} &= \text{股权市值} + \text{债务市场价值} = 36 + 14 = 50\text{（亿元）} \\
+    \text{Tobin's } q &= \frac{\text{公司市场总价值}}{\text{资产重置成本}} = \frac{50}{40} = 1.25
+  \end{align*}
+  \textbf{含义}：$q = 1.25 > 1$，说明资本市场对公司的估值高于重新购置其全部资产的成本，会激励公司追加投资或吸引新竞争者进入该行业；长期竞争下 $q$ 会趋近于 $1$。
+  \item \textbf{每股账面价值与每股清算价值}：
+  \[
+    \text{每股账面价值} = \frac{25}{2} = 12.50\text{（元/股）}, \qquad \text{每股清算价值} = \frac{30 - 14}{2} = 8.00\text{（元/股）}
+  \]
+  当前股价 $18.00$ 元高于每股清算价值 $8.00$ 元，未跌破股价底线（不易因清算套利成为恶意收购目标）。
+  \item \textbf{可比乘数估值}：
+  \[
+    P_{\text{PE法}} = 15 \times 1.35 = 20.25\text{（元/股）}, \qquad P_{\text{PB法}} = 1.6 \times 12.50 = 20.00\text{（元/股）}
+  \]
+\end{enumerate}
+
+\textbf{\textcircled{\scriptsize 3}【易错避坑】}
+计算托宾 $q$ 时，分子必须是\textbf{公司市场总价值（股权市值 + 债务市值）}，以与分母“全部资产重置成本”口径一致；计算每股清算价值时切勿忘记先扣除债务清偿额（$30 - 14 = 16$ 亿元）。
+\end{notebox}
+
+\section*{二、零增长与固定增长戈登 DDM（第 2--4 题）}
+
+\subsection*{第 2 题（基础 · 优先股零增长模型与期望收益率/交易信号判定）}
+\begin{enumerate}[label=（\arabic*）, leftmargin=2.2em]
+  \item 某大型电力公司发行了一批永续优先股，每年固定支付每股股利 $D = 3.60$ 元。若投资者对该优先股要求的必要收益率 $k = 7.5\%$，求该优先股的内在价值 $V_0$；
+  \item 某普通股当前市场价格 $P_0 = 40.00$ 元，分析师预计该股一年后将支付股利 $E(D_1) = 2.40$ 元，且一年后年末股价有望达到 $E(P_1) = 44.00$ 元。已知无风险利率 $r_f = 3.5\%$，市场风险溢价 $E(r_M) - r_f = 7.0\%$，该股票 $\beta = 1.2$。计算该股的持有期期望收益率 $E(r)$、必要收益率 $k$、阿尔法 $\alpha$ 以及内在价值 $V_0$，并给出投资建议。
+\end{enumerate}
+
+\begin{notebox}{参考答案与详细讲解思路}
+\textbf{\textcircled{\scriptsize 1}【参考答案】}
+（1）优先股内在价值 $V_0 = 48.00$ 元；（2）$E(r) = 16.0\%$，$k = 11.9\%$，$\alpha = +4.1\%$，$V_0 \approx 41.47$ 元；股票被\textbf{低估}，建议\textbf{买入}。
+
+\textbf{\textcircled{\scriptsize 2}【解题思路与完整步骤】}
+\begin{enumerate}[label=（\arabic*）, leftmargin=2.2em]
+  \item \textbf{零增长 DDM（永续年金）}：
+  \[
+    V_0 = \frac{D}{k} = \frac{3.60}{0.075} = 48.00\text{（元）}
+  \]
+  \item \textbf{普通股收益率与内在价值判定}：
+  \begin{align*}
+    E(r) &= \frac{E(D_1) + E(P_1) - P_0}{P_0} = \frac{2.40 + 44.00 - 40.00}{40.00} = \frac{6.40}{40.00} = 16.0\% \\
+    k &= r_f + \beta [E(r_M) - r_f] = 3.5\% + 1.2 \times 7.0\% = 11.9\% \\
+    \alpha &= E(r) - k = 16.0\% - 11.9\% = +4.1\% > 0 \\
+    V_0 &= \frac{E(D_1) + E(P_1)}{1 + k} = \frac{2.40 + 44.00}{1 + 0.119} = \frac{46.40}{1.119} \approx 41.47\text{（元）}
+  \end{align*}
+  \textbf{投资建议}：从收益率视角 $E(r) = 16.0\% > k = 11.9\%$（$\alpha > 0$），从价值视角 $V_0 = 41.47\text{ 元} > P_0 = 40.00\text{ 元}$，两视角等价说明该股票被\textbf{低估（Underpriced）}，建议\textbf{买入（Buy）}。
+\end{enumerate}
+
+\textbf{\textcircled{\scriptsize 3}【易错避坑】}
+求内在价值 $V_0$ 时，折现率必须使用由 CAPM 算出的\textbf{必要收益率 $k = 11.9\%$}，切勿错用期望收益率 $E(r)$ 去折现（用 $E(r)$ 折现永远只能算回市场价 $P_0$）。
+\end{notebox}
+
+\subsection*{第 3 题（核心 · 戈登不变增长模型：严防红线 1 区分 $D_0$ 与 $D_1$ 及 DCF 反推 $k$）}
+\begin{enumerate}[label=（\arabic*）, leftmargin=2.2em]
+  \item $A$ 公司\textbf{刚刚支付}了年度现金股利 $D_0 = 2.50$ 元，市场预期其股利将以 $g = 6\%$ 的速度永续增长，市场资本化率 $k = 11\%$。求 $A$ 公司的内在价值 $V_0$ 以及一年后的预期股价 $P_1$，并验证预期资本利得率等于 $g$；
+  \item $B$ 公司\textbf{预计明年将支付}年度现金股利 $D_1 = 2.50$ 元，同样满足 $g = 6\%$、$k = 11\%$。求 $B$ 公司的内在价值 $V_0$，并对比 $A, B$ 两公司的估值差异；
+  \item $C$ 公用事业公司当前市场股价 $P_0 = 32.00$ 元，\textbf{刚刚支付}年度股利 $D_0 = 1.60$ 元，预期股利永续年增长率 $g = 5\%$。假设市场定价合理，用 DCF 公式反推该公司的市场资本化率 $k$。
+\end{enumerate}
+
+\begin{notebox}{参考答案与详细讲解思路}
+\textbf{\textcircled{\scriptsize 1}【参考答案】}
+（1）$V_{0,A} = 53.00$ 元，$P_{1,A} = 56.18$ 元，资本利得率 $= 6.0\% = g$；（2）$V_{0,B} = 50.00$ 元，比 $A$ 公司低 $3.00$ 元；（3）$k_C = 10.25\%$。
+
+\textbf{\textcircled{\scriptsize 2}【解题思路与完整步骤】}
+\begin{enumerate}[label=（\arabic*）, leftmargin=2.2em]
+  \item \textbf{$A$ 公司（已知 $D_0$）}：先算下期预期股利 $D_1 = D_0(1+g) = 2.50 \times 1.06 = 2.65$ 元：
+  \begin{align*}
+    V_{0,A} &= \frac{D_1}{k - g} = \frac{2.65}{0.11 - 0.06} = \frac{2.65}{0.05} = 53.00\text{（元）} \\
+    P_{1,A} &= \frac{D_2}{k - g} = \frac{2.65 \times 1.06}{0.05} = 56.18\text{（元）} \\
+    \text{预期资本利得率} &= \frac{P_{1,A} - V_{0,A}}{V_{0,A}} = \frac{56.18 - 53.00}{53.00} = 6.0\% = g
+  \end{align*}
+  \item \textbf{$B$ 公司（已知 $D_1$）}：直接代入分子：
+  \[
+    V_{0,B} = \frac{D_1}{k - g} = \frac{2.50}{0.11 - 0.06} = 50.00\text{（元）}
+  \]
+  $A$ 公司比 $B$ 公司高 $3.00$ 元（恰好相差 $1+g = 1.06$ 倍），因为 $A$ 的下一期股利为 $2.65$ 元，而 $B$ 仅为 $2.50$ 元。
+  \item \textbf{$C$ 公司反推必要收益率 $k$}：先求 $D_1 = D_0(1+g) = 1.60 \times 1.05 = 1.68$ 元，代入 $k = \frac{D_1}{P_0} + g$：
+  \[
+    k_C = \frac{1.68}{32.00} + 5\% = 5.25\% + 5\% = 10.25\%
+  \]
+\end{enumerate}
+
+\textbf{\textcircled{\scriptsize 3}【易错避坑】}
+严格落实\textbf{红线 1}：不仅在求 $V_0$ 时要把“刚刚支付”的 $D_0$ 乘以 $(1+g)$，在第（3）问用 DCF 反推 $k$ 时同样必须用 $D_1 / P_0$ 而非 $D_0 / P_0$（若误用 $1.60/32 + 5\% = 10.00\%$，会直接少算 $0.25\%$）。
+\end{notebox}
+
+\subsection*{第 4 题（核心综合 · CAPM 求 $k$ + $g = \mathrm{ROE}\times b$ + 戈登模型）}
+某消费品龙头公司\textbf{刚刚支付}了年度现金股利 $D_0 = 1.80$ 元，当年实现的每股收益 $E_0 = 4.50$ 元，公司计划长期保持现有的股利支付率与净资产收益率 $\mathrm{ROE} = 12\%$。已知无风险利率 $r_f = 3.0\%$，\textbf{市场组合预期收益率} $E(r_M) = 10.5\%$，该公司股票 $\beta = 1.2$。
+\begin{enumerate}[label=（\arabic*）, leftmargin=2.2em]
+  \item 使用 CAPM 计算该股票的必要收益率 $k$；
+  \item 计算公司的盈余留存比率 $b$ 与永续股利增长率 $g$；
+  \item 计算下期预期股利 $D_1$ 与该股票的内在价值 $V_0$；
+  \item 若该股票当前市场价格为 $36.00$ 元，判断其是否被错误定价并给出操作建议。
+\end{enumerate}
+
+\begin{notebox}{参考答案与详细讲解思路}
+\textbf{\textcircled{\scriptsize 1}【参考答案】}
+（1）$k = 12.0\%$；（2）$b = 60\%$，$g = 7.2\%$；（3）$D_1 = 1.9296$ 元，$V_0 = 40.20$ 元；（4）当前市价 $36.00 < 40.20$，被\textbf{低估}，建议\textbf{买入}。
+
+\textbf{\textcircled{\scriptsize 2}【解题思路与完整步骤】}
+\begin{enumerate}[label=（\arabic*）, leftmargin=2.2em]
+  \item \textbf{CAPM 求必要收益率 $k$}：注意题干给出的是 $E(r_M) = 10.5\%$（而非风险溢价），需先减 $r_f$：
+  \[
+    k = r_f + \beta [E(r_M) - r_f] = 3.0\% + 1.2 \times (10.5\% - 3.0\%) = 3.0\% + 9.0\% = 12.0\%
+  \]
+  \item \textbf{求留存比率 $b$ 与永续增长率 $g$}：
+  \begin{align*}
+    \text{股利支付率} &= \frac{D_0}{E_0} = \frac{1.80}{4.50} = 40\% \implies b = 1 - 40\% = 60\% \\
+    g &= \mathrm{ROE} \times b = 12\% \times 60\% = 7.2\%
+  \end{align*}
+  \item \textbf{求 $D_1$ 与内在价值 $V_0$}（$k = 12.0\% > g = 7.2\%$，收敛条件满足）：
+  \[
+    D_1 = D_0(1+g) = 1.80 \times 1.072 = 1.9296\text{（元）}, \qquad V_0 = \frac{1.9296}{0.12 - 0.072} = \frac{1.9296}{0.048} = 40.20\text{（元）}
+  \]
+  \item \textbf{定价判断}：$V_0 = 40.20\text{ 元} > P_0 = 36.00\text{ 元}$，该股票被市场\textbf{低估}，建议\textbf{买入}。
+\end{enumerate}
+
+\textbf{\textcircled{\scriptsize 3}【易错避坑】}
+两大常见失分点：\textcircled{\scriptsize 1} 题干给“市场组合预期收益率 $E(r_M) = 10.5\%$”时，切忌漏减 $r_f$ 直接算 $3\% + 1.2 \times 10.5\%$；\textcircled{\scriptsize 2} $g = \mathrm{ROE} \times b$ 中的 $b$ 是\textbf{留存比率}（$60\%$），切勿把股利支付率 $40\%$ 直接乘 $\mathrm{ROE}$！
+\end{notebox}
+
+\section*{三、两阶段与三阶段非固定增长 DDM（第 5--7 题）}
+
+\subsection*{第 5 题（高频 · 标准两阶段 DDM：高速成长期 + 稳态永续增长）}
+某新能源企业\textbf{刚刚支付}了年度现金股利 $D_0 = 1.20$ 元。市场预计未来 $3$ 年（第 $1 \sim 3$ 年）公司处于高速扩张期，股利年增长率 $g_1 = 25\%$；从第 $4$ 年起进入成熟稳态期，股利将以 $g_2 = 5\%$ 的速度永续增长。已知该股票的必要收益率 $k = 12\%$。
+\begin{enumerate}[label=（\arabic*）, leftmargin=2.2em]
+  \item 逐年计算第 $1, 2, 3, 4$ 年的预期每股股利 $D_1, D_2, D_3, D_4$；
+  \item 计算第 $3$ 年末的股票终值 $P_3$；
+  \item 计算该股票当前的内在价值 $V_0$（结果保留两位小数）。
+\end{enumerate}
+
+\begin{notebox}{参考答案与详细讲解思路}
+\textbf{\textcircled{\scriptsize 1}【参考答案】}
+（1）$D_1 = 1.50$ 元，$D_2 = 1.875$ 元，$D_3 = 2.34375$ 元，$D_4 = 2.4609375$ 元；（2）$P_3 \approx 35.16$ 元；（3）$V_0 \approx 29.53$ 元。
+
+\textbf{\textcircled{\scriptsize 2}【解题思路与完整步骤】}
+\begin{enumerate}[label=（\arabic*）, leftmargin=2.2em]
+  \item \textbf{逐年推算股利}（注意第 $4$ 年切换增长率至 $g_2 = 5\%$）：
+  \begin{align*}
+    D_1 &= 1.20 \times 1.25 = 1.5000\text{（元）} \\
+    D_2 &= 1.5000 \times 1.25 = 1.8750\text{（元）} \\
+    D_3 &= 1.8750 \times 1.25 = 2.34375\text{（元）} \\
+    D_4 &= D_3(1 + g_2) = 2.34375 \times 1.05 = 2.4609375\text{（元）}
+  \end{align*}
+  \item \textbf{计算第 $3$ 年末终值 $P_3$}：
+  \[
+    P_3 = \frac{D_4}{k - g_2} = \frac{2.4609375}{0.12 - 0.05} = \frac{2.4609375}{0.07} \approx 35.1563\text{（元）}
+  \]
+  \item \textbf{折现求和得内在价值 $V_0$}（$P_3$ 位于第 $3$ 年末，按 $1.12^3$ 折现！）：
+  \begin{align*}
+    V_0 &= \frac{D_1}{1.12} + \frac{D_2}{1.12^2} + \frac{D_3 + P_3}{1.12^3} \\
+        &= \frac{1.5000}{1.12} + \frac{1.8750}{1.2544} + \frac{2.34375 + 35.1563}{1.404928} \\
+        &= 1.3393 + 1.4947 + 26.6918 = 29.5258 \approx 29.53\text{（元）}
+  \end{align*}
+\end{enumerate}
+
+\textbf{\textcircled{\scriptsize 3}【易错避坑】}
+严防两大高频错误：\textcircled{\scriptsize 1} 终值 $P_3$ 的分子虽然用的是 $D_4$，但 $P_3$ 是第 $3$ 年末的价值，折现回 $t=0$ 必须除以 $1.12^3$，\textbf{绝对不能除以 $1.12^4$}！\textcircled{\scriptsize 2} 第 $3$ 年末的现金流是 $D_3 + P_3$，切忌漏加 $D_3$！
+\end{notebox}
+
+\subsection*{第 6 题（中高档 · 结合 CAPM 与稳态 $\mathrm{ROE}\times b$ 的两阶段 DDM）}
+某生物医药公司未来 $4$ 年的预期每股股利分别为：$D_1 = 0.80$ 元、$D_2 = 1.00$ 元、$D_3 = 1.25$ 元、$D_4 = 1.50$ 元。从第 $5$ 年起公司进入成熟稳态期，股利支付率稳定在 $60\%$，成熟期净资产收益率 $\mathrm{ROE} = 15\%$。已知无风险利率 $r_f = 3.5\%$，市场风险溢价 $E(r_M) - r_f = 8.0\%$，该公司股票 $\beta = 1.0$。
+\begin{enumerate}[label=（\arabic*）, leftmargin=2.2em]
+  \item 计算该股票的必要收益率 $k$ 与成熟期稳态增长率 $g_2$；
+  \item 计算第 $5$ 年预期股利 $D_5$ 与第 $4$ 年末股票终值 $P_4$；
+  \item 计算该股票当前的内在价值 $V_0$（中间过程保留四位小数，结果保留两位小数）。
+\end{enumerate}
+
+\begin{notebox}{参考答案与详细讲解思路}
+\textbf{\textcircled{\scriptsize 1}【参考答案】}
+（1）$k = 11.5\%$，$g_2 = 6.0\%$；（2）$D_5 = 1.59$ 元，$P_4 \approx 28.91$ 元；（3）$V_0 \approx 22.10$ 元。
+
+\textbf{\textcircled{\scriptsize 2}【解题思路与完整步骤】}
+\begin{enumerate}[label=（\arabic*）, leftmargin=2.2em]
+  \item \textbf{求 $k$ 与稳态增长率 $g_2$}：
+  \begin{align*}
+    k &= 3.5\% + 1.0 \times 8.0\% = 11.5\% \\
+    b_2 &= 1 - 60\% = 40\% \implies g_2 = \mathrm{ROE} \times b_2 = 15\% \times 40\% = 6.0\%
+  \end{align*}
+  \item \textbf{求 $D_5$ 与第 $4$ 年末终值 $P_4$}：
+  \[
+    D_5 = D_4(1 + g_2) = 1.50 \times 1.06 = 1.59\text{（元）}, \qquad P_4 = \frac{D_5}{k - g_2} = \frac{1.59}{0.115 - 0.06} = \frac{1.59}{0.055} \approx 28.9091\text{（元）}
+  \]
+  \item \textbf{逐期折现求 $V_0$}（$P_4$ 按第 $4$ 年末折现，即 $1.115^4$）：
+  \begin{align*}
+    V_0 &= \frac{0.80}{1.115} + \frac{1.00}{1.115^2} + \frac{1.25}{1.115^3} + \frac{1.50 + 28.9091}{1.115^4} \\
+        &= 0.7175 + 0.8044 + 0.9017 + (0.9705 + 18.7040) \\
+        &= 22.0981 \approx 22.10\text{（元）}
+  \end{align*}
+\end{enumerate}
+
+\textbf{\textcircled{\scriptsize 3}【易错避坑】}
+本题直接仿照课件“本田公司（Honda）”经典例题命制：注意第 $1 \sim 4$ 年的股利已直接给出，不需要再乘增长率；成熟期给的是“股利支付率 $60\%$”，求 $g_2$ 必须先算出留存比率 $b_2 = 40\%$。
+\end{notebox}
+
+\subsection*{第 7 题（高档 · 三阶段非固定增长 DDM：零分红期 + 过渡期 + 稳态永续期）}
+某科创企业因前期巨额研发投入，预计未来 $2$ 年（第 $1, 2$ 年）\textbf{不发放任何股利}（$D_1 = D_2 = 0$）；第 $3$ 年末首次派发每股现金股利 $D_3 = 2.00$ 元；第 $4, 5$ 年处于过渡成长期，股利年增长率 $g_2 = 15\%$；从第 $6$ 年起进入成熟永续增长阶段，股利年增长率稳定为 $g_3 = 5\%$。已知股权必要收益率 $k = 11\%$。
+\begin{enumerate}[label=（\arabic*）, leftmargin=2.2em]
+  \item 计算 $D_3, D_4, D_5, D_6$；
+  \item 计算第 $5$ 年末的股票终值 $P_5$；
+  \item 计算该股票当前（$t = 0$）的内在价值 $V_0$（结果保留两位小数）。
+\end{enumerate}
+
+\begin{notebox}{参考答案与详细讲解思路}
+\textbf{\textcircled{\scriptsize 1}【参考答案】}
+（1）$D_3 = 2.00$ 元，$D_4 = 2.30$ 元，$D_5 = 2.645$ 元，$D_6 = 2.77725$ 元；（2）$P_5 \approx 46.29$ 元；（3）$V_0 \approx 32.02$ 元。
+
+\textbf{\textcircled{\scriptsize 2}【解题思路与完整步骤】}
+\begin{enumerate}[label=（\arabic*）, leftmargin=2.2em]
+  \item \textbf{列出各期非零股利}：
+  \begin{align*}
+    D_3 &= 2.00\text{（元）} \\
+    D_4 &= 2.00 \times 1.15 = 2.30\text{（元）} \\
+    D_5 &= 2.30 \times 1.15 = 2.645\text{（元）} \\
+    D_6 &= D_5(1 + g_3) = 2.645 \times 1.05 = 2.77725\text{（元）}
+  \end{align*}
+  \item \textbf{计算第 $5$ 年末终值 $P_5$}：
+  \[
+    P_5 = \frac{D_6}{k - g_3} = \frac{2.77725}{0.11 - 0.05} = \frac{2.77725}{0.06} = 46.2875\text{（元）}
+  \]
+  \item \textbf{全部折现回 $t = 0$ 求 $V_0$}（注意 $D_1 = D_2 = 0$，但 $D_3$ 在第 $3$ 年末、$D_5+P_5$ 在第 $5$ 年末）：
+  \begin{align*}
+    V_0 &= \frac{0}{1.11} + \frac{0}{1.11^2} + \frac{2.00}{1.11^3} + \frac{2.30}{1.11^4} + \frac{2.645 + 46.2875}{1.11^5} \\
+        &= 1.4624 + 1.5151 + 29.0391 = 32.0165 \approx 32.02\text{（元）}
+  \end{align*}
+\end{enumerate}
+
+\textbf{\textcircled{\scriptsize 3}【易错避坑】}
+前面有零分红年份时，最容易数错时间轴期数！建议画一条 $t = 0,1,2,3,4,5,6$ 的现金流时间轴：第 $3$ 年首笔股利折现 $3$ 期，第 $5$ 年末终值 $P_5$ 折现 $5$ 期（切忌因为前两年为 $0$ 而错把 $D_3$ 折现 $1$ 期或把 $P_5$ 折现 $6$ 期）。
+\end{notebox}
+
+\section*{四、领先市盈率 $P_0/E_1$ 与增长机会现值 PVGO（第 8--10 题）}
+
+\subsection*{第 8 题（核心 · 理论领先市盈率红线 2 避坑与 PVGO 分解）}
+某科技上市公司当期已实现每股收益 $E_0 = 4.00$ 元，公司盈余留存比率 $b = 50\%$，净资产收益率 $\mathrm{ROE} = 16\%$，市场资本化率 $k = 12\%$。
+\begin{enumerate}[label=（\arabic*）, leftmargin=2.2em]
+  \item 计算股利永续增长率 $g$、下期预期每股收益 $E_1$ 与下期预期股利 $D_1$；
+  \item 计算股票内在价值 $P_0$、零增长价值 $E_1 / k$、增长机会现值 $\mathrm{PVGO}$ 及其占内在价值的比重；
+  \item 计算该股的理论\textbf{领先市盈率} $P_0 / E_1$（并验证与公式 $\frac{1-b}{k-g}$ 完全一致），说明若误用历史每股收益 $E_0$ 计算市盈率会产生多大偏差。
+\end{enumerate}
+
+\begin{notebox}{参考答案与详细讲解思路}
+\textbf{\textcircled{\scriptsize 1}【参考答案】}
+（1）$g = 8.0\%$，$E_1 = 4.32$ 元，$D_1 = 2.16$ 元；（2）$P_0 = 54.00$ 元，零增长价值 $36.00$ 元，$\mathrm{PVGO} = 18.00$ 元（占比 $33.33\%$）；（3）领先市盈率 $P_0/E_1 = 12.50$ 倍；若误用 $E_0$ 则得 $13.50$ 倍，高估了 $1.00$ 倍。
+
+\textbf{\textcircled{\scriptsize 2}【解题思路与完整步骤】}
+\begin{enumerate}[label=（\arabic*）, leftmargin=2.2em]
+  \item \textbf{求 $g, E_1, D_1$}：
+  \begin{align*}
+    g &= \mathrm{ROE} \times b = 16\% \times 50\% = 8.0\% \\
+    E_1 &= E_0(1 + g) = 4.00 \times 1.08 = 4.32\text{（元）} \\
+    D_1 &= E_1(1 - b) = 4.32 \times 50\% = 2.16\text{（元）}
+  \end{align*}
+  \item \textbf{求 $P_0$、零增长价值与 $\mathrm{PVGO}$}：
+  \begin{align*}
+    P_0 &= \frac{D_1}{k - g} = \frac{2.16}{0.12 - 0.08} = \frac{2.16}{0.04} = 54.00\text{（元）} \\
+    \text{零增长价值} &= \frac{E_1}{k} = \frac{4.32}{0.12} = 36.00\text{（元）} \\
+    \mathrm{PVGO} &= P_0 - \frac{E_1}{k} = 54.00 - 36.00 = 18.00\text{（元）}, \qquad \text{占比} = \frac{18.00}{54.00} = \frac{1}{3} \approx 33.33\%
+  \end{align*}
+  \item \textbf{领先市盈率与红线 2 对比}：
+  \[
+    \frac{P_0}{E_1} = \frac{54.00}{4.32} = 12.50\text{（倍）}, \qquad \text{公式验证：}\frac{1 - b}{k - g} = \frac{0.50}{0.12 - 0.08} = 12.50\text{（倍）}
+  \]
+  若误用当期历史每股收益 $E_0 = 4.00$ 元，会算出历史市盈率 $P_0/E_0 = 54.00 / 4.00 = 13.50$ 倍，与理论公式不匹配且虚高了 $1.00$ 倍（恰好相差 $1+g = 1.08$ 倍）。
+\end{enumerate}
+
+\textbf{\textcircled{\scriptsize 3}【易错避坑】}
+严格牢记\textbf{红线 2}：凡是套用公式 $\frac{P_0}{E_1} = \frac{1-b}{k-g}$ 或计算零增长价值 $\frac{E_1}{k}$，分子/分母一律是\textbf{下一期预期每股收益 $E_1$}！若题干只给 $E_0$，务必先乘 $(1+g)$ 转为 $E_1$。
+\end{notebox}
+
+\subsection*{第 9 题（高频思辨计算 · $\mathrm{ROE} > k$ vs $\mathrm{ROE} = k$ vs $\mathrm{ROE} < k$ 留存政策对股价的影响）}
+现有甲、乙、丙三家公司，下期预期每股收益均为 $E_1 = 6.00$ 元，市场资本化率均为 $k = 12\%$，当前盈余留存比率均为 $b = 50\%$。三家公司再投资项目的净资产收益率分别为：$\mathrm{ROE}_{\text{甲}} = 16\%$、$\mathrm{ROE}_{\text{乙}} = 12\%$、$\mathrm{ROE}_{\text{丙}} = 8\%$。
+\begin{enumerate}[label=（\arabic*）, leftmargin=2.2em]
+  \item 在当前留存比率 $b = 50\%$ 下，分别计算甲、乙、丙三家公司的增长率 $g$、内在价值 $P_0$、增长机会现值 $\mathrm{PVGO}$ 以及领先市盈率 $P_0 / E_1$；
+  \item 若三家公司管理层同时将留存比率提高至 $b' = 60\%$（其他条件不变），重新计算三家公司的新内在价值 $P_0'$ 与新领先市盈率 $P_0' / E_1$，并总结“增长能否创造价值”的核心规律。
+\end{enumerate}
+
+\begin{notebox}{参考答案与详细讲解思路}
+\textbf{\textcircled{\scriptsize 1}【参考答案】}
+（1）$b=50\%$ 时：甲 $P_0 = 75.00$ 元（$\mathrm{PVGO}=+25.00$，$P/E=12.50$）；乙 $P_0 = 50.00$ 元（$\mathrm{PVGO}=0$，$P/E\approx 8.33$）；丙 $P_0 = 37.50$ 元（$\mathrm{PVGO}=-12.50$，$P/E=6.25$）。\\
+（2）$b'=60\%$ 时：甲 $P_0' = 100.00$ 元（上升，$P/E\approx 16.67$）；乙 $P_0' = 50.00$ 元（不变，$P/E\approx 8.33$）；丙 $P_0' = 33.33$ 元（下跌，$P/E\approx 5.56$）。
+
+\textbf{\textcircled{\scriptsize 2}【解题思路与完整步骤】}
+三家公司的零增长价值相同：$\frac{E_1}{k} = \frac{6.00}{0.12} = 50.00$ 元（对应无增长市盈率 $1/k = 8.33$ 倍）。
+\begin{enumerate}[label=（\arabic*）, leftmargin=2.2em]
+  \item \textbf{当 $b = 50\%$ 时}（下期股利均为 $D_1 = 6.00 \times 50\% = 3.00$ 元）：
+  \begin{itemize}[leftmargin=1.5em]
+    \item \textbf{甲公司（$\mathrm{ROE}=16\% > k$）}：$g = 8.0\%$，$P_0 = \frac{3.00}{0.12 - 0.08} = 75.00$ 元，$\mathrm{PVGO} = +25.00$ 元，$P_0/E_1 = 12.50$ 倍。
+    \item \textbf{乙公司（$\mathrm{ROE}=12\% = k$）}：$g = 6.0\%$，$P_0 = \frac{3.00}{0.12 - 0.06} = 50.00$ 元，$\mathrm{PVGO} = 0$ 元，$P_0/E_1 = 8.33$ 倍。
+    \item \textbf{丙公司（$\mathrm{ROE}=8\% < k$）}：$g = 4.0\%$，$P_0 = \frac{3.00}{0.12 - 0.04} = 37.50$ 元，$\mathrm{PVGO} = -12.50$ 元，$P_0/E_1 = 6.25$ 倍。
+  \end{itemize}
+  \item \textbf{当留存比率提高至 $b' = 60\%$ 时}（下期股利降为 $D_1' = 6.00 \times 40\% = 2.40$ 元）：
+  \begin{itemize}[leftmargin=1.5em]
+    \item \textbf{甲公司}：$g' = 16\% \times 60\% = 9.6\%$，$P_0' = \frac{2.40}{0.12 - 0.096} = 100.00$ 元（$\mathrm{PVGO}$ 增至 $+50.00$ 元），$P_0'/E_1 \approx 16.67$ 倍。
+    \item \textbf{乙公司}：$g' = 12\% \times 60\% = 7.2\%$，$P_0' = \frac{2.40}{0.12 - 0.072} = 50.00$ 元（$\mathrm{PVGO}$ 仍为 $0$），$P_0'/E_1 \approx 8.33$ 倍。
+    \item \textbf{丙公司}：$g' = 8\% \times 60\% = 4.8\%$，$P_0' = \frac{2.40}{0.12 - 0.048} \approx 33.33$ 元（$\mathrm{PVGO}$ 恶化至 $-16.67$ 元），$P_0'/E_1 \approx 5.56$ 倍。
+  \end{itemize}
+  \textbf{核心规律总结}：盈利增长（$g$ 提高）并不必然提升公司价值！只有当 $\mathrm{ROE} > k$（再投资项目 $\mathrm{NPV} > 0$）时，提高留存率才创造价值（$\mathrm{PVGO} > 0$，股价上涨）；当 $\mathrm{ROE} = k$ 时留存政策对股价无影响；当 $\mathrm{ROE} < k$（$\mathrm{NPV} < 0$）时，强行留存再投资反而\textbf{毁灭股东价值}（$\mathrm{PVGO} < 0$，股价下跌），此时应将盈利全部分红。
+\end{enumerate}
+
+\textbf{\textcircled{\scriptsize 3}【易错避坑】}
+当留存比率从 $50\%$ 改为 $60\%$ 时，不仅增长率 $g$ 变了，\textbf{分子 $D_1 = E_1(1-b)$ 也同时从 $3.00$ 元降到了 $2.40$ 元}！切忌忘记更新分子 $D_1$。
+\end{notebox}
+
+\subsection*{第 10 题（中档 · 市场价反推隐含 PVGO 与 PEG 法则检验）}
+某高成长软件公司当前市场股价 $P_0 = 75.00$ 元，分析师预计下期每股收益 $E_1 = 3.00$ 元，市场资本化率 $k = 10\%$，预期长期盈利年增长率 $g = 18\%$。
+\begin{enumerate}[label=（\arabic*）, leftmargin=2.2em]
+  \item 计算该公司的零增长价值 $E_1/k$、当前股价中隐含的增长机会现值 $\mathrm{PVGO}$，以及 $\mathrm{PVGO}$ 占当前股价的百分比；
+  \item 计算该公司的领先市盈率 $P_0/E_1$ 与 $\mathrm{PEG}$ 比率，根据彼得·林奇的 PEG 经验法则判断该股当前估值偏高还是偏低；
+  \item 若该公司突然宣布失去高回报投资机会、改为零留存（$b = 0$，未来盈利全部分红），其合理市盈率应回落至多少倍？
+\end{enumerate}
+
+\begin{notebox}{参考答案与详细讲解思路}
+\textbf{\textcircled{\scriptsize 1}【参考答案】}
+（1）零增长价值 $30.00$ 元，$\mathrm{PVGO} = 45.00$ 元（占比 $60.0\%$）；（2）领先市盈率 $25.00$ 倍，$\mathrm{PEG} \approx 1.39 > 1$，按 PEG 法则当前估值略偏高；（3）合理市盈率回落至 $10.00$ 倍。
+
+\textbf{\textcircled{\scriptsize 2}【解题思路与完整步骤】}
+\begin{enumerate}[label=（\arabic*）, leftmargin=2.2em]
+  \item \textbf{市场价反推隐含 $\mathrm{PVGO}$}：
+  \begin{align*}
+    \text{零增长价值} &= \frac{E_1}{k} = \frac{3.00}{0.10} = 30.00\text{（元）} \\
+    \mathrm{PVGO} &= P_0 - \frac{E_1}{k} = 75.00 - 30.00 = 45.00\text{（元）}, \qquad \text{占比} = \frac{45.00}{75.00} = 60.0\%
+  \end{align*}
+  这表明当前股价中有 $60\%$ 依赖于市场对其未来高成长机会的预期。
+  \item \textbf{领先市盈率与 PEG 检验}：
+  \[
+    \frac{P_0}{E_1} = \frac{75.00}{3.00} = 25.00\text{（倍）}, \qquad \mathrm{PEG} = \frac{P_0 / E_1}{g(\%)} = \frac{25.00}{18} \approx 1.39
+  \]
+  彼得·林奇的 PEG 经验法则认为合理 $\mathrm{PEG} \approx 1$（市盈率大致等于盈利年增长率的百分数）。该股 $\mathrm{PEG} = 1.39 > 1$，说明当前股价相对于其 $18\%$ 的增长率可能\textbf{偏贵（略高估）}。
+  \item \textbf{无增长情形市盈率}：当 $b = 0$ 时 $\mathrm{PVGO} = 0$，合理市盈率回落至：
+  \[
+    \frac{P_0}{E_1} = \frac{1}{k} = \frac{1}{0.10} = 10.00\text{（倍）}
+  \]
+\end{enumerate}
+
+\textbf{\textcircled{\scriptsize 3}【易错避坑】}
+计算 $\mathrm{PEG}$ 比率时，分母用的是增长率的\textbf{百分数数值}（即 $18$，而不是小数 $0.18$！）。若误用 $25 / 0.18 = 138.9$ 则完全失去与 $1$ 比较的意义。
+\end{notebox}
+
+\section*{五、FCFF 与 FCFE 计算及两阶段自由现金流折现（第 11--14 题）}
+
+\subsection*{第 11 题（核心基础 · 单期 FCFF 与 FCFE 计算：严格落实红线 3 折旧先减后加）}
+某上市公司本年度经审计的财务数据如下（单位：百万元）：
+\begin{itemize}[leftmargin=2em]
+  \item 销售收入 $800$，付现营业成本及管理费用 $500$，折旧与摊销 $60$；
+  \item 资本支出（$\mathrm{CapEx}$）$90$；年初净营运资本 $120$，年末净营运资本 $105$；
+  \item 利息费用 $25$，企业所得税率 $t_c = 25\%$；当年新发行公司债 $40$，偿还到期旧债本金 $15$。
+\end{itemize}
+\begin{enumerate}[label=（\arabic*）, leftmargin=2.2em]
+  \item 计算息税折旧摊销前利润（$\mathrm{EBITDA}$）、息税前利润（$\mathrm{EBIT}$）与净营运资本变动额（$\Delta \mathrm{NWC}$）；
+  \item 严格按照\textbf{折旧“先减后加”原则}计算公司自由现金流（$\mathrm{FCFF}$），并用折旧税盾等价式交叉验算；
+  \item 计算净新增债务（$\text{Net Borrowing}$）与股权自由现金流（$\mathrm{FCFE}$），并从净利润出发交叉验算。
+\end{enumerate}
+
+\begin{notebox}{参考答案与详细讲解思路}
+\textbf{\textcircled{\scriptsize 1}【参考答案】}
+（1）$\mathrm{EBITDA} = 300$，$\mathrm{EBIT} = 240$，$\Delta \mathrm{NWC} = -15$（百万元）；（2）$\mathrm{FCFF} = 165.00$ 百万元；（3）净新增债务 $= 25$ 百万元，$\mathrm{FCFE} = 171.25$ 百万元。
+
+\textbf{\textcircled{\scriptsize 2}【解题思路与完整步骤】}
+\begin{enumerate}[label=（\arabic*）, leftmargin=2.2em]
+  \item \textbf{计算 $\mathrm{EBITDA}$、$\mathrm{EBIT}$ 与 $\Delta \mathrm{NWC}$}：
+  \begin{align*}
+    \mathrm{EBITDA} &= 800 - 500 = 300\text{（百万元）} \\
+    \mathrm{EBIT} &= \mathrm{EBITDA} - \text{折旧} = 300 - 60 = 240\text{（百万元）} \\
+    \Delta \mathrm{NWC} &= \mathrm{NWC}_{\text{末}} - \mathrm{NWC}_{\text{初}} = 105 - 120 = -15\text{（百万元，营运资本减少释放现金）}
+  \end{align*}
+  \item \textbf{严格按“先减后加”计算 $\mathrm{FCFF}$}：
+  \begin{align*}
+    \mathrm{FCFF} &= \mathrm{EBIT}(1 - t_c) + \text{折旧} - \mathrm{CapEx} - \Delta \mathrm{NWC} \\
+                  &= 240 \times (1 - 25\%) + 60 - 90 - (-15) = 180 + 60 - 90 + 15 = 165.00\text{（百万元）}
+  \end{align*}
+  \textit{折旧税盾等价式验算}：$\mathrm{EBITDA}(1 - t_c) + \text{折旧}\times t_c - \mathrm{CapEx} - \Delta \mathrm{NWC} = 300 \times 0.75 + 60 \times 0.25 - 90 + 15 = 225 + 15 - 90 + 15 = 165.00$ 百万元，完全一致！
+  \item \textbf{计算净新增债务与 $\mathrm{FCFE}$}：
+  \begin{align*}
+    \text{净新增债务} &= \text{新发行债务} - \text{偿还旧债} = 40 - 15 = 25\text{（百万元）} \\
+    \mathrm{FCFE} &= \mathrm{FCFF} - \text{利息}(1 - t_c) + \text{净新增债务} \\
+                  &= 165.00 - 25 \times (1 - 25\%) + 25 = 165.00 - 18.75 + 25 = 171.25\text{（百万元）}
+  \end{align*}
+  \textit{从净利润出发交叉验算}：净利润 $= (\mathrm{EBIT} - \text{利息})(1 - t_c) = (240 - 25) \times 0.75 = 161.25$ 百万元；$\mathrm{FCFE} = 161.25 + 60 - 90 - (-15) + 25 = 171.25$ 百万元，分毫不差！
+\end{enumerate}
+
+\textbf{\textcircled{\scriptsize 3}【易错避坑】}
+本题一次性考查了三大细节陷阱：\textcircled{\scriptsize 1} \textbf{红线 3}：若忘记先从 $\mathrm{EBITDA}$ 减折旧就直接算 $300 \times 0.75 + 60$，会多算 $45$ 百万元虚假现金流；\textcircled{\scriptsize 2} $\Delta \mathrm{NWC} = -15 < 0$，公式中减去负数等于\textbf{加回 $+15$ 百万元现金}；\textcircled{\scriptsize 3} 从 $\mathrm{FCFF}$ 推 $\mathrm{FCFE}$ 时，利息必须乘以 $(1 - t_c)$（体现利息税盾）。
+\end{notebox}
+
+\subsection*{第 12 题（中档 · 永续固定增长 FCFF 估值：WACC 折现 $\to$ 减债务得股权价值）}
+某稳健运营的能源公司刚刚实现公司自由现金流 $\mathrm{FCFF}_0 = 150$ 百万元，预计未来 $\mathrm{FCFF}$ 将以每年 $g = 4\%$ 的速度永续增长。公司目标资本结构为债务占 $40\%$、股权占 $60\%$，税前债务成本 $k_D = 6\%$，所得税率 $t_c = 25\%$，股权资本成本 $k_E = 12\%$。公司当前债务市场价值 $D = 800$ 百万元，发行在外普通股共 $100$ 百万股。
+\begin{enumerate}[label=（\arabic*）, leftmargin=2.2em]
+  \item 计算公司的加权平均资本成本（$\mathrm{WACC}$）；
+  \item 计算企业总价值 $V_{\text{firm}}$；
+  \item 计算股权总价值 $V_{\text{equity}}$ 以及每股内在价值 $P_0$。
+\end{enumerate}
+
+\begin{notebox}{参考答案与详细讲解思路}
+\textbf{\textcircled{\scriptsize 1}【参考答案】}
+（1）$\mathrm{WACC} = 9.0\%$；（2）$V_{\text{firm}} = 3120.00$ 百万元；（3）$V_{\text{equity}} = 2320.00$ 百万元，每股内在价值 $P_0 = 23.20$ 元/股。
+
+\textbf{\textcircled{\scriptsize 2}【解题思路与完整步骤】}
+\begin{enumerate}[label=（\arabic*）, leftmargin=2.2em]
+  \item \textbf{计算加权平均资本成本 $\mathrm{WACC}$}（债务成本务必乘税盾 $(1-t_c)$）：
+  \[
+    \mathrm{WACC} = w_D k_D (1 - t_c) + w_E k_E = 40\% \times 6\% \times (1 - 25\%) + 60\% \times 12\% = 1.8\% + 7.2\% = 9.0\%
+  \]
+  \item \textbf{计算企业总价值 $V_{\text{firm}}$}（同样遵守红线 1：先算 $\mathrm{FCFF}_1 = \mathrm{FCFF}_0(1+g)$）：
+  \[
+    \mathrm{FCFF}_1 = 150 \times (1 + 4\%) = 156.00\text{（百万元）}, \qquad V_{\text{firm}} = \frac{\mathrm{FCFF}_1}{\mathrm{WACC} - g} = \frac{156.00}{0.09 - 0.04} = 3120.00\text{（百万元）}
+  \]
+  \item \textbf{减债务求股权价值与每股价值}：
+  \[
+    V_{\text{equity}} = V_{\text{firm}} - D = 3120.00 - 800 = 2320.00\text{（百万元）}, \qquad P_0 = \frac{2320.00}{100} = 23.20\text{（元/股）}
+  \]
+\end{enumerate}
+
+\textbf{\textcircled{\scriptsize 3}【易错避坑】}
+三步最易错：\textcircled{\scriptsize 1} 算 $\mathrm{WACC}$ 忘记给债务成本 $k_D$ 乘 $(1-t_c)$；\textcircled{\scriptsize 2} 忘记把 $\mathrm{FCFF}_0$ 乘 $(1+g)$ 转为 $\mathrm{FCFF}_1$；\textcircled{\scriptsize 3} 算出企业总价值 $3120$ 百万元后直接除以 $100$ 百万股，\textbf{忘记先减去债务市场价值 $800$ 百万元}！
+\end{notebox}
+
+\subsection*{第 13 题（压轴大题 · 两阶段 FCFF 折现估值全流程）}
+某高端装备制造企业未来 $3$ 年的经营与投资财务预测数据如下表所示（单位：百万元）：
+\begin{center}
+\small
+\begin{tabular}{lccc}
+\toprule
+\textbf{财务预测项目} & \textbf{第 1 年} & \textbf{第 2 年} & \textbf{第 3 年} \\
+\midrule
+息税折旧摊销前利润（$\mathrm{EBITDA}$） & 240 & 280 & 320 \\
+折旧费用（Depreciation） & 40 & 50 & 60 \\
+资本支出（$\mathrm{CapEx}$） & 70 & 80 & 85 \\
+净营运资本增加（$\Delta \mathrm{NWC}$） & 15 & 20 & 15 \\
+\bottomrule
+\end{tabular}
+\end{center}
+已知企业所得税率 $t_c = 25\%$，加权平均资本成本 $\mathrm{WACC} = 10\%$。预计第 $3$ 年以后，公司自由现金流（$\mathrm{FCFF}$）将以每年 $g = 4\%$ 的速度永续增长。公司当前债务市场价值 $D = 600$ 百万元，发行在外普通股共 $120$ 百万股。
+\begin{enumerate}[label=（\arabic*）, leftmargin=2.2em]
+  \item 严格体现折旧处理步骤，逐年计算第 $1, 2, 3$ 年的 $\mathrm{EBIT}$ 与公司自由现金流 $\mathrm{FCFF}$；
+  \item 计算第 $4$ 年预期公司自由现金流 $\mathrm{FCFF}_4$ 与第 $3$ 年末的企业终值 $V_3$；
+  \item 用 $\mathrm{WACC}$ 折现计算企业总价值 $V_{\text{firm}}$、股权总价值 $V_{\text{equity}}$ 以及每股内在价值 $P_0$（结果保留两位小数）。
+\end{enumerate}
+
+\begin{notebox}{参考答案与详细讲解思路}
+\textbf{\textcircled{\scriptsize 1}【参考答案】}
+（1）$\mathrm{EBIT}$ 分别为 $200, 230, 260$ 百万元；$\mathrm{FCFF}$ 分别为 $105.00, 122.50, 155.00$ 百万元；（2）$\mathrm{FCFF}_4 = 161.20$ 百万元，$V_3 \approx 2686.67$ 百万元；（3）$V_{\text{firm}} \approx 2331.68$ 百万元，$V_{\text{equity}} \approx 1731.68$ 百万元，$P_0 \approx 14.43$ 元/股。
+
+\textbf{\textcircled{\scriptsize 2}【解题思路与完整步骤】}
+\begin{enumerate}[label=（\arabic*）, leftmargin=2.2em]
+  \item \textbf{逐年计算 $\mathrm{EBIT}$ 与 $\mathrm{FCFF}$}（严格执行折旧“先减后加”原则）：
+  \begin{itemize}[leftmargin=1.5em]
+    \item \textbf{第 1 年}：$\mathrm{EBIT}_1 = 240 - 40 = 200$；$\mathrm{FCFF}_1 = 200 \times 0.75 + 40 - 70 - 15 = 150 + 40 - 70 - 15 = 105.00$（百万元）。
+    \item \textbf{第 2 年}：$\mathrm{EBIT}_2 = 280 - 50 = 230$；$\mathrm{FCFF}_2 = 230 \times 0.75 + 50 - 80 - 20 = 172.5 + 50 - 80 - 20 = 122.50$（百万元）。
+    \item \textbf{第 3 年}：$\mathrm{EBIT}_3 = 320 - 60 = 260$；$\mathrm{FCFF}_3 = 260 \times 0.75 + 60 - 85 - 15 = 195 + 60 - 85 - 15 = 155.00$（百万元）。
+  \end{itemize}
+  \item \textbf{计算第 $3$ 年末企业终值 $V_3$}：
+  \[
+    \mathrm{FCFF}_4 = \mathrm{FCFF}_3(1 + g) = 155.00 \times 1.04 = 161.20\text{（百万元）}, \qquad V_3 = \frac{161.20}{0.10 - 0.04} = \frac{161.20}{0.06} \approx 2686.6667\text{（百万元）}
+  \]
+  \item \textbf{用 $\mathrm{WACC} = 10\%$ 折现求企业价值、股权价值与每股价值}：
+  \begin{align*}
+    V_{\text{firm}} &= \frac{105.00}{1.10} + \frac{122.50}{1.10^2} + \frac{155.00 + 2686.6667}{1.10^3} \\
+                    &= 95.4545 + 101.2397 + 2134.9862 = 2331.6804 \approx 2331.68\text{（百万元）} \\
+    V_{\text{equity}} &= V_{\text{firm}} - D = 2331.6804 - 600 = 1731.6804 \approx 1731.68\text{（百万元）} \\
+    P_0 &= \frac{V_{\text{equity}}}{\text{总股本}} = \frac{1731.6804}{120} \approx 14.43\text{（元/股）}
+  \end{align*}
+\end{enumerate}
+
+\textbf{\textcircled{\scriptsize 3}【易错避坑】}
+这是期末最典型的压轴大题！请按四道检查口诀逐项自查：\textcircled{\scriptsize 1} 折旧是否先减后加；\textcircled{\scriptsize 2} 终值 $V_3$ 分子是否用 $\mathrm{FCFF}_4$；\textcircled{\scriptsize 3} 终值 $V_3$ 折现是否用 $1.10^3$（且别漏加 $\mathrm{FCFF}_3$）；\textcircled{\scriptsize 4} 折现完是否先减去债务市场价值 $600$ 百万元再除以总股本 $120$ 百万股！
+\end{notebox}
+
+\subsection*{第 14 题（高档 · 两阶段 FCFE 直接折现估值：用 $k_E$ 直接求股权价值）}
+某轻资产软件公司长期不分红，但资本结构保持稳定。已知公司股票 $\beta = 1.25$，无风险利率 $r_f = 3.0\%$，市场风险溢价 $E(r_M) - r_f = 8.0\%$。公司未来 $3$ 年财务预测数据如下（单位：百万元）：
+\begin{center}
+\small
+\begin{tabular}{lccc}
+\toprule
+\textbf{财务预测项目} & \textbf{第 1 年} & \textbf{第 2 年} & \textbf{第 3 年} \\
+\midrule
+净利润（Net Income） & 80 & 96 & 115 \\
+折旧费用（Depreciation） & 15 & 18 & 20 \\
+资本支出（$\mathrm{CapEx}$） & 30 & 34 & 38 \\
+净营运资本增加（$\Delta \mathrm{NWC}$） & 5 & 6 & 7 \\
+净新增债务（Net Borrowing） & 10 & 10 & 10 \\
+\bottomrule
+\end{tabular}
+\end{center}
+预计从第 $4$ 年起，股权自由现金流（$\mathrm{FCFE}$）将以每年 $g = 5\%$ 的速度永续增长。公司发行在外普通股共 $50$ 百万股。
+\begin{enumerate}[label=（\arabic*）, leftmargin=2.2em]
+  \item 用 CAPM 计算该公司的股权资本成本 $k_E$；
+  \item 逐年计算第 $1, 2, 3$ 年的股权自由现金流 $\mathrm{FCFE}_1, \mathrm{FCFE}_2, \mathrm{FCFE}_3$；
+  \item 计算第 $3$ 年末的股权终值 $E_3$；
+  \item 用 $k_E$ 直接折现求公司股权总价值 $V_{\text{equity}}$ 与每股内在价值 $P_0$（并说明为何此处不再减去债务）。
+\end{enumerate}
+
+\begin{notebox}{参考答案与详细讲解思路}
+\textbf{\textcircled{\scriptsize 1}【参考答案】}
+（1）$k_E = 13.0\%$；（2）$\mathrm{FCFE}$ 分别为 $70.00, 84.00, 100.00$ 百万元；（3）$E_3 = 1312.50$ 百万元；（4）$V_{\text{equity}} \approx 1106.66$ 百万元，每股内在价值 $P_0 \approx 22.13$ 元/股。
+
+\textbf{\textcircled{\scriptsize 2}【解题思路与完整步骤】}
+\begin{enumerate}[label=（\arabic*）, leftmargin=2.2em]
+  \item \textbf{CAPM 求股权资本成本 $k_E$}：
+  \[
+    k_E = r_f + \beta [E(r_M) - r_f] = 3.0\% + 1.25 \times 8.0\% = 13.0\%
+  \]
+  \item \textbf{从净利润出发计算各年 $\mathrm{FCFE}$}（公式：$\mathrm{FCFE} = \text{净利润} + \text{折旧} - \mathrm{CapEx} - \Delta \mathrm{NWC} + \text{净新增债务}$）：
+  \begin{align*}
+    \mathrm{FCFE}_1 &= 80 + 15 - 30 - 5 + 10 = 70.00\text{（百万元）} \\
+    \mathrm{FCFE}_2 &= 96 + 18 - 34 - 6 + 10 = 84.00\text{（百万元）} \\
+    \mathrm{FCFE}_3 &= 115 + 20 - 38 - 7 + 10 = 100.00\text{（百万元）}
+  \end{align*}
+  \item \textbf{计算第 $3$ 年末股权终值 $E_3$}：
+  \[
+    \mathrm{FCFE}_4 = \mathrm{FCFE}_3(1 + g) = 100.00 \times 1.05 = 105.00\text{（百万元）}, \qquad E_3 = \frac{105.00}{0.13 - 0.05} = \frac{105.00}{0.08} = 1312.50\text{（百万元）}
+  \]
+  \item \textbf{用 $k_E = 13\%$ 直接折现求股权价值与每股价值}：
+  \begin{align*}
+    V_{\text{equity}} &= \frac{70.00}{1.13} + \frac{84.00}{1.13^2} + \frac{100.00 + 1312.50}{1.13^3} \\
+                      &= 61.9469 + 65.7843 + 978.9334 = 1106.6646 \approx 1106.66\text{（百万元）} \\
+    P_0 &= \frac{1106.6646}{50} \approx 22.13\text{（元/股）}
+  \end{align*}
+  \textbf{为何不再减去债务}：因为 $\mathrm{FCFE}$ 在计算时已经扣除了支付给债权人的税后利息并计入了净新增债务变动，是完全归属于普通股股东的现金流，用股权资本成本 $k_E$ 折现后\textbf{直接得到股权总价值}，绝不可再次减去债务！
+\end{enumerate}
+
+\textbf{\textcircled{\scriptsize 3}【易错避坑】}
+对比第 13 题与第 14 题牢记“\textbf{现金流与折现率严格匹配}”原则：$\mathrm{FCFF} \leftrightarrow \mathrm{WACC} \to V_{\text{firm}} \to \text{减 }D \to V_{\text{equity}}$；$\mathrm{FCFE} \leftrightarrow k_E \to V_{\text{equity}}$（直接出股权价值）。另外，从净利润算 $\mathrm{FCFE}$ 时，净利润本身已经扣过折旧和税后利息，因此直接加回折旧并加上净新增债务即可，切勿重复扣利息！
+\end{notebox}
+
+\end{document}
