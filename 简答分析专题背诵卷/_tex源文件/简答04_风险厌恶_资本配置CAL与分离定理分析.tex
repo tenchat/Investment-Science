@@ -1,0 +1,439 @@
+\documentclass[a4paper,11pt,fontset=fandol]{ctexart}
+\input{preamble.tex}
+
+\fancyhead[L]{\small\color{inkGray} 重庆大学《投资学》期末简答与分析专题背诵卷}
+\fancyhead[R]{\small\color{inkGray} 简答04：风险厌恶、资本配置CAL与分离定理}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries\color{inkDark} 简答 04：风险厌恶、资本配置 CAL 与分离定理分析}\\[4pt]
+  {\small\color{inkGray} 对应教材：博迪《投资学》第5--6章 \quad|\quad 题量：8道高频简答与分析 \quad|\quad 含考场书写模板、记忆口诀与 TikZ 图示}
+\end{center}
+\vspace{2pt}
+
+\begin{mybox}{本专题高频简答命题规律与考场书写背诵策略}
+\begin{enumerate}[leftmargin=1.6em, itemsep=2pt]
+  \item \textbf{命题规律}：第 5--6 章是现代投资组合理论（MPT）的根基，也是重庆大学《投资学》期末\textbf{计算大题 + 简答画图双料压轴核心}。简答与论述题最常围绕三大五星必背专题展开：\textbf{风险厌恶系数 $A$ 的传导机制}、\textbf{相关系数 $\rho$ 对分散化效果与机会集形状的影响}以及\textbf{分离定理的两步决策与实务意义}；同时高频考查\textbf{弯折 CAL 下三类投资者的分段选择}、\textbf{最小方差前沿 vs 有效前沿}以及\textbf{系统风险/非系统风险极限机理}。
+  \item \textbf{考场书写四步法}：第 5--6 章的简答题天然具有\textbf{“数理公式 + 几何图形 + 经济含义”三位一体}的特点。作答时务必遵循：\textbf{写公式}（如 $U=E(r)-\frac{1}{2}A\sigma^2$、$y^*=\frac{E(r_P)-r_f}{A\sigma_P^2}$、$\sigma_p^2$ 分解式）$\to$ \textbf{讲几何}（斜率、截距、凸性、切点、弯折）$\to$ \textbf{落经济}（借出/借入头寸、分散化极限、资管规模经济）。
+  \item \textbf{背诵优先级}：先彻底背熟第 3、6、8 题（五星必背，含分离定理画图），再掌握第 4、5、7 题（四星高频分析），最后巩固第 1、2 题（效用与占优基础框架）。
+\end{enumerate}
+\end{mybox}
+
+% ============================================================
+\section*{一、风险态度、占优原则与资本配置线（第 1--4 题，第 5 章核心）}
+% ============================================================
+
+\subsection*{第 1 题（$\bigstar\bigstar\bigstar\bigstar$ 基础核心题·三类投资者的效用特征、无差异曲线形状与决策行为对比）}
+在均值-方差效用框架 $U = E(r) - \frac{1}{2}A\sigma^2$ 下，请系统对比风险厌恶、风险中性与风险爱好三类投资者的效用特征、无差异曲线形状及面对“公平博弈”时的决策行为。
+
+\begin{notebox}{考场书写背诵模板与采分要点}
+\textbf{【一、考场直接抄写分条版】}
+
+在现代投资组合理论中，投资者对风险的态度通过二次效用函数 $U = E(r) - \frac{1}{2}A\sigma^2$ 中的\textbf{风险厌恶系数 $A$} 刻画，对应的无差异曲线方程为 $E(r) = U + \frac{1}{2}A\sigma^2$，其斜率为 $\frac{dE(r)}{d\sigma} = A\sigma$。所谓\textbf{公平博弈（Fair Game）}，是指风险溢价为零（$E(r) = r_f$）的风险投资前景。三类投资者的核心特征对比如下：
+
+\begin{enumerate}[leftmargin=1.8em, itemsep=2pt]
+  \item \textbf{风险厌恶型投资者（Risk Averse，$A > 0$）}：
+  \begin{itemize}[leftmargin=1.5em, itemsep=1pt]
+    \item \textbf{效用特征}：承担风险带来负效用（存在风险惩罚项 $\frac{1}{2}A\sigma^2 > 0$），确定等价收益率满足 $\text{CEQ} < E(r)$。
+    \item \textbf{无差异曲线形状}：在 $E(r)-\sigma$ 平面上\textbf{向右上方倾斜且向下凸}（斜率 $A\sigma > 0$ 且随 $\sigma$ 递增），越往左上方（西北方向）效用越高；$A$ 越大曲线越陡峭。
+    \item \textbf{决策行为}：\textbf{拒绝}公平博弈及更差赌局，只考虑无风险资产或能提供\textbf{正风险溢价（$E(r) > r_f$）}的投机前景。现代金融理论默认理性投资者均为风险厌恶者。
+  \end{itemize}
+  \item \textbf{风险中性型投资者（Risk Neutral，$A = 0$）}：
+  \begin{itemize}[leftmargin=1.5em, itemsep=1pt]
+    \item \textbf{效用特征}：风险惩罚项为零，效用完全等于期望收益率，即 $U = \text{CEQ} = E(r)$。
+    \item \textbf{无差异曲线形状}：退化为一族\textbf{平行于横轴的水平直线}（斜率为 $0$），越往上效用越高。
+    \item \textbf{决策行为}：对公平博弈与无风险投资\textbf{无差异}；决策时\textbf{仅比较期望收益率 $E(r)$ 的高低}，完全忽略风险 $\sigma$ 的大小。
+  \end{itemize}
+  \item \textbf{风险爱好型投资者（Risk Seeking，$A < 0$）}：
+  \begin{itemize}[leftmargin=1.5em, itemsep=1pt]
+    \item \textbf{效用特征}：将风险本身视为正效用来源（$-\frac{1}{2}A\sigma^2 > 0$），满足 $\text{CEQ} > E(r)$。
+    \item \textbf{无差异曲线形状}：\textbf{向右下方倾斜且向下凹}（斜率 $A\sigma < 0$），越往右上方效用越高。
+    \item \textbf{决策行为}：\textbf{乐意参与}公平博弈甚至期望收益略低于无风险利率的赌局，偏好高波动率资产。
+  \end{itemize}
+\end{enumerate}
+
+\vspace{2pt}
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}p{2.3cm}p{1.6cm}p{3.6cm}p{2.6cm}p{5.0cm}@{}}
+\toprule
+\textbf{投资者类型} & \textbf{系数 $A$} & \textbf{无差异曲线形状与斜率} & \textbf{CEQ 与 $E(r)$} & \textbf{对待公平博弈与决策行为} \\
+\midrule
+\textbf{风险厌恶} & $A > 0$ & 向右上方倾斜、下凸（斜率 $A\sigma > 0$） & $\text{CEQ} < E(r)$ & 拒绝公平博弈，要求正风险溢价 \\
+\textbf{风险中性} & $A = 0$ & 水平直线（斜率为 $0$） & $\text{CEQ} = E(r)$ & 无差异，仅看 $E(r)$、忽略风险 \\
+\textbf{风险爱好} & $A < 0$ & 向右下方倾斜、下凹（斜率 $A\sigma < 0$） & $\text{CEQ} > E(r)$ & 愿意参与公平博弈与赌博，偏好波动 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{【二、核心记忆口诀】}
+\textbf{“厌正上凸拒公平，中零水平只看均，爱负下凹爱刺激”}。
+
+\textbf{【三、易错避坑与加分细节】}
+\begin{itemize}[leftmargin=1.5em, itemsep=1pt]
+  \item \textbf{高频单选陷阱}：风险中性者（$A=0$）的无差异曲线是\textbf{水平直线（平行于横轴 $\sigma$）}，切勿错写成“垂直于横轴”！
+  \item \textbf{加分点}：明确点出“同一投资者的任意两条无差异曲线永不相交，且纵轴截距恰好等于其效用水平 $U$（即 CEQ）”。
+\end{itemize}
+\end{notebox}
+
+% ------------------------------------------------------------
+\subsection*{第 2 题（$\bigstar\bigstar\bigstar\bigstar$ 高频概念题·均值-方差占优原则与确定等价收益率的经济学含义）}
+简述均值-方差占优原则（Mean-Variance Criterion）与确定等价收益率（CEQ）的经济学含义，并说明二者在投资组合决策中的联系与分工。
+
+\begin{notebox}{考场书写背诵模板与采分要点}
+\textbf{【一、考场直接抄写分条版】}
+
+\begin{enumerate}[leftmargin=1.8em, itemsep=2pt]
+  \item \textbf{均值-方差占优原则（Mean-Variance Dominance）}：
+  \begin{itemize}[leftmargin=1.5em, itemsep=1pt]
+    \item \textbf{数学条件}：对于所有风险厌恶型投资者（$A > 0$），若资产组合 $A$ 相对于组合 $B$ 同时满足：
+    \[
+      E(r_A) \ge E(r_B) \quad \text{且} \quad \sigma_A \le \sigma_B \quad \text{（且至少有一个严格不等号成立）}
+    \]
+    则称组合 $A$ 均值-方差占优于组合 $B$，任何理性的风险厌恶者都将毫不犹豫地选择 $A$ 而放弃 $B$。
+    \item \textbf{几何含义（西北象限法则）}：在 $E(r)-\sigma$ 平面上，以任意组合 $P$ 为中心划分四个象限，位于\textbf{西北象限（更高收益、更低风险）}的所有组合均严格占优于 $P$；$P$ 则严格占优于\textbf{东南象限}的所有组合。
+    \item \textbf{局限性}：当两个组合位于彼此的\textbf{东北或西南象限}（即“高收益高风险”对比“低收益低风险”）时，均值-方差占优原则\textbf{无法直接排序}。
+  \end{itemize}
+  \item \textbf{确定等价收益率（Certainty Equivalent Rate, CEQ）}：
+  \begin{itemize}[leftmargin=1.5em, itemsep=1pt]
+    \item \textbf{经济学含义}：CEQ 是指某项\textbf{无风险投资}必须提供多高的确定性收益率，才能使投资者觉得它与某一风险组合具有\textbf{完全相同的效用（吸引力）}。在二次效用函数下，风险组合的效用值 $U = E(r) - \frac{1}{2}A\sigma^2$ 在数值上恰好等于其 CEQ。
+    \item \textbf{决策准则}：只有当风险组合的 $\text{CEQ} > r_f$（无风险利率）时，投资者才愿意放弃无风险资产而投资该风险组合；在多个备选组合中，投资者总是选择 \textbf{CEQ 最高}的组合。
+  \end{itemize}
+  \item \textbf{二者的联系与决策分工}：均值-方差占优原则是\textbf{无须知道具体 $A$ 值的“初筛工具”}，可剔除所有明显无效的劣质组合（从而筛出有效前沿）；而 CEQ 是\textbf{结合个体风险厌恶系数 $A$ 的“终选标尺”}，用于在有效组合（高风险高收益 vs 低风险低收益）之间做出符合个人偏好的最终排序与取舍。
+\end{enumerate}
+
+\textbf{【二、核心记忆口诀】}
+\textbf{“占优看西北，剔除无效省心；CEQ 等无风险，结合 $A$ 值定终选”}。
+
+\textbf{【三、易错避坑与加分细节】}
+\begin{itemize}[leftmargin=1.5em, itemsep=1pt]
+  \item \textbf{计算与表述双避坑}：公式 $U = \text{CEQ} = E(r) - \frac{1}{2}A\sigma^2$ 中，$E(r)$ 与 $\sigma$ 必须统一用\textbf{小数}代入（如 $12\% = 0.12$）；若直接代百分数，方差项会放大 100 倍。
+  \item \textbf{严谨性加分}：写占优条件时切勿遗漏括号里的\textbf{“至少有一个严格不等号成立”}，否则两组合完全相等时不构成占优。
+\end{itemize}
+\end{notebox}
+
+% ------------------------------------------------------------
+\subsection*{第 3 题（$\bigstar\bigstar\bigstar\bigstar\bigstar$ 期末必背大题·风险厌恶系数 $A$ 对斜率、最优配置 $y^*$ 与借贷决策的影响）}
+在资本配置分析框架下，试系统分析投资者的风险厌恶系数 $A$ 如何影响：（1）无差异曲线的斜率与形状；（2）最优风险资产配置比例 $y^*$；（3）投资者作为资金借出者（Lender）或资金借入者（Borrower）的头寸决策。
+
+\begin{notebox}{考场书写背诵模板与采分要点}
+\textbf{【一、考场直接抄写分条版】}
+
+设投资者将比例 $y$ 的资金投入风险资产组合 $P$（期望收益 $E(r_P)$、标准差 $\sigma_P$），比例 $1-y$ 投入无风险资产 $F$（利率 $r_f$），则完整组合满足 $E(r_C) = r_f + y[E(r_P) - r_f]$，$\sigma_C = y\sigma_P$。风险厌恶系数 $A$（$A>0$）通过以下三层机制决定最终配置：
+
+\begin{enumerate}[leftmargin=1.8em, itemsep=2pt]
+  \item \textbf{对无差异曲线斜率与形状的影响}：
+  由二次效用函数 $U = E(r_C) - \frac{1}{2}A\sigma_C^2$ 移项得无差异曲线方程 $E(r_C) = U + \frac{1}{2}A\sigma_C^2$，对 $\sigma_C$ 求导得斜率：
+  \[
+    \text{Slope}_{\text{IC}} = \frac{dE(r_C)}{d\sigma_C} = A\sigma_C
+  \]
+  \textbf{结论}：对风险厌恶者，无差异曲线向右上方倾斜且下凸；\textbf{$A$ 越大，曲线越陡峭}，表明投资者越厌恶风险，每多承担一单位标准差所要求的边际期望收益补偿越高；反之，$A$ 越小，曲线越平缓。
+  \item \textbf{对最优风险资产配置比例 $y^*$ 的影响}：
+  效用最大化的一阶条件（等价于几何上\textbf{最高可达无差异曲线与 CAL 相切}，即斜率相等 $A y \sigma_P = \frac{E(r_P)-r_f}{\sigma_P}$）给出最优比例：
+  \[
+    y^* = \frac{E(r_P) - r_f}{A \sigma_P^2}
+  \]
+  \textbf{结论}：\textbf{$y^*$ 与风险厌恶系数 $A$ 成严格反比}（同时与风险溢价 $E(r_P)-r_f$ 成正比，与风险组合方差 $\sigma_P^2$ 成反比）。$A$ 越大，切点越靠近 CAL 左下方，投入风险组合的比例 $y^*$ 越小；$A$ 越小，切点越靠近 CAL 右上方，$y^*$ 越大。
+  \item \textbf{对借出（Lender）与借入（Borrower）头寸决策的影响}：
+  令临界风险厌恶系数 $A_0 = \frac{E(r_P) - r_f}{\sigma_P^2}$（对应恰好满仓 $y^* = 1$）：
+  \begin{itemize}[leftmargin=1.5em, itemsep=1pt]
+    \item \textbf{高风险厌恶（$A > A_0 \Rightarrow 0 < y^* < 1$）}：无风险资产头寸 $1 - y^* > 0$，投资者将部分资金购买国库券，成为\textbf{资金借出者（Lender）}，最优组合位于 CAL 线段 $FP$ 上。
+    \item \textbf{临界满仓（$A = A_0 \Rightarrow y^* = 1$）}：无风险资产头寸 $1 - y^* = 0$，投资者将 $100\%$ 自有资金投入风险组合 $P$，既不借出也不借入。
+    \item \textbf{低风险厌恶（$0 < A < A_0 \Rightarrow y^* > 1$）}：无风险资产头寸 $1 - y^* < 0$，投资者在投入全部自有资金的基础上，以无风险利率\textbf{借入资金加杠杆}买入更多风险组合 $P$，成为\textbf{资金借入者（Borrower）}，最优组合位于 $P$ 点右上方的 CAL 延长线上。
+  \end{itemize}
+\end{enumerate}
+
+\textbf{【二、核心记忆口诀】}
+\textbf{“$A$ 大线陡切左下，$y^*$ 变小买国债（Lender）；$A$ 小线平切右上，$y^*$ 破 1 借钱干（Borrower）”}。
+
+\textbf{【三、易错避坑与加分细节】}
+\begin{itemize}[leftmargin=1.5em, itemsep=1pt]
+  \item \textbf{必写公式}：本题核心采分点在于同时写出\textbf{无差异曲线斜率 $A\sigma$} 与\textbf{相切推导出的 $y^* = \frac{E(r_P)-r_f}{A\sigma_P^2}$}，并指出分母是方差 $\sigma_P^2$ 而非标准差 $\sigma_P$。
+  \item \textbf{加分点}：写出临界值 $A_0 = \frac{E(r_P)-r_f}{\sigma_P^2}$ 作为划分借出者与借入者的定量分界线，逻辑极其严密。
+\end{itemize}
+\end{notebox}
+
+% ------------------------------------------------------------
+\subsection*{第 4 题（$\bigstar\bigstar\bigstar\bigstar$ 高频分析题·资本配置线 CAL、夏普比率与弯折 CAL 分段选择分析）}
+简述资本配置线（CAL）的经济学含义及其斜率（夏普比率）的意义；当市场借入利率高于借出利率（$r_B > r_f$）形成“弯折 CAL”时，请分析三类不同风险厌恶程度的投资者各自的最优选择变化。
+
+\begin{notebox}{考场书写背诵模板与采分要点}
+\textbf{【一、考场直接抄写分条版】}
+
+\textbf{（一）资本配置线（CAL）与夏普比率的含义}
+\begin{enumerate}[leftmargin=1.8em, itemsep=2pt]
+  \item \textbf{CAL 方程与含义}：资本配置线（Capital Allocation Line）刻画了将资金在无风险资产 $F$ 与风险组合 $P$ 之间按不同比例 $y$ 配置所能达到的所有完整组合的风险-收益机会集，方程为：
+  \[
+    E(r_C) = r_f + \frac{E(r_P) - r_f}{\sigma_P}\sigma_C = r_f + S_P \sigma_C
+  \]
+  其中纵轴截距为无风险利率 $r_f$（对应 $y=0$）。当风险组合 $P$ 特别选取为宽基市场组合 $M$（消极投资策略）时，该直线即为\textbf{资本市场线（CML）}，它是斜率最大、占优于其他任意 CAL 的特例。
+  \item \textbf{夏普比率（Sharpe Ratio / 报酬-波动率比率）}：CAL 的斜率 $S_P = \frac{E(r_P) - r_f}{\sigma_P}$ 即夏普比率，衡量投资者\textbf{每承担一单位总风险（标准差）所获得的超额期望收益（风险溢价）}。夏普比率越高，CAL 越陡峭，风险-收益权衡效率越高。
+\end{enumerate}
+
+\textbf{（二）借贷利率不等（$r_B > r_f$）时的弯折 CAL 与三类投资者分段选择}
+现实中个人投资者借入资金的利率 $r_B$ 通常高于无风险借出（国库券）利率 $r_f$，导致 CAL 在满仓点 $P$（$y = 1$）处\textbf{向下弯折（Kinked CAL）}：
+\begin{itemize}[leftmargin=1.5em, itemsep=1pt]
+  \item \textbf{借出段（$0 \le y \le 1$）}：斜率维持原夏普比率 $S_{\text{lend}} = \frac{E(r_P) - r_f}{\sigma_P}$；
+  \item \textbf{借入段（$y > 1$）}：由于融资成本上升，斜率显著变平缓，$S_{\text{borrow}} = \frac{E(r_P) - r_B}{\sigma_P} < S_{\text{lend}}$。
+\end{itemize}
+令 $y_{\text{lend}}^* = \frac{E(r_P)-r_f}{A\sigma_P^2}$、$y_{\text{borrow}}^* = \frac{E(r_P)-r_B}{A\sigma_P^2}$，三类投资者的分段最优选择如下：
+\begin{enumerate}[leftmargin=1.8em, itemsep=2pt]
+  \item \textbf{第一类：较高风险厌恶者（满足 $y_{\text{lend}}^* \le 1$）}：原本就处于资金借出段（或恰好满仓点 $P$），不需要借钱。由于借出段 CAL 未发生任何变化，其最优选择\textbf{完全不受高借入利率 $r_B$ 的影响}，仍取 $y^* = y_{\text{lend}}^*$。
+  \item \textbf{第二类：中等偏激进者（满足 $y_{\text{lend}}^* > 1$ 且 $y_{\text{borrow}}^* < 1$）}：原本愿意按较低利率 $r_f$ 借钱加杠杆，但认为较高利率 $r_B$ 过于昂贵、借钱不划算。其无差异曲线恰好在\textbf{弯折点 $P$ 处实现效用最大化}，故\textbf{放弃借入资金，选择满仓不加杠杆（$y^* = 1$）}。
+  \item \textbf{第三类：极低风险厌恶者（满足 $y_{\text{borrow}}^* \ge 1$）}：风险容忍度极高，即便面对较高的借入利率 $r_B$，借钱投资的边际收益仍高于边际风险惩罚。其无差异曲线与较平缓的借入段 CAL 相切，\textbf{继续借入资金，但杠杆比例较无摩擦情形显著降低}，取 $y^* = y_{\text{borrow}}^*$。
+\end{enumerate}
+
+\textbf{【二、核心记忆口诀】}
+弯折三类人：\textbf{“借出者不动如山，中间派退回满仓 $P$ 点，激进派继续借但降杠杆”}。
+
+\textbf{【三、易错避坑与加分细节】}
+\begin{itemize}[leftmargin=1.5em, itemsep=1pt]
+  \item \textbf{方向避坑}：借入利率 $r_B > r_f$ 时，借入段斜率\textbf{变小}，CAL 在 $P$ 点是\textbf{向下弯折}而非向上弯折！
+  \item \textbf{分段判据加分}：写出 $y_{\text{lend}}^* > 1$ 且 $y_{\text{borrow}}^* < 1 \Rightarrow y^* = 1$ 的角点解（Corner Solution）条件，与计算大题的弯折 CAL 检验铁律完全对应。
+\end{itemize}
+\end{notebox}
+
+% ============================================================
+\section*{二、分散化机理、相关系数与分离定理（第 5--8 题，第 6 章核心）}
+% ============================================================
+
+\subsection*{第 5 题（$\bigstar\bigstar\bigstar\bigstar$ 高频原理题·系统风险 vs 非系统风险、分散化极限机理与风险集合/共享辨析）}
+请区分系统风险与非系统风险，用 $N$ 种资产组合的方差公式推导资产分散化的极限机理，并辨析“风险集合（Risk Pooling）”与“风险共享（Risk Sharing）”的区别。
+
+\begin{notebox}{考场书写背诵模板与采分要点}
+\textbf{【一、考场直接抄写分条版】}
+
+\textbf{（一）系统风险与非系统风险的区分}
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}p{2.3cm}p{6.6cm}p{6.6cm}@{}}
+\toprule
+\textbf{对比维度} & \textbf{系统风险（市场风险 / 不可分散风险）} & \textbf{非系统风险（公司特有风险 / 可分散风险）} \\
+\midrule
+\textbf{风险来源} & 宏观经济周期、利率、通胀、汇率等影响全市场的共同因素 & 单个企业的研发失败、管理失误、罢工、诉讼等特有事件 \\
+\textbf{可分散性} & \textbf{不可分散}（持有全市场所有股票仍无法消除） & \textbf{可分散}（增加资产种类可相互抵消至趋近于 0） \\
+\textbf{数学对应项} & 组合方差中的\textbf{协方差项}（$\sum_{i}\sum_{j\neq i} w_i w_j \sigma_{ij}$） & 组合方差中的\textbf{单资产方差项}（$\sum_{i} w_i^2 \sigma_i^2$） \\
+\textbf{实证占比} & 美国股市约占总风险 $10\%\sim 20\%$，中国股市约占 $30\%$ & 其余部分（美国约 $80\%\sim 90\%$，中国约 $70\%$） \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{（二）资产分散化的极限机理（数学推导）}
+对于包含 $N$ 种证券的等权重组合（$w_i = \frac{1}{N}$），设各证券平均方差为 $\bar{\sigma}^2$、两两平均协方差为 $\overline{\text{Cov}}$，则组合方差可精确分解为：
+\[
+  \sigma_p^2 = \sum_{i=1}^{N} w_i^2 \sigma_i^2 + \sum_{i=1}^{N}\sum_{j\neq i} w_i w_j \sigma_{ij}
+  = \underbrace{\frac{1}{N}\bar{\sigma}^2}_{\text{非系统风险}} + \underbrace{\frac{N-1}{N}\overline{\text{Cov}}}_{\text{系统风险}}
+\]
+当资产数量 $N \to \infty$ 时：
+\begin{enumerate}[leftmargin=1.8em, itemsep=2pt]
+  \item \textbf{第一项（非系统风险）} $\frac{1}{N}\bar{\sigma}^2 \to 0$，即公司特有风险随分散化程度提高被彻底消除。
+  \item \textbf{第二项（系统风险）} $\frac{N-1}{N}\overline{\text{Cov}} \to \overline{\text{Cov}}$（若各资产方差均为 $\sigma^2$、相关系数均为 $\rho > 0$，则收敛于 $\rho\sigma^2$）。仅当各资产完全互不相关（$\rho = 0$）时，总方差才趋近于 $0$；在现实正相关市场中，分散化存在\textbf{不可逾越的下限（系统风险极限）}，且资产间相关系数 $\rho$ 越大，保留的系统风险越高。
+\end{enumerate}
+
+\textbf{（三）风险集合（Risk Pooling）与风险共享（Risk Sharing）辨析}
+\begin{enumerate}[leftmargin=1.8em, itemsep=2pt]
+  \item \textbf{风险集合（保险原理）}：指将多个互不相关的风险项目聚合在一起，\textbf{风险投资总规模随项目数 $n$ 同比例扩大}。此时组合总期望收益为 $n E(r)$，总标准差为 $\sqrt{n}\sigma$——虽然总风险绝对值随 $n$ 增大，但\textbf{风险增速（$\sqrt{n}$）慢于收益增速（$n$）}，从而使夏普比率随 $n$ 严格递增。
+  \item \textbf{风险共享（真正的分散化）}：指在众多投资者之间分摊\textbf{固定规模}的风险，或在增加新风险资产时卖出部分旧资产以\textbf{保持风险投资总规模不变}（此时标准差为 $\frac{\sigma}{\sqrt{n}} \to 0$）。风险集合与风险共享相辅相成，共同构成现代保险业与资产分散化的核心基石。
+\end{enumerate}
+
+\textbf{【二、核心记忆口诀】}
+\textbf{“$N$ 趋无穷方差零，剩下平均协方差；集合增规模 $\sqrt{n}$ 慢于 $n$，共享定规模风险缩至零”}。
+
+\textbf{【三、易错避坑与加分细节】}
+\begin{itemize}[leftmargin=1.5em, itemsep=1pt]
+  \item \textbf{概念易混}：切勿误认为“保险公司卖的保单越多，总风险标准差越小”！总规模扩大时总标准差 $\sqrt{n}\sigma$ 反而变大，降低的是\textbf{单位风险成本（或提升夏普比率）}；只有保持总规模固定的\textbf{风险共享/分散化}才使标准差趋于 0。
+  \item \textbf{公式必写}：一定要写出 $\sigma_p^2 = \frac{1}{N}\bar{\sigma}^2 + \frac{N-1}{N}\overline{\text{Cov}}$，这是全题最高分值采分点。
+\end{itemize}
+\end{notebox}
+
+% ------------------------------------------------------------
+\subsection*{第 6 题（$\bigstar\bigstar\bigstar\bigstar\bigstar$ 期末必背大题·两风险资产相关系数 $\rho$ 对分散化效果与机会集形状的影响）}
+请从数学公式与几何图形两个维度，详细分析两风险资产的相关系数 $\rho$（重点剖析 $\rho = +1$、$\rho = 0$、$\rho = -1$ 及一般区间）如何影响投资组合的风险分散化效果与投资机会集的形状。
+
+\begin{notebox}{考场书写背诵模板与采分要点}
+\textbf{【一、考场直接抄写分条版】}
+
+设两风险资产 $D$、$E$ 的权重分别为 $w_D$ 与 $w_E = 1 - w_D$，组合期望收益率与方差为：
+\[
+  E(r_p) = w_D E(r_D) + w_E E(r_E), \qquad
+  \sigma_p^2 = w_D^2\sigma_D^2 + w_E^2\sigma_E^2 + 2w_D w_E \rho_{DE}\sigma_D\sigma_E
+\]
+\textbf{核心前提}：组合期望收益率 $E(r_p)$ 始终是权重的线性加权平均，\textbf{与相关系数 $\rho_{DE}$ 完全无关}；相关系数 $\rho_{DE} \in [-1, +1]$ 仅通过交叉协方差项影响组合标准差 $\sigma_p$，且在给定权重下\textbf{$\rho$ 越小，$\sigma_p$ 越小，分散化降低风险的效果越显著}。具体分情形如下：
+
+\begin{enumerate}[leftmargin=1.8em, itemsep=2pt]
+  \item \textbf{完全正相关（$\rho = +1$）}：
+  组合方差为完全平方，开方得 $\sigma_p = w_D\sigma_D + w_E\sigma_E$。在 $E(r)-\sigma$ 平面上，投资机会集退化为连接 $D$、$E$ 两点的\textbf{一条直线}。组合标准差恰好等于单资产标准差的线性加权平均，\textbf{不存在任何风险分散化效果}。
+  \item \textbf{不完全相关（$-1 < \rho < +1$，含 $0 < \rho < 1$、$\rho = 0$、$-1 < \rho < 0$）}：
+  只要 $\rho < +1$，恒有 $\sigma_p < w_D\sigma_D + w_E\sigma_E$，投资机会集呈现为\textbf{向左凸出的双曲线（弧线）}，分散化必然能降低组合风险。
+  \begin{itemize}[leftmargin=1.5em, itemsep=1pt]
+    \item 当 $\rho = 0$（完全不相关）时，协方差项为零，$\sigma_p = \sqrt{w_D^2\sigma_D^2 + w_E^2\sigma_E^2}$，双曲线向左弯曲程度明显，分散化效果显著；
+    \item 当 $-1 < \rho < 0$（负相关）时，协方差项为负、直接抵消单资产方差，双曲线向左强烈凸出，分散化效果极强。
+  \end{itemize}
+  \item \textbf{完全负相关（$\rho = -1$）}：
+  组合方差同样为完全平方，开方得 $\sigma_p = |w_D\sigma_D - w_E\sigma_E|$。投资机会集退化为\textbf{触及纵轴（$\sigma_p = 0$）的两条折线}。当且仅当按权重 $w_D = \frac{\sigma_E}{\sigma_D + \sigma_E}$、$w_E = \frac{\sigma_D}{\sigma_D + \sigma_E}$ 配置时，组合标准差 $\sigma_p = 0$，能够\textbf{完全消除风险}，构造出无风险对冲组合。
+\end{enumerate}
+
+\vspace{2pt}
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}p{2.4cm}p{4.3cm}p{3.9cm}p{4.7cm}@{}}
+\toprule
+\textbf{相关系数 $\rho$} & \textbf{组合标准差 $\sigma_p$} & \textbf{机会集几何形状} & \textbf{风险分散化效果} \\
+\midrule
+$\rho = +1$ & $\sigma_p = w_D\sigma_D + w_E\sigma_E$ & 连接两点的\textbf{直线} & 无任何分散化效果 \\
+$0 < \rho < +1$ & $\sigma_p < w_D\sigma_D + w_E\sigma_E$ & 向左凸的\textbf{双曲线} & 有一定分散效果，$\rho$ 越小越弯 \\
+$\rho = 0$ & $\sigma_p = \sqrt{w_D^2\sigma_D^2 + w_E^2\sigma_E^2}$ & 弯曲更大的\textbf{双曲线} & 分散化效果显著 \\
+$-1 < \rho < 0$ & 协方差项为负，大幅降方差 & 向左强烈凸出\textbf{双曲线} & 分散化效果极强 \\
+$\rho = -1$ & $\sigma_p = |w_D\sigma_D - w_E\sigma_E|$ & 触及纵轴的\textbf{两条折线} & 可完全消除风险（$\sigma_p = 0$） \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{【二、核心记忆口诀】}
+\textbf{“收益线性无关 $\rho$，风险随 $\rho$ 降而缩；正一直线无分散，零负左凸越弯好，负一折线碰纵轴，风险归零全对冲”}。
+
+\textbf{【三、易错避坑与加分细节】}
+\begin{itemize}[leftmargin=1.5em, itemsep=1pt]
+  \item \textbf{高频判断题坑}：切勿误认为“$\rho$ 越小，组合期望收益越高”！$\rho$ 只降低标准差 $\sigma_p$，\textbf{绝不改变期望收益率 $E(r_p)$}。
+  \item \textbf{加分细节}：顺手写出 $\rho = -1$ 时的无风险对冲权重公式 $w_D = \frac{\sigma_E}{\sigma_D + \sigma_E}$，以及总结铁律“只要 $\rho < +1$，分散化就必然有效”。
+\end{itemize}
+\end{notebox}
+
+% ------------------------------------------------------------
+\subsection*{第 7 题（$\bigstar\bigstar\bigstar\bigstar$ 高频概念分析题·最小方差前沿、全局最小方差组合与马科维茨有效前沿）}
+在多风险资产（$N$ 种证券）的马科维茨投资组合理论中，请阐述投资机会集、最小方差前沿、全局最小方差组合（GMVP）与马科维茨有效前沿的区别与联系，并说明马科维茨模型的参数估计难题。
+
+\begin{notebox}{考场书写背诵模板与采分要点}
+\textbf{【一、考场直接抄写分条版】}
+
+\textbf{（一）四大核心概念的定义与区别}
+\begin{enumerate}[leftmargin=1.8em, itemsep=2pt]
+  \item \textbf{投资机会集（Investment Opportunity Set / 可行集）}：由市场上所有 $N$ 种风险资产按任意可行权重组合，在 $E(r)-\sigma$ 平面上形成的全部组合点构成的封闭区域（通常呈\textbf{向左凸出的子弹形/伞形区域}）。
+  \item \textbf{最小方差前沿（Minimum-Variance Frontier）}：在投资机会集中，对\textbf{每一个给定的期望收益率水平}求得方差（标准差）最小的组合所连成的光滑轨迹，即整个可行区域的\textbf{最左端外包络边界}（包含上半支与下半支）。
+  \item \textbf{全局最小方差组合（GMVP / MVP）}：位于最小方差前沿\textbf{最左端的顶点}，是所有可行风险资产组合中方差绝对最小的唯一组合，也是划分最小方差前沿上下两支的分界点。
+  \item \textbf{马科维茨有效前沿（Efficient Frontier）}：仅指最小方差前沿中\textbf{位于全局最小方差组合（GMVP）及其上方的上半支曲线}。该曲线上的每一个组合都严格满足均值-方差占优原则——\textbf{“在给定风险水平下期望收益最高，在给定收益水平下风险最小”}。
+\end{enumerate}
+
+\textbf{（二）四者的逻辑联系与模型局限}
+\begin{enumerate}[leftmargin=1.8em, itemsep=2pt]
+  \item \textbf{层层筛选的包含关系}：投资机会集 $\supset$ 最小方差前沿 $\supset$ 有效前沿（上半支），而 GMVP 是有效前沿的左下起点。最小方差前沿的\textbf{下半支}组合，在相同标准差下其期望收益严格低于上半支对应组合，因此被均值-方差严格占优，属于\textbf{无效组合}，理性风险厌恶投资者绝不会选择。
+  \item \textbf{引入无风险资产后的演进}：当加入无风险资产（利率 $r_f$）后，从 $(0, r_f)$ 出发与马科维茨有效前沿相切的最陡峭资本配置线（CAL）将取代纯风险有效前沿，成为新的\textbf{线性有效边界}，并严格占优除切点 $P^*$ 以外的所有纯风险组合。
+  \item \textbf{马科维茨模型的参数估计量难题}：若证券池有 $N$ 只风险证券，构建有效前沿需估计 $N$ 个期望收益、$N$ 个方差以及 $\frac{N(N-1)}{2}$ 个两两协方差，总计参数个数为：
+  \[
+    N + N + \frac{N(N-1)}{2} = \frac{N(N+3)}{2}
+  \]
+  当 $N$ 较大时（如 $N=100$ 需估计 $5150$ 个参数），协方差矩阵估计量呈平方级膨胀且微小误差易导致权重严重失真——这正是后续引入\textbf{单指数模型（仅需 $3N+2$ 个参数）}的直接理论动机。
+\end{enumerate}
+
+\textbf{【二、核心记忆口诀】}
+\textbf{“可行域是子弹面，左边界叫最小方差线；最左顶点 GMVP，上半支才叫有效前沿（下半支被占优无效）”}；参数个数记：\textbf{“$N$ 收 + $N$ 方 + 半对称协方差 = $\frac{N(N+3)}{2}$”}。
+
+\textbf{【三、易错避坑与加分细节】}
+\begin{itemize}[leftmargin=1.5em, itemsep=1pt]
+  \item \textbf{核心得分点}：答最小方差前沿与有效前沿的区别时，必须明确说出\textbf{“下半支为何无效（同等风险下收益低于上半支，被严格占优）”}。
+  \item \textbf{加分点}：顺带点出马科维茨模型参数总数 $\frac{N(N+3)}{2}$ 并衔接第 8 章单指数模型，能体现贯通全书的理论视野。
+\end{itemize}
+\end{notebox}
+
+% ------------------------------------------------------------
+\subsection*{第 8 题（$\bigstar\bigstar\bigstar\bigstar\bigstar$ 期末必背压轴大题·分离定理的两步决策内容、实务意义与图示）}
+请详述分离定理（Separation Property）的核心内容、两步独立决策过程及其在现代资产管理实务中的重要意义，并绘制马科维茨有效前沿、切点组合 $P^*$ 与不同风险厌恶投资者选择的几何示意图。
+
+\begin{notebox}{考场书写背诵模板与采分要点}
+\textbf{【一、考场直接抄写分条版】}
+
+\textbf{（一）分离定理的核心定义}
+\textbf{分离定理（Separation Property，又称托宾分离定理）}指出：当市场上存在无风险资产且允许投资者以相同的无风险利率 $r_f$ 自由借贷时，任何风险厌恶型投资者的最优投资组合选择问题，都可以\textbf{完全分离为两个相互独立的决策步骤}。
+
+\textbf{（二）两个相互独立的决策步骤}
+\begin{enumerate}[leftmargin=1.8em, itemsep=2pt]
+  \item \textbf{第一步：确定唯一的最优风险资产组合 $P^*$（技术性/客观任务）}
+  \begin{itemize}[leftmargin=1.5em, itemsep=1pt]
+    \item \textbf{决策目标}：在马科维茨风险资产有效前沿上，寻找使从 $(0, r_f)$ 出发的资本配置线（CAL）斜率（夏普比率 $S_P = \frac{E(r_P)-r_f}{\sigma_P}$）达到最大值的唯一切点组合 $P^*$（Tangency Portfolio）。
+    \item \textbf{客观独立性}：这一步仅取决于各证券的期望收益、方差、协方差以及无风险利率 $r_f$，\textbf{与投资者的个人风险厌恶程度（$A$）完全无关}。只要投资者对市场具有相同预期，所有投资者面对的最优风险组合 $P^*$ 是\textbf{完全相同}的。
+  \end{itemize}
+  \item \textbf{第二步：确定无风险资产与 $P^*$ 的资金配置比例 $y^*$（个人偏好/主观任务）}
+  \begin{itemize}[leftmargin=1.5em, itemsep=1pt]
+    \item \textbf{决策目标}：投资者根据自身的风险厌恶系数 $A$，在由 $r_f$ 与 $P^*$ 构成的最优 CAL 上寻找与自身最高无差异曲线相切的完整组合 $C^*$，最优风险资产总占比为：
+    \[
+      y^* = \frac{E(r_{P^*}) - r_f}{A\sigma_{P^*}^2}
+    \]
+    \item \textbf{个性化差异}：保守型投资者（$A_1$ 较大，无差异曲线陡峭）选择较小的 $y_1^* < 1$（位于 $r_f$ 与 $P^*$ 之间，买国库券做借出者）；激进型投资者（$A_2$ 较小，无差异曲线平缓）选择较大的 $y_2^* > 1$（位于 $P^*$ 右上方，借钱加杠杆投资 $P^*$）。
+  \end{itemize}
+\end{enumerate}
+
+\textbf{（三）在现代资产管理实务中的重要意义}
+\begin{enumerate}[leftmargin=1.8em, itemsep=2pt]
+  \item \textbf{实现专业化分工与规模经济}：基金管理公司和专业投资顾问只需集中投研资源，为全体客户共同构造并管理\textbf{同一个最优风险资产组合 $P^*$}（例如一只高度分散化的公募基金），无需针对每位客户的个人风险偏好单独挑选一篮子个股，极大降低了研究与运营成本。
+  \item \textbf{满足千人千面的风险配置需求}：不同风险承受能力的客户，只需以该最优风险基金 $P^*$ 为基础，结合个人偏好自行调整无风险资产（货币基金/国库券）与该风险基金的资金配比 $y^*$，即可各自实现效用最大化。
+\end{enumerate}
+
+\vspace{4pt}
+\begin{center}
+\begin{tikzpicture}[scale=1.05, >=Stealth]
+  % Axes
+  \draw[->, line width=0.7pt, draw=inkDark] (0,0) -- (7.6,0) node[right, font=\small] {$\sigma$（总风险）};
+  \draw[->, line width=0.7pt, draw=inkDark] (0,0) -- (0,5.2) node[above, font=\small] {$E(r)$（期望收益）};
+
+  % Feasible set shading (very light ink-saving)
+  \fill[inkLight] (2.2,2.1) .. controls (2.2,3.15) and (3.8,4.05) .. (5.8,4.5)
+               -- (5.8,0.85) .. controls (3.8,1.1) and (2.2,1.4) .. (2.2,2.1) -- cycle;
+
+  % Lower branch of minimum-variance frontier (dashed)
+  \draw[dashed, line width=0.7pt, draw=inkGray] (2.2,2.1) .. controls (2.2,1.4) and (3.8,1.1) .. (5.8,0.85);
+  \node[font=\scriptsize, text=inkGray] at (4.85,1.25) {最小方差前沿下半支（无效）};
+
+  % Upper branch: Efficient Frontier (solid)
+  \draw[line width=1.1pt, draw=inkDark] (2.2,2.1) .. controls (2.2,3.15) and (3.8,4.05) .. (5.8,4.5);
+  \node[font=\scriptsize\bfseries, text=inkDark, anchor=west] at (5.05,4.12) {马科维茨有效前沿};
+
+  % GMVP point
+  \fill[inkDark] (2.2,2.1) circle (1.8pt);
+  \node[font=\scriptsize, anchor=east, text=inkDark] at (2.12,2.1) {GMVP};
+
+  % rf on y-axis
+  \fill[inkDark] (0,1.0) circle (1.8pt);
+  \node[font=\small, anchor=east] at (-0.06,1.0) {$r_f$};
+
+  % Optimal CAL from (0,1.0) tangent at P*(3.5, 3.62) -> slope = (3.62-1.0)/3.5 = 0.7486
+  \draw[line width=1.0pt, draw=inkAccent] (0,1.0) -- (6.0,5.49) node[right, font=\scriptsize\bfseries, text=inkAccent] {最优 CAL（斜率最大）};
+
+  % Tangency Portfolio P*
+  \fill[inkAccent] (3.5,3.62) circle (2.2pt);
+  \node[font=\small\bfseries, text=inkAccent, anchor=north west] at (3.52,3.58) {$P^*$（切点组合）};
+
+  % Conservative investor C1 (Lender, y1* < 1) at (1.9, 2.42)
+  \fill[inkDark] (1.9,2.42) circle (1.8pt);
+  \node[font=\scriptsize, anchor=north west] at (1.94,2.42) {$C_1^*$（借出者，$A_1$ 大）};
+  \draw[line width=0.7pt, draw=inkGray, domain=0.75:2.95, samples=40]
+    plot (\x, {2.42 + 0.7486*(\x - 1.9) + 0.38*(\x - 1.9)^2});
+  \node[font=\scriptsize, text=inkGray, anchor=south east] at (1.45,3.15) {$U_1$（较陡）};
+
+  % Aggressive investor C2 (Borrower, y2* > 1) at (4.9, 4.67)
+  \fill[inkDark] (4.9,4.67) circle (1.8pt);
+  \node[font=\scriptsize, anchor=north west] at (4.95,4.62) {$C_2^*$（借入者，$A_2$ 小）};
+  \draw[line width=0.7pt, draw=inkGray, domain=3.4:6.2, samples=40]
+    plot (\x, {4.67 + 0.7486*(\x - 4.9) + 0.16*(\x - 4.9)^2});
+  \node[font=\scriptsize, text=inkGray, anchor=south east] at (4.45,4.95) {$U_2$（较平）};
+
+  % Dashed helper lines for P*
+  \draw[dotted, draw=inkGray] (3.5,0) -- (3.5,3.62);
+  \node[font=\scriptsize, below] at (3.5,0) {$\sigma_{P^*}$};
+\end{tikzpicture}
+\end{center}
+
+\textbf{【二、核心记忆口诀】}
+\textbf{“一步选 $P^*$ 是技术，全员相同无关 $A$；二步选 $y^*$ 看偏好，保守借出激进借；资管只管一基金，规模经济降成本”}。
+
+\textbf{【三、易错避坑与加分细节】}
+\begin{itemize}[leftmargin=1.5em, itemsep=1pt]
+  \item \textbf{画图四要素}：考场手绘此图必须标齐\textbf{坐标轴（$\sigma$、$E(r)$）、截距 $r_f$、有效前沿与 GMVP、切点 $P^*$ 与最优 CAL、两条不同陡峭程度的无差异曲线 $C_1^*, C_2^*$}。
+  \item \textbf{高分拓展（边界条件）}：可在末尾加注一句——\textbf{“当市场借入利率高于借出利率（$r_B > r_L$）时，有效边界分裂为借出线段、有效前沿弧段 $P\to Q$ 与借入射线三段结构，不同投资者可能持有不同风险组合，此时分离定理不再严格成立。”}
+\end{itemize}
+\end{notebox}
+
+\end{document}

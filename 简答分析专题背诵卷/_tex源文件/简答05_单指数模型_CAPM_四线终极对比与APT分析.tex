@@ -1,0 +1,514 @@
+\documentclass[a4paper,11pt,fontset=fandol]{ctexart}
+\input{preamble.tex}
+
+\fancyhead[L]{\small\color{inkGray}重庆大学《投资学》期末冲刺 $\cdot$ 简答与分析题书写背诵专题卷}
+\fancyhead[R]{\small\color{inkGray}专题 05：单指数模型、CAPM、四线终极对比与 APT}
+
+\newcommand{\qtitle}[3]{%
+  \vspace{6pt}
+  \noindent{\large\bfseries\color{inkDark}【第 #1 题】#2}\hfill{\small\bfseries\color{inkAccent}#3}\par
+  \vspace{2pt}
+}
+
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries\color{inkDark} 重庆大学《投资学》期末简答与分析题书写背诵专题卷（五）}\\[4pt]
+  {\large\bfseries 单指数模型、CAPM、四线终极对比与 APT 深度分析}\\[3pt]
+  {\small\color{inkGray} 对应博迪《投资学》第 8--10 章 $\cdot$ 张昱老师期末考纲 $\cdot$ 精选 8 道高频简答与分析压轴题}
+\end{center}
+
+\begin{mybox}{本专题高频简答命题规律与考场书写背诵策略}
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{考纲地位（全书简答最核心压轴专题）}：第 8--10 章构成资产定价与市场均衡理论的主干。老师在期末划重点中明确点名了四道最高频简答压轴题：\textbf{CAPM 与单指数模型的联系与区别}、\textbf{CAL/CML/SML/SCL 四条直线的终极对比与标准作图}、\textbf{APT 三大假设与一价定律推导 SML}、\textbf{APT 与 CAPM 的六维度对比}。
+  \item \textbf{高分书写铁律（“公式 + 分条 + 图表”三件套）}：简答题切忌大段堆砌散文。凡涉及模型（单指数、CAPM、APT），\textbf{第一行先默写核心方程}；凡涉及对比（CAPM vs 单指数、四线对比、APT vs CAPM），\textbf{优先画对比表格或按“维度加粗”分条作答}；凡涉及四线或 $\alpha$ 选股，\textbf{配简明草图（标清横纵轴、截距、斜率）可稳拿满分}。
+  \item \textbf{术语精确避坑}：严禁混淆 \textbf{CML 与 SML}（单资产不在 CML 上，只在 SML 上）、严禁混淆 \textbf{SML 与 SCL}（SML 横轴 $\beta$、斜率 $E(r_M)-r_f$；SCL 横轴 $R_M$、斜率 $\beta_i$、截距 $\alpha_i$）、严禁在方差分解中将标准差直接相加。
+\end{enumerate}
+\end{mybox}
+
+% ============================================================
+% 第 1 题
+% ============================================================
+\qtitle{1}{单指数模型如何解决马科维茨参数估计难题及总风险方差分解机理}{$\bigstar\bigstar\bigstar\bigstar$ 高频必考}
+\noindent\textbf{【题干】}简述马科维茨均值-方差模型在实务中的核心缺陷，说明单指数模型如何大幅降低参数估计量，并阐述单指数模型下个股与投资组合的总风险方差分解及分散化极限机理。
+
+\begin{notebox}{考场书写背诵模板与采分要点}
+\textbf{【一、考场直接抄写分条版】}
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{马科维茨全协方差模型的三大实务缺陷}：
+  \begin{enumerate}[label=(\arabic*),leftmargin=1.5em]
+    \item \textbf{参数估计量庞大（维度灾难）}：构建 $n$ 只风险证券的组合，需估计 $n$ 个期望收益率、$n$ 个方差和 $\frac{n(n-1)}{2}$ 个协方差，总参数量为 $\frac{n(n+3)}{2}$（呈 $O(n^2)$ 增长，如 $n=50$ 时高达 $1325$ 个）。
+    \item \textbf{协方差矩阵估计误差易导致荒谬结果}：独立估计大量两两相关系数易出现逻辑自相矛盾（矩阵非半正定），可能算出\textbf{负方差}等无意义结果。
+    \item \textbf{缺乏风险溢价预测与分工机制}：仅依赖历史数据优化权重，难以将宏观研究与个股研究专业化分工。
+  \end{enumerate}
+  \item \textbf{单指数模型的方程、假设与参数缩减}：
+  \begin{enumerate}[label=(\arabic*),leftmargin=1.5em]
+    \item \textbf{回归方程}：以宽基市场指数超额收益 $R_M = r_M - r_f$ 作为共同宏观因素代理变量，个股超额收益 $R_i = r_i - r_f$ 满足：
+    \[
+      R_i = \alpha_i + \beta_i R_M + e_i
+    \]
+    \item \textbf{三大统计假设}：$E(e_i)=0$；$\mathrm{Cov}(R_M, e_i)=0$（公司特有风险与市场独立）；$\mathrm{Cov}(e_i, e_j)=0\ (i\neq j)$（不同公司特有风险两两不相关，证券间关联\textbf{完全}通过共同市场指数传递）。
+    \item \textbf{参数量骤降为 $3n+2$}：只需估计每只证券的 3 个参数（$\alpha_i$、$\beta_i$、残差方差 $\sigma^2(e_i)$）与市场指数的 2 个参数（$E(R_M)$、$\sigma_M^2$），工作量从 $O(n^2)$ 降至 $O(n)$，且实现了宏观团队与行业/个股研究员的专业分工。
+  \end{enumerate}
+  \begin{center}
+  \small
+  \begin{tabular}{@{}cccc@{}}
+    \toprule
+    \textbf{股票数量 $n$} & \textbf{马科维茨模型 $\frac{n(n+3)}{2}$} & \textbf{单指数模型 $3n+2$} & \textbf{估计量缩减幅度} \\
+    \midrule
+    $n = 50$ & $50 + 50 + 1225 = \mathbf{1325}$ & $3\times 50 + 2 = \mathbf{152}$ & 减少 $88.5\%$ \\
+    $n = 100$ & $100 + 100 + 4950 = \mathbf{5150}$ & $3\times 100 + 2 = \mathbf{302}$ & 减少 $94.1\%$ \\
+    $n = 500$ & $500 + 500 + 124750 = \mathbf{125750}$ & $3\times 500 + 2 = \mathbf{1502}$ & 减少 $98.8\%$ \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \item \textbf{个股总风险方差分解与协方差简化}：对 $R_i = \alpha_i + \beta_i R_M + e_i$ 两边取方差（利用 $\mathrm{Cov}(R_M,e_i)=0$），得：
+  \[
+    \sigma_i^2 = \underbrace{\beta_i^2 \sigma_M^2}_{\text{系统风险（市场风险）}} + \underbrace{\sigma^2(e_i)}_{\text{非系统风险（公司特有风险）}}
+  \]
+  任意两只证券的协方差简化为 $\mathrm{Cov}(R_i, R_j) = \beta_i \beta_j \sigma_M^2$，相关系数 $\rho_{ij} = \rho_{iM}\rho_{jM}$。
+  \item \textbf{投资组合方差分解与分散化极限}：对于权重为 $w_i$（$\sum w_i=1$）的组合 $P$，令 $\beta_P = \sum w_i\beta_i$，因残差两两不相关，组合总方差为：
+  \[
+    \sigma_P^2 = \beta_P^2 \sigma_M^2 + \sigma^2(e_P) = \left(\sum_{i=1}^n w_i\beta_i\right)^2 \sigma_M^2 + \sum_{i=1}^n w_i^2 \sigma^2(e_i)
+  \]
+  若等权重配置（$w_i = 1/n$），记平均残差方差为 $\bar{\sigma}^2(e) = \frac{1}{n}\sum \sigma^2(e_i)$，则 $\sigma^2(e_P) = \frac{1}{n}\bar{\sigma}^2(e) \xrightarrow{n\to\infty} 0$。故随分散化程度提高，\textbf{非系统风险以 $1/n$ 速率趋近于 0，系统风险 $\beta_P^2\sigma_M^2$ 无法通过分散化消除}。
+\end{enumerate}
+
+\textbf{【二、核心记忆口诀】} \\
+\textbf{马氏三难：量太大、易负方、难分工；单指降维：$3n+2$ 靠同因；方差可加标准差不可加，等权分散 $1/n$ 消残差。}
+
+\textbf{【三、易错避坑与加分细节】}
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{严禁写错风险分解维度}：必须在\textbf{方差（平方）}层面相加，绝不能写成 $\sigma_i = \beta_i\sigma_M + \sigma(e_i)$。
+  \item \textbf{加分细节}：补写课件 $n=50$ 的具体数字对比（$1325$ vs $152$），并点明单指数模型的两大核心优点（降估计量 + 便于宏观与个股分工）。
+\end{itemize}
+\end{notebox}
+
+% ============================================================
+% 第 2 题
+% ============================================================
+\qtitle{2}{证券特征线（SCL）的斜率、截距、残差与 $R^2$ 含义及 $\alpha$ 选股决策逻辑}{$\bigstar\bigstar\bigstar\bigstar$ 高频必考}
+\noindent\textbf{【题干】}什么是证券特征线（SCL）？请说明其斜率、截距、残差及决定系数 $R^2$ 的统计与经济含义，并结合公共信息与私有信息拆解阐述 $\alpha$ 值的选股决策逻辑。
+
+\begin{notebox}{考场书写背诵模板与采分要点}
+\textbf{【一、考场直接抄写分条版】}
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{证券特征线（SCL, Security Characteristic Line）的定义}：将风险溢价形式的单指数模型写成时间序列回归方程 $R_i(t) = \alpha_i + \beta_i R_M(t) + e_i(t)$，以\textbf{市场指数超额收益率 $R_M$ 为横轴}、\textbf{个股超额收益率 $R_i$ 为纵轴}，采用普通最小二乘法（OLS）拟合历史样本得到的回归直线，称为证券特征线。
+  \item \textbf{SCL 四大核心统计与经济含义}：
+  \begin{enumerate}[label=(\arabic*),leftmargin=1.5em]
+    \item \textbf{斜率 $\beta_i$}：$\beta_i = \frac{\mathrm{Cov}(R_i, R_M)}{\sigma_M^2}$，表示市场超额收益每变动 $1\%$ 时，个股超额收益平均变动的百分比，度量证券的\textbf{系统风险敏感度}。
+    \item \textbf{纵轴截距 $\alpha_i$}：表示当市场超额收益 $R_M=0$ 时证券的期望超额收益率，度量独立于市场波动的\textbf{超额回报（定价偏差）}。
+    \item \textbf{残差项 $e_i(t)$}：历史散点到回归直线的垂直偏离距离，反映由企业特定事件导致的意外收益；残差越分散，\textbf{非系统风险 $\sigma^2(e_i)$ 越大}。
+    \item \textbf{决定系数 $R^2$}：在回归方差分析中，$TSS = ESS + RSS$ 恰好对应总风险分解 $\sigma_i^2 = \beta_i^2\sigma_M^2 + \sigma^2(e_i)$，因此：
+    \[
+      R^2 = \frac{ESS}{TSS} = \frac{\beta_i^2\sigma_M^2}{\sigma_i^2} = \rho_{iM}^2
+    \]
+    $R^2$ 的经济含义是\textbf{系统风险占总风险的比重}（即市场变动对个股收益方差的解释比例），$1-R^2$ 则是公司特有风险占总风险的比重。
+  \end{enumerate}
+  \item \textbf{$\alpha$ 值的公共/私有信息拆解与选股决策}：由期望超额收益公式移项得：
+  \[
+    \alpha_i = E(R_i) - \beta_i E(R_M)
+  \]
+  其中，$\beta_i E(R_M)$ 是仅凭市场公共信息与 $\beta_i$ 算出的基准风险溢价；$E(R_i)$ 是分析师经基本面分析预测的期望超额收益；$\alpha_i$ 代表来源于\textbf{企业私有信息或错误定价的增量风险溢价}：
+  \begin{enumerate}[label=(\arabic*),leftmargin=1.5em]
+    \item \textbf{$\alpha_i > 0$}：$E(R_i) > \beta_i E(R_M)$，证券被\textbf{低估（Underpriced）}，值得买入，在积极组合中建立\textbf{多头（Long）}头寸。
+    \item \textbf{$\alpha_i = 0$}：$E(R_i) = \beta_i E(R_M)$，证券\textbf{定价合理（均衡）}，不纳入积极组合，仅通过被动市场指数持有。
+    \item \textbf{$\alpha_i < 0$}：$E(R_i) < \beta_i E(R_M)$，证券被\textbf{高估（Overpriced）}，不值得买入；\textbf{允许卖空时建立空头（Short），禁止卖空时直接剔除（权重设为 0）}。
+  \end{enumerate}
+\end{enumerate}
+
+\textbf{【二、核心记忆口诀】} \\
+\textbf{横市纵股绘 SCL，斜率贝塔截阿尔；散点垂距是非系，$R^2$ 衡量系统比；正 $\alpha$ 低估买多头，负 $\alpha$ 高估空或剔。}
+
+\textbf{【三、易错避坑与加分细节】}
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{高频陷阱}：散点偏离 SCL 越远，说明\textbf{非系统风险}越大，而非系统风险越大（系统风险看斜率 $\beta_i$）。
+  \item \textbf{加分细节}：顺带点明若市场上所有证券 $\alpha_i = 0$，则积极组合为空，被动市场组合 $M$ 本身就是最优有效组合（直接衔接 CAPM 均衡）。
+\end{itemize}
+\end{notebox}
+
+% ============================================================
+% 第 3 题
+% ============================================================
+\qtitle{3}{CAPM 的七大基本假设与放松假设后的五大扩展模型}{$\bigstar\bigstar\bigstar\bigstar$ 高频必考}
+\noindent\textbf{【题干】}请系统列出标准资本资产定价模型（CAPM）的七大基本假设，并阐述放松其中关键假设后形成的五大扩展模型（零贝塔、非交易资产、跨期多要素、税收与流动性 CAPM）的核心结论。
+
+\begin{notebox}{考场书写背诵模板与采分要点}
+\textbf{【一、考场直接抄写分条版】}
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{标准 CAPM（SLM 模型）的七大基本假设}：1964 年由夏普、林特纳和莫辛提出，可归纳为市场结构假设与个人行为假设两类：
+  \begin{enumerate}[label=(\arabic*),leftmargin=1.5em]
+    \item \textbf{完全竞争与价格接受者}（市场结构）：投资者数量众多，任何个人买卖均无法影响资产价格。
+    \item \textbf{单一投资期限}（个人行为）：所有投资者的投资期限相同，期内投资机会集不变。
+    \item \textbf{资产公开交易且无限可分}（市场结构）：投资仅限于公开交易的金融资产（排除人力资本等），且可买卖任意份额。
+    \item \textbf{无税收、无交易成本、信息免费公开}（市场结构）：资本市场无摩擦，资金与信息自由流动。
+    \item \textbf{理性均值-方差优化者}（个人行为）：所有投资者均为风险厌恶者，仅依据期望收益与方差构建有效组合。
+    \item \textbf{同质预期}（个人行为）：所有投资者对证券期望收益、方差和协方差的估计完全一致，面对相同的有效前沿。
+    \item \textbf{无风险利率无限制借贷}（市场结构）：借入与贷出利率相等（均为 $r_f$），使总有效集为切于有效前沿的直线。
+  \end{enumerate}
+  \item \textbf{放松基本假设后的五大扩展模型}（附速查对照表）：
+  \begin{center}
+  \scriptsize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}p{2.2cm}p{2.4cm}p{4.8cm}p{5.5cm}@{}}
+    \toprule
+    \textbf{扩展模型与学者} & \textbf{放松的基本假设} & \textbf{核心定价公式} & \textbf{经济学直觉与关键结论} \\
+    \midrule
+    \textbf{1. 零贝塔 CAPM} \newline Black (1972) & 取消“无风险利率无限制借贷”（不存在无风险资产） & $E(r_i) = E(r_m) + \beta_i[E(r_M)-E(r_m)]$ & 在最小方差前沿下半部找到与 $M$ 不相关（$\beta_{mM}=0$）的伴随零贝塔组合 $m$，以 $E(r_m)$ 替代 $r_f$。 \\
+    \addlinespace[3pt]
+    \textbf{2. 非交易资产 CAPM} \newline Mayers (1972) & 取消“所有资产公开交易” & $E(R_i)=E(R_M)\cdot\frac{P_M\mathrm{Cov}(R_i,R_M)+P_H\mathrm{Cov}(R_i,R_H)}{P_M\sigma_M^2+P_H\mathrm{Cov}(R_M,R_H)}$ & 纳入\textbf{人力资本}与私营企业（价值 $P_H$、回报 $R_H$），定价需同时考虑资产与人力资本回报的协方差。 \\
+    \addlinespace[3pt]
+    \textbf{3. 跨期多要素 ICAPM} \newline Merton & 取消“单一投资期限” & $E(r_i) = r_f + \beta_{iM}RP_M + \sum_{k=1}^K \beta_{ik}RP_k$ & 多期生命周期优化中，投资者构建对冲组合防范未来收入/通胀/机会集变化，增加 $K$ 个额外宏观风险溢价项。 \\
+    \addlinespace[3pt]
+    \textbf{4. 税收 CAPM} & 取消“无税收” & $E(r_i) = r_f + \beta_i[E(r_M)-r_f-\lambda(\rho_M-r_f)] + \lambda(\rho_i-r_f)$ & 股息税率通常高于资本利得税率，投资者看重税后收益，故\textbf{高股息率股票需更高税前期望收益}补偿税负。 \\
+    \addlinespace[3pt]
+    \textbf{5. 流动性 CAPM} \newline Amihud \& Mendelson;\newline Acharya \& Pedersen & 取消“无摩擦、无交易成本” & 流动性贝塔 $\beta_L = \frac{\mathrm{Cov}(R_i,-C_M)}{\mathrm{Var}(R_M-C_M)}$ & 流动性涉及交易费用（买卖价差）、冲击成本与及时性；低流动性资产存在\textbf{非流动性折价}（要求更高收益），且对市场流动性恶化敏感度越高，风险溢价越高。 \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+\end{enumerate}
+
+\textbf{【二、核心记忆口诀】} \\
+\textbf{七假设：竞期分摩、理同借；五扩展：无借找零贝，非交加人力，跨期多因子，含税看股息，摩擦补流价。}
+
+\textbf{【三、易错避坑与加分细节】}
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{零贝塔组合的位置}：伴随零贝塔组合 $m$ 位于\textbf{最小方差集的下半部（无效部分）}，而非有效前沿上半部；几何上是过 $M$ 点作有效前沿切线在纵轴的截距。
+  \item \textbf{加分细节}：若题目追问消费维度，可补充一句\textbf{消费 CAPM（CCAPM）}：$E(r_i)=r_f+\beta_{iC}[E(r_C)-r_f]$，以消费增长不确定性的协方差定价。
+\end{itemize}
+\end{notebox}
+
+% ============================================================
+% 第 4 题
+% ============================================================
+\qtitle{4}{CAPM 与单指数模型的联系、五大核心区别及非均衡向均衡收敛机制}{$\bigstar\bigstar\bigstar\bigstar\bigstar$ 压轴必背}
+\noindent\textbf{【题干】}请系统阐述资本资产定价模型（CAPM）与单指数模型的内在联系与五大核心区别，并结合图形或定价逻辑说明非均衡市场状态如何向 CAPM 均衡状态动态收敛。
+
+\begin{notebox}{考场书写背诵模板与采分要点}
+\textbf{【一、考场直接抄写分条版】}
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{二者的核心联系}：
+  \begin{enumerate}[label=(\arabic*),leftmargin=1.5em]
+    \item \textbf{数学形式同源，CAPM 是单指数模型的特例}：
+    \begin{itemize}[leftmargin=1.2em]
+      \item 单指数模型实现收益方程：$R_i = \alpha_i + \beta_i R_M + e_i$，两边取期望得 $E(R_i) = \alpha_i + \beta_i E(R_M)$；
+      \item CAPM 超额期望收益方程：$E(R_i) = \beta_i E(R_M)$。
+    \end{itemize}
+    两者在期望形式下唯一的差别是截距项 $\alpha_i$。当市场处于均衡、所有证券定价公平（$\alpha_i = 0$）时，单指数模型退化为 CAPM。
+    \item \textbf{贝塔系数定义完全一致}：单指数模型中由 $\mathrm{Cov}(R_i, R_M) = \beta_i\sigma_M^2$ 解得 $\beta_i = \frac{\mathrm{Cov}(R_i, R_M)}{\sigma_M^2}$，与 CAPM 中的系统风险度量 $\beta_i$ 完全相同。
+  \end{enumerate}
+  \item \textbf{二者的五大核心区别}：
+  \begin{center}
+  \small
+  \begin{tabular}{@{}p{2.4cm}p{6.3cm}p{6.3cm}@{}}
+    \toprule
+    \textbf{对比维度} & \textbf{资本资产定价模型（CAPM）} & \textbf{单指数模型（Single-Index Model）} \\
+    \midrule
+    \textbf{1. 理论性质} & \textbf{规范性市场均衡定价理论}（由严格假设推导，解释“资产应该如何定价”）。 & \textbf{描述性统计/计量回归模型}（用经验数据拟合，简化协方差估计与参数测算）。 \\
+    \addlinespace[2pt]
+    \textbf{2. 市场状态与 $\alpha$} & 仅刻画\textbf{市场均衡状态}，要求所有公平定价证券必有 $\alpha_i = 0$。 & 刻画\textbf{一般市场状态}（均衡或非均衡均可），\textbf{允许 $\alpha_i \neq 0$}，是主动选股的依据。 \\
+    \addlinespace[2pt]
+    \textbf{3. 市场组合定义} & 理论上的\textbf{全市场组合 $M$}（涵盖全球一切风险资产、市值加权且严格有效，\textbf{不可直接观测}）。 & 现实中\textbf{可观测的市场指数}（如 S\&P 500、沪深 300 等代理变量，未必严格均值-方差有效）。 \\
+    \addlinespace[2pt]
+    \textbf{4. 收益维度} & 刻画\textbf{事前期望收益率（Ex ante）}之间的理论均衡关系。 & 刻画\textbf{事后实现收益率（Ex post）}与市场指数的线性回归关系（含公司特有残差项 $e_i$）。 \\
+    \addlinespace[2pt]
+    \textbf{5. 主要用途} & 资产均衡定价、提供业绩评价基准、确定资本预算折现率。 & 实证估计 $\alpha_i$ 与 $\beta_i$、分解系统/非系统风险、将组合优化参数从 $\frac{n(n+3)}{2}$ 降至 $3n+2$。 \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \item \textbf{非均衡向均衡收敛的动态调整机制}：假定三只证券具有相同 $\beta_i$，但在超额期望收益平面上截距不同（A：$\alpha > 0$；B：$\alpha = 0$ 处于均衡；C：$\alpha < 0$）：
+  \begin{enumerate}[label=(\arabic*),leftmargin=1.5em]
+    \item \textbf{低估证券（$\alpha_A > 0$）}：同等系统风险下提供超额收益 $\to$ 投资者竞相买入（需求大增） $\to$ \textbf{当前市价上升} $\to$ 未来预期收益率下降 $\to$ 直线向下平移，直至 $\alpha_A \to 0$ 收敛于均衡线 B。
+    \item \textbf{高估证券（$\alpha_C < 0$）}：同等系统风险下收益偏低 $\to$ 投资者纷纷抛售（需求萎缩） $\to$ \textbf{当前市价下跌} $\to$ 未来预期收益率上升 $\to$ 直线向上平移，直至 $\alpha_C \to 0$ 收敛于均衡线 B。
+  \end{enumerate}
+\end{enumerate}
+
+\textbf{【二、核心记忆口诀】} \\
+\textbf{同源同贝差阿尔；五区别：理论对统计、均衡对一般、全市场对指数、事前对事后、定价对降维；正买价升收降零，负卖价跌收升零。}
+
+\textbf{【三、易错避坑与加分细节】}
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{加分金句}：即使 CAPM 在事前完全成立（事前 $\alpha = 0$），由于随机冲击项 $e_i$ 的存在，用历史样本回归估计出的\textbf{事后实现 $\hat{\alpha}$}也会在 $0$ 附近上下随机波动。
+\end{itemize}
+\end{notebox}
+
+% ============================================================
+% 第 5 题
+% ============================================================
+\qtitle{5}{CAL、CML、SML、SCL 四条核心直线的终极对比与标准画图要点}{$\bigstar\bigstar\bigstar\bigstar\bigstar$ 压轴必背}
+\noindent\textbf{【题干】}请绘制投资学中四条核心直线（CAL、CML、SML、SCL）的标准示意图，并从纵横轴、方程、截距、斜率、适用对象、均衡要求与核心用途八个维度进行终极对比，阐明四者之间的逻辑递进关系。
+
+\begin{notebox}{考场书写背诵模板与采分要点}
+\textbf{【一、考场直接抄写分条版】}
+
+\noindent\textbf{1. 四线标准作图模板（考场 2$\times$2 规范画图示范）}：
+\begin{center}
+\begin{tikzpicture}[scale=0.88, >=Stealth, font=\scriptsize]
+  % ---------- (1) CAL ----------
+  \begin{scope}[shift={(0, 4.3)}]
+    \draw[->] (0,0) -- (6.2,0) node[right] {$\sigma_C$（总风险）};
+    \draw[->] (0,0) -- (0,3.6) node[above] {$E(r_C)$};
+    % 可行域曲线
+    \draw[inkGray, thick] (2.8,0.8) .. controls (1.7,1.4) and (1.7,2.2) .. (4.4,3.1);
+    % CAL 直线
+    \draw[inkDark, very thick] (0,0.9) -- (5.5,3.25) node[above left] {\textbf{CAL}};
+    \fill[inkAccent] (0,0.9) circle (1.8pt) node[left] {$r_f$};
+    \fill[inkAccent] (3.1,2.22) circle (2.2pt) node[below right] {$P$（任意风险组合）};
+    \node[anchor=west, inkDark] at (0.3,3.25) {\textbf{(1) 资本配置线 CAL}};
+    \node[anchor=west, inkGray] at (0.3,2.8) {斜率 $S_P = \frac{E(r_P)-r_f}{\sigma_P}$};
+  \end{scope}
+
+  % ---------- (2) CML ----------
+  \begin{scope}[shift={(8.2, 4.3)}]
+    \draw[->] (0,0) -- (6.2,0) node[right] {$\sigma_C$（总风险）};
+    \draw[->] (0,0) -- (0,3.6) node[above] {$E(r_C)$};
+    % 有效前沿（切于 M）
+    \draw[inkGray, thick] (2.4,0.8) .. controls (1.5,1.5) and (1.7,2.35) .. (4.6,3.25);
+    % CML 切线
+    \draw[inkDark, very thick] (0,0.9) -- (5.4,3.35) node[above left] {\textbf{CML}};
+    \fill[inkAccent] (0,0.9) circle (1.8pt) node[left] {$r_f$};
+    \fill[inkAccent] (2.85,2.19) circle (2.2pt) node[above left] {$M$（市场组合）};
+    \fill[inkGray] (3.6,1.5) circle (1.8pt) node[right] {单个证券（在 CML 下方）};
+    \node[anchor=west, inkDark] at (0.3,3.25) {\textbf{(2) 资本市场线 CML}};
+    \node[anchor=west, inkGray] at (0.3,2.8) {斜率 $S_M = \frac{E(r_M)-r_f}{\sigma_M}$};
+  \end{scope}
+
+  % ---------- (3) SML ----------
+  \begin{scope}[shift={(0, 0)}]
+    \draw[->] (0,0) -- (6.2,0) node[right] {$\beta_i$（系统风险）};
+    \draw[->] (0,0) -- (0,3.6) node[above] {$E(r_i)$};
+    % SML 直线
+    \draw[inkDark, very thick] (0,0.9) -- (5.5,3.25) node[above left] {\textbf{SML}};
+    \fill[inkAccent] (0,0.9) circle (1.8pt) node[left] {$r_f$};
+    % M 点 beta=1
+    \draw[dashed, inkGray] (2.8,0) node[below] {$1.0$} -- (2.8,2.1) -- (0,2.1) node[left] {$E(r_M)$};
+    \fill[inkDark] (2.8,2.1) circle (2.2pt) node[below right] {$M$};
+    % 低估与高估点
+    \fill[inkAccent] (1.7,2.45) circle (2pt) node[above] {$A$（低估 $\alpha>0$）};
+    \draw[->, inkAccent, dashed] (1.7,1.63) -- (1.7,2.40);
+    \fill[inkAccent] (4.2,1.95) circle (2pt) node[below] {$B$（高估 $\alpha<0$）};
+    \draw[->, inkAccent, dashed] (4.2,2.69) -- (4.2,2.00);
+    \node[anchor=west, inkDark] at (0.3,3.25) {\textbf{(3) 证券市场线 SML}};
+    \node[anchor=west, inkGray] at (0.3,2.8) {斜率 $E(r_M)-r_f$};
+  \end{scope}
+
+  % ---------- (4) SCL ----------
+  \begin{scope}[shift={(8.2, 0)}]
+    \draw[->] (-0.4,1.5) -- (6.0,1.5) node[right] {$R_M$};
+    \draw[->] (2.2,0) -- (2.2,3.6) node[above] {$R_i$};
+    % SCL 直线（过 (2.2, 1.9) 截距 alpha>0）
+    \draw[inkDark, very thick] (0.2,0.5) -- (5.4,3.3) node[above left] {\textbf{SCL}};
+    \fill[inkAccent] (2.2,1.58) circle (1.8pt) node[above left] {$\alpha_i$};
+    % 散点与残差
+    \fill[inkGray] (1.0,1.2) circle (1.5pt);
+    \fill[inkGray] (1.6,0.9) circle (1.5pt);
+    \fill[inkGray] (3.1,2.5) circle (1.5pt);
+    \fill[inkGray] (4.3,2.2) circle (1.5pt);
+    \fill[inkGray] (4.8,3.2) circle (1.5pt);
+    \draw[<->, inkAccent, thick] (4.3,2.71) -- (4.3,2.22) node[midway, right] {$e_i(t)$};
+    \node[anchor=west, inkDark] at (-0.3,3.25) {\textbf{(4) 证券特征线 SCL}};
+    \node[anchor=west, inkGray] at (-0.3,2.8) {斜率 $\beta_i$，截距 $\alpha_i$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\noindent\textbf{2. 四条核心直线八维度终极对比表}：
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{1.5cm}p{3.45cm}p{3.45cm}p{3.55cm}p{3.55cm}@{}}
+  \toprule
+  \textbf{对比维度} & \textbf{CAL（资本配置线）} & \textbf{CML（资本市场线）} & \textbf{SML（证券市场线）} & \textbf{SCL（证券特征线）} \\
+  \midrule
+  \textbf{纵轴（Y）} & 组合期望收益 $E(r_C)$ & 有效组合期望收益 $E(r_C)$ & 任意证券/组合 $E(r_i)$ & 证券超额收益 $R_i=r_i-r_f$ \\
+  \textbf{横轴（X）} & 组合标准差 $\sigma_C$（总风险） & 有效组合标准差 $\sigma_C$（总风险） & 贝塔系数 $\beta_i$（系统风险） & 市场超额收益 $R_M=r_M-r_f$ \\
+  \textbf{方程} & $E(r_C)=r_f+\frac{E(r_P)-r_f}{\sigma_P}\sigma_C$ & $E(r_C)=r_f+\frac{E(r_M)-r_f}{\sigma_M}\sigma_C$ & $E(r_i)=r_f+[E(r_M)-r_f]\beta_i$ & $R_i=\alpha_i+\beta_i R_M+e_i$ \\
+  \textbf{纵轴截距} & 无风险利率 $r_f$ & 无风险利率 $r_f$ & 无风险利率 $r_f$ & 阿尔法值 $\alpha_i$（可正可负） \\
+  \textbf{直线斜率} & 组合 $P$ 的夏普比率 $S_P$ & 市场组合 $M$ 的夏普比率 $S_M$ & \textbf{市场风险溢价} $E(r_M)-r_f$ & 证券\textbf{贝塔系数} $\beta_i$ \\
+  \textbf{适用对象} & 无风险资产 + 任意风险组合 $P$ & \textbf{仅限有效投资组合} & \textbf{所有单资产与任意组合} & 任意单个证券或投资组合 \\
+  \textbf{是否均衡} & 不要求市场均衡 & \textbf{要求市场均衡} & \textbf{要求市场均衡} & 不要求均衡（允许 $\alpha\neq 0$） \\
+  \textbf{核心用途} & 个人无风险与风险资产配置 & 刻画均衡最高夏普比率前沿 & 确定单资产均衡收益与 $\alpha$ & 历史回归估计 $\alpha_i,\beta_i,\sigma^2(e_i)$ \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\noindent\textbf{3. 四线逻辑递进关系与画图采分要点}：
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{CAL $\to$ CML}：市场均衡下，风险组合 $P$ 变为唯一市值加权切点组合 $M$，最优 CAL 演变为 CML。
+  \item \textbf{CML $\to$ SML}：CML 只能给无非系统风险的有效组合定价（用 $\sigma$）；SML 将均衡定价推广至所有单资产与非有效组合（仅对系统风险 $\beta$ 补偿）。
+  \item \textbf{SML $\to$ SCL}：放松均衡假设（允许 $\alpha\neq 0$），将事前定价转为事后超额收益时间序列回归即得 SCL。
+\end{enumerate}
+
+\textbf{【二、核心记忆口诀】} \\
+\textbf{前二总风险，斜率夏普比；CML 唯有效，单股在下垂；SML 横贝塔，斜率市溢价；SCL 回归线，横市纵个股，斜贝截阿尔。}
+
+\textbf{【三、易错避坑与加分细节】}
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{画图四必标}：每个图必须标清\textbf{横纵轴符号、纵轴截距、斜率含义、关键特征点}（如 CML 必须画有效前沿与切点 $M$，SML 标出 $\beta=1$ 对应 $M$，SCL 画出原点四象限与散点残差）。
+  \item \textbf{致命陷阱}：单个公平定价证券\textbf{在 SML 上，但一定在 CML 下方}（因单资产含非系统风险，不是有效组合）。
+\end{itemize}
+\end{notebox}
+
+% ============================================================
+% 第 6 题
+% ============================================================
+\qtitle{6}{SML 与 $\alpha$ 值证券定价判断及 CAPM 在公司资本预算中的应用}{$\bigstar\bigstar\bigstar\bigstar$ 高频必考}
+\noindent\textbf{【题干】}简述如何利用证券市场线（SML）与 $\alpha$ 值判断证券被低估还是高估（并说明市场均衡恢复机制），以及 CAPM 在公司资本预算（项目投资决策）中的具体应用逻辑。
+
+\begin{notebox}{考场书写背诵模板与采分要点}
+\textbf{【一、考场直接抄写分条版】}
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{$\alpha$ 值的定义与几何含义}：
+  \begin{enumerate}[label=(\arabic*),leftmargin=1.5em]
+    \item \textbf{正常（要求）期望收益率}：由 CAPM/SML 给出的与系统风险 $\beta_i$ 相匹配的公平回报 $E(r_i)_{\text{正}} = r_f + \beta_i [E(r_M) - r_f]$。
+    \item \textbf{实际预测期望收益率}：分析师脱离 CAPM、经基本面估值预测出的未来预期收益率 $E(r_i)_{\text{实}}$。
+    \item \textbf{$\alpha$ 值公式}：$\alpha_i = E(r_i)_{\text{实}} - E(r_i)_{\text{正}} = E(r_i)_{\text{实}} - \{r_f + \beta_i [E(r_M) - r_f]\}$，几何上等于\textbf{证券坐标点到 SML 的垂直距离}。
+  \end{enumerate}
+  \item \textbf{证券高低估判定与均衡恢复机制}：
+  \begin{center}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}ccc p{2.3cm} p{5.8cm}@{}}
+    \toprule
+    \textbf{$\alpha$ 值符号} & \textbf{SML 图上位置} & \textbf{定价判断} & \textbf{投资决策} & \textbf{市场均衡恢复机制} \\
+    \midrule
+    $\alpha_i > 0$ & SML \textbf{上方} & \textbf{被低估} & \textbf{买入 / 增持} & 买盘增加 $\to$ 现价上升 $\to$ 未来收益下降 $\to$ 落回 SML \\
+    $\alpha_i = 0$ & 恰好在 SML 上 & \textbf{定价公平} & \textbf{持有 / 观望} & 市场处于均衡状态 \\
+    $\alpha_i < 0$ & SML \textbf{下方} & \textbf{被高估} & \textbf{卖出 / 卖空} & 卖盘增加 $\to$ 现价下跌 $\to$ 未来收益上升 $\to$ 升回 SML \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \item \textbf{CAPM 在公司资本预算（项目投资决策）中的应用}：
+  \begin{enumerate}[label=(\arabic*),leftmargin=1.5em]
+    \item \textbf{确定项目门槛收益率（折现率）}：对于非上市实体投资项目，可根据项目现金流的系统风险估计项目贝塔 $\beta_{\text{项目}}$，代入 SML 算出该风险等级下的最低要求收益率（折现率）：
+    \[
+      k_{\text{项目}} = r_f + \beta_{\text{项目}}[E(r_M) - r_f]
+    \]
+    \item \textbf{IRR 决策准则}：将项目预期内部收益率（IRR）与 $k_{\text{项目}}$ 比较：
+    \begin{itemize}[leftmargin=1.2em]
+      \item 若 $\mathrm{IRR} > k_{\text{项目}}$（位于 SML 上方，等价于 $\alpha > 0$ 且 $\mathrm{NPV} > 0$）：项目创造超额价值，\textbf{接受并投资}；
+      \item 若 $\mathrm{IRR} \le k_{\text{项目}}$（位于 SML 上或下方，等价于 $\mathrm{NPV} \le 0$）：\textbf{拒绝项目}。
+    \end{itemize}
+    \item \textbf{未上市资产估值}：CAPM 同样为 IPO 新股定价、私营企业估值提供与风险匹配的合理折现率。
+  \end{enumerate}
+\end{enumerate}
+
+\textbf{【二、核心记忆口诀】} \\
+\textbf{实减正得阿尔法，线上低估买、线下高估卖；资本预算看门槛，项目贝塔算要求，IRR 超线 NPV 正就上马。}
+
+\textbf{【三、易错避坑与加分细节】}
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{易错辨析}：切勿说“公平定价资产位于资本市场线（CML）上”，必须写\textbf{位于证券市场线（SML）上}。
+  \item \textbf{加分细节}：公司评估跨行业新项目时，必须使用\textbf{项目自身的 $\beta_{\text{项目}}$}（而非公司原有业务的综合 $\beta$）计算折现率，否则会错误接受高风险低回报项目、拒绝低风险好项目。
+\end{itemize}
+\end{notebox}
+
+% ============================================================
+% 第 7 题
+% ============================================================
+\qtitle{7}{一价定律、APT 三大基本假设及无套利推导 SML 的核心逻辑}{$\bigstar\bigstar\bigstar\bigstar\bigstar$ 压轴必背}
+\noindent\textbf{【题干】}什么是“一价定律”？请列出罗斯（Stephen Ross）套利定价理论（APT）的三大基本假设与套利组合的三个数学条件，并阐述 APT 如何利用无套利原理和充分分散化组合推导出证券市场线（SML）。
+
+\begin{notebox}{考场书写背诵模板与采分要点}
+\textbf{【一、考场直接抄写分条版】}
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{一价定律（Law of One Price）}：如果两种资产在所有与经济相关的属性（尤其是风险特征与因子敏感度 $\beta$）上完全等价，那么它们在市场上必须具有相同的价格（或相同的期望收益率），否则将出现无风险套利机会。
+  \item \textbf{APT 的三大基本假设（逐条背诵）}：
+  \begin{enumerate}[label=(\arabic*),leftmargin=1.5em]
+    \item \textbf{证券收益可用因素模型描述}：$r_i = E(r_i) + \beta_i F + e_i$（其中 $F$ 为宏观因子的非预期变动，$E(F)=0$）。
+    \item \textbf{市场上有足够多的证券可构建充分分散化组合}：使组合非系统风险方差 $\sigma^2(e_P) = \sum w_i^2\sigma^2(e_i) \to 0$。
+    \item \textbf{运行良好的证券市场不允许持续的套利机会存在}：套利交易会迅速消除错误定价。
+  \end{enumerate}
+  \item \textbf{套利组合的三大数学条件}：套利指不投入自有净资金赚取无风险确定利润，须满足：
+  \begin{align*}
+    &\text{(1) 零投资：}\sum_{i=1}^n w_i = 0\text{；}\qquad
+    \text{(3) 确定正收益：}\sum_{i=1}^n w_i E(r_i) > 0\text{；} \\
+    &\text{(2) 无风险：}\sum_{i=1}^n w_i\beta_{ik} = 0\ (\forall k)\ \text{且}\ \sigma^2(e_p)\approx 0
+  \end{align*}
+  \item \textbf{利用无套利与充分分散化组合推导 SML 的四步核心逻辑}：
+  \begin{enumerate}[label=(\arabic*),leftmargin=1.5em]
+    \item \textbf{消除非系统风险}：对充分分散化组合 $P$，因 $e_P \approx 0$，其收益率完全由系统因子决定：$r_P = E(r_P) + \beta_P F$。
+    \item \textbf{同 $\beta$ 组合收益必相等}：若两个充分分散化组合 $A$、$B$ 具有相同 $\beta$，但 $E(r_A) > E(r_B)$，则卖空 $B$ 并买入等额 $A$，形成零投资、零风险、确定收益为 $E(r_A)-E(r_B)>0$ 的套利组合。套利力量推高 $A$ 价、压低 $B$ 价，直至两者期望收益相等。
+    \item \textbf{异 $\beta$ 组合的复制与套利}：对任意充分分散化组合 $P$（敏感度 $\beta_P$），可用无风险资产 $r_f$（$\beta=0$）与基准充分分散化组合 $M$（$\beta_M=1$）按权重 $w_M=\beta_P$、$w_f=1-\beta_P$ 构造\textbf{复制组合 $D$}，使其满足 $\beta_D = \beta_P$ 且 $E(r_D) = r_f + \beta_P[E(r_M)-r_f]$。
+    \item \textbf{得出均衡方程 SML}：由一价定律，$P$ 与 $D$ 风险完全相同，无套利要求必有 $E(r_P) = E(r_D)$（否则卖空低收益组合、买入高收益组合即可无限套利），整理即得单因素 APT 证券市场线：
+    \[
+      E(r_P) = r_f + \beta_P [E(r_M) - r_f] = r_f + \beta_P RP_M
+    \]
+    这表明无套利均衡下所有充分分散化组合的单位 $\beta$ 风险溢价相等，且超额收益 $\alpha_P = 0$。
+  \end{enumerate}
+  \item \textbf{适用精度补充（充分分散化组合 vs 单个证券）}：APT 对\textbf{充分分散化组合严格成立}；但单个证券存在不可忽略的公司特有风险 $e_i$，无法构造完全无风险的套利头寸，故 APT 允许少数个别证券偏离 SML，对绝大多数个股\textbf{近似成立}。
+\end{enumerate}
+
+\textbf{【二、核心记忆口诀】} \\
+\textbf{一价同质同价；三假设：因素、分散、无套利；套利三件：零投零险正收益；推 SML 四步：消残差、同贝等收、复异贝、斜率唯一。}
+
+\textbf{【三、易错避坑与加分细节】}
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{高频易错点}：因素模型中的 $F$ 是宏观变量的\textbf{非预期变动（Surprise）}，满足 $E(F)=0$，而非宏观变量本身（预期内变动已反映在 $E(r_i)$ 中）。
+  \item \textbf{加分细节}：强调套利无需依赖投资者风险偏好，\textbf{极少数套利者建立无限头寸}即可迅速恢复均衡。
+\end{itemize}
+\end{notebox}
+
+% ============================================================
+% 第 8 题
+% ============================================================
+\qtitle{8}{APT 与 CAPM 的六维度深度对比及 Fama-French 多因素模型直觉}{$\bigstar\bigstar\bigstar\bigstar\bigstar$ 压轴必背}
+\noindent\textbf{【题干】}请系统比较套利定价理论（APT）与资本资产定价模型（CAPM）的相同点与六大维度的核心区别，并简述 Fama-French 三因素与五因素模型的核心因子及其经济学直觉。
+
+\begin{notebox}{考场书写背诵模板与采分要点}
+\textbf{【一、考场直接抄写分条版】}
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{APT 与 CAPM 的三大相同点}：
+  \begin{enumerate}[label=(\arabic*),leftmargin=1.5em]
+    \item 两者均揭示了\textbf{资产期望收益率与系统性风险（$\beta$）之间的线性关系}；
+    \item 在单因素情形下，两者的均衡定价方程形式完全一致，均为 SML：$E(r_i) = r_f + \beta_i [E(r_M) - r_f]$；
+    \item 两者均强调\textbf{只有系统性风险才获得风险溢价补偿}，非系统风险可通过分散化消除而不获补偿。
+  \end{enumerate}
+  \item \textbf{APT 与 CAPM 的六维度深度对比}：
+  \begin{center}
+  \small
+  \begin{tabular}{@{}p{2.4cm}p{6.3cm}p{6.3cm}@{}}
+    \toprule
+    \textbf{对比维度} & \textbf{套利定价理论（APT）} & \textbf{资本资产定价模型（CAPM）} \\
+    \midrule
+    \textbf{1. 推导原理与均衡机制} & 基于\textbf{一价定律与无套利均衡}；只需\textbf{少数套利者}发现机会并建立大额头寸即可迅速恢复均衡。 & 基于\textbf{均值-方差效用最大化}与供求均衡；需要\textbf{大量小投资者}共同调整组合才能恢复均衡。 \\
+    \addlinespace[2pt]
+    \textbf{2. 假设严苛程度} & \textbf{假设宽松}（仅需因素模型、充分分散化、无套利 3 条），不要求正态分布、二次效用或同质预期。 & \textbf{假设严苛}（要求正态分布或二次效用、同质预期、单期、无摩擦、无风险借贷等 7 条）。 \\
+    \addlinespace[2pt]
+    \textbf{3. 对市场组合 $M$ 的依赖} & \textbf{不依赖不可观测的“真实市场组合 $M$”}，只需任意可观测的充分分散化基准或纯因子组合即可。 & 高度依赖内生且\textbf{不可观测的全市场组合 $M$}（涵盖所有风险资产，面临 Roll 批判）。 \\
+    \addlinespace[2pt]
+    \textbf{4. 风险因子数量} & 天然可扩展为\textbf{多因素模型}：$E(r_P)=r_f+\sum_{j=1}^k \beta_{Pj}RP_j$，解释力更强。 & 本质上是\textbf{单因素模型}（仅用市场组合收益 $R_M$ 衡量系统风险）。 \\
+    \addlinespace[2pt]
+    \textbf{5. 适用范围与精确性} & 对\textbf{充分分散化组合严格成立}，对\textbf{个别证券仅近似成立}（允许少数个股存在错误定价）。 & 理论上对市场上\textbf{所有单个证券与组合均严格成立}（不允许任何错价个股）。 \\
+    \addlinespace[2pt]
+    \textbf{6. 理论短板} & \textbf{未指明具体的系统性风险因子是什么以及有多少个}（需靠实证探索）。 & 实证检验困难（$M$ 不可观测），且单 $\beta$ 难以解释规模效应、价值效应等异象。 \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \item \textbf{多因素探索：Fama-French 三因素与五因素模型的核心经济直觉}：由于 APT 未指明具体因子，学术界形成宏观因子路径（Chen-Roll-Ross 五宏观因子）与公司特征代理路径（Fama-French 模型）：
+  \begin{enumerate}[label=(\arabic*),leftmargin=1.5em]
+    \item \textbf{Fama-French 三因素模型（FF3, 1993）}：$r_{it}-r_{ft}=\alpha_i+\beta_{iM}(R_{Mt}-r_{ft})+\beta_{iS}\mathrm{SMB}_t+\beta_{iH}\mathrm{HML}_t+e_{it}$。
+    \begin{itemize}[leftmargin=1.2em]
+      \item \textbf{市场因子（MKT）}：市场超额收益，捕捉整体大盘系统性风险；
+      \item \textbf{规模因子（SMB，Small Minus Big）}：小盘股减大盘股收益，捕捉小公司面临更高经营/财务困境风险的溢价；
+      \item \textbf{价值因子（HML，High Minus Low）}：高账面市值比（价值股）减低账面市值比（成长股）收益，捕捉价值股溢价。
+    \end{itemize}
+    \item \textbf{Fama-French 五因素模型（FF5, 2015）}：基于股利贴现估值恒等式 $\frac{M_t}{B_t}=\frac{\sum E(Y_{t+\tau}-dB_{t+\tau})/(1+r)^\tau}{B_t}$，在 FF3 基础上新增两个零投资多空因子：
+    \begin{itemize}[leftmargin=1.2em]
+      \item \textbf{盈利能力因子（RMW，Robust Minus Weak）}：高盈利减低盈利组合，预期盈利越高则要求收益越高；
+      \item \textbf{投资风格因子（CMA，Conservative Minus Aggressive）}：低资产扩张（保守）减高资产扩张（激进）组合，过度扩张往往伴随更低未来回报。
+    \end{itemize}
+  \end{enumerate}
+\end{enumerate}
+
+\textbf{【二、核心记忆口诀】} \\
+\textbf{同点线性单因只补系；六异：套利对效用、宽三对严七、免 M 对依 M、多因对单因、组合严个股近、短板缺因子；FF3 市规价，FF5 添盈投。}
+
+\textbf{【三、易错避坑与加分细节】}
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{纯因子组合定义}：若题目提及多因素 APT 构造，可补充\textbf{纯因子组合（Factor Portfolio）}是对第 $k$ 个因子 $\beta=1$、对其余所有因子 $\beta=0$ 的充分分散化组合。
+  \item \textbf{论文加分彩蛋}：Fama \& French (2015) 实证发现，加入 RMW 和 CMA 后，原价值因子 \textbf{HML 在解释平均收益时变得冗余（redundant）}，可作为论述题亮点写出。
+\end{itemize}
+\end{notebox}
+
+\end{document}

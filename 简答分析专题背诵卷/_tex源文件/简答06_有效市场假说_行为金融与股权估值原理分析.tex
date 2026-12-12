@@ -1,0 +1,407 @@
+\documentclass[a4paper,11pt,fontset=fandol]{ctexart}
+\input{preamble.tex}
+
+\fancyhead[L]{\small\color{inkGray}重庆大学《投资学》期末冲刺 $\cdot$ 简答与分析题书写背诵专题卷}
+\fancyhead[R]{\small\color{inkGray}专题 06：有效市场假说、行为金融与股权估值原理}
+
+\newcommand{\qtitle}[3]{%
+  \vspace{6pt}
+  \noindent{\large\bfseries\color{inkDark}【第 #1 题】#2}\hfill{\small\bfseries\color{inkAccent}#3}\par
+  \vspace{2pt}
+}
+
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries\color{inkDark} 重庆大学《投资学》期末简答与分析题书写背诵专题卷（六）}\\[4pt]
+  {\large\bfseries 有效市场假说、行为金融与股权估值原理分析}\\[3pt]
+  {\small\color{inkGray} 对应博迪《投资学》第 11--12 章 $\cdot$ 张昱老师期末考纲 $\cdot$ 精选 8 道高频简答与分析题}
+\end{center}
+
+\begin{mybox}{本专题高频简答命题规律与考场书写背诵策略}
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{考纲地位（概念辨析与压轴原理并重）}：第 11 章（有效市场假说与行为金融）是选择题最高频章节，同时\textbf{随机漫步与 EMH 内在逻辑}、\textbf{三种有效市场形态}、\textbf{行为金融 8 大心理偏差与套利限制}均为经典简答命题点；第 12 章（股权估值模型）除必考计算大题外，\textbf{PVGO 与市盈率驱动机制}、\textbf{五大估值模型对比及 FCFF 折旧“先减后加”原理}也是高频分析问答考点。
+  \item \textbf{高分书写铁律}：答 EMH 必写清\textbf{因果链条}（竞争 $\to$ 信息即刻反映 $\to$ 新信息不可预测 $\to$ 随机漫步）与\textbf{两类包含关系}；答行为金融必严格区分\textbf{信息处理误差（4类）}与\textbf{行为偏误（4类）}；答股权估值必先默写\textbf{核心公式}再分 $\mathrm{ROE}>k / =k / <k$ 展开。
+  \item \textbf{三大易错红线}：切勿混淆“信息集包含方向”与“市场有效假说包含方向”；切勿把理论市盈率分母写成 $E_0$（必须为 $E_1$）；FCFF 折旧原理务必点出\textbf{折旧税盾}与\textbf{非现金费用}两层逻辑。
+\end{enumerate}
+\end{mybox}
+
+% ============================================================
+% 第 1 题
+% ============================================================
+\qtitle{1}{有效市场假说（EMH）的核心含义及为何“股价随机漫步”反而是市场有效的佐证}{$\bigstar\bigstar\bigstar\bigstar\bigstar$ 压轴必背}
+\noindent\textbf{【题干】}简述有效市场假说（EMH）的核心含义与形成来源，解释为什么“股票价格变动呈现随机漫步”反而是市场高度有效的佐证，并简述 EMH 的“三道防线”。
+
+\begin{notebox}{考场书写背诵模板与采分要点}
+\textbf{【一、考场直接抄写分条版】}
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{有效市场假说（EMH）的核心含义与根本来源}：
+  \begin{enumerate}[label=(\arabic*),leftmargin=1.5em]
+    \item \textbf{核心定义}：在有效市场中，证券价格已经\textbf{充分、迅速地反映了所有可得信息}，当前市价即代表证券的真实内在价值，投资者无法凭借已有信息持续、系统地获取风险调整后的\textbf{超额收益}（“没有免费的午餐”）。
+    \item \textbf{根本来源}：\textbf{投资者的激烈竞争}。正是大量专业分析师和机构投入资金与精力搜集并分析信息，彼此抢先交易，才迫使证券价格瞬间吸收所有已知信息。
+    \item \textbf{两大市场特征}：\textbf{市场无记忆性}（历史涨跌不影响未来）与\textbf{市场价格可信赖}（市价即当前信息下的公平价格）。
+  \end{enumerate}
+  \item \textbf{为何“股价呈随机漫步”反而是市场有效的最好佐证（四步因果链）}：
+  \begin{enumerate}[label=(\arabic*),leftmargin=1.5em]
+    \item \textbf{反证逻辑}：假设存在可预测的涨价规律（如某股票三天后必涨），竞争市场中的投资者会\textbf{立刻蜂拥买入}，导致股价\textbf{当即一步涨到位}，超额赚钱机会瞬间消失，后来者只能获得正常风险收益。
+    \item \textbf{已知信息已充分反映}：任何可用于预测未来走势的已知信息，都已经即刻折算进今天的股价之中。
+    \item \textbf{股价仅对“新信息”作出反应}：在充分反映已有信息后，未来股价的变动只能由新到达市场的信息驱动。
+    \item \textbf{新信息必然不可预测}：因为如果某条信息在今天可以被预测，它就属于“今天已知信息”并早已被计入当前股价。因此，\textbf{新信息随机到达 $\to$ 股价变动不可预测 $\to$ 股价呈现随机漫步}。这恰恰证明市场对信息反应极快、高度有效，而非杂乱无章。
+  \end{enumerate}
+  \item \textbf{EMH 成立的“三道防线”（逐级放松理性假设）}：
+  \begin{enumerate}[label=(\arabic*),leftmargin=1.5em]
+    \item \textbf{第一道防线}：市场上所有投资者均为\textbf{完全理性人}，能够对证券做出正确估值。
+    \item \textbf{第二道防线}：即便存在部分非理性投资者，只要其交易是\textbf{随机的}，买卖方向彼此\textbf{相互抵消}，不会引发系统性定价偏差。
+    \item \textbf{第三道防线}：即便非理性交易呈\textbf{同向偏离}，市场中的\textbf{理性套利者}也会通过套利使价格回归基本价值，并逐渐将非理性者逐出市场。
+  \end{enumerate}
+\end{enumerate}
+
+\textbf{【二、核心记忆口诀】} \\
+\textbf{EMH 充分快反映，竞争是根源；随机四步链：有律必抢跑、已知全计价、只随新息动、新息不可测；三防线：全理性、随机消、套利纠。}
+
+\textbf{【三、易错避坑与加分细节】}
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{概念避坑}：EMH 说的不是“投资者收益率为零”，也不是“单笔交易绝不能跑赢大盘”，而是\textbf{无法利用已有信息持续获得超额收益}（仍可获得与风险匹配的正常收益率）。
+  \item \textbf{加分细节}：可顺手提及 1953 年\textbf{肯德尔（Kendall）}发现股价近乎随机游走的经典实证，以及 2013 年诺贝尔经济学奖（Fama、Hansen、Shiller）关于“短期不可预测、长期有一定可预测性”的结论。
+\end{itemize}
+\end{notebox}
+
+% ============================================================
+% 第 2 题
+% ============================================================
+\qtitle{2}{有效市场三种形态的信息集包含关系及与三大投资分析方法的关系}{$\bigstar\bigstar\bigstar\bigstar\bigstar$ 压轴必背}
+\noindent\textbf{【题干】}请说明有效市场假说划分的三类信息集与三种市场有效形态（弱式、半强式、强式），理清信息集包含关系与假说逻辑包含关系的区别，并列表对比它们与技术分析、基本面分析及内幕交易的关系。
+
+\begin{notebox}{考场书写背诵模板与采分要点}
+\textbf{【一、考场直接抄写分条版】}
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{三类信息集的层次划分}：
+  \begin{enumerate}[label=(\arabic*),leftmargin=1.5em]
+    \item \textbf{第 III 类信息（历史交易信息）}：市场历史交易数据，如历史股价、成交量、换手率、历史收益率等。
+    \item \textbf{第 II 类信息（所有公开可用信息）}：包含第 III 类信息，以及所有已公开的宏观、行业与公司信息（如财报、盈余/并购/分红公告、利率与税率政策等）。
+    \item \textbf{第 I 类信息（全部相关信息）}：范围最广，包含第 II 类公开信息以及仅为公司内部人掌握的\textbf{非公开内幕信息}。
+  \end{enumerate}
+  \item \textbf{有效市场三种形态核心对比表}：
+  \begin{center}
+  \small
+  \begin{tabular}{@{}p{2.9cm}p{4.8cm}ccc@{}}
+    \toprule
+    \textbf{有效市场形态} & \textbf{股价已充分反映的信息集} & \textbf{技术分析} & \textbf{基本面分析} & \textbf{内幕交易} \\
+    \midrule
+    \textbf{弱式有效} \newline (Weak-Form) & 仅\textbf{历史交易信息}（历史股价、成交量等） & \textbf{无效} & 可能有效 & 可能有效 \\
+    \addlinespace[2pt]
+    \textbf{半强式有效} \newline (Semistrong-Form) & 全部\textbf{公开可用信息}（历史交易 + 财报、公告、宏观新闻等） & \textbf{无效} & \textbf{无效} & 可能有效 \\
+    \addlinespace[2pt]
+    \textbf{强式有效} \newline (Strong-Form) & 全部\textbf{公开信息 + 内幕（非公开）信息} & \textbf{无效} & \textbf{无效} & \textbf{无效} \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \item \textbf{两组“包含关系”的严格区分（高频易错点）}：
+  \begin{enumerate}[label=(\arabic*),leftmargin=1.5em]
+    \item \textbf{信息集范围包含}：历史交易信息（第 III 类）$\subset$ 全部公开信息（第 II 类）$\subset$ 全部信息（第 I 类）。
+    \item \textbf{假说成立的逻辑包含}：\textbf{强式有效 $\subset$ 半强式有效 $\subset$ 弱式有效}。即强式有效条件最苛刻：若市场是强式有效的，则\textbf{必然}是半强式和弱式有效的；反之，弱式有效成立\textbf{不能}推出半强式或强式有效成立。
+  \end{enumerate}
+  \item \textbf{典型情境归类示范}：
+  \begin{enumerate}[label=(\arabic*),leftmargin=1.5em]
+    \item 靠 K 线图、历史价量形态持续赚超额收益 $\to$ 违背\textbf{弱式}（同时也违背半强式和强式）；
+    \item 靠研究已公布年报、宏观政策持续赚超额收益 $\to$ 违背\textbf{半强式}（同时也违背强式，但不一定违背弱式）；
+    \item 董事长在并购公告前买自家股票获利 $\to$ 仅直接违背\textbf{强式}（不违背弱式与半强式）。
+  \end{enumerate}
+\end{enumerate}
+
+\textbf{【二、核心记忆口诀】} \\
+\textbf{弱史半公强全含；信息越扩越宽，假说越强越严；弱废技术、半废基本、强废内幕；强能推弱，弱不推强。}
+
+\textbf{【三、易错避坑与加分细节】}
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{高频陷阱}：问“公司高管利用未公开内幕消息获利违背哪种有效市场”时，\textbf{只选强式有效}，切勿错选弱式或半强式。
+  \item \textbf{加分细节}：补注技术分析鼻祖为\textbf{查尔斯$\cdot$道（道氏理论）}，其假设股价对供求反应迟钝，与弱式有效针锋相对；基本面分析以现金流折现寻找错价，与半强式有效直接冲突。
+\end{itemize}
+\end{notebox}
+
+% ============================================================
+% 第 3 题
+% ============================================================
+\qtitle{3}{格罗斯曼-斯蒂格利茨悖论及有效市场对积极与消极投资策略的启示}{$\bigstar\bigstar\bigstar\bigstar$ 高频必考}
+\noindent\textbf{【题干】}简述格罗斯曼-斯蒂格利茨悖论（Grossman-Stiglitz Paradox）的核心内涵，并分析有效市场假说对积极组合管理与消极组合管理策略的实践启示。
+
+\begin{notebox}{考场书写背诵模板与采分要点}
+\textbf{【一、考场直接抄写分条版】}
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{格罗斯曼-斯蒂格利茨悖论（1980）的核心内涵}：
+  \begin{enumerate}[label=(\arabic*),leftmargin=1.5em]
+    \item \textbf{悖论命题}：\textbf{有效市场的成立必须以一定程度的市场无效性为前提}，市场的有效性与无效性相互排斥又相互依存。
+    \item \textbf{内在逻辑}：信息搜集与基本面分析需要付出高昂的时间与资金成本。如果市场\textbf{绝对有效}（价格瞬间完全反映一切信息），那么任何分析师都无法通过研究赚取超额收益来弥补研究成本，最终将\textbf{无人愿意去挖掘和分析信息}；而一旦无人挖掘信息，新信息就无法被纳入股价，市场反而\textbf{不可能保持有效}。
+    \item \textbf{均衡结论}：现实资本市场只能处于“\textbf{足够无效以激励专业投资者搜集信息，又足够有效以使普通人难以轻松捡漏}”的动态均衡状态（对应课堂“马路上捡 100 元钱”的辩证直觉）。
+  \end{enumerate}
+  \item \textbf{对积极投资管理策略（Active Management）的启示}：
+  \begin{enumerate}[label=(\arabic*),leftmargin=1.5em]
+    \item \textbf{成本与收益的严苛门槛}：在高度竞争的半强式有效市场中，技术分析与常规基本面分析难以持续战胜市场，频繁换手还会产生高额交易成本与管理费。
+    \item \textbf{积极管理的合理定位}：积极管理并非全无价值，但只有\textbf{拥有显著信息/研究优势、且管理资金规模足够大}（能摊薄研究固定成本）的机构，才有可能在扣除成本后获得正的净 $\alpha$；同时，积极投资者的竞争正是维系市场有效的根本动力。
+  \end{enumerate}
+  \item \textbf{对消极投资管理策略（Passive Management）的启示}：
+  \begin{enumerate}[label=(\arabic*),leftmargin=1.5em]
+    \item \textbf{催生指数基金（Index Funds）}：如果相信市场大体有效，耗费资源选股择时得不偿失，最优做法是低成本“买入并持有”宽基市场指数基金，以消除非系统风险并获取市场平均风险溢价。
+    \item \textbf{投资组合管理依然必要}：即便在完全有效市场中，投资经理仍需发挥三大不可替代的作用：\textbf{充分分散非系统风险}、\textbf{根据客户年龄/风险厌恶度定制风险水平}（配置无风险与风险资产比例）、以及进行\textbf{税收筹划与流动性管理}。
+  \end{enumerate}
+\end{enumerate}
+
+\textbf{【二、核心记忆口诀】} \\
+\textbf{格斯悖论：完全有效无人研，无人研究必无效，有效无效共依存；积极靠规模优势，消极买指数，组合管分散风险与税务。}
+
+\textbf{【三、易错避坑与加分细节】}
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{易错提醒}：切勿认为“市场有效意味着基金经理彻底失业或可以随便买一只股票”。单只股票含有大量非系统风险，消极投资仍必须通过\textbf{分散化组合（如指数基金）}和\textbf{个性化风险/税务管理}实现最优配置。
+\end{itemize}
+\end{notebox}
+
+% ============================================================
+% 第 4 题
+% ============================================================
+\qtitle{4}{有效市场的典型实证异象与联合假设检验难题}{$\bigstar\bigstar\bigstar\bigstar$ 高频必考}
+\noindent\textbf{【题干】}请按弱式、半强式与强式三个层次归纳检验有效市场假说的主要实证异象（如动量/反转、小公司效应、账面市值比效应、盈余公告后漂移等），并阐述实证检验中为何存在“联合假设检验难题”。
+
+\begin{notebox}{考场书写背诵模板与采分要点}
+\textbf{【一、考场直接抄写分条版】}
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{按三种形态分类的典型实证检验与市场异象（Anomalies）}：
+  \begin{center}
+  \small
+  \begin{tabular}{@{}p{2.1cm}p{3.6cm}p{9.3cm}@{}}
+    \toprule
+    \textbf{检验层次} & \textbf{核心检验方法} & \textbf{违背 EMH 的典型市场异象与表现} \\
+    \midrule
+    \textbf{弱式有效} & 收益率自相关检验、历史价量范式检验 & \textbf{(1) 短期动量效应}（过去 3--12 个月赢家短期继续赢）；\textbf{(2) 长期反转效应}（过去 3--5 年赢家转为输家，输家反弹）；\textbf{(3) 日历效应}（周一效应、一月效应/小公司一月效应，1 月收益显著偏高）。 \\
+    \addlinespace[3pt]
+    \textbf{半强式有效} & \textbf{事件研究法}（计算公开消息前后的累计超额收益 CAR）、组合排序法 & \textbf{(1) 规模效应（小公司效应）}：小市值股票风险调整后收益显著高于大盘股；\textbf{(2) 账面市值比效应（BM 效应）}：高 B/M 价值股长期跑赢成长股；\textbf{(3) 盈余公告后漂移（PEAD）}：超预期利好盈余公布后，股价并非一步到位，而是持续缓慢上涨数月；\textbf{(4) 忽略公司效应与公司更名效应}。 \\
+    \addlinespace[3pt]
+    \textbf{强式有效} & 共同基金绩效评估、内部人交易事件研究 & 美国多数共同基金长期跑输指数基金（支持半强式）；但 \textbf{Jaffe 内部人交易研究}发现公司高管、大股东凭借内部消息可获取显著超额利润，\textbf{拒绝严格的强式有效}。 \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \item \textbf{联合假设检验难题（Joint Hypothesis Problem）的内涵}：
+  \begin{enumerate}[label=(\arabic*),leftmargin=1.5em]
+    \item \textbf{定义}：检验市场是否有效，必须先判断某策略是否获得了“超额收益”，而计算“超额收益”又必须依赖某个特定的\textbf{资产定价模型}（如 CAPM）来确定“正常期望收益率”。因此，任何对 EMH 的实证检验，本质上都是在\textbf{同时检验“市场有效”与“所选定价模型正确”这两个联合假设}。
+    \item \textbf{困境后果}：当实证研究发现某异象（如小公司效应、高 B/M 效应）存在显著正 $\alpha$ 时，研究者\textbf{无法严格区分}这究竟是：\textbf{(a) 市场确实无效（定价错误）}，还是 \textbf{(b) 所用定价模型存在缺陷（漏掉了某些系统性风险因子）}。
+  \end{enumerate}
+  \item \textbf{异象本质的学术争议（风险补偿 vs 定价错误）}：
+  \begin{itemize}[leftmargin=1.2em]
+    \item \textbf{理性风险学派（如 Fama \& French）}认为，小公司与高 B/M 股票的超额回报是对\textbf{未被 CAPM 单一 $\beta$ 捕捉的财务困境等系统性风险的合理补偿}（由此提出三因素模型）；
+    \item \textbf{行为金融学派}则认为，动量、反转、PEAD 等异象源于投资者的\textbf{认知与行为偏差}（如保守偏差引发 PEAD、过度反应引发长期反转）。
+  \end{itemize}
+\end{enumerate}
+
+\textbf{【二、核心记忆口诀】} \\
+\textbf{弱式动反周一月，半强小盘 BM 漂，强式内幕拒严格；联合检验两难分：市场无效还是模型错？风险补偿对错价。}
+
+\textbf{【三、易错避坑与加分细节】}
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{归类避坑}：短期动量、长期反转、一月效应基于历史价格时间序列，挑战\textbf{弱式有效}；小公司、B/M、PEAD 基于公开财务或公告数据，挑战\textbf{半强式有效}。
+  \item \textbf{加分细节}：补写美国 1934 年《证券交易法案》规定内部人（高管及持股 $10\%$ 以上股东）短线交易（持有不足 6 个月）利润须归还公司。
+\end{itemize}
+\end{notebox}
+
+% ============================================================
+% 第 5 题
+% ============================================================
+\qtitle{5}{行为金融学挑战 EMH 的非理性两大来源：信息处理误差与行为偏误}{$\bigstar\bigstar\bigstar\bigstar\bigstar$ 压轴必背}
+\noindent\textbf{【题干】}行为金融学从投资者非理性的角度对有效市场假说提出挑战。请系统阐述投资者非理性的两大来源——信息处理误差（4 类）与行为偏误（4 类）的具体含义、核心表现及高频识别要点。
+
+\begin{notebox}{考场书写背诵模板与采分要点}
+\textbf{【一、考场直接抄写分条版】}
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{第一大来源：信息处理误差（Information Processing Errors）}——指投资者无法正确处理信息，从而\textbf{不能正确推断未来收益的概率分布}，共 4 类：
+  \begin{enumerate}[label=(\arabic*),leftmargin=1.5em]
+    \item \textbf{预测错误（Forecasting Errors）}：过度依赖近期经验而非先验信念，在信息不确定时做出极端外推预测（如见公司近两年高增长便极端外推未来十年高增长）。
+    \item \textbf{过度自信（Overconfidence）}：高估自身信念、预测准确性及投资能力，典型表现为散户\textbf{过度交易、高换手率}并坚信能打败市场。
+    \item \textbf{保守偏差（Conservatism）}：对新信息、新事件的信念更新过慢、反应迟钝，是引发\textbf{盈余公告后漂移（PEAD）}的重要机制。
+    \item \textbf{样本规模忽视与代表性偏差（Sample Size Neglect \& Representativeness）}：忽视样本量大小，误把小样本规律当成总体规律（如仅凭某基金经理连续两年绩优就认定其能力卓越）。
+  \end{enumerate}
+  \item \textbf{第二大来源：行为偏误（Behavioral Biases）}——指即使信息处理完全正确，人们在\textbf{利用信息做决策}时仍会系统性偏离理性，共 4 类：
+  \begin{enumerate}[label=(\arabic*),leftmargin=1.5em]
+    \item \textbf{框定偏差（Framing）}：决策受到选项描述或呈现方式的影响（如贷款合同写成货币利率 $5\%$ 与写成实物利率 $3\% + 2\%$ 通胀，人们感受与决策不同）。
+    \item \textbf{心理账户（Mental Accounting）}：框定偏差的特例，将资金人为分割到不同心理隔间（如 \textbf{UME 电影票案例}：弄丢已买的 80 元电影票不愿重买，但弄丢 80 元现金仍愿买票；投资中表现为“愿花股息、不愿动本金”）。
+    \item \textbf{后悔规避（Regret Avoidance）}：不依惯例决策失败时比按惯例决策亏钱更后悔自责（买大蓝筹亏钱易原谅自己，买冷门股亏钱追悔莫及 $\to$ 助长\textbf{羊群效应}与不愿割肉的\textbf{处置效应}）。
+    \item \textbf{前景理论（Prospect Theory，Kahneman \& Tversky, 1979）}：用两大核心函数修正传统期望效用理论：
+    \begin{itemize}[leftmargin=1.2em]
+      \item \textbf{S 型价值函数}（替代传统凹形效用函数）：以\textbf{参考点}（如买入成本）为中心，\textbf{收益区呈凹形（风险厌恶，见好就收）}、\textbf{损失区呈凸形（风险偏好，亏了赌回本）}，且损失区斜率远陡于收益区（\textbf{损失厌恶}）。
+      \item \textbf{权重函数}（替代客观概率）：扭曲客观概率，高估极小概率事件（买彩票/航空险），过度看重 $100\%$ 确定性（解释\textbf{阿莱悖论 Allais Paradox}）。
+    \end{itemize}
+  \end{enumerate}
+  \item \textbf{八大非理性偏差速查识别表}：
+  \begin{center}
+  \scriptsize
+  \begin{tabular}{@{}p{2.1cm}p{3.1cm}p{9.8cm}@{}}
+    \toprule
+    \textbf{所属大类} & \textbf{具体偏差} & \textbf{考场一眼识别关键词} \\
+    \midrule
+    信息处理误差 & 预测错误 & 过度依赖近期经验、极端外推（\textbf{反应过度}） \\
+    信息处理误差 & 过度自信 & 高估预测准确度、频繁买卖、\textbf{过度交易/高换手率} \\
+    信息处理误差 & 保守偏差 & 信念更新慢、\textbf{反应不足}、解释盈余公告后漂移（PEAD） \\
+    信息处理误差 & 样本忽视与代表性 & 小样本代表总体、凭短期业绩贴标签（\textbf{反应过度}） \\
+    \midrule
+    行为偏误 & 框定偏差 & 同一实质因\textbf{表述方式}（货币 vs 实物、收益 vs 损失框架）不同而改变决策 \\
+    行为偏误 & 心理账户 & 资金人为分格、丢电影票 vs 丢现金、股息账户 vs 本金账户 \\
+    行为偏误 & 后悔规避 & 不依惯例亏钱更后悔、蓝筹 vs 冷门、羊群效应 \\
+    行为偏误 & 前景理论 & 参考点、S 型价值函数（\textbf{赚厌险、亏好险、损失厌恶}）、权重函数、阿莱悖论 \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+\end{enumerate}
+
+\textbf{【二、核心记忆口诀】} \\
+\textbf{信息四误：预测、自信、保守、小样本；行为四偏：框定、心账、后悔、前景 S 线（赚凹厌、亏凸赌、损更痛、权扭概）。}
+
+\textbf{【三、易错避坑与加分细节】}
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{反应过度 vs 反应不足}：预测错误与代表性偏差导致\textbf{反应过度（Overreaction）}，保守偏差导致\textbf{反应不足（Underreaction）}，切勿张冠李戴。
+  \item \textbf{两大类别界线}：前四类错在“\textbf{算错概率分布}”（信息处理），后四类错在“\textbf{即使概率算对，决策依然非理性}”（行为偏误）。
+\end{itemize}
+\end{notebox}
+
+% ============================================================
+% 第 6 题
+% ============================================================
+\qtitle{6}{套利的三大限制及市场非理性偏差为何可能长期存在}{$\bigstar\bigstar\bigstar\bigstar$ 高频必考}
+\noindent\textbf{【题干】}既然市场中存在大量专业的理性套利者，为何非理性投资者引发的错误定价仍可能长期存在？请结合“套利的三大限制”予以分析，并对行为金融学作出客观评价。
+
+\begin{notebox}{考场书写背诵模板与采分要点}
+\textbf{【一、考场直接抄写分条版】}
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{套利限制在行为金融中的理论定位}：传统 EMH 的“第三道防线”认为，即便非理性投资者同向偏离导致价格错配，理性套利者也会通过大额套利迅速抹平价差。行为金融学指出，现实中的套利并非无风险、无成本，存在\textbf{三大现实限制}，从而击破了 EMH 的第三道防线。
+  \item \textbf{套利的三大限制（Limits to Arbitrage）}：
+  \begin{enumerate}[label=(\arabic*),leftmargin=1.5em]
+    \item \textbf{基本面风险（Fundamental Risk）}：即使套利者准确判断某股票当前被低估或高估，但股价向真实内在价值回归可能需要\textbf{相当长的时间}。在等待回归期间，公司基本面可能发生意外恶化，或市场非理性情绪进一步走向极端，导致套利者在价格回归之前就因亏损而被迫平仓（即“市场保持非理性的时间可能长于你保持偿付能力的时间”）。
+    \item \textbf{执行成本（Implementation Costs）}：现实市场存在高昂的交易佣金、冲击成本以及严苛的\textbf{卖空限制与卖空期限约束}（如融券标的稀缺、借券费率高、券商随时召回证券等），严重限制套利者对高估资产建立大规模空头头寸。
+    \item \textbf{模型风险（Model Risk）}：股票的内在价值无法直接观测，套利者可能使用了\textbf{错误的估值模型}，从而误判了资产的真实价值——看似“套利机会”的价差，实则可能是合理定价。
+  \end{enumerate}
+  \item \textbf{为何市场非理性偏差可能长期存在}：
+  \begin{itemize}[leftmargin=1.2em]
+    \item 一方面，非理性投资者的认知偏差往往具有\textbf{社会趋同性}（同向偏离，无法相互抵消）；
+    \item 另一方面，受制于上述三大套利限制以及机构投资者的短期业绩考核与资金赎回压力，理性套利者既不敢也无力建立“无限大头寸”去对抗市场非理性，因此错误定价甚至资产泡沫可能长期持续存在。
+  \end{itemize}
+  \item \textbf{对行为金融学的客观评价}：
+  \begin{enumerate}[label=(\arabic*),leftmargin=1.5em]
+    \item \textbf{泡沫识别滞后性}：资产泡沫往往在\textbf{破灭之后}才易于确认，事前很难精准定价与择时做空；
+    \item \textbf{缺乏统一理论框架}：实证证据不支持单一非理性假说，不同心理偏差甚至得出相反预测（如过度自信推导出反应过度，保守偏差推导出反应不足）；
+    \item \textbf{学科定位}：行为金融学仍是相对年轻的领域，是对传统 EMH 的\textbf{重要补充而非完全替代}。
+  \end{enumerate}
+\end{enumerate}
+
+\textbf{【二、核心记忆口诀】} \\
+\textbf{套利三限破三防：基本面风险怕久变、执行成本难卖空、模型风险怕估错；非理趋同加限套，偏差泡沫久难消；行为金融是补充，尚缺统一大框架。}
+
+\textbf{【三、易错避坑与加分细节】}
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{答题逻辑闭环}：先点明“击破 EMH 第三道防线”，再逐条写三大限制，最后收束到“套利者无法建无限头寸 $\to$ 偏差长期存在”，结构极其严谨。
+\end{itemize}
+\end{notebox}
+
+% ============================================================
+% 第 7 题
+% ============================================================
+\qtitle{7}{结合 PVGO 与市盈率公式分析增长创造价值条件及留存率 $b$ 的影响}{$\bigstar\bigstar\bigstar\bigstar\bigstar$ 压轴必背}
+\noindent\textbf{【题干】}结合公式 $P_0 = \frac{E_1}{k} + \mathrm{PVGO}$ 与 $\frac{P_0}{E_1} = \frac{1-b}{k - \mathrm{ROE}\times b}$，深入分析：(1) 增长机会现值（PVGO）的经济含义；(2) 为何“盈利增长”并不必然提升股价，并分 $\mathrm{ROE}>k$、$\mathrm{ROE}=k$、$\mathrm{ROE}<k$ 三种情形讨论提高留存率 $b$ 对股价和市盈率的截然不同影响；(3) 决定市盈率的核心驱动因素及市盈率分析的四大陷阱。
+
+\begin{notebox}{考场书写背诵模板与采分要点}
+\textbf{【一、考场直接抄写分条版】}
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{股价两分法与 PVGO 的经济含义}：
+  \[
+    P_0 = \underbrace{\frac{E_1}{k}}_{\text{零增长价值（现金牛价值）}} + \underbrace{\mathrm{PVGO}}_{\text{增长机会现值}}
+  \]
+  股票内在价值由两部分构成：$\frac{E_1}{k}$ 代表公司把全部盈利作为股利发放（$b=0$、不增长）时现有资产的价值；$\mathrm{PVGO} = P_0 - \frac{E_1}{k}$ 代表公司留存盈余进行未来再投资所能创造的\textbf{净现值（NPV）现值总和}。
+  \item \textbf{增长创造价值的充要条件与提高留存率 $b$ 的三种截然不同影响}：由 $g = \mathrm{ROE}\times b$ 及理论领先市盈率公式 $\frac{P_0}{E_1} = \frac{1-b}{k - \mathrm{ROE}\times b}$ 可知，提高留存率 $b$ 一方面提高增长率 $g$（分母变小），另一方面减少当期分红率 $1-b$（分子变小），净效应完全取决于\textbf{再投资收益率 $\mathrm{ROE}$ 与必要收益率 $k$ 的大小对比}：
+  \begin{center}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}p{1.9cm}p{3.0cm}p{2.0cm}p{4.1cm}p{3.7cm}@{}}
+    \toprule
+    \textbf{$\mathrm{ROE}$ 与 $k$} & \textbf{再投资项目 NPV} & \textbf{PVGO 符号} & \textbf{提高留存率 $b$ 的影响} & \textbf{企业类型与股利政策} \\
+    \midrule
+    $\mathrm{ROE} > k$ & $\mathrm{NPV} > 0$（创造价值） & $\mathrm{PVGO} > 0$ & 股价与市盈率均\textbf{上升} & 成长型企业，宜提高留存再投资 \\
+    $\mathrm{ROE} = k$ & $\mathrm{NPV} = 0$（不增不减） & $\mathrm{PVGO} = 0$ & 股价恒为 $E_1/k$、市盈率恒为 $1/k$（\textbf{不变}） & 现金牛企业，留存与分红无差异 \\
+    $\mathrm{ROE} < k$ & $\mathrm{NPV} < 0$（毁灭价值） & $\mathrm{PVGO} < 0$ & 股价与市盈率反而\textbf{下跌} & 衰退/盲目扩张型，应提高分红率 \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \textbf{核心结论}：并非所有增长都能提升公司价值；只有当公司将留存盈余投向 $\mathrm{ROE}>k$（正 NPV）的项目时，增长才创造价值（$\mathrm{PVGO}>0$）。若 $\mathrm{ROE}<k$，强行留存资金追求增长反而毁灭股东财富。
+  \item \textbf{市盈率（P/E）的两大核心驱动因素与初创公司高 P/E 解释}：由 $\frac{P_0}{E_1} = \frac{1}{k}\left(1 + \frac{\mathrm{PVGO}}{E_1/k}\right) = \frac{1-b}{k-g}$ 可知：
+  \begin{enumerate}[label=(\arabic*),leftmargin=1.5em]
+    \item \textbf{增长机会（$\mathrm{PVGO}$ 占比与 $g$）}：与市盈率\textbf{正相关}（$\mathrm{ROE}>k$ 时，$b$ 越高、$g$ 越高，市盈率越高；华尔街经验法则 $\mathrm{PEG} = \frac{P/E}{g(\%)} \approx 1$）。
+    \item \textbf{风险水平（必要收益率 $k$）}：其他条件不变时，风险越高 $\to$ $k$ 越高 $\to$ 市盈率\textbf{越低}。
+    \item \textbf{高风险初创公司为何享有极高 P/E}：虽然高风险推高了 $k$（压低 P/E），但市场预期其拥有极高的增长率 $g$ 与巨大的 $\mathrm{PVGO}$ 占比，\textbf{高增长带来的估值溢价远超风险折价}。
+  \end{enumerate}
+  \item \textbf{市盈率分析的四大陷阱}：(1) \textbf{历史成本偏差}（实务常用历史盈利 $E_0$ 而非理论预期盈利 $E_1$）；(2) \textbf{盈余管理}（会计准则灵活性导致利润易被粉饰）；(3) \textbf{经济周期波动}（衰退谷底盈利 $E$ 骤降反而使 P/E 虚高）；(4) \textbf{负盈利或微利公司失效}（$E\le 0$ 时 P/E 无意义）。
+\end{enumerate}
+
+\textbf{【二、核心记忆口诀】} \\
+\textbf{股价等于零增加 PVGO；增长好坏看 ROE 比 $k$：大于则涨、等于不变、小于反跌毁价值；市盈驱动看增长与风险，四陷阱：历史、粉饰、周期、亏损。}
+
+\textbf{【三、易错避坑与加分细节】}
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{红线必防}：理论市盈率公式 $\frac{P_0}{E_1}=\frac{1-b}{k-\mathrm{ROE}\times b}$ 的分母必须是\textbf{下一期预期每股收益 $E_1$}，绝不能写成当期 $E_0$。
+  \item \textbf{加分数学求导直觉}：对 $\frac{1-b}{k-\mathrm{ROE}\cdot b}$ 关于 $b$ 求导，分子符号恰好为 $\mathrm{ROE}-k$，一语道破 $\mathrm{ROE}$ 与 $k$ 的分界机制。
+\end{itemize}
+\end{notebox}
+
+% ============================================================
+% 第 8 题
+% ============================================================
+\qtitle{8}{五大股权估值模型对比及 FCFF 折旧“先减后加”的经济学原理}{$\bigstar\bigstar\bigstar\bigstar$ 高频必考}
+\noindent\textbf{【题干】}请系统对比五大股权估值模型（DDM、P/E 相对估值、FCFF、FCFE、资产负债表估值）的匹配折现率、适用场景与核心优缺点，并阐述公司自由现金流（FCFF）计算中折旧为何必须遵循“先减后加”原则。
+
+\begin{notebox}{考场书写背诵模板与采分要点}
+\textbf{【一、考场直接抄写分条版】}
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{五大股权估值模型全景对比表}：
+  \begin{center}
+  \scriptsize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}p{2.1cm}p{2.2cm}p{2.1cm}p{3.7cm}p{4.7cm}@{}}
+    \toprule
+    \textbf{估值模型} & \textbf{核心指标与折现率} & \textbf{直接估值结果} & \textbf{最佳适用场景} & \textbf{核心优缺点} \\
+    \midrule
+    \textbf{1. 股利贴现模型（DDM）} & 预期股利 $D_t$；\newline 股权成本 $k_E$ & 每股股权价值 $V_0$ & 股利政策稳定、持续分红的成熟公司（零增长适用于优先股）。 & \textbf{优}：逻辑直观、贴合股东实际现金回报；\textbf{缺}：对不分红或分红不稳定公司失效，对 $k-g$ 高度敏感。 \\
+    \addlinespace[2pt]
+    \textbf{2. 市盈率（P/E）相对估值} & 预期每股收益 $E_1$；隐含于行业乘数 & 相对合理股价 & 同行业可比公司快速横向筛选估值。 & \textbf{优}：简便快捷、反映市场情绪；\textbf{缺}：受会计盈余管理、周期波动与亏损失效四大陷阱制约。 \\
+    \addlinespace[2pt]
+    \textbf{3. 公司自由现金流（FCFF）} & 公司自由现金流；\newline \textbf{加权成本 WACC} & \textbf{企业总价值}（须再减债务 $D$ 得股权价值） & \textbf{不分红公司}、财务杠杆变动较大的企业及并购估值。 & \textbf{优}：适用于一切企业，不受股利政策和资本结构变化干扰；\textbf{缺}：现金流与终值预测复杂。 \\
+    \addlinespace[2pt]
+    \textbf{4. 股权自由现金流（FCFE）} & 股权自由现金流；\newline \textbf{股权成本 $k_E$} & \textbf{股权总价值}（无需再减债务） & 不分红但资本结构（负债率）相对稳定的企业。 & \textbf{优}：一步直达股权价值，适用不分红企业；\textbf{缺}：若未来借债/还债计划剧变，FCFE 波动极大。 \\
+    \addlinespace[2pt]
+    \textbf{5. 资产负债表估值模型} & 账面/清算/重置价值（无折现率） & 净资产价值与股价底线 & 重资产企业、破产清算底价、并购目标筛选（托宾 $q=\frac{\text{市值}}{\text{重置成本}}$）。 & \textbf{优}：清算价值可作股价底线；\textbf{缺}：账面价值基于历史成本，忽略未来盈利与现金流现值。 \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \item \textbf{自由现金流折现严格匹配铁律}：
+  \begin{itemize}[leftmargin=1.2em]
+    \item \textbf{FCFF} 归属于全体资本提供者（债权人+股东），必须用 \textbf{WACC} 折现得到\textbf{企业总价值 $V_{\text{firm}}$}，再\textbf{减去债务市场价值 $D$} 得到股权价值 $V_{\text{equity}} = V_{\text{firm}} - D$。
+    \item \textbf{FCFE}（$= \mathrm{FCFF} - \text{利息}(1-t_c) + \text{净新增债务}$）仅归属于普通股股东，直接用\textbf{股权资本成本 $k_E$} 折现即得 $V_{\text{equity}}$。
+  \end{itemize}
+  \item \textbf{FCFF 计算中折旧“先减后加”的经济学原理（核心公式推导）}：
+  \[
+    \mathrm{FCFF} = \mathrm{EBIT}(1 - t_c) + \text{折旧} - \mathrm{CapEx} - \Delta \mathrm{NWC}
+  \]
+  若从息税折旧摊销前利润（$\mathrm{EBITDA}$）出发，有 $\mathrm{EBIT} = \mathrm{EBITDA} - \text{折旧}$，代入化简得：
+  \begin{align*}
+    \mathrm{FCFF} &= (\mathrm{EBITDA} - \text{折旧})(1 - t_c) + \text{折旧} - \mathrm{CapEx} - \Delta \mathrm{NWC} \\
+                  &= \mathrm{EBITDA}(1 - t_c) + \underbrace{\text{折旧}\times t_c}_{\text{折旧税盾}} - \mathrm{CapEx} - \Delta \mathrm{NWC}
+  \end{align*}
+  \begin{enumerate}[label=(\arabic*),leftmargin=1.5em]
+    \item \textbf{为何必须“先减折旧”}：根据税法，折旧属于税前可抵扣费用，必须先从 $\mathrm{EBITDA}$ 中扣除折旧算出应税营业利润 $\mathrm{EBIT}$，再乘以 $(1-t_c)$ 缴税，从而准确体现折旧减少企业所得税支出的\textbf{折旧税盾效应（$\text{折旧}\times t_c$）}。
+    \item \textbf{为何必须“后加折旧”}：折旧只是会计账面上的成本分摊，属于\textbf{非现金费用}，并未导致现金实际流出企业；因此算完税后营业利润 $\mathrm{EBIT}(1-t_c)$ 后，必须把折旧加回以还原真实的自由现金流。
+  \end{enumerate}
+\end{enumerate}
+
+\textbf{【二、核心记忆口诀】} \\
+\textbf{DDM 怕不分红，PE 怕周期粉饰，账表做底线；FCFF 配 WACC 别忘减债，FCFE 配 $k_E$ 直达股权；折旧先减为税盾，后加因非现。}
+
+\textbf{【三、易错避坑与加分细节】}
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{反面论证加分}：若忘记先减折旧、错算成 $\mathrm{EBITDA}(1-t_c)+\text{折旧}$，本质上是既把折旧按全额加回、又没有在税前基数中扣除它，会直接多算 $\text{折旧}\times(1-t_c)$ 的虚假现金流（或漏算折旧税盾）。
+  \item \textbf{其他相对估值补充}：亏损初创企业可用\textbf{市销率（P/S）}，防利润操纵可用\textbf{市现率（P/CF）}，金融/重资产行业可用\textbf{市净率（P/B）}。
+\end{itemize}
+\end{notebox}
+
+\end{document}
